@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --petroleo: #7A1F35; --petroleo-2: #3A1F28; --fundo: #171114; --cartao: #171114; --cartao-2: #211A1D;
@@ -25,17 +25,17 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--fundo); color: var(--creme);
-    font-family: "Montserrat", system-ui, sans-serif; overflow: hidden; }
+    font-family: "Public Sans", system-ui, sans-serif; overflow: hidden; }
   body { display: grid; grid-template-rows: auto 1fr auto; padding: 2.2vh 2.4vw; gap: 2vh;
     background: radial-gradient(120% 90% at 10% 0%, var(--cartao-2) 0%, var(--fundo) 55%); }
   header { display: flex; align-items: center; justify-content: space-between; gap: 2vw;
     border-bottom: 1px solid rgba(235,203,122,.25); padding-bottom: 1.4vh; }
   .marca { display: flex; align-items: center; gap: 1.2vw; }
   .marca img { height: 7vh; }
-  .marca b { font-family: "Merriweather", Georgia, serif; font-weight: 400; font-size: 3.4vh; letter-spacing: .12em; color: var(--ouro-2); }
+  .marca b { font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 3.4vh; letter-spacing: .12em; color: var(--ouro-2); }
   .marca small { display: block; font-size: 1.7vh; letter-spacing: .4em; color: var(--suave); }
   .mes { text-align: right; }
-  .mes b { display: block; font-family: "Merriweather", Georgia, serif; font-weight: 400; font-size: 4vh; color: var(--creme); text-transform: capitalize; }
+  .mes b { display: block; font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 4vh; color: var(--creme); text-transform: capitalize; }
   .mes span { font-size: 1.7vh; color: var(--suave); }
   main { display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.8vh 1.4vw; min-height: 0; }
   .cartao { background: linear-gradient(160deg, var(--cartao-2), var(--cartao)); border: 1px solid rgba(235,203,122,.18);
@@ -64,7 +64,7 @@
   .aviso { position: fixed; inset: 0; display: none; place-items: center; background: var(--overlay); z-index: 9;
     text-align: center; padding: 6vw; font-size: 3vh; line-height: 1.5; }
   .aviso.on { display: grid; }
-  .aviso b { display: block; font-family: "Merriweather", Georgia, serif; font-weight: 400; color: var(--ouro-2); font-size: 4.4vh; margin-bottom: 2vh; }
+  .aviso b { display: block; font-family: "Newsreader", Georgia, serif; font-weight: 400; color: var(--ouro-2); font-size: 4.4vh; margin-bottom: 2vh; }
   .ponto { display: inline-block; width: 1.2vh; height: 1.2vh; border-radius: 50%; background: var(--verde); margin-right: .5vw; vertical-align: middle; }
   .ponto.erro { background: var(--vermelho); }
 </style>
