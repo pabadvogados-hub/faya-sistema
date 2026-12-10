@@ -9,7 +9,20 @@ import unicodedata
 import requests
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DB_PATH = os.path.join(BASE_DIR, 'sistema_esc.db')
+# Mesmo padrao dos outros modulos: SISTEMA_DB manda; senao DATABASE_URL (so se for caminho
+# absoluto de SQLite); senao o sistema_esc.db ao lado do backend (producao, sem mudanca).
+def _caminho_do_banco() -> str:
+    v = (os.getenv('SISTEMA_DB') or '').strip()
+    if v:
+        return v
+    url = (os.getenv('DATABASE_URL') or '').strip()
+    for pref in ('sqlite+aiosqlite:///', 'sqlite:///'):
+        if url.startswith(pref) and os.path.isabs(url[len(pref):]):
+            return url[len(pref):]
+    return os.path.join(BASE_DIR, 'sistema_esc.db')
+
+
+DB_PATH = _caminho_do_banco()
 
 
 def _con():

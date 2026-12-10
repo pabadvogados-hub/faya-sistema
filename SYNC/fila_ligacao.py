@@ -109,8 +109,8 @@ def roteiro(c):
     env = dict(os.environ)
     env.pop('ANTHROPIC_API_KEY', None)          # o CLI usa o login dele
     prompt = (
-        'Voce treina vendedores de um escritorio de advocacia trabalhista que defende '
-        'TRABALHADORES (rescisao indireta, acidente de trabalho, fast-food, supermercado). Um vendedor novo, que nao conhece o caso, vai LIGAR para este '
+        'Voce treina vendedores de um escritorio de advocacia previdenciario que defende '
+        'SEGURADOS perante o INSS (aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte). Um vendedor novo, que nao conhece o caso, vai LIGAR para este '
         'lead agora. Escreva o briefing da ligacao.\n\n'
         'Formato exato, sem titulo e sem introducao:\n'
         'ABERTURA: uma frase para a primeira coisa a dizer ao telefone\n'
@@ -138,8 +138,8 @@ def roteiro(c):
     if not texto or len(texto) < 20:
         texto = ('ABERTURA: aqui e do escritorio Faya Barreiros, vi que voce respondeu no WhatsApp '
                  'sobre o seu caso e liguei para entender melhor.\n'
-                 'PERGUNTAR: ha quanto tempo trabalha ou trabalhou nessa empresa? '
-                 'Tem algum documento guardado, holerite ou extrato?\n'
+                 'PERGUNTAR: quanto tempo de contribuicao tem e qual foi a ultima resposta do INSS? '
+                 'Tem algum documento guardado, carta do INSS, laudo ou extrato do CNIS?\n'
                  'ATENCAO: confirmar se ja tem advogado antes de seguir.')
     texto = texto.replace(' — ', ', ').replace('—', ',')
     cache[k] = texto

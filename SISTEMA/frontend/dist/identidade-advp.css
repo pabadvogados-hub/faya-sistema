@@ -225,3 +225,9 @@ html[data-identidade^="advp"] .topbar .tb-sub { color: #F6DD9B !important; }
 html[data-identidade^="advp"] body:has(.login-wrap) {
   background: var(--faya-topo) !important;
 }
+/* mais especifico: vence as regras do layout Comando (topo) */
+html[data-identidade^="advp"][data-identidade][data-tema][data-visual][data-visual-tema] .topbar {
+  background: var(--faya-topo) !important;
+  box-shadow: inset 0 -3px 0 #C9A23A !important;
+  color: #FBF1E4 !important;
+}

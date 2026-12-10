@@ -45,7 +45,6 @@ import os
 import re
 import sqlite3
 import time
-import unicodedata
 from pathlib import Path
 
 from . import tarefas_tipos as TT
@@ -81,6 +80,8 @@ _PAUTA = re.compile(r'PAUTA DE JULGAMENTO|SESSAO DE JULGAMENTO|INCLUID[AO] (NA|E
 _ALVARA = re.compile(r'\bRPV\b|PRECATORIO|REQUISICAO DE PAGAMENTO|OFICIO REQUISITORIO|ALVARA|MANDADO DE LEVANTAMENTO|'
                      r'LEVANTAMENTO DE (VALOR|DEPOSITO|QUANTIA)|LIBERACAO DE (VALOR|PAGAMENTO)|'
                      r'COMPROVANTE DE (PAGAMENTO|TRANSFERENCIA|RESGATE|LEVANTAMENTO)')
+# atos de meio que a Dra. Faya resolve sem peca de tese (custas, guias, preparo e deposito recursal)
+_MEIO_FLAVIA = re.compile(r'CUSTAS|GUIA|DEPOSITO|PREPARO RECURSAL|CREDENCIAMENTO|DILIGENCIA|CIENCIA|DISTRIBUICAO')
 # recurso contra sentenca ou acordao (Turma Recursal, TRF, TNU, STJ, CRPS): a decisao da revisora vem antes da peca
 _RECURSAL = re.compile(r'RECURSO|APELACAO|AGRAVO|UNIFORMIZACAO|RESP\b|EMBARGOS DE DECLARACAO|INOMINADO|CRPS')
 _NAO_RECURSAL = re.compile(r'CONTRARRAZ|CONTRAMINUTA|MANIFESTACAO')
@@ -648,11 +649,17 @@ def cadeia_para(motor, intimacao, hoje=None, uf=''):
         etapas.extend(etapas_da_audiencia(m.get('cliente') or intimacao.get('cliente'), conf, _compromisso(intimacao), hoje, uf))
         return saida('audiencia')
     if 'PERICIA' in ato or (not venc and _PERICIA_DESIGNADA.search(falado)):
-        comp = _compromisso(intimacao)
-        if comp and comp.get('data') or 'PERICIA' in ato:
-            etapas.extend(etapas_da_pericia(comp, hoje, uf))
-            return saida('pericia', pf=pf_de(_data(comp.get('data')) or hoje) if _data(comp.get('data')) else None)
-        return saida('pericia', sem='Pericia sem data no texto: cadastrar a data na Agenda e a cadeia pela conferencia.')
+        comp = dict(_compromisso(intimacao) or {})
+        if not _data(comp.get('data')):
+            # o leitor de compromisso nao pega toda pericia: a data vem da frase "pericia ... dd/mm/aaaa"
+            mdat = re.search(r'PERICIA.{0,160}?(\d{2}/\d{2}/\d{4})', falado)
+            if mdat:
+                comp['data'] = dt.datetime.strptime(mdat.group(1), '%d/%m/%Y').date().isoformat()
+        dia_p = _data(comp.get('data'))
+        etapas.extend(etapas_da_pericia(comp, hoje, uf))
+        if not dia_p:
+            return saida('pericia', sem='Pericia sem data no texto: cadastrar a data na Agenda; as etapas ficam para hoje.')
+        return saida('pericia', pf=pf_de(dia_p))
     if (('PAUTA' in ato or 'JULGAMENTO' in ato or 'SUSTENTACAO' in ato or _PAUTA.search(falado))
             and not m.get('copia_de_adverso') and not venc):
         etapas.extend(etapas_da_sustentacao(_compromisso(intimacao), hoje, uf))

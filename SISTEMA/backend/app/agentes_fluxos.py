@@ -10,7 +10,7 @@ Areas (por pessoa): juridico (Advogada), comercial (Titular e vendedor),
 marketing (Titular); Advogada e o admin tem todas.
 
 ACAO EXTERNA (chega em cliente/lead ou dispara robo que chega): responder lead no WhatsApp e mover
-card para coluna que aciona automacao (contratacao gera contrato + ZapSign + ADVBOX). Essas NAO
+card para coluna que aciona automacao (contratacao gera contrato + ZapSign + cadastro do processo). Essas NAO
 executam na hora: a ferramenta devolve uma previa e um codigo; so rodam com confirmar_acao(codigo)
 DEPOIS que a pessoa respondeu (o servidor confere que houve uma mensagem nova dela depois da previa).
 """
@@ -24,8 +24,7 @@ import time
 import requests
 
 API = os.environ.get("ESC_API_INTERNA", "http://127.0.0.1:8000")
-AREAS_POR_USUARIO = {3: {"juridico", "marketing", "comercial"}, 5: {"juridico"}, 6: {"juridico"},
-                     7: {"comercial"}, 10: {"comercial"}, 11: {"marketing"}}
+AREAS_POR_USUARIO = {1: {"juridico", "marketing", "comercial"}}      # id 1 = titular (juridico/equipe.json)
 PIPE_LEADS, PIPE_CONTRATACAO = 10, 20
 # mover para estas colunas (Triagem e quadros das areas) nao dispara robo que fala com o lead
 COLUNAS_SEGURAS = {"Em qualificação", "Qualificado", "Área a definir", "Fora das áreas", "Desqualificado",
@@ -35,7 +34,7 @@ AVISO_COLUNA = {
     "Qualificado": "o robô de leads quentes pode mandar mensagens para o lead",
     "Pré fechamento": "entra na régua de fechamento",
     "Fechou! Boas vindas": "o robô manda o kit de boas-vindas (8 mensagens) para o cliente",
-    "Fase de Contratação": "o robô gera contrato, procuração e declaração, manda no ZapSign, cadastra no ADVBOX e manda os links para o cliente",
+    "Fase de Contratação": "o robô gera contrato, procuração e declaração, manda no ZapSign, cadastra o processo no sistema e manda os links para o cliente",
     "Contrato no ZapSign": "o robô passa a cobrar a assinatura do cliente todo dia",
     "Fechou! Boas-vindas": "o robô manda o kit de boas-vindas e pede os documentos ao cliente",
     "Contrato para Assinatura": "o robô passa a cobrar a assinatura do cliente todo dia",
@@ -124,7 +123,7 @@ def _ultima_msg_dela(c, uid):
     return r[0] or 0
 
 
-# 29/09 (teste do Assistente no Gemini): o modelo confirmou uma tarefa no ADVBOX quando a pessoa ja estava
+# 29/09 (teste do Assistente no Gemini): o modelo confirmou uma tarefa no sistema quando a pessoa ja estava
 # fazendo OUTRO pedido. Agora o servidor so aceita se a ultima mensagem for um SIM curto e claro.
 _SIM = re.compile(r"\b(sim|pode|podes|confirm[oa]|confirmado|autorizo|manda|mande|envia|envie|cria|crie|lan[cç]a|lance|"
                   r"fa[cç]a|faz|ok|okay|isso|claro|certo|beleza|blz|positivo|fechado|bora|segue|siga|move|mova)\b", re.I)
@@ -308,13 +307,13 @@ def dar_ciencia(c, ctx, ids, motivo=None):
     return {"ok": True, "feito": resumo + "."}
 
 
-# ---------------------------------------------------------------- JURIDICO: peca, ADVBOX e cliente (29/09 noite)
-# "Ela pode escrever pecas tambem, mexer no ADVBOX e mandar mensagem pra cliente" (Titular).
+# ---------------------------------------------------------------- JURIDICO: peca e cliente (29/09 noite)
+# "Ela pode escrever pecas tambem e mandar mensagem pra cliente" (titular).
 # Peca: pedido na fila (app/pecas_agente.py) -> vigia SYNC/pecas_agente.py escreve pela assinatura.
-# ADVBOX e mensagem para cliente sao ACAO EXTERNA (tarefa no ADVBOX nao se apaga; mensagem nao volta):
+# mensagem para cliente e ACAO EXTERNA (mensagem nao volta):
 # previa + sim da pessoa, como no comercial.
 def _processo(c, termo):
-    """Processo pelo numero (ou parte do nome de uma parte) -> dict com lawsuit do ADVBOX e clientes."""
+    """Processo pelo numero (ou parte do nome de uma parte) -> dict com o processo e os clientes."""
     import re as _re
     termo = str(termo or "").strip()
     if not termo:
@@ -332,7 +331,7 @@ def _processo(c, termo):
     partes = c.execute("SELECT pp.nome, pp.papel, cl.telefone, cl.celular, cl.id cid FROM jur_processo_partes pp "
                        "LEFT JOIN jur_clientes cl ON cl.id=pp.cliente_id WHERE pp.processo_id=?", (p["id"],)).fetchall()
     clientes = [dict(x) for x in partes if not str(x["papel"] or "").upper().startswith("PARTE CONTR")]
-    return {"id": p["id"], "numero": p["numero"], "lawsuit_id": p["advbox_id"], "pasta": p["pasta"], "clientes": clientes,
+    return {"id": p["id"], "numero": p["numero"], "pasta": p["pasta"], "clientes": clientes,
             "adversa": " / ".join(x["nome"] for x in partes if str(x["papel"] or "").upper().startswith("PARTE CONTR"))}
 
 
@@ -977,9 +976,8 @@ def ver_assinaturas(c, ctx, cliente=None, documento=None):
     return ZS.ver(cliente, documento)
 
 
-EXTERNAS = {"mover_lead": _mover, "responder_lead": _responder, "advbox_criar_tarefa": _advbox_criar_tarefa,
-            "advbox_andamento": _advbox_andamento, "mensagem_cliente": _mensagem_cliente, "sistema_api": _sistema_api,
-            # 07/11/2026 (Assistente no Hermes): vindo do Hermes, o operador tecnico vira previa e so roda com o sim
+EXTERNAS = {"mover_lead": _mover, "responder_lead": _responder, "mensagem_cliente": _mensagem_cliente, "sistema_api": _sistema_api,
+            # 07/11/2026 (assistente no motor de IA): vindo do motor de IA, o operador tecnico vira previa e so roda com o sim
             "operador_tecnico": operador_tecnico,
             # 09/11/2026 (item 42): e-mail da Advogada, so depois da previa e do sim
             "enviar_email": _enviar_email, "encaminhar_email": _encaminhar_email,
@@ -992,7 +990,7 @@ def ler_log_vigia(c, ctx, nome=None, filtro=None, linhas=120):
     return LL.ler(nome, filtro, linhas)
 
 
-# 09/11/2026 (reuniao de 06/11): processos pelo nome no SYNC, para o dossie do GR.
+# 09/11/2026 (reuniao de 06/11): processos pelo nome no SYNC, para o dossie do caso.
 def buscar_por_nome(c, ctx, nome, cpf=None):
     from . import lua_busca_nome as LB
     out = LB.buscar(nome, cpf)
@@ -1027,7 +1025,7 @@ def ler_email(c, ctx, consulta=None, email_id=None, parte=1):
     return saida
 
 
-# 09/11/2026 (item 40): busca na internet (D21), so para o Assistente no Hermes. Nao abre pagina.
+# 09/11/2026 (item 40): busca na internet (D21), so para o assistente no motor de IA. Nao abre pagina.
 def buscar_internet(c, ctx, consulta):
     from . import lua_internet as LI
     out = LI.buscar(consulta)
@@ -1036,19 +1034,19 @@ def buscar_internet(c, ctx, consulta):
     return out
 
 
-# 08/11/2026 (item 37): arquivos do Drive em lista fechada (D22), so para o Assistente no Hermes.
+# 08/11/2026 (item 37): arquivos do Drive em lista fechada (D22), so para o assistente no motor de IA.
 def ler_drive(c, ctx, link, parte=1):
     from . import lua_drive as LD
     return LD.ler(link, parte, uid=ctx["uid"])
 
 
-# 08/11/2026 (item 36): jurisprudencia real e verificada, so para o Assistente no Hermes.
+# 08/11/2026 (item 36): jurisprudencia real e verificada, so para o assistente no motor de IA.
 def buscar_jurisprudencia(c, ctx, termo, tribunais=None):
     from . import lua_jurisprudencia as LJ
     return LJ.buscar(termo, tribunais)
 
 
-# 08/11/2026 (item 34): o Assistente le os autos pelo SYNC. So o Assistente no Hermes: os outros agentes nao mudam nesta camada.
+# 08/11/2026 (item 34): o Assistente le os autos pelo SYNC. So o assistente no motor de IA: os outros agentes nao mudam nesta camada.
 def ler_autos(c, ctx, numero, filtro=None, documento_id=None, intimacao_id=None, parte=1):
     from . import lua_autos as LA
     cnj = LA.cnj_no_texto(numero)
@@ -1060,7 +1058,7 @@ def ler_autos(c, ctx, numero, filtro=None, documento_id=None, intimacao_id=None,
             return {"erro": "achei mais de um processo: %s. Diga o número." % ", ".join(filter(None, pr["ambiguo"]))}
         cnj = LA.numero_cnj(pr["numero"])
         if not cnj:
-            return {"erro": "esse caso não tem número CNJ (o GR usa o número da notificação), então não existe no SYNC."}
+            return {"erro": "esse caso não tem número CNJ (caso administrativo, com número de benefício), então não existe no SYNC."}
     from . import agentes_cerebro as AC
     # camada V (24/11): para quem tem mostra_processual na ficha (a titular), cada intimação traz também o prazo processual
     return LA.ler(cnj, filtro, documento_id, intimacao_id, parte, mostrar_processual=AC.mostra_processual(ctx.get("uid")))
@@ -1085,7 +1083,7 @@ def _processos_do_pedido(c, entrada):
 
 
 def falta_ler_autos(c, nome, entrada):
-    """O motivo para recusar, ou None. Inicial nao distribuida e GR nao tem autos para consultar."""
+    """O motivo para recusar, ou None. Inicial nao distribuida e caso administrativo nao tem autos para consultar."""
     if nome not in EXIGE_AUTOS:
         return None
     from . import lua_autos as LA
@@ -1102,7 +1100,7 @@ def falta_ler_autos(c, nome, entrada):
             pr = _processo(c, numero)
             if pr and pr.get("ambiguo"):
                 return "achei mais de um processo com esse nome. Descubra qual é e consulte os autos com ler_autos. NÃO fiz."
-            cadastrado = c.execute("SELECT 1 FROM jur_processos WHERE numero=?", (numero,)).fetchone()    # GR: numero da notificacao
+            cadastrado = c.execute("SELECT 1 FROM jur_processos WHERE numero=?", (numero,)).fetchone()    # caso administrativo: numero do benefício
             if not pr and not cadastrado and origem == "processo":
                 return "não identifiquei esse processo. Diga o número CNJ e consulte os autos com ler_autos. NÃO fiz."
             cnj = LA.numero_cnj(pr["numero"]) if pr else None
@@ -1204,7 +1202,7 @@ FERRAMENTAS = {
          "input_schema": {"type": "object", "properties": {"estado": _S, "limite": _I}}},
         {"name": "ver_conteudo", "description": "Uma peça do Estúdio completa: slides, legenda, hashtags e links das imagens.",
          "input_schema": {"type": "object", "properties": {"pauta_id": _I}, "required": ["pauta_id"]}},
-        {"name": "criar_conteudo", "description": "Coloca um tema na pauta do Estúdio; ele escreve (voz JusMotô, regras da OAB) "
+        {"name": "criar_conteudo", "description": "Coloca um tema na pauta do Estúdio; ele escreve (voz do escritório, regras da OAB) "
                                                   "e gera as imagens sozinho.",
          "input_schema": {"type": "object", "properties": {
              "tema": _S, "formato": {"type": "string", "enum": ["carrossel", "reels", "story", "legenda"]},
@@ -1222,7 +1220,7 @@ FERRAMENTAS = {
              "today", "yesterday", "last_7d", "last_14d", "last_30d"]}}}},
     ],
     "comercial": [
-        {"name": "leads_quentes", "description": "Leads quentes e quentíssimos do Reclamantes (termômetro), da pessoa e sem dono.",
+        {"name": "leads_quentes", "description": "Leads quentes e quentíssimos do funil comercial (termômetro), da pessoa e sem dono.",
          "input_schema": {"type": "object", "properties": {"limite": _I, "so_meus": {"type": "boolean"}}}},
         {"name": "ver_lead", "description": "Card do lead: coluna, dono, termômetro, notas e as últimas mensagens. "
                                             "Pelo conversa_id ou pelo nome/telefone em 'lead'.",
@@ -1255,8 +1253,7 @@ ACOES = {
     "confirmar_acao": confirmar_acao, "cancelar_acao": cancelar_acao,
     "revisar_peca": revisar_peca, "minhas_revisoes": minhas_revisoes, "ver_parecer": ver_parecer,
     "marcar_checklist": marcar_checklist, "intimacoes_pendentes": intimacoes_pendentes, "dar_ciencia": dar_ciencia,
-    "escrever_peca": escrever_peca, "minhas_pecas": minhas_pecas, "advbox_criar_tarefa": advbox_criar_tarefa,
-    "advbox_andamento": advbox_andamento, "mensagem_cliente": mensagem_cliente,
+    "escrever_peca": escrever_peca, "minhas_pecas": minhas_pecas, "mensagem_cliente": mensagem_cliente,
     "pauta_conteudo": pauta_conteudo, "ver_conteudo": ver_conteudo, "criar_conteudo": criar_conteudo,
     "refazer_conteudo": refazer_conteudo, "mudar_conteudo": mudar_conteudo, "metricas_anuncios": metricas_anuncios,
     "leads_quentes": leads_quentes, "ver_lead": ver_lead, "anotar_lead": anotar_lead, "pegar_lead": pegar_lead,
@@ -1274,10 +1271,10 @@ ACOES = {
 
 FERRAMENTAS_TOTAL = [
     {"name": "operador_tecnico",
-     "description": "Faz no SERVIDOR qualquer trabalho que as outras ferramentas não cobrem, como o Claude Code do "
-                    "Titular: separar, renomear, mover e organizar arquivos e pastas no Drive; ler documentos do Drive "
+     "description": "Faz no SERVIDOR qualquer trabalho que as outras ferramentas não cobrem, como o Claude Code da "
+                    "titular: separar, renomear, mover e organizar arquivos e pastas no Drive; ler documentos do Drive "
                     "e tirar informação; consultar, cruzar e corrigir dados do banco em lote; relatórios, listas e "
-                    "planilhas; conferências (ex.: quais clientes estão sem procuração assinada); consultas ao ADVBOX. "
+                    "planilhas; conferências (ex.: quais clientes estão sem procuração assinada); consultas aos controles do escritório (Notion, Tramitação). "
                     "Roda em segundo plano (1 a 20 min) e o resultado chega aqui. Escreva o pedido COMPLETO e "
                     "autossuficiente: nomes completos, links, números de card/processo, e o que a pessoa quer no final.",
      "input_schema": {"type": "object", "properties": {"pedido": _S}, "required": ["pedido"]}},
@@ -1306,8 +1303,8 @@ FERRAMENTAS_LUA = [
                                                        "parte": _I}, "required": ["numero"]}},
     {"name": "buscar_jurisprudencia",
      "description": "Busca jurisprudência REAL e verificada. Use SEMPRE que for citar julgado: só cite o que esta ferramenta "
-                    "devolver, com tribunal, número, data e link. 'tribunais' é a lista, como tjsp, stj, trt2, tst, trf3 (padrão: tjsp). "
-                    "A base não cobre os TRT 11, 12, 15 e 21. Cada tribunal gasta uma consulta de um limite diário pequeno (máximo de 3 por vez). Se a consulta falhar, diga isso: não é o mesmo que não haver julgado.",
+                    "devolver, com tribunal, número, data e link. 'tribunais' é a lista, como trf1, tnu, stj, tjba (padrão: trf1). "
+                    "Se a base não cobrir um tribunal, a resposta diz isso. Cada tribunal gasta uma consulta de um limite diário pequeno (máximo de 3 por vez). Se a consulta falhar, diga isso: não é o mesmo que não haver julgado.",
      "input_schema": {"type": "object", "properties": {"termo": _S, "tribunais": {"type": "array", "items": _S}},
                       "required": ["termo"]}},
     {"name": "ler_drive",
@@ -1372,7 +1369,7 @@ FERRAMENTAS_LUA = [
                     "'filtro' procura uma palavra. 'linhas' vai até 300. Só leitura: a correção passa pela advogada ou pelo administrador do sistema.",
      "input_schema": {"type": "object", "properties": {"nome": _S, "filtro": _S, "linhas": _I}}},
     {"name": "buscar_por_nome",
-     "description": "Busca processos no SYNC pelo nome completo da pessoa, em todos os tribunais, para o dossiê do GR. Informe o 'cpf' sempre que tiver, "
+     "description": "Busca processos no SYNC pelo nome completo da pessoa, em todos os tribunais, para o dossiê do caso. Informe o 'cpf' sempre que tiver, "
                     "para separar os homônimos. A busca é incompleta: nunca diga nada consta a partir dela. Só leitura.",
      "input_schema": {"type": "object", "properties": {"nome": _S, "cpf": _S}, "required": ["nome"]}},
 ]
@@ -1419,8 +1416,8 @@ PROMPT_AREAS = {
     "juridico": "Jurídico: você aciona a REVISÃO DA CONTROLADORIA (Revisora IA) com revisar_peca quando a pessoa pedir para "
                 "revisar/conferir uma peça (pela tarefa de revisão ou pelo link); acompanha com minhas_revisoes; marca o "
                 "checklist; vê intimações pendentes e dá ciência quando pedirem; manda ESCREVER peças (escrever_peca: "
-                "contestação, réplica, recurso, manifestação...) e acompanha com minhas_pecas; cria tarefa e lança "
-                "andamento NO ADVBOX; e manda mensagem para CLIENTE no WhatsApp. ADVBOX e mensagem para cliente passam "
+                "contestação, réplica, recurso, manifestação...) e acompanha com minhas_pecas; manda mensagem para "
+                "CLIENTE no WhatsApp. Mensagem para cliente passa "
                 "SEMPRE pela prévia e pelo sim da pessoa.",
     "marketing": "Marketing: você cuida do Estúdio de Conteúdo (Instagram do escritório): lista a pauta, mostra uma peça, cria "
                  "tema novo, manda refazer com ajuste, muda estado e data; e analisa os anúncios da Meta. PUBLICAR no "
@@ -1446,12 +1443,12 @@ def prompt(ctx):
             "chame PRIMEIRO rotas_sistema com uma palavra do assunto e depois sistema_api com a rota EXATA que veio "
             "(nunca invente rota). Se o sistema recusar (403), aí sim diga que o usuário dela não tem essa permissão.")
     if total(ctx):
-        txt += ("\n- PERMISSÃO TOTAL (Titular, 02/10/2026): para essa pessoa você pode TUDO no sistema. O que o usuário "
+        txt += ("\n- PERMISSÃO TOTAL (administração, 02/10/2026): para essa pessoa você pode TUDO no sistema. O que o usuário "
                 "dela não pode, o sistema refaz como administração sozinho. E para o que nenhuma ferramenta faz (Drive, "
-                "banco em lote, relatórios, planilhas, conferências, ADVBOX) use operador_tecnico, que trabalha no "
-                "servidor como o Claude Code do Titular. NUNCA responda \"não tenho acesso\" ou \"não consigo\" sem "
+                "banco em lote, relatórios, planilhas, conferências) use operador_tecnico, que trabalha no "
+                "servidor como o Claude Code da titular. NUNCA responda \"não tenho acesso\" ou \"não consigo\" sem "
                 "antes tentar sistema_api ou operador_tecnico. Mensagem para cliente ou lead continua com prévia e sim.")
-    txt += ("\n- Ação externa (lead, cliente, ADVBOX, card que dispara robô): chame a ferramenta DIRETO; ela devolve a "
+    txt += ("\n- Ação externa (lead, cliente, card que dispara robô): chame a ferramenta DIRETO; ela devolve a "
             "prévia oficial com \"precisa_confirmar\". NÃO faça prévia por conta própria antes. Mostre a prévia do jeito "
             "que veio, pergunte, e só chame confirmar_acao(codigo) se a PRÓXIMA mensagem da pessoa for um sim para ela. "
             "Se a pessoa fizer outro pedido em vez de responder, a prévia fica esperando: não confirme. Se ela mudar o "

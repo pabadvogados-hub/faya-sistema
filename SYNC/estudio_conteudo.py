@@ -33,11 +33,11 @@ DB = "/opt/escritorio/SISTEMA/backend/sistema_esc.db"
 CLAUDE_BIN = os.getenv("ESC_CLAUDE_BIN", os.path.expanduser("~/.local/bin/claude"))
 
 # o que o escritorio faz, para a peca nascer no assunto certo
-CONTEXTO = """O escritorio e o Faya Barreiros, de Salvador/BA/SP, liderado pela
-Dra. Faya Barreiros de Oliveira Silva (OAB/BA 64.723). Carro-chefe: usucapiao, divorcio, inventario,
-planejamento sucessorio e patrimonial, compra e venda, distrato e regularizacao de imoveis; tambem
-guarda, alimentos, consumidor, trabalhista e previdenciario. Quem le e pessoa comum: fala simples, direta, didatica,
-sem juridiques. Nada de tratar o leitor como coitado."""
+CONTEXTO = """O escritorio e o Faya Barreiros Advocacia, de Salvador/BA, liderado pela
+Dra. Faya Milla M. M. Barreiros (OAB/BA 64.723 e OAB/SP 308.385), previdenciarista. Carro-chefe:
+aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte, descontos
+indevidos no beneficio e planejamento previdenciario (tempo de contribuicao, especial, rural). Quem le e pessoa
+comum: fala simples, direta, didatica, sem juridiques. Nada de tratar o leitor como coitado."""
 
 # O que a OAB proibe e o ESCRITORIO prometer RESULTADO. Descrever o que a LEI
 # assegura e o proprio conteudo informativo que o Provimento 205 autoriza, entao
