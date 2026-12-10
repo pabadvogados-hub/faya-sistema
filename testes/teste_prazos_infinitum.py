@@ -191,48 +191,36 @@ ok(str(PT.vencimento_interno('2026-09-21', 'TRT3', 'pouso alegre')) == '2026-09-
 ok(PT.calcular('2026-11-25', 5, 'TJRJ', 'Foro de Teste', hoje='2026-11-25')['avisos'][0].startswith('Tribunal TJRJ sem calendario'),
    'tribunal sem calendario cadastrado gera aviso (nao chuta feriado)')
 
-# ---- Sao Paulo (Faya Barreiros): TJSP, TRT2, TRF3, conferidos a mao contra os calendarios de feriados_locais.json
+# ---- Bahia (escritorio Faya Barreiros, Salvador): TJBA, TRT5, TRF1. Calendarios de feriados_locais.json;
+#      TJBA 2026 = Decreto Judiciario 1050/2025 (02 e 03/07 sem expediente). TRT5 2026 e TRF1 2026 sem portaria
+#      cadastrada: o motor sai com AVISO, e o teste confere o aviso.
 from app.controladoria_motor import feriados as FER  # noqa: E402
 from app.controladoria_motor import motor_prazos as MP  # noqa: E402
 ok(str(FER._pascoa(2026)) == '2026-04-05' and str(FER._pascoa(2027)) == '2027-03-28', 'Pascoa 2026 = 05/04, 2027 = 28/03')
-c = PT.calcular('2027-01-18', 5, 'TJSP', 'Foro Central Civel - 10a Vara Civel', hoje='2027-01-18')
-ok((c['publicacao'], c['inicio_contagem'], c['termo_final']) == ('2027-01-19', '2027-01-21', '2027-01-28'),
-   'TJSP: disponibilizado 18/01 publica 19/01 (ha expediente na suspensao), conta de 21/01 e pula 25/01 (SP)',
+c = PT.calcular('2026-06-29', 5, 'TJBA', 'Comarca de Salvador', hoje='2026-06-29')
+ok((c['publicacao'], c['inicio_contagem'], c['termo_final']) == ('2026-06-30', '2026-07-01', '2026-07-09'),
+   'TJBA: disponibilizado 29/06 publica 30/06; 02 e 03/07 sem expediente (Decreto 1050/2025) pulados; termo 09/07',
    (c['publicacao'], c['inicio_contagem'], c['termo_final']))
-ok(c['comarca'] == 'sao paulo', 'TJSP Foro Central = comarca de Sao Paulo', c['comarca'])
-c = PT.calcular('2026-12-18', 5, 'TJSP', 'Foro Regional XII - Nossa Senhora do O', hoje='2026-12-18')
-ok((c['publicacao'], c['inicio_contagem']) == ('2027-01-07', '2027-01-21'),
-   'TJSP: disponibilizado 18/12 publica 07/01 (volta do recesso) e conta de 21/01', (c['publicacao'], c['inicio_contagem']))
-c = PT.calcular('2027-01-18', 8, 'TRT2', '5ª VARA DO TRABALHO DE SÃO PAULO', hoje='2027-01-18')
-ok((c['comarca'], c['inicio_contagem'], c['termo_final']) == ('sao paulo', '2027-01-26', '2027-02-04'),
-   'TRT2: orgao em caixa alta acha a comarca; 21-22/01 suspensos (Portaria GP/CR 30/2026) e 25/01 (SP)',
-   (c['comarca'], c['inicio_contagem'], c['termo_final']))
-ok(PT.calcular('2026-06-01', 5, 'TJSP', 'Comarca de Sao Paulo', hoje='2026-06-01')['termo_final'] == '2026-06-11',
-   'TJSP: Corpus Christi 04/06/2026 e 05/06 sem expediente')
-ok(PT.calcular('2026-07-07', 5, 'TJSP', 'Comarca de Sao Paulo', hoje='2026-07-07')['termo_final'] == '2026-07-17',
-   'TJSP: 09/07 (Data Magna) e 10/07 sem expediente')
-ok(PT.calcular('2026-11-17', 5, 'TJSP', 'Comarca de Sao Paulo', hoje='2026-11-17')['termo_final'] == '2026-11-26',
-   'TJSP: 20/11 Consciencia Negra')
-c = PT.calcular('2026-12-14', 15, 'TJSP', 'Comarca de Sao Paulo', hoje='2026-12-14')
-ok(c['termo_final'] == '2027-02-10' and any('Cinzas' in a and '224' in a for a in c['avisos']),
-   'TJSP: Carnaval 08-09/02/2027 pulado; vencimento na Quarta de Cinzas gera aviso do CPC art. 224, par. 1o', c['termo_final'])
-ok(any(a.startswith('TRF3 2027') for a in PT.calcular('2027-08-09', 5, 'TRF3', '5a Vara Civel Federal de Sao Paulo',
-                                                     hoje='2027-08-09')['avisos']),
-   'TRF3 2027 sem portaria conferida: sai com AVISO')
-r = MP.calcular_prazo('2027-01-18', 5, tribunal='TJSP', orgao='Foro Regional II - Santo Amaro')
-ok((r['publicacao'], r['inicio_contagem'], r['comarca']) == ('2027-01-19', '2027-01-21', 'sao paulo'),
-   'motor geral: a mesma regra da publicacao na suspensao', (r['publicacao'], r['inicio_contagem'], r['comarca']))
-r = MP.calcular_prazo('2026-12-01', 5, tribunal='TJSP', orgao='Comarca de Sao Paulo')
-ok(r['vencimento'] == '2026-12-11' == PT.calcular('2026-12-01', 5, 'TJSP', 'Comarca de Sao Paulo')['termo_final'],
-   'Conferencia = DJEN no TJSP: 07/12 e 08/12 sem expediente -> 11/12 (antes 09/12)', r['vencimento'])
-r = MP.calcular_prazo('2027-02-03', 5, tribunal='TRT2', orgao='45a Vara do Trabalho de Sao Paulo')
-ok(r['vencimento'] == '2027-02-16' == PT.calcular('2027-02-03', 5, 'TRT2', '45a Vara do Trabalho de Sao Paulo')['termo_final'],
-   'Conferencia = DJEN no TRT2: Carnaval e Cinzas 08-10/02/2027 -> 16/02 (antes 11/02)', r['vencimento'])
-r = MP.calcular_prazo('2026-11-25', 5, tribunal='TJRJ', orgao='Comarca de Niteroi')
-ok(r['vencimento'] == '2026-12-03' and 'calendario' not in r, 'tribunal sem calendario: Conferencia segue o calculo por UF')
-os.environ['ESC_CIDADE_ESCRITORIO'] = 'São Paulo'
-ok(str(PT.vencimento_interno('2027-01-27', 'TRF3', 'sao paulo')) == '2027-01-22',
-   'interno no aniversario de Sao Paulo (cidade do escritorio, calendario do TJSP) -> recua para 22/01')
+ok(c['comarca'] == 'salvador', 'TJBA: Comarca de Salvador acha a comarca', c['comarca'])
+c = PT.calcular('2026-11-17', 5, 'TJBA', 'Comarca de Salvador', hoje='2026-11-17')
+ok(c['termo_final'] == '2026-11-26', 'TJBA: 20/11 (feriado nacional) pulado na contagem; termo 26/11', c['termo_final'])
+r = MP.calcular_prazo('2026-06-29', 5, tribunal='TJBA', orgao='Comarca de Salvador')
+ok((r['publicacao'], r['inicio_contagem'], r['vencimento']) == ('2026-06-30', '2026-07-01', '2026-07-09'),
+   'motor geral: mesma regra do PT para TJBA (02 e 03/07 pulados)', (r['publicacao'], r['inicio_contagem'], r['vencimento']))
+c = PT.calcular('2026-06-29', 5, 'TRT5', '1a Vara do Trabalho de Salvador', hoje='2026-06-29')
+ok(c['termo_final'] == '2026-07-08' and c['comarca'] == 'salvador',
+   'TRT5: orgao da Vara de Salvador acha a comarca; 02/07 pulado (feriado da Bahia) e termo 08/07', (c['termo_final'], c['comarca']))
+ok(any(a.startswith('PENDENTE - TRT5 2026') for a in c['avisos']), 'TRT5 2026 sem calendario cadastrado sai com AVISO', c['avisos'])
+ok(PT.ramo('TRT5', '1a Vara do Trabalho de Salvador') == 'trabalhista' and PT.ramo('TJBA', 'Comarca de Salvador') == 'civel',
+   'ramo: TRT5 trabalhista, TJBA civel')
+c = PT.calcular('2026-02-10', 5, 'TRF1', 'Subsecao Judiciaria de Salvador', hoje='2026-02-10')
+ok(c['termo_final'] == '2026-02-24' and any(a.startswith('PENDENTE') for a in c['avisos']),
+   'TRF1 2026 (Salvador): 13, 16, 17 e 18/02 sem expediente (Decisao TRF1 114/2026 + carnaval); termo 24/02 com AVISO', (c['termo_final'], c['avisos']))
+ok(PT.calcular('2026-06-01', 5, 'TRT5', '1a Vara do Trabalho de Salvador', hoje='2026-06-01')['termo_final'] == '2026-06-09',
+   'TRT5: 01/06 disponibilizado, sem feriado na contagem, termo 09/06')
+os.environ['ESC_CIDADE_ESCRITORIO'] = 'Salvador'
+ok(str(PT.vencimento_interno('2026-07-08', 'TJBA', 'salvador')) == '2026-07-06',
+   'interno: termo 08/07 (qua) -> vencimento interno 06/07 (2 dias uteis antes), cidade do escritorio Salvador')
 os.environ['ESC_CIDADE_ESCRITORIO'] = AMBIENTE['ESC_CIDADE_ESCRITORIO']
 
 # =====================================================================================================

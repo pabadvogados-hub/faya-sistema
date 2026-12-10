@@ -127,7 +127,7 @@ except PermissionError:
     ok(True, 'processo de parceiro bloqueia o Gerar peca')
 PPECA.conferir(c, coord, PROC, 'CLIENTE', {'parceiros': {PROC: {'nome': 'Dr. X', 'modo': 'conjunta'}}})
 ok(True, 'parceria conjunta pode pedir a peca')
-ok(PPECA.REVISOR_PADRAO is not None and all(s[2] and 'pab' not in s[2] for s in PPECA.SKILLS), 'skills e revisora do escritorio')
+ok(PPECA.REVISOR_PADRAO is not None and all(s[2] in ('previdenciario', 'calculista') for s in PPECA.SKILLS), 'skills e revisora do escritorio (agentes previdenciario/calculista)')
 c.execute('CREATE TABLE tarefas (id INTEGER PRIMARY KEY AUTOINCREMENT, tipo TEXT, titulo TEXT, descricao TEXT, data TEXT, '
           'prioridade TEXT, status TEXT, origem TEXT, origem_ref TEXT, criado_por TEXT, criado_em REAL, atualizado_em REAL, '
           'concluida_em REAL, privada INTEGER)')
