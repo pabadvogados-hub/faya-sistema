@@ -18,7 +18,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 /* ---------------------------------------------------------- TABELAS: numeros em mono e alinhados a direita */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] table td[style*="text-align: right"],
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] table th[style*="text-align: right"] {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-family: "Public Sans", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 

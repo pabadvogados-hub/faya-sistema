@@ -12,7 +12,7 @@
   gap: 8px !important;
 }
 .ry-barra-ctrl .ry-barra-tit {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-family: "Public Sans", system-ui, sans-serif;
   font-size: 11px !important;
   font-weight: 600 !important;
   letter-spacing: .08em;
@@ -39,7 +39,7 @@
 
 /* ---------------------------------------------------------- NUMEROS E PROCESSOS EM MONO */
 .ry-num {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-family: "Public Sans", system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   letter-spacing: .01em;
 }

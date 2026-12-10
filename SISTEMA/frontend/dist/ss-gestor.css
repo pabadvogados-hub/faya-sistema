@@ -15,7 +15,7 @@ html[data-visual-tema="comando"] .pcm-meta-cheio {
 
 /* rotulos de grupo da navegacao interna: caixa alta espacada, mono */
 html[data-visual-tema="comando"] .cm-grupo {
-  font-family: var(--cm-mono, monospace); letter-spacing: .14em; text-transform: uppercase;
+  font-family: var(--cm-mono, "Public Sans", system-ui, sans-serif); letter-spacing: .14em; text-transform: uppercase;
 }
 
 /* tema claro: texto petroleo legivel sobre o papel creme */

@@ -3,7 +3,7 @@
 
 /* ---------------------------------------------------------- TABELA: cabecalho em mono */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table th {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-family: "Public Sans", system-ui, sans-serif;
   font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--cm-ink-3, #6F5E63); font-weight: 500;
   border-bottom: 1px solid var(--cm-borda, rgba(154, 91, 12,.15)) !important;
@@ -32,7 +32,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 /* ---------------------------------------------------------- PRAZOS EM MONO */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(4),
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5) {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-family: "Public Sans", system-ui, sans-serif;
   font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .02em;
 }
 
@@ -56,7 +56,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 
 /* ---------------------------------------------------------- RESPONSAVEL: iniciais em avatar discreto */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:last-child > * {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  font-family: "Public Sans", system-ui, sans-serif;
   font-size: 11px; letter-spacing: .04em;
 }
 

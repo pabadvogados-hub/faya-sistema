@@ -194,12 +194,12 @@ html[data-identidade^="advp"].esc-id:not([data-visual="novo"]) .nav-item.active 
 /* claro: balao enviado era azul cravado na camada vivo; aqui vira cobre claro */
 html[data-identidade="advp-claro"][data-identidade][data-tema] div[style*="var(--bubble-us)"],
 html[data-identidade="advp-claro"][data-identidade][data-tema] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: linear-gradient(160deg, var(--ry-ouro-claro) !important;
+  background: var(--ry-ouro-claro) !important;
   color: var(--ry-marrom) !important;
 }
 /* escuro: balao enviado com texto claro sobre o marrom-cobre */
 html[data-identidade="advp"] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] { color: var(--vv-txt) !important; }
-html[data-identidade^="advp"] ::selection { background: color-mix(in srgb, var(--ry-ouro) 35%, transparent); }
+html[data-identidade^="advp"] ::selection { background: rgb(from var(--ry-ouro) r g b / 35%); }
 /* item ativo do menu (camada vivo): tinta do fundo sobre o realce colorido. Escuro: #171114 sobre #EBCB7A (9:1);
    claro: marfim sobre o cobre escurecido (5:1). */
 html[data-identidade^="advp"][data-identidade][data-visual="novo"] .sidebar .nav-item.active { color: var(--vv-fundo) !important; }
@@ -272,4 +272,28 @@ html[data-identidade="advp"][data-tema="escuro"] .agp-rot-f {
 html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .topbar button,
 html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .ss-fa {
   color: #7A1F35 !important;
+}
+
+/* topo da marca: texto e controles claros sobre o gradiente bordo, nos dois temas.
+   Seletor longo para vencer o layout Comando (claro e escuro). */
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar,
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar * {
+  color: #FBF1E4 !important;
+}
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar h1 {
+  color: #EBCB7A !important;
+}
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar .tb-sub {
+  color: #F6DD9B !important;
+}
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar input,
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar [class*="search"],
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar [class*="busca"] {
+  background: #4A0E20 !important;
+  border-color: #C9A23A !important;
+  color: #FBF1E4 !important;
+}
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar input::placeholder {
+  color: #F6DD9B !important;
+  opacity: 1;
 }

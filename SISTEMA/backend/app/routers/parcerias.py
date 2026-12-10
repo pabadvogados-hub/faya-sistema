@@ -350,6 +350,11 @@ async def editar_demanda(did: int, body: DemandaPatch, user: Usuario = Depends(u
     campos = body.model_dump(exclude_unset=True)
     if 'valor' in campos and campos['valor'] != d.valor and user.papel != 'admin':
         raise HTTPException(403, 'Só o administrador altera o valor da demanda.')
+    FIN_STATUS = ('faturada', 'paga')
+    novo_status = campos.get('status')
+    if novo_status is not None and novo_status != d.status \
+            and (novo_status in FIN_STATUS or d.status in FIN_STATUS) and not _ve_financeiro(user):
+        raise HTTPException(403, 'Sem acesso financeiro para faturar, marcar como paga ou desfazer esses status.')
     partes = []
     if 'status' in campos and campos['status'] is not None:
         novo = campos['status']

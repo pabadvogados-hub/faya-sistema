@@ -6,7 +6,7 @@ html[data-visual-tema="comando"] .panel:has(> .muted) {
   box-shadow: inset 0 1px 0 rgba(242, 232, 234, .04), 0 18px 36px -26px rgba(0, 0, 0, .8);
 }
 html[data-visual-tema="comando"] .panel:has(> .muted) > :nth-child(2) {
-  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace !important;
+  font-family: "Public Sans", system-ui, sans-serif !important;
   font-weight: 600 !important;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.01em;
