@@ -6,7 +6,7 @@ Entrada
   documentos  lista de {arquivo, nome?, paginas?}; 'paginas' ("1-3,5") separa um PDF unico em varios
               documentos. Sem nome, o nome vem do arquivo. A ORDEM da lista e a ordem DOC01, DOC02...
 Saida local   <PREPROTOCOLO_DIR>/<CLIENTE>/<AAAA-MM-DD>_<Titulo>/PECA_<Titulo>.pdf, DOC01_<Nome>.pdf, ...
-Drive         pasta do caso (id informado ou pasta do cliente em GOOGLE_PASTA_RECLAMANTE) ->
+Drive         pasta do caso (id informado ou pasta do cliente em GOOGLE_PASTA_PREVIDENCIARIO) ->
               subpasta PRE-PROTOCOLO_<AAAA-MM-DD>_<Titulo>; arquivo de mesmo nome e SUBSTITUIDO (nao duplica)
 Infinitum     card no POP de pre-protocolo (ou no de prazos) + tarefa "PROTOCOLAR" com o prazo informado
 
@@ -240,7 +240,7 @@ def subir_arquivo(drive, pasta_id, caminho) -> dict:
 
 
 def pasta_do_caso(drive, cliente='', pasta_id='') -> str:
-    """Pasta do caso: a informada, ou a do cliente dentro de GOOGLE_PASTA_RECLAMANTE (criada se faltar)."""
+    """Pasta do caso: a informada, ou a do cliente dentro de GOOGLE_PASTA_PREVIDENCIARIO (criada se faltar)."""
     if pasta_id:
         m = re.search(r'/folders/([A-Za-z0-9_-]+)', pasta_id)
         return m.group(1) if m else pasta_id.strip()
@@ -250,7 +250,7 @@ def pasta_do_caso(drive, cliente='', pasta_id='') -> str:
     import google_integration as GI
     pid = GI.criar_pasta_cliente(drive, cliente)
     if not pid:
-        raise PreProtocoloErro('nao achei/criei a pasta do cliente no Drive (GOOGLE_PASTA_RECLAMANTE?)')
+        raise PreProtocoloErro('nao achei/criei a pasta do cliente no Drive (GOOGLE_PASTA_PREVIDENCIARIO?)')
     return pid
 
 
