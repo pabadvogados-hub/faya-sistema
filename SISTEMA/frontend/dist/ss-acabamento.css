@@ -84,8 +84,8 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 
 /* ---------------------------------------------------------- TOPO */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .topbar {
-  background: linear-gradient(180deg, rgba(33, 26, 29, .94), rgba(23, 17, 20, .80)) !important;
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, #4A0E20, #6E1A30 55%, #86263E) !important;
+  box-shadow: inset 0 -3px 0 #C9A23A !important;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .topbar::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;

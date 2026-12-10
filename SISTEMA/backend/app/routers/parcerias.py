@@ -39,12 +39,12 @@ from sqlalchemy import func, inspect, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..database import Usuario, get_db
-from ..deps import usuario_atual
+from ..deps import requer_admin, usuario_atual
 from ..parcerias import anexos as anx
 from ..parcerias import cobranca as cob
 from ..parcerias import regras as rg
-from ..parcerias.limite import consulta_publica, ip_do_cliente, pedido_publico
-from ..parcerias.modelos import ParcAnexo, ParcDemanda, ParcParceiro
+from ..parcerias.limite import consulta_publica, pedido_publico
+from ..parcerias.modelos import ParcAnexo, ParcDemanda, ParcLimite, ParcParceiro
 
 _SCHEMA_OK = {'feito': False}
 
@@ -61,6 +61,7 @@ async def _garantir_schema(db: AsyncSession = Depends(get_db)) -> None:
             sessao.execute(text("ALTER TABLE parc_demandas ADD COLUMN tribunal VARCHAR(20) NOT NULL DEFAULT 'TJBA'"))
 
     await db.run_sync(_ajustar)
+    await db.run_sync(lambda sessao: ParcLimite.__table__.create(bind=sessao.connection(), checkfirst=True))
     await db.commit()
     anx.migrar_midia_publica()
     _SCHEMA_OK['feito'] = True
@@ -140,29 +141,33 @@ async def _contagem_anexos(db: AsyncSession) -> dict[int, int]:
                                   .group_by(ParcAnexo.demanda_id))).all())
 
 
-def _dict_demanda(d: ParcDemanda, parceiro_nome: str, n_anexos: int = 0) -> dict:
+def _dict_demanda(d: ParcDemanda, parceiro_nome: str, n_anexos: int = 0, fin: bool = False) -> dict:
     cod, txt = _situacao(d)
-    return {
+    out = {
         'id': d.id, 'protocolo': d.protocolo, 'parceiro_id': d.parceiro_id, 'parceiro_nome': parceiro_nome,
         'origem': d.origem, 'processo': d.processo, 'caso': d.caso, 'tipo': d.tipo,
         'tribunal': d.tribunal or rg.TRIBUNAL_PADRAO,
         'prazo_parceiro': d.prazo_parceiro.isoformat() if d.prazo_parceiro else None,
         'prazo_interno': d.prazo_interno.isoformat() if d.prazo_interno else None,
         'status': d.status, 'status_rotulo': rg.STATUS_ROTULO.get(d.status, d.status),
-        'situacao': cod, 'situacao_texto': txt, 'valor': d.valor, 'observacoes': d.observacoes,
-        'cobranca': json.loads(d.cobranca) if d.cobranca else None,
+        'situacao': cod, 'situacao_texto': txt, 'observacoes': d.observacoes,
         'historico': json.loads(d.historico or '[]'), 'anexos': n_anexos,
         'criado_em': d.criado_em.isoformat(timespec='seconds') if d.criado_em else None,
         'entregue_em': d.entregue_em.isoformat(timespec='seconds') if d.entregue_em else None,
         'faturado_em': d.faturado_em.isoformat(timespec='seconds') if d.faturado_em else None,
         'pago_em': d.pago_em.isoformat(timespec='seconds') if d.pago_em else None,
     }
+    if fin:
+        out['valor'] = d.valor
+        out['cobranca'] = json.loads(d.cobranca) if d.cobranca else None
+    return out
 
 
-def _dict_parceiro(p: ParcParceiro, n_demandas: int = 0) -> dict:
+def _dict_parceiro(p: ParcParceiro, n_demandas: int = 0, fin: bool = False) -> dict:
     return {
         'id': p.id, 'nome': p.nome, 'oab': p.oab, 'email': p.email, 'whatsapp': p.whatsapp,
-        'documento': p.documento, 'ativo': p.ativo, 'demandas': n_demandas,
+        'documento': p.documento if fin else _mascarar_documento(p.documento),
+        'ativo': p.ativo, 'demandas': n_demandas,
         'link': f'/api/parcerias/publico/pedido/{p.token}',
     }
 
@@ -174,16 +179,33 @@ def _ordem_fila(item: dict):
 def _celula_csv(v) -> str:
     """Texto seguro para planilha: quem digita '=' ou '+' no caso nao vira formula no Excel."""
     s = '' if v is None else str(v)
-    return "'" + s if s[:1] in ('=', '+', '-', '@') else s
+    return "'" + s if s[:1] in ('=', '+', '-', '@', '\t', '\r') else s
 
 
 def _so_digitos(s: str) -> str:
     return ''.join(c for c in (s or '') if c.isdigit())
 
 
+def _ve_financeiro(user: Usuario) -> bool:
+    """Mesma regra do requer_financeiro (deps.py / fin_faya.py): admin ou acesso_financeiro."""
+    return user.papel == 'admin' or bool(user.acesso_financeiro)
+
+
+def _mascarar_documento(doc: str) -> str:
+    d = _so_digitos(doc)
+    if not d:
+        return ''
+    if len(d) == 11:
+        return f'***.***.***-{d[-2:]}'
+    if len(d) == 14:
+        return f'**.***.***/****-{d[-2:]}'
+    return '*' * max(len(d) - 2, 0) + d[-2:]
+
+
 # ------------------------------------------------------------------ interno
 @router.get('/resumo')
 async def resumo(user: Usuario = Depends(usuario_atual), db: AsyncSession = Depends(get_db)):
+    fin = _ve_financeiro(user)
     parceiros = await _parceiros_por_id(db)
     demandas = (await db.execute(select(ParcDemanda))).scalars().all()
     h = rg.hoje()
@@ -201,36 +223,44 @@ async def resumo(user: Usuario = Depends(usuario_atual), db: AsyncSession = Depe
                                              'nome': p.nome if p else '-', 'qtd': 0, 'valor': 0.0,
                                              'a_receber': 0.0, 'ativos': 0})
         r['qtd'] += 1
-        if d.status != 'cancelada':
+        if fin and d.status != 'cancelada':
             r['valor'] += float(d.valor or 0)
-        if d.status == 'faturada':
+        if fin and d.status == 'faturada':
             r['a_receber'] += float(d.valor or 0)
         if d.status in rg.ABERTOS:
             r['ativos'] += 1
-    return {
+    out = {
         'hoje': h.isoformat(),
         'em_andamento': len(abertas),
         'atencao': sum(1 for i in sit.values() if i in ('atencao', 'sem_prazo')),
         'atrasadas': sum(1 for i in sit.values() if i in ('critica', 'atrasada')),
         'entregues_mes': len(ent_mes),
-        'faturado_mes': round(sum(float(d.valor or 0) for d in demandas
-                                  if d.faturado_em and d.faturado_em.strftime('%Y-%m') == mes), 2),
-        'recebido_mes': round(sum(float(d.valor or 0) for d in demandas
-                                  if d.pago_em and d.pago_em.strftime('%Y-%m') == mes), 2),
-        'a_receber': round(sum(float(d.valor or 0) for d in demandas if d.status == 'faturada'), 2),
         'pontualidade': round(100 * len(pontuais) / len(entregues)) if entregues else None,
-        'parceiros': sorted([{**r, 'valor': round(r['valor'], 2), 'a_receber': round(r['a_receber'], 2)}
-                             for r in rank.values()], key=lambda x: (-x['valor'], -x['qtd'])),
+        'parceiros': [],
         'status_opcoes': [[s, rg.STATUS_ROTULO[s]] for s in rg.STATUS],
         'tipos': rg.TIPOS,
         'tribunais': rg.TRIBUNAIS,
-        'cobranca_modo': cob.modo(),
     }
+    if fin:
+        out['faturado_mes'] = round(sum(float(d.valor or 0) for d in demandas
+                                        if d.faturado_em and d.faturado_em.strftime('%Y-%m') == mes), 2)
+        out['recebido_mes'] = round(sum(float(d.valor or 0) for d in demandas
+                                        if d.pago_em and d.pago_em.strftime('%Y-%m') == mes), 2)
+        out['a_receber'] = round(sum(float(d.valor or 0) for d in demandas if d.status == 'faturada'), 2)
+        out['parceiros'] = sorted([{**r, 'valor': round(r['valor'], 2), 'a_receber': round(r['a_receber'], 2)}
+                                   for r in rank.values()], key=lambda x: (-x['valor'], -x['qtd']))
+        out['cobranca_modo'] = cob.modo()
+    else:
+        out['parceiros'] = sorted([{'parceiro_id': r['parceiro_id'], 'nome': r['nome'], 'qtd': r['qtd'],
+                                    'ativos': r['ativos']} for r in rank.values()],
+                                  key=lambda x: (-x['qtd'], x['nome']))
+    return out
 
 
 @router.get('/demandas')
 async def listar_demandas(status: Optional[str] = None, user: Usuario = Depends(usuario_atual),
                           db: AsyncSession = Depends(get_db)):
+    fin = _ve_financeiro(user)
     parceiros = await _parceiros_por_id(db)
     anexos = await _contagem_anexos(db)
     q = select(ParcDemanda)
@@ -238,7 +268,7 @@ async def listar_demandas(status: Optional[str] = None, user: Usuario = Depends(
         q = q.where(ParcDemanda.status == status)
     demandas = (await db.execute(q)).scalars().all()
     itens = [_dict_demanda(d, parceiros[d.parceiro_id].nome if d.parceiro_id in parceiros else '-',
-                           anexos.get(d.id, 0)) for d in demandas]
+                           anexos.get(d.id, 0), fin=fin) for d in demandas]
     itens.sort(key=_ordem_fila)
     return {'demandas': itens}
 
@@ -247,12 +277,13 @@ async def listar_demandas(status: Optional[str] = None, user: Usuario = Depends(
 async def exportar_demandas_csv(status: Optional[str] = None, user: Usuario = Depends(usuario_atual),
                                 db: AsyncSession = Depends(get_db)):
     lista = (await listar_demandas(status, user, db))['demandas']
+    colunas = CSV_COLUNAS if _ve_financeiro(user) else [c for c in CSV_COLUNAS if c != 'valor']
     buf = io.StringIO()
     escritor = csv.writer(buf, delimiter=';', lineterminator='\r\n')
-    escritor.writerow(CSV_COLUNAS)
+    escritor.writerow(colunas)
     for item in lista:
         linha = []
-        for col in CSV_COLUNAS:
+        for col in colunas:
             v = item.get(col)
             if col == 'valor' and v is not None:
                 v = f'{float(v):.2f}'.replace('.', ',')
@@ -268,6 +299,8 @@ async def exportar_demandas_csv(status: Optional[str] = None, user: Usuario = De
 @router.post('/demandas', status_code=201)
 async def criar_demanda(body: DemandaIn, user: Usuario = Depends(usuario_atual),
                         db: AsyncSession = Depends(get_db)):
+    if body.valor is not None and user.papel != 'admin':
+        raise HTTPException(403, 'Só o administrador define o valor da demanda.')
     p = await db.get(ParcParceiro, body.parceiro_id)
     if not p:
         raise HTTPException(404, 'Parceiro não encontrado')
@@ -286,7 +319,7 @@ async def criar_demanda(body: DemandaIn, user: Usuario = Depends(usuario_atual),
     db.add(d)
     await db.commit()
     await db.refresh(d)
-    return _dict_demanda(d, p.nome)
+    return _dict_demanda(d, p.nome, fin=_ve_financeiro(user))
 
 
 async def _anexos_de(db: AsyncSession, demanda_id: int) -> list[dict]:
@@ -303,7 +336,7 @@ async def detalhe_demanda(did: int, user: Usuario = Depends(usuario_atual), db: 
         raise HTTPException(404, 'Demanda não encontrada')
     p = await db.get(ParcParceiro, d.parceiro_id)
     anexos = await _anexos_de(db, d.id)
-    out = _dict_demanda(d, p.nome if p else '-', len(anexos))
+    out = _dict_demanda(d, p.nome if p else '-', len(anexos), fin=_ve_financeiro(user))
     out['anexos_lista'] = anexos
     return out
 
@@ -315,6 +348,8 @@ async def editar_demanda(did: int, body: DemandaPatch, user: Usuario = Depends(u
     if not d:
         raise HTTPException(404, 'Demanda não encontrada')
     campos = body.model_dump(exclude_unset=True)
+    if 'valor' in campos and campos['valor'] != d.valor and user.papel != 'admin':
+        raise HTTPException(403, 'Só o administrador altera o valor da demanda.')
     partes = []
     if 'status' in campos and campos['status'] is not None:
         novo = campos['status']
@@ -354,7 +389,7 @@ async def editar_demanda(did: int, body: DemandaPatch, user: Usuario = Depends(u
         _historico(d, '; '.join(partes))
     await db.commit()
     p = await db.get(ParcParceiro, d.parceiro_id)
-    return _dict_demanda(d, p.nome if p else '-')
+    return _dict_demanda(d, p.nome if p else '-', fin=_ve_financeiro(user))
 
 
 @router.post('/demandas/{did}/anexos', status_code=201)
@@ -363,10 +398,10 @@ async def anexar_pelo_escritorio(did: int, arquivos: list[UploadFile] = File(def
     d = await db.get(ParcDemanda, did)
     if not d:
         raise HTTPException(404, 'Demanda não encontrada')
-    pares = []
-    for a in arquivos:
-        if a.filename:
-            pares.append((a.filename, await a.read(anx.MAX_ARQUIVO + 1)))
+    try:
+        pares = await anx.ler_lote(arquivos)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     if not pares:
         raise HTTPException(400, 'Escolha pelo menos um arquivo.')
     existentes = (await db.execute(select(func.count(ParcAnexo.id))
@@ -400,7 +435,7 @@ async def baixar_anexo(did: int, aid: int, user: Usuario = Depends(usuario_atual
 
 
 @router.post('/demandas/{did}/cobrar')
-async def cobrar_demanda(did: int, user: Usuario = Depends(usuario_atual), db: AsyncSession = Depends(get_db)):
+async def cobrar_demanda(did: int, user: Usuario = Depends(requer_admin), db: AsyncSession = Depends(get_db)):
     d = await db.get(ParcDemanda, did)
     if not d:
         raise HTTPException(404, 'Demanda não encontrada')
@@ -425,10 +460,11 @@ async def cobrar_demanda(did: int, user: Usuario = Depends(usuario_atual), db: A
 
 @router.get('/parceiros')
 async def listar_parceiros(user: Usuario = Depends(usuario_atual), db: AsyncSession = Depends(get_db)):
+    fin = _ve_financeiro(user)
     parceiros = (await db.execute(select(ParcParceiro).order_by(ParcParceiro.nome))).scalars().all()
     contagem = dict((await db.execute(select(ParcDemanda.parceiro_id, func.count(ParcDemanda.id))
                                       .group_by(ParcDemanda.parceiro_id))).all())
-    return {'parceiros': [_dict_parceiro(p, contagem.get(p.id, 0)) for p in parceiros]}
+    return {'parceiros': [_dict_parceiro(p, contagem.get(p.id, 0), fin=fin) for p in parceiros]}
 
 
 @router.post('/parceiros', status_code=201)
@@ -440,11 +476,11 @@ async def criar_parceiro(body: ParceiroIn, user: Usuario = Depends(usuario_atual
     db.add(p)
     await db.commit()
     await db.refresh(p)
-    return _dict_parceiro(p)
+    return _dict_parceiro(p, fin=_ve_financeiro(user))
 
 
 @router.patch('/parceiros/{pid}')
-async def editar_parceiro(pid: int, body: ParceiroPatch, user: Usuario = Depends(usuario_atual),
+async def editar_parceiro(pid: int, body: ParceiroPatch, user: Usuario = Depends(requer_admin),
                           db: AsyncSession = Depends(get_db)):
     p = await db.get(ParcParceiro, pid)
     if not p:
@@ -465,7 +501,7 @@ async def editar_parceiro(pid: int, body: ParceiroPatch, user: Usuario = Depends
 
 
 @router.post('/parceiros/{pid}/novo-token')
-async def novo_token(pid: int, user: Usuario = Depends(usuario_atual), db: AsyncSession = Depends(get_db)):
+async def novo_token(pid: int, user: Usuario = Depends(requer_admin), db: AsyncSession = Depends(get_db)):
     p = await db.get(ParcParceiro, pid)
     if not p:
         raise HTTPException(404, 'Parceiro não encontrado')
@@ -483,7 +519,7 @@ def _parceiro_do_token_ou_404(p: Optional[ParcParceiro]) -> ParcParceiro:
 
 @router.get('/publico/pedido/{token}', response_class=HTMLResponse)
 async def pagina_pedido(token: str, request: Request, db: AsyncSession = Depends(get_db)):
-    consulta_publica.checar(ip_do_cliente(request))
+    await consulta_publica.checar(db, request)
     _parceiro_do_token_ou_404(await _por_token(db, token))
     return HTMLResponse(PEDIDO_HTML.read_text(encoding='utf-8'), headers={'X-Frame-Options': 'DENY',
                                                                           'Cache-Control': 'no-store',
@@ -498,7 +534,7 @@ async def _por_token(db: AsyncSession, token: str) -> Optional[ParcParceiro]:
 
 @router.get('/publico/{token}/info')
 async def info_publica(token: str, request: Request, db: AsyncSession = Depends(get_db)):
-    consulta_publica.checar(ip_do_cliente(request))
+    await consulta_publica.checar(db, request)
     p = _parceiro_do_token_ou_404(await _por_token(db, token))
     return {'parceiro': p.nome, 'tipos': rg.TIPOS, 'tribunais': rg.TRIBUNAIS,
             'tribunal_padrao': rg.TRIBUNAL_PADRAO, 'limite_arquivos': anx.MAX_ARQUIVOS,
@@ -513,7 +549,7 @@ async def receber_pedido(token: str, request: Request,
                          site: str = Form(default=''),
                          arquivos: list[UploadFile] = File(default=[]),
                          db: AsyncSession = Depends(get_db)):
-    pedido_publico.checar(ip_do_cliente(request))
+    await pedido_publico.checar(db, request)
     if site:  # armadilha para robo: finge sucesso sem gravar
         return {'ok': True}
     p = _parceiro_do_token_ou_404(await _por_token(db, token))
@@ -531,16 +567,11 @@ async def receber_pedido(token: str, request: Request,
         except ValueError:
             raise HTTPException(400, 'Prazo inválido. Use a data no formato AAAA-MM-DD.')
     lote_pronto = []
-    if arquivos:
-        pares = []
-        for a in arquivos:
-            if not a.filename:
-                continue
-            pares.append((a.filename, await a.read(anx.MAX_ARQUIVO + 1)))
-        try:
-            lote_pronto = anx.validar_lote(pares)
-        except ValueError as e:
-            raise HTTPException(400, str(e))
+    try:
+        pares = await anx.ler_lote(arquivos)
+        lote_pronto = anx.validar_lote(pares) if pares else []
+    except ValueError as e:
+        raise HTTPException(400, str(e))
     d = ParcDemanda(
         protocolo=await _proximo_protocolo(db), parceiro_id=p.id, origem='link',
         processo=processo.strip()[:60], caso=caso, tipo=tipo, tribunal=trib, prazo_parceiro=prazo,

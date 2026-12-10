@@ -36,7 +36,7 @@ COMO ESCREVER:
 - Antes de responder, releia cada frase e pergunte: um brasileiro falaria assim no WhatsApp? Reescreva qualquer frase estranha, forcada ou sem sentido.
 - Varie a abertura. Nao comece com "Lembramos de voce" e nao use "Passando pra saber".
 - Separe em 2 ou 3 paragrafos curtos, como alguem digitando no WhatsApp.
-- Termine com UMA pergunta direta e simples: se ele ja teve a resposta do INSS ou ainda esta aguardando.
+- Termine com UMA pergunta direta e simples, nesta linha: \"Seu benefício foi negado ou cessado, ou ainda está aguardando o INSS?\"
 - Comece com "{saudacao}" e o primeiro nome dele, se houver nome. Diga que e do escritorio Faya Barreiros.
 - Portugues simples, frases curtas, tom de conversa de WhatsApp. De 3 a 5 linhas curtas. No maximo um emoji.
 - Use "voce conversou com a gente", nunca "voce conversou comigo".

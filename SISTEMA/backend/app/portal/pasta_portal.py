@@ -12,8 +12,32 @@ _NAO_MOSTRAR = re.compile(
     re.I)
 
 MAX_ENVIO = 25 * 1024 * 1024
-TIPOS_ACEITOS = ('application/pdf', 'image/', 'application/msword', 'text/',
-                 'application/vnd.openxmlformats', 'application/vnd.ms-')
+TIPOS_ACEITOS = ('application/pdf', 'image/png', 'image/jpeg', 'application/msword',
+                 'application/vnd.openxmlformats', 'text/plain')
+# so estes abrem no navegador; o resto baixa como anexo (evita XSS por tipo declarado)
+MIME_INLINE = ('application/pdf', 'image/png', 'image/jpeg')
+
+
+def tipo_pelo_conteudo(conteudo: bytes):
+    """Tipo real pelo conteudo (o que o cliente declara nao conta). None = nao aceito."""
+    c = conteudo or b''
+    if c.startswith(b'%PDF-'):
+        return 'application/pdf'
+    if c.startswith(b'\x89PNG\r\n\x1a\n'):
+        return 'image/png'
+    if c.startswith(b'\xff\xd8\xff'):
+        return 'image/jpeg'
+    if c.startswith(b'PK\x03\x04'):
+        return 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    if c.startswith(b'\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1'):
+        return 'application/msword'
+    try:
+        txt = c[:200000].decode('utf-8')
+    except UnicodeDecodeError:
+        return None
+    if re.search(r'<\s*(script|html|iframe|svg|object|embed)', txt, re.I):
+        return None
+    return 'text/plain'
 
 
 def _norm(v):

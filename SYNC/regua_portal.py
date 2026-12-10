@@ -44,7 +44,7 @@ def t_a1(nome, emp):
     if emp:
         return (f'Oi, {nome}! Aqui é do Faya Barreiros. A gente montou um lugar onde vocês acompanham os processos '
                 f'da {emp} na hora que quiserem, sem precisar perguntar para ninguém: o Portal do Cliente. Neste '
-                'vídeo de 1 minuto a gente mostra como entrar. É só o CNPJ e um código que chega aqui no WhatsApp, '
+                'vídeo de 1 minuto a gente mostra como entrar. É só o seu CPF e um código que chega aqui no WhatsApp, '
                 f'sem senha para guardar. {LINK}')
     return (f'Oi, {nome}! Aqui é do Faya Barreiros. A gente montou um lugar onde o senhor acompanha o seu processo '
             'sozinho, na hora que quiser, sem precisar perguntar para ninguém: o Portal do Cliente. Neste vídeo de '
@@ -125,7 +125,7 @@ def t_e1(nome, emp):
     return (f'{_oi(nome)}Aqui é do Faya Barreiros. A gente reuniu num lugar só tudo o que {quem} tem com o '
             'escritório: os processos e em que pé cada um está, as datas de audiência e perícia, quanto o '
             'contencioso custou, os boletos e as frentes da consultoria. Neste vídeo a gente mostra o que tem '
-            'em cada tela. Para entrar é o CNPJ da empresa e um código que chega aqui no WhatsApp, sem senha '
+            'em cada tela. Para entrar é o seu CPF e um código que chega aqui no WhatsApp, sem senha '
             f'para guardar. {LINK}')
 
 

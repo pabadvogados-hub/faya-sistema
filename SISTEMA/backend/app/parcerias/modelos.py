@@ -55,3 +55,12 @@ class ParcAnexo(Base):
     tamanho: Mapped[int] = mapped_column(Integer, default=0)
     caminho: Mapped[str] = mapped_column(String(300))       # relativo a pasta de midia (parcerias/AAAA/uuid.ext)
     criado_em: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+
+
+class ParcLimite(Base):
+    """Contador do limite de requisicoes das rotas publicas (parcerias/limite.py). Uma linha por (rota, IP)."""
+    __tablename__ = 'parc_limite'
+
+    chave: Mapped[str] = mapped_column(String(200), primary_key=True)   # "<rota>|<ip>"
+    janela_inicio: Mapped[int] = mapped_column(Integer, default=0)      # inicio da janela (epoch, segundos)
+    contagem: Mapped[int] = mapped_column(Integer, default=0)

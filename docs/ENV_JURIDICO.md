@@ -67,7 +67,7 @@ Os e-mails e telefones reais ficam só no `config/.env` do servidor. Os exemplos
 
 | Variável | Para que serve |
 |---|---|
-| `GOOGLE_PASTA_RECLAMANTE` | Id da pasta-mãe dos clientes no Drive do escritório. Obrigatória para criar a pasta do cliente |
+| `GOOGLE_PASTA_PREVIDENCIARIO` | Id da pasta-mãe dos clientes no Drive do escritório. Obrigatória para criar a pasta do cliente |
 | `GOOGLE_SHEETS_CONTRATOS_ID` | Planilha de numeração de contratos (opcional) |
 | `GOOGLE_TEMPLATE_CONTRATO`, `GOOGLE_TEMPLATE_PROCURACAO`, `GOOGLE_TEMPLATE_DECLARACAO` e `GOOGLE_PASTA_MODELOS_*` | Só para o gerador antigo (Google Docs). O intake novo usa os `.docx` de `app/juridico/modelos/` e os modelos de `app/modelos_prev/` |
 | `ESC_SUBPASTAS_CLIENTE` | `ATOS INTERNOS,DOCUMENTOS DO CLIENTE,PASTA DO CLIENTE` | Subpastas criadas para cada cliente |

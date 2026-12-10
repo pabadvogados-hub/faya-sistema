@@ -96,6 +96,8 @@ def gerar_csv(tipo: str, itens: list[dict]) -> str:
 
 
 def _texto(v) -> str:
+    """Texto seguro para planilha: '=', '+', '-', '@' e TAB no inicio viram formula no Excel; prefixa apostrofo."""
     if v is None:
         return ''
-    return str(v).replace('\r', ' ').replace('\n', ' ')
+    s = str(v).replace('\r', ' ').replace('\n', ' ')
+    return "'" + s if s[:1] in ('=', '+', '-', '@', '\t') else s

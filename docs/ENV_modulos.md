@@ -17,7 +17,7 @@ item; nenhum id de pasta do Drive nem telefone fica escrito em código.
 
 ## Já existentes, agora lidas também por estes módulos
 
-`GOOGLE_PASTA_RECLAMANTE` (pasta-mãe dos clientes; a varredura usa antes o `drive_pasta_id` do card),
+`GOOGLE_PASTA_PREVIDENCIARIO` (pasta-mãe dos clientes; a varredura usa antes o `drive_pasta_id` do card),
 `TEL_ALERTA_EQUIPE` (avisos da varredura à equipe; vazio = não avisa), `ESC_TOKEN_GOOGLE`,
 `ESC_TIMBRADO_DOCX` (sumário de documentos; padrão `SISTEMA/backend/app/juridico/modelos/TIMBRADO.docx`),
 `ESC_MEDIA_DIR` (mídia local e cache `contratacao_<conversa>/`), `SISTEMA_DB` / `ESC_DB`,

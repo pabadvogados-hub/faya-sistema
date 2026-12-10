@@ -11,7 +11,7 @@ from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..database import Base, Usuario, get_db
-from ..deps import usuario_atual
+from ..deps import requer_admin, usuario_atual
 from ..inss_adm import regras as R
 from ..inss_adm.modelos import TABELAS, InssExigencia, InssPericia, InssRequerimento
 
@@ -281,7 +281,7 @@ async def atualizar(rid: int, body: RequerimentoIn, _u: Usuario = Depends(usuari
 
 
 @router.delete('/requerimentos/{rid}')
-async def excluir(rid: int, _u: Usuario = Depends(usuario_atual), db: AsyncSession = Depends(get_db)):
+async def excluir(rid: int, _u: Usuario = Depends(requer_admin), db: AsyncSession = Depends(get_db)):
     await _garantir(db)
     r = await _req_ou_404(db, rid)
     await db.execute(delete(InssExigencia).where(InssExigencia.requerimento_id == rid))

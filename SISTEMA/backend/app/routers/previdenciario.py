@@ -24,7 +24,7 @@ from sqlalchemy import select, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..database import Base, Usuario, engine, get_db
-from ..deps import usuario_atual
+from ..deps import requer_admin, usuario_atual
 from ..previdenciario.banco import PrevAnalise
 from ..previdenciario.calculo import AVISO, calcular_caso
 from ..previdenciario.referencia import BENEFICIOS, DOCUMENTOS
@@ -218,7 +218,7 @@ async def ler(id: int, db: AsyncSession = Depends(get_db), user: Usuario = Depen
 
 
 @router.delete('/analises/{id}')
-async def apagar(id: int, db: AsyncSession = Depends(get_db), user: Usuario = Depends(usuario_atual)):
+async def apagar(id: int, db: AsyncSession = Depends(get_db), user: Usuario = Depends(requer_admin)):
     await _pegar(id, db)
     await db.execute(delete(PrevAnalise).where(PrevAnalise.id == id))
     await db.commit()

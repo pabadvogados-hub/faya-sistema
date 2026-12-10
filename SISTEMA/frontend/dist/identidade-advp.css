@@ -226,7 +226,7 @@ html[data-identidade^="advp"] body:has(.login-wrap) {
   background: linear-gradient(135deg, #4A0E20, #6E1A30 55%, #86263E) !important;
 }
 /* mais especifico: vence as regras do layout Comando (topo) */
-html[data-identidade^="advp"][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar {
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar {
   background: linear-gradient(135deg, #4A0E20, #6E1A30 55%, #86263E) !important;
   box-shadow: inset 0 -3px 0 #C9A23A !important;
   color: #FBF1E4 !important;

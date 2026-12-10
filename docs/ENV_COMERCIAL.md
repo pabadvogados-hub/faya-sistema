@@ -74,7 +74,7 @@ Os nomes `WA_RECLAMANTES_*` são legados da base: a linha do escritório é a de
 |---|---|
 | `PUBLIC_BASE_URL` | Endereço público do sistema (mídias, avatares, link do portal). Padrão provisório `https://sistema.escritorio.adv.br` |
 | `MEDIA_DIR`, `ESC_MEDIA_DIR` | Pasta das mídias servida em `/media` |
-| `GOOGLE_PASTA_RECLAMANTE` | ID da pasta-mãe dos clientes no Drive do escritório (vazio = "subir no Drive" não acha a pasta do cliente) |
+| `GOOGLE_PASTA_PREVIDENCIARIO` | ID da pasta-mãe dos clientes no Drive do escritório (vazio = "subir no Drive" não acha a pasta do cliente) |
 | `GOOGLE_PASTA_LEADS_DOCS_NOME` | Nome da pasta de documentos de leads |
 | `FILA_LIGACAO_PASTA_DRIVE` | Pasta onde a fila de ligação em HTML é salva |
 | `DEPOIMENTOS_LINK` | Pasta pública de depoimentos (toque da régua) |

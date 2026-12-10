@@ -102,6 +102,36 @@ def validar(nome: str, dados: bytes) -> str:
     return ext
 
 
+BLOCO = 64 * 1024
+
+
+async def ler_lote(arquivos) -> list[tuple[str, bytes]]:
+    """Le os UploadFile em blocos, sem nunca passar do limite: confere a quantidade antes de ler qualquer coisa,
+    para o arquivo acima do limite e para a soma acima de MAX_TOTAL (aborta na hora, sem ler o resto).
+    Devolve [(nome, bytes)] so dos arquivos que vieram com nome. Levanta ValueError com mensagem para o parceiro."""
+    com_nome = [a for a in arquivos if a.filename]
+    if len(com_nome) > MAX_ARQUIVOS:
+        raise ValueError(f'No máximo {MAX_ARQUIVOS} arquivos por pedido.')
+    pares: list[tuple[str, bytes]] = []
+    total = 0
+    for a in com_nome:
+        partes: list[bytes] = []
+        tamanho = 0
+        while True:
+            bloco = await a.read(BLOCO)
+            if not bloco:
+                break
+            tamanho += len(bloco)
+            total += len(bloco)
+            if tamanho > MAX_ARQUIVO:
+                raise ValueError(f'{a.filename} passa de 20 MB. Envie em partes ou comprimido.')
+            if total > MAX_TOTAL:
+                raise ValueError('Os arquivos somam mais de 40 MB. Envie em dois pedidos.')
+            partes.append(bloco)
+        pares.append((a.filename, b''.join(partes)))
+    return pares
+
+
 def validar_lote(arquivos: list[tuple[str, bytes]]) -> list[tuple[str, bytes, str]]:
     if len(arquivos) > MAX_ARQUIVOS:
         raise ValueError(f'No máximo {MAX_ARQUIVOS} arquivos por pedido.')

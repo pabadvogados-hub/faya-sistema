@@ -23,7 +23,7 @@ import re
 from datetime import datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -68,6 +68,11 @@ async def _responsaveis_ativos(db: AsyncSession) -> list[str]:
     return list(rows)
 
 
+def _url_segura(url: str | None) -> str:
+    """Link so com esquema http(s); o resto (ex.: javascript:) nao sai na API."""
+    return url if url and re.match(r'^https?://\S+$', url) else ''
+
+
 def _ser(it: AgpItem, hoje, com_hon: bool) -> dict:
     vencido = (not it.concluido) and bool(it.data) and it.data < hoje.isoformat()
     d = {
@@ -75,7 +80,7 @@ def _ser(it: AgpItem, hoje, com_hon: bool) -> dict:
         'servico': it.servico, 'processo': it.processo, 'tribunal': it.tribunal, 'data': it.data,
         'hora': it.hora, 'tipo': it.tipo, 'tipo_rotulo': R.TIPOS.get(it.tipo, it.tipo),
         'responsavel': it.responsavel, 'obs': it.obs, 'concluido': bool(it.concluido),
-        'origem': it.origem, 'url': it.url, 'vencido': vencido,
+        'origem': it.origem, 'url': _url_segura(it.url), 'vencido': vencido,
     }
     if com_hon:
         d['honorarios'] = round((it.honorarios or 0) / 100, 2)
@@ -97,6 +102,13 @@ class ItemIn(BaseModel):
     obs: str = Field('', max_length=4000)
     concluido: bool = False
     url: str = Field('', max_length=500)
+
+    @field_validator('url')
+    @classmethod
+    def _url_http(cls, v: str) -> str:
+        if v and not re.match(r'^https?://\S+$', v):
+            raise ValueError('O link precisa começar com http:// ou https://')
+        return v
 
 
 class ResponsavelIn(BaseModel):
@@ -415,6 +427,9 @@ async def importar_csv(body: TextoIn, user: Usuario = Depends(usuario_atual), db
             duplicados += 1
             continue
         campos = {k: v for k, v in ln.items() if k != 'linha'}
+        if campos.get('url') and not _url_segura(campos['url']):
+            campos['url'] = ''
+            erros.append({'linha': ln['linha'], 'motivo': 'link ignorado: precisa começar com http:// ou https://'})
         db.add(AgpItem(origem='csv', chave=chave, **campos))
         criados += 1
     await db.commit()

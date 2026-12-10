@@ -4,8 +4,8 @@
 Os avisos de lead quente viram TAREFA URGENTE para o vendedor da vez (ou, sem vendedor cadastrado,
 para o responsavel padrao TAREFA_RESPONSAVEL_EMAIL), e a faixa vermelha aparece na tela dele:
 
-  1. LIGAR AGORA (alarme_qualificado.py): lead que contou uma irregularidade e ja saiu da empresa
-     ou esta em situacao urgente na empresa. A tarefa leva o mesmo texto do alarme.
+  1. LIGAR AGORA (alarme_qualificado.py): lead que teve beneficio negado ou cessado pelo INSS
+     ou esta em situacao urgente (pericia, prazo de recurso, beneficio suspenso). A tarefa leva o mesmo texto do alarme.
   2. LEAD RESPONDEU a regua dos quentes (fluxo_quentes_esc.py): a resposta e percebida em ate
      2 minutos. Quem diz que ja tem acao ou advogado nao vira tarefa. Vai para o vendedor da vez
      (roteamento_vendedoras.py), com sugestao de resposta pronta.
@@ -181,8 +181,8 @@ def ligar_agora(est):
             lead, nosso = AQ.ultima_troca(int(cid))
             L = ['🚨 LIGAR AGORA 🚨', '', nome or 'Sem nome', f'📱 {tel}', '',
                  f"✅ Violação: {v.get('caso') or 'ver conversa'}",
-                 '✅ JÁ SAIU da empresa (prescrição bienal correndo)' if v.get('saiu')
-                 else '⚠️ Ainda na empresa, caso urgente']
+                 '✅ BENEFÍCIO NEGADO OU CESSADO (prazo de recurso pode estar correndo)' if v.get('decisao_adversa')
+                 else '⚠️ Caso urgente']
             if lead:
                 L += ['', f'Última fala dele ({lead[1]}):', f'   "{lead[0]}"']
             if nosso:

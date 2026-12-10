@@ -22,6 +22,6 @@ indicado ou pula o item; nenhum id de pasta do Drive fica escrito em código.
 | `FISCAL_LOGS` | `SYNC/fiscal_diario.py` | vazio (não vigia log nenhum) | rotinas vigiadas pelo log: `nome=caminho[=minutos],...`. Ex.: `contratacao=/var/log/escritorio/contratacao.log=60,docs contrato=/var/log/escritorio/cobranca-docs-contrato.log=1500`. Rotina diária precisa de minutos >= 1500 |
 | `LIMPAR_PROCESSOS_BACKUP_DIR` | `SYNC/limpar_processos_duplicados.py` | `SYNC/` | pasta do backup JSON das linhas apagadas |
 
-Variáveis que já existiam e agora também são lidas pelo grupo C: `GOOGLE_PASTA_RECLAMANTE`
+Variáveis que já existiam e agora também são lidas pelo grupo C: `GOOGLE_PASTA_PREVIDENCIARIO`
 (pasta-mãe das pastas de cliente), `TEL_ALERTA_EQUIPE`, `ASSINATURA_TOQUES_SOCORRO`,
 `ESC_CONFIG_ENV`, `SISTEMA_DB` / `ESC_DB` (teste em cópia do banco).

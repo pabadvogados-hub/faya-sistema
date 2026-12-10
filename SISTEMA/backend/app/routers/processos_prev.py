@@ -17,7 +17,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..database import Usuario, get_db
-from ..deps import usuario_atual
+from ..deps import requer_admin, usuario_atual
 from ..processos_prev import importacao as imp
 from ..processos_prev import regras as R
 from ..processos_prev.modelos import PpConfig, PpProcesso, PpRpv
@@ -75,6 +75,20 @@ def _iso(d: date | None) -> str | None:
 
 def _agora() -> datetime:
     return datetime.utcnow()
+
+
+# Campos de valor: so para quem tem acesso financeiro (admin ou acesso_financeiro), como na Agenda.
+CAMPOS_FIN_RPV = ('valor', 'honorario_pct', 'honorario')
+KPIS_FIN_RPV = ('valor_abertos', 'valor_pago', 'honorario_previsto')
+
+
+def _tem_financeiro(u: Usuario) -> bool:
+    return u.papel == 'admin' or bool(u.acesso_financeiro)
+
+
+def _sem_financeiro(d: dict) -> dict:
+    """Copia do dict de RPV sem os campos de valor (usuario sem acesso financeiro)."""
+    return {k: v for k, v in d.items() if k not in CAMPOS_FIN_RPV}
 
 
 # ---------------------------------------------------------------- serializacao
@@ -267,7 +281,7 @@ async def editar_processo(pid: int, body: ProcessoIn, _u: Usuario = Depends(usua
 
 
 @router.delete('/processos/{pid}')
-async def excluir_processo(pid: int, _u: Usuario = Depends(usuario_atual),
+async def excluir_processo(pid: int, _u: Usuario = Depends(requer_admin),
                            db: AsyncSession = Depends(get_db)):
     p = await db.get(PpProcesso, pid)
     if p is None:
@@ -292,8 +306,9 @@ async def importar_processos(body: ImportarIn, u: Usuario = Depends(usuario_atua
 # ---------------------------------------------------------------- RPVs e precatorios
 
 @router.get('/rpvs')
-async def listar_rpvs(q: str = '', filtro: str = 'aberto', _u: Usuario = Depends(usuario_atual),
+async def listar_rpvs(q: str = '', filtro: str = 'aberto', u: Usuario = Depends(usuario_atual),
                       db: AsyncSession = Depends(get_db)):
+    com_fin = _tem_financeiro(u)
     rows = (await db.execute(select(PpRpv).order_by(PpRpv.id))).scalars().all()
     dias = await _dias(db)
     todos = [_rpv_dict(r, dias) for r in rows]
@@ -320,37 +335,52 @@ async def listar_rpvs(q: str = '', filtro: str = 'aberto', _u: Usuario = Depends
             continue
         itens.append(x)
     itens.sort(key=lambda x: (ORDEM_ETAPA.get(x['etapa'], 9), x['cliente'].lower()))
+    if not com_fin:
+        kpis = {k: v for k, v in kpis.items() if k not in KPIS_FIN_RPV}
+        itens = [_sem_financeiro(x) for x in itens]
     return {'itens': itens, 'kpis': kpis, 'total': len(todos),
             'origens': sorted({x['origem'] for x in todos if x['origem']}, key=str.lower)}
 
 
 @router.post('/rpvs', status_code=201)
 async def criar_rpv(body: RpvIn, u: Usuario = Depends(usuario_atual), db: AsyncSession = Depends(get_db)):
-    r = PpRpv(**_campos_rpv(body), criado_por=u.email, criado_em=_agora(), alterado_em=_agora())
+    dados = _campos_rpv(body)
+    com_fin = _tem_financeiro(u)
+    if not com_fin:
+        for k in ('valor', 'honorario_pct'):
+            dados.pop(k, None)
+    r = PpRpv(**dados, criado_por=u.email, criado_em=_agora(), alterado_em=_agora())
     db.add(r)
     await db.commit()
     await db.refresh(r)
-    return _rpv_dict(r, await _dias(db))
+    d = _rpv_dict(r, await _dias(db))
+    return d if com_fin else _sem_financeiro(d)
 
 
 @router.put('/rpvs/{rid}')
-async def editar_rpv(rid: int, body: RpvIn, _u: Usuario = Depends(usuario_atual),
+async def editar_rpv(rid: int, body: RpvIn, u: Usuario = Depends(usuario_atual),
                      db: AsyncSession = Depends(get_db)):
     r = await db.get(PpRpv, rid)
     if r is None:
         raise HTTPException(404, 'Caso não encontrado.')
     dados = _campos_rpv(body)
+    com_fin = _tem_financeiro(u)
+    if not com_fin:
+        # Sem acesso financeiro, valor e honorario ficam como estao no banco
+        for k in ('valor', 'honorario_pct'):
+            dados.pop(k, None)
     for k, v in dados.items():
         setattr(r, k, v)
     if r.etapa != 'pago':
         r.pago_em = None
     r.alterado_em = _agora()
     await db.commit()
-    return _rpv_dict(r, await _dias(db))
+    d = _rpv_dict(r, await _dias(db))
+    return d if com_fin else _sem_financeiro(d)
 
 
 @router.post('/rpvs/{rid}/pagar')
-async def marcar_pago(rid: int, body: PagarIn | None = None, _u: Usuario = Depends(usuario_atual),
+async def marcar_pago(rid: int, body: PagarIn | None = None, _u: Usuario = Depends(requer_admin),
                       db: AsyncSession = Depends(get_db)):
     r = await db.get(PpRpv, rid)
     if r is None:
@@ -365,7 +395,7 @@ async def marcar_pago(rid: int, body: PagarIn | None = None, _u: Usuario = Depen
 
 
 @router.delete('/rpvs/{rid}')
-async def excluir_rpv(rid: int, _u: Usuario = Depends(usuario_atual), db: AsyncSession = Depends(get_db)):
+async def excluir_rpv(rid: int, _u: Usuario = Depends(requer_admin), db: AsyncSession = Depends(get_db)):
     r = await db.get(PpRpv, rid)
     if r is None:
         raise HTTPException(404, 'Caso não encontrado.')
@@ -382,5 +412,7 @@ async def importar_rpvs(body: ImportarIn, u: Usuario = Depends(usuario_atual),
     except ValueError as e:
         raise HTTPException(422, str(e))
     numeros = set((await db.execute(select(PpRpv.numero))).scalars().all()) - {'', '[CONFERIR]'}
-    criar = lambda v, usr: PpRpv(**v, criado_por=usr.email, criado_em=_agora(), alterado_em=_agora())
+    com_fin = _tem_financeiro(u)
+    criar = lambda v, usr: PpRpv(**(v if com_fin else _sem_financeiro(v)),
+                                 criado_por=usr.email, criado_em=_agora(), alterado_em=_agora())
     return await _resumo_importacao(db, res, numeros, body.confirmar, u, criar)

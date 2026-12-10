@@ -162,9 +162,20 @@ class Entrada(BaseModel):
     codigo: str
 
 
+RESPOSTA_NEUTRA = {'enviado': True,
+                   'mensagem': 'Se esse documento estiver no nosso cadastro, o codigo chega no WhatsApp.'}
+
+
+def _garantir_tabela_bloqueio(con):
+    con.execute('CREATE TABLE IF NOT EXISTS portal_bloqueio ('
+                'cpf TEXT PRIMARY KEY, falhas INTEGER NOT NULL DEFAULT 0, '
+                'bloqueado_ate REAL NOT NULL DEFAULT 0, atualizado_em REAL)')
+
+
 @router.post('/auth/codigo')
 async def pedir_codigo(req: PedidoCodigo, request: Request):
-    ""
+    """Resposta IDENTICA em todos os casos (CPF inexistente, sem processo, sem contato, enviado):
+    nao revela cadastro, nem contato, nem destino antes de o codigo ser validado."""
     doc = dados.so_digitos(req.documento)
     ip = _ip(request)
     if _conta('doc:' + doc) >= LIMITE_PEDIDOS_DOC or _conta('ip:' + ip) >= LIMITE_PEDIDOS_IP:
@@ -174,35 +185,25 @@ async def pedir_codigo(req: PedidoCodigo, request: Request):
 
     _registra('doc:' + doc, 'ip:' + ip)
     cliente = await asyncio.to_thread(dados.resolver_cliente, doc)
-
-    neutra = {'enviado': True,
-              'mensagem': 'Se esse documento estiver no nosso cadastro, o codigo chega no WhatsApp.'}
     if not cliente:
         await asyncio.to_thread(dados.log, doc, None, 'codigo_negado', 'documento nao cadastrado', ip)
-        return neutra
+        return dict(RESPOSTA_NEUTRA)
 
     processos = await asyncio.to_thread(dados.processos_do_cliente, cliente)
     if not processos:
         await asyncio.to_thread(dados.log, doc, cliente['id'], 'codigo_negado', 'sem processo elegivel', ip)
-        return neutra
+        return dict(RESPOSTA_NEUTRA)
     contatos = await asyncio.to_thread(dados.contatos_do_cliente, cliente)
     if not contatos:
         await asyncio.to_thread(dados.log, doc, cliente['id'], 'codigo_negado', 'sem contato', ip)
-        return {**neutra,
-                'mensagem': 'Nao temos um celular liberado no seu cadastro. '
-                            'Fale com o escritorio para liberar seu acesso.'}
+        return dict(RESPOSTA_NEUTRA)
 
+    # sem escolha de contato antes do codigo: vai para o titular (ou o primeiro)
+    alvo = None
     if req.contato_id is not None:
-        alvo = next((c for c in contatos if c['id'] == req.contato_id), None)
-        if not alvo:
-            raise HTTPException(400, 'Destino invalido. Peca o codigo de novo.')
-    elif len(contatos) > 1:
-        return {'enviado': False, 'escolha': [
-            {'id': c['id'], 'nome': c['nome'], 'destino': _mascara(c['celular'])}
-            for c in contatos],
-            'mensagem': 'Para onde enviamos o seu codigo de acesso?'}
-    else:
-        alvo = contatos[0]
+        alvo = next((c for c in contatos if c.get('id') == req.contato_id), None)
+    if alvo is None:
+        alvo = next((c for c in contatos if c.get('titular', True)), contatos[0])
 
     import secrets as _secrets
     codigo = f'{_secrets.randbelow(1000000):06d}'   # gerador criptografico (o random do Python e previsivel)
@@ -239,8 +240,8 @@ async def pedir_codigo(req: PedidoCodigo, request: Request):
              'Se não foi você que pediu, é só ignorar esta mensagem.')
     ok, info = await asyncio.to_thread(_enviar_whatsapp, alvo['celular'], texto)
     await asyncio.to_thread(dados.log, doc, cliente['id'], 'codigo_enviado',
-                            f"whatsapp para {alvo['nome']} ok={ok} {str(info)[:50]}", ip)
-    return {**neutra, 'canal': 'whatsapp', 'destino': _mascara(alvo['celular'])}
+                            f"whatsapp para contato {alvo.get('id')} ok={ok} {str(info)[:50]}", ip)
+    return dict(RESPOSTA_NEUTRA)
 
 
 @router.post('/auth/entrar')
@@ -255,22 +256,35 @@ async def entrar(req: Entrada, request: Request):
     agora = time.time()
 
     def _conferir():
-        ""
+        """Bloqueio por CPF no SQLite (vale para os 4 workers). Cada erro conta em TODOS os codigos ativos."""
         con = _banco_rapido()
         try:
+            _garantir_tabela_bloqueio(con)
+            b = con.execute('SELECT falhas, bloqueado_ate FROM portal_bloqueio WHERE cpf=?', (doc,)).fetchone()
+            if b and b['bloqueado_ate'] > agora:
+                return 'bloqueado'
             rows = con.execute(
                 'SELECT id, codigo_hash, tentativas FROM portal_otp '
-                'WHERE cpf=? AND usado=0 AND expira_em>=? ORDER BY id DESC LIMIT 3',
+                'WHERE cpf=? AND usado=0 AND expira_em>=? ORDER BY id DESC LIMIT 20',
                 (doc, agora)).fetchall()
             if not rows:
                 return 'expirado'
-            if rows[0]['tentativas'] >= OTP_MAX_TENTATIVAS:
+            ativos = [r for r in rows if r['tentativas'] < OTP_MAX_TENTATIVAS]
+            if not ativos:
                 return 'bloqueado'
-            if any(verificar_senha(codigo, r['codigo_hash']) for r in rows):
+            if any(verificar_senha(codigo, r['codigo_hash']) for r in ativos):
                 con.execute('UPDATE portal_otp SET usado=1 WHERE cpf=? AND usado=0', (doc,))
+                con.execute('DELETE FROM portal_bloqueio WHERE cpf=?', (doc,))
                 con.commit()
                 return 'ok'
-            con.execute('UPDATE portal_otp SET tentativas=tentativas+1 WHERE id=?', (rows[0]['id'],))
+            con.execute('UPDATE portal_otp SET tentativas=tentativas+1 '
+                        'WHERE cpf=? AND usado=0 AND expira_em>=?', (doc, agora))
+            falhas = (b['falhas'] if b else 0) + 1
+            atraso = 0 if falhas < OTP_MAX_TENTATIVAS else min(3600, 60 * 2 ** (falhas - OTP_MAX_TENTATIVAS))
+            con.execute('INSERT INTO portal_bloqueio(cpf,falhas,bloqueado_ate,atualizado_em) VALUES(?,?,?,?) '
+                        'ON CONFLICT(cpf) DO UPDATE SET falhas=excluded.falhas, '
+                        'bloqueado_ate=excluded.bloqueado_ate, atualizado_em=excluded.atualizado_em',
+                        (doc, falhas, agora + atraso, agora))
             con.commit()
             return 'errado'
         finally:
@@ -934,8 +948,13 @@ async def arquivo_da_pasta(numero: str, drive_id: str, request: Request,
     await asyncio.to_thread(dados.log, cliente['cpf'], cliente['id'],
                             'baixou_documento', f'{numero} pasta={drive_id}', _ip(request))
     limpo = ''.join(c for c in (nome or 'documento') if c.isalnum() or c in ' -_.')
-    return Response(content=conteudo, media_type=mime or 'application/octet-stream',
-                    headers={'Content-Disposition': f'inline; filename="{limpo[:80]}"'})
+    mime_seguro = mime or 'application/octet-stream'
+    if mime_seguro.startswith('text/'):
+        mime_seguro = 'text/plain; charset=utf-8'
+    modo = 'inline' if mime_seguro in pp.MIME_INLINE else 'attachment'
+    return Response(content=conteudo, media_type=mime_seguro,
+                    headers={'Content-Disposition': f'{modo}; filename="{limpo[:80]}"',
+                             'X-Content-Type-Options': 'nosniff'})
 
 
 @router.post('/processo/{numero}/envio')
@@ -955,9 +974,14 @@ async def receber_do_cliente(numero: str, request: Request,
     if not p['pasta_drive']:
         return {'ok': False, 'mensagem': 'Este processo ainda nao tem pasta.'}
 
-    conteudo = await arquivo.read()
+    conteudo = await arquivo.read(pp.MAX_ENVIO + 1)
+    if len(conteudo) > pp.MAX_ENVIO:
+        raise HTTPException(413, 'Arquivo grande demais. Envie até 25 MB.')
     if not conteudo:
         return {'ok': False, 'mensagem': 'O arquivo chegou vazio.'}
+    tipo_real = pp.tipo_pelo_conteudo(conteudo)
+    if not tipo_real:
+        return {'ok': False, 'mensagem': 'Este tipo de arquivo não é aceito. Envie PDF, foto ou Word.'}
 
     def _gravar():
         svc = dados._drive_service()
@@ -975,8 +999,7 @@ async def receber_do_cliente(numero: str, request: Request,
                or drive_envio.criar_pasta_envio(svc, raiz))
         if not sub:
             return {'ok': False, 'mensagem': 'Nao consegui receber agora.'}
-        return pp.enviar(svc, sub['id'], arquivo.filename, conteudo,
-                         arquivo.content_type or 'application/octet-stream')
+        return pp.enviar(svc, sub['id'], arquivo.filename, conteudo, tipo_real)
 
     r = await asyncio.to_thread(_gravar)
     if r.get('ok'):
@@ -1096,7 +1119,7 @@ class NovoContato(BaseModel):
 
 
 @router.get('/admin/contatos/{cliente_id}')
-async def admin_listar_contatos(cliente_id: int, user=Depends(usuario_atual)):
+async def admin_listar_contatos(cliente_id: int, user=Depends(_pode_liberar_portal)):
     ""
     with dados._con() as con:
         cli = con.execute('SELECT id, nome, documento, celular, telefone, email '
@@ -1316,6 +1339,7 @@ async def tirar_duvida(numero: str, req: Pergunta, request: Request,
 @router.get('/admin/clientes')
 async def admin_buscar_clientes(q: str = '', user=Depends(usuario_atual)):
     ""
+    restrito = getattr(user, 'papel', '') not in ('admin', 'advogado')
     termo = (q or '').strip()
     if len(termo) < 3:
         raise HTTPException(400, 'Digite ao menos 3 letras ou o documento.')
@@ -1347,17 +1371,22 @@ async def admin_buscar_clientes(q: str = '', user=Depends(usuario_atual)):
                     (c['id'],))]
             saida.append({
                 'id': c['id'], 'nome': c['nome'],
-                'documento': c['documento'] or '',
+                'documento': _cpf_mascarado(c['documento']) if restrito else (c['documento'] or ''),
                 'documento_valido': dados.documento_valido(doc),
-                'email': c['email'] or '',
-                'celular_cadastro': c['celular'] or c['telefone'] or '',
+                'email': '' if restrito else (c['email'] or ''),
+                'celular_cadastro': '' if restrito else (c['celular'] or c['telefone'] or ''),
                 'processos': len(procs), 'processos_ativos': vivos,
-                'contatos': contatos,
+                'contatos': [] if restrito else contatos,
                 'entra_no_portal': bool(procs) and bool(dados.contatos_do_cliente(cli)),
             })
         return saida
 
     return {'clientes': await asyncio.to_thread(_buscar)}
+
+
+def _cpf_mascarado(doc):
+    d = dados.so_digitos(doc or '')
+    return f'***.***.***-{d[-2:]}' if len(d) == 11 else ''
 
 
 class ContatoEquipe(BaseModel):
