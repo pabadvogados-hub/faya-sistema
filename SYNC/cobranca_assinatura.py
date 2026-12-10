@@ -159,29 +159,29 @@ def _video_junto(c):
 def msg(dia, nome):
     p = (nome or "").split()[0].title() if nome else "amigo(a)"
     L = {
-        # D+1 - leve, acolhedor, respeita o descanso do motorista
-        1: (f"Oi, {p}! Tudo joia por ai? \U0001F69B\U0001F49A\n\n"
-            f"Sei que a estrada e puxada e o descanso e sagrado, entao vou ser rapidinho \U0001F64F\n\n"
+        # D+1 - leve, acolhedor, respeita o tempo da pessoa
+        1: (f"Oi, {p}! Tudo bem por ai? \U0001F49A\n\n"
+            f"Sei que a rotina e corrida, entao vou ser rapidinho \U0001F64F\n\n"
             f"A parte mais dificil voce ja venceu. Agora falta so um passinho simples: assinar seus "
             f"documentos no celular (leva uns 2 minutinhos ⏱️). Ai a gente ja comeca a caminhar "
             f"juntinho com voce \U0001F91D\n\n"
             f"To aqui pro que precisar, viu? \U0001F49B\nFaya Barreiros"),
         # D+2 - aspiracao / alivio, afetuoso (sem prometer resultado)
         2: (f"{p}, que bom te encontrar por aqui \U0001F60A\n\n"
-            f"Pensa so: depois de tanto rodar, ter alguem batalhando pelos SEUS direitos enquanto "
+            f"Pensa so: depois de tanto contribuir, ter alguem batalhando pelos SEUS direitos no INSS enquanto "
             f"voce cuida da sua vida e da sua familia ❤️ E disso que a gente cuida pra voce.\n\n"
             f"Falta so a sua assininha pra dar o start \U0001F680 Qualquer duvida, e so me chamar, ta? ⚖️\n"
             f"Faya Barreiros"),
         # D+3 - prova social ETICA (pertencimento, sem valores/promessa) + docs
         3: (f"Oi, {p}! \U0001F44B\U0001F49B\n\n"
-            f"Muita gente da estrada, motorista igualzinho a voce, ja deu esse mesmo passo e hoje "
+            f"Muita gente que contribuiu a vida toda, igualzinho a voce, ja deu esse mesmo passo e hoje "
             f"dorme mais tranquilo por ter ido atras do que era seu \U0001F319✨ Voce esta a uma "
             f"assinatura de comecar essa virada.\n\n"
             f"Se o link travou, me avisa que reenvio rapidinho \U0001F501 E quando puder, separa os "
-            f"holerites e o termo de rescisao que voce tiver, que dao uma forca enorme no seu caso \U0001F4AA\U0001F4C4\n"
+            f"o CNIS e a carta ou o ultimo comunicado do INSS que voce tiver, que dao uma forca enorme no seu caso \U0001F4AA\U0001F4C4\n"
             f"Faya Barreiros"),
         # D+4 - cuidado + urgencia gentil (prazo), sem pressao
-        4: (f"{p}, sei que a correria na boleia nao para \U0001F69A\U0001F4A8\n\n"
+        4: (f"{p}, sei que a correria do dia a dia nao para \U0001F4A8\n\n"
             f"Passo aqui so com carinho pra nao deixar seu caso esperando, porque a Justica tem "
             f"seus prazos e eu quero o melhor pra voce ❤️\n\n"
             f"Consegue dar essa assinada hoje? Se pintar qualquer dificuldade, conta comigo \U0001F917\n"
@@ -371,7 +371,7 @@ def msg_assinou(nome):
             f"Agora e correr pra dar entrada no seu caso \U0001F680 O que voce ja mandou aqui "
             f"a gente ja guardou certinho. Se faltar alguma coisa pro seu caso, eu te aviso "
             f"por aqui, so o que faltar mesmo.\n\n"
-            f"Bora nessa estrada juntos! \U0001F69B⚖️\nFaya Barreiros")
+            f"Bora nessa juntos! ⚖️\nFaya Barreiros")
 
 
 # ------------------------------------------------------------------ fila
@@ -569,7 +569,7 @@ ETAPAS_CONTRATACAO_20 = ("Documentos Conferidos", "Contrato no ZapSign", "Contra
 
 
 def enroll_etapa():
-    """Varre o Sistema Faya Barreiros (pipeline Reclamantes) e tenta inscrever quem esta nas
+    """Varre o Sistema Faya Barreiros (funil comercial, quadro 10) e tenta inscrever quem esta nas
     etapas de contrato e ainda nao esta na fila. O gate real e o ZapSign: se o
     contrato ainda nao existe la, nada acontece e a proxima rodada tenta de
     novo. Leitura do banco em modo somente-leitura."""
@@ -763,19 +763,19 @@ def autoteste():
     """Sem rede: env e ZapSign falsos. python cobranca_assinatura.py --autoteste"""
     global buscar_documento
     env = {"ZAPSIGN_ADVOGADA_NOME": "Faya Milla M. M. Barreiros",
-           "ADVOGADA_RESPONSAVEL_NOME": "Colaboradora (a definir)", "ADVOGADO_TITULAR_NOME": "",
+           "ADVOGADA_RESPONSAVEL_NOME": "João Vitor", "ADVOGADO_TITULAR_NOME": "",
            "ZAPSIGN_NOMES_INTERNOS": "Renata Mendes Rocha, Joana"}   # "Joana" sozinha: descartada
     antes = {k: os.environ.get(k) for k in env}
     os.environ.update(env)
     real = buscar_documento
     try:
         internos = _nomes_internos()
-        assert internos == {"joao pedro silveira soares", "joao pedro ferreira santos", "renata mendes rocha"}, internos
+        assert internos == {"faya milla m m barreiros", "joao vitor", "renata mendes rocha"}, internos
         si = lambda n: _signatario_interno(n, internos)
         assert si("Advogada Responsável")                       # regra antiga continua
-        assert si("JOÃO PEDRO SILVEIRA SOARES")                 # igual, sem caixa
+        assert si("JOÃO VITOR")                                 # igual, sem caixa
         assert si("Dra. Faya Milla M. M. Barreiros")            # contem o nome inteiro, sem acento
-        assert si("João Pedro Ferreira")                              # contido, 2+ palavras
+        assert si("João Vitor Ferreira")                              # contido, 2+ palavras
         assert si("renata mendes rocha")
         assert not si("Maria")                               # so o 1o nome: NUNCA
         assert not si("Maria Souza")                         # cliente com o mesmo 1o nome
@@ -786,7 +786,7 @@ def autoteste():
         assert not si("Maria de")                            # particula nao conta como sobrenome
         docs = {"t1": {"signers": [{"name": "Dra. Faya Milla M. M. Barreiros", "status": "new"},
                                    {"name": "Maria Souza", "status": "signed"}]},
-                "t2": {"signers": [{"name": "Colaboradora (a definir)", "status": "new"},
+                "t2": {"signers": [{"name": "João Vitor", "status": "new"},
                                    {"name": "Maria Souza", "status": "new"}]}}
         buscar_documento = lambda tk: docs.get(tk)
         assert cliente_assinou_tudo({"tokens": [{"token": "t1"}]})          # so o escritorio pendente

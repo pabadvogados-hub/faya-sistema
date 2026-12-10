@@ -366,7 +366,7 @@ def dia_util_administrativo(d) -> bool:
 def calcular_administrativo(ciencia, dias: int | None, orgao: str = '', hoje=None) -> dict:
     """Prazo do processo administrativo (CRPS/INSS). Lei 9.784/1999, art. 66: exclui o dia da ciencia, inclui o do
     vencimento, conta em dias corridos de modo continuo (par. 2o); se o vencimento cair em dia sem expediente, prorroga
-    para o 1o dia util seguinte (par. 1o). Regimento Interno do CRPS (Portaria MTP 4.061/2022) NAO foi conferido."""
+    para o 1o dia util seguinte (par. 1o). Regimento Interno do CRPS vigente (Portaria MPS 125/2026, que revogou a Portaria MTP 4.061/2022) NAO foi conferido [CONFERIR]."""
     c = _como_data(ciencia)
     out = {'tribunal': 'CRPS', 'orgao': orgao, 'comarca': None, 'ramo': 'administrativo',
            'fundamento': FUNDAMENTO['administrativo'], 'contagem': 'corridos_administrativo',

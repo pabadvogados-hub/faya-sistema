@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(new URLSearchParams(location.search).get("tema")==="claro")document.documentElement.setAttribute("data-tema","claro");}catch(e){}</script>
 <meta name="robots" content="noindex, nofollow">
 <title>Painel de Metas — Faya Barreiros</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -11,17 +12,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --petroleo: #4e151c; --petroleo-2: #3a0d12; --fundo: #1f070a; --cartao: #1f070a; --cartao-2: #2a0b0f;
-    --ouro: #dcac84; --ouro-2: #efd6b8; --creme: #f6ece0; --suave: #C2A99F;
-    --verde: #8fca9b; --ambar: #dcac84; --vermelho: #f0806f;
+    --petroleo: #7A1F35; --petroleo-2: #3A1F28; --fundo: #171114; --cartao: #171114; --cartao-2: #211A1D;
+    --ouro: #D9B45A; --ouro-2: #EBCB7A; --creme: #F2E8EA; --suave: #B3A2A7;
+    --verde: #7CC49B; --ambar: #E3AE62; --vermelho: #F08A90;
+    --trilho: rgba(255,255,255,.08); --overlay: rgba(23,17,20,.92);
+  }
+  :root[data-tema="claro"] {
+    --petroleo: #F1E3E7; --petroleo-2: #F1E3E7; --fundo: #F5F2F2; --cartao: #FFFFFF; --cartao-2: #FFFFFF;
+    --ouro: #A67C1E; --ouro-2: #7A1F35; --creme: #2A1A1E; --suave: #6F5E63;
+    --verde: #2F6B4A; --ambar: #9A5B0C; --vermelho: #A3262F;
+    --trilho: rgba(122,31,53,.10); --overlay: rgba(245,242,242,.94);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--fundo); color: var(--creme);
     font-family: "Montserrat", system-ui, sans-serif; overflow: hidden; }
   body { display: grid; grid-template-rows: auto 1fr auto; padding: 2.2vh 2.4vw; gap: 2vh;
-    background: radial-gradient(120% 90% at 10% 0%, #2a0b0f 0%, var(--fundo) 55%); }
+    background: radial-gradient(120% 90% at 10% 0%, var(--cartao-2) 0%, var(--fundo) 55%); }
   header { display: flex; align-items: center; justify-content: space-between; gap: 2vw;
-    border-bottom: 1px solid rgba(227, 203, 168,.25); padding-bottom: 1.4vh; }
+    border-bottom: 1px solid rgba(235,203,122,.25); padding-bottom: 1.4vh; }
   .marca { display: flex; align-items: center; gap: 1.2vw; }
   .marca img { height: 7vh; }
   .marca b { font-family: "Merriweather", Georgia, serif; font-weight: 400; font-size: 3.4vh; letter-spacing: .12em; color: var(--ouro-2); }
@@ -30,14 +38,14 @@
   .mes b { display: block; font-family: "Merriweather", Georgia, serif; font-weight: 400; font-size: 4vh; color: var(--creme); text-transform: capitalize; }
   .mes span { font-size: 1.7vh; color: var(--suave); }
   main { display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.8vh 1.4vw; min-height: 0; }
-  .cartao { background: linear-gradient(160deg, var(--cartao-2), var(--cartao)); border: 1px solid rgba(227, 203, 168,.18);
+  .cartao { background: linear-gradient(160deg, var(--cartao-2), var(--cartao)); border: 1px solid rgba(235,203,122,.18);
     border-radius: 18px; padding: 2.2vh 1.6vw; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
   .rot { font-size: 1.9vh; letter-spacing: .18em; text-transform: uppercase; color: var(--ouro); font-weight: 800; }
   .grande { font-size: 11vh; font-weight: 900; line-height: 1; margin-top: 1vh; color: var(--creme); font-variant-numeric: tabular-nums; }
   .grande small { font-size: 4vh; color: var(--suave); font-weight: 700; }
-  .barra { height: 2.2vh; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: auto; overflow: hidden; }
+  .barra { height: 2.2vh; border-radius: 99px; background: var(--trilho); margin-top: auto; overflow: hidden; }
   .barra i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--ouro), var(--ouro-2)); transition: width 1.2s ease; }
-  .barra.batida i { background: linear-gradient(90deg, #5fae73, var(--verde)); }
+  .barra.batida i { background: var(--verde); }
   .sub { font-size: 2.1vh; color: var(--suave); margin-top: 1.2vh; }
   .sub b { color: var(--creme); }
   .lista { list-style: none; margin: 1.4vh 0 0; padding: 0; display: grid; gap: 1.1vh; overflow: hidden; }
@@ -48,12 +56,12 @@
   .lista .val small { display: block; font-size: 1.6vh; color: var(--suave); font-weight: 700; }
   .lista li:first-child .nome { color: var(--ouro-2); font-weight: 800; }
   .canal { display: grid; grid-template-columns: 1fr auto; gap: .6vh .8vw; font-size: 2.3vh; }
-  .canal .trilho { grid-column: 1 / -1; height: 1vh; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .canal .trilho { grid-column: 1 / -1; height: 1vh; border-radius: 99px; background: var(--trilho); overflow: hidden; }
   .canal .trilho i { display: block; height: 100%; background: var(--ouro); }
   .ranking { grid-row: 1 / span 2; grid-column: 3; }
   .vazio { color: var(--suave); font-size: 2.2vh; margin-top: 2vh; }
   footer { display: flex; justify-content: space-between; font-size: 1.6vh; color: var(--suave); }
-  .aviso { position: fixed; inset: 0; display: none; place-items: center; background: rgba(31, 7, 10,.92); z-index: 9;
+  .aviso { position: fixed; inset: 0; display: none; place-items: center; background: var(--overlay); z-index: 9;
     text-align: center; padding: 6vw; font-size: 3vh; line-height: 1.5; }
   .aviso.on { display: grid; }
   .aviso b { display: block; font-family: "Merriweather", Georgia, serif; font-weight: 400; color: var(--ouro-2); font-size: 4.4vh; margin-bottom: 2vh; }

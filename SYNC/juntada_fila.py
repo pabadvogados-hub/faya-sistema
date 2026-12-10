@@ -1,4 +1,8 @@
 # -*- coding: utf-8 -*-
+# ============================================================================
+# NAO SE APLICA AO FAYA BARREIROS (previdenciario) NA FORMA ATUAL. DESLIGADO junto com
+# SYNC/juntada_pje.py (taxonomia trabalhista). Fora do crontab. Pendente de adaptacao.
+# ============================================================================
 """
 FILA DA JUNTADA PJe - atende o botao "Montar anexos do PJe" da tarefa de PROTOCOLO (16/10/2026).
 

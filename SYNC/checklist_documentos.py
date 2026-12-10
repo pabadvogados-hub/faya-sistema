@@ -345,10 +345,10 @@ def montar(nome, telefone, checklist, cid=None):
         "nada de promessa de resultado; respeite o que o relato ja diz que "
         "nao existe; inclua o item do e-mail se estiver na lista base; NUNCA inclua extrato bancario (regra do escritorio: extrato e pedido pessoalmente pela equipe em fase posterior porque cliente teme golpe quando a automacao pede, nunca pela automacao).\n\n"
         "Responda SOMENTE JSON valido, sem cercas de codigo:\n"
-        '{"caso_motorista": true, "remover": [{"item": "...", "motivo": "...", '
+        '{"caso_comum": true, "remover": [{"item": "...", "motivo": "...", '
         '"trecho": "..."}]}\n'
         "ou\n"
-        '{"caso_motorista": false, "lista_nova": ["...", "..."]}\n\n'
+        '{"caso_comum": false, "lista_nova": ["...", "..."]}\n\n'
         "=== LISTA BASE (caso comum) ===\n"
         + "\n".join(f"- {i}" for i in itens)
         + "\n\n=== RELATO DO CASO ===\n" + texto[:100000])
@@ -374,7 +374,7 @@ def montar(nome, telefone, checklist, cid=None):
     def norm(t):
         return re.sub(r"[^a-z0-9]+", "", (t or "").lower())
 
-    if dados.get("caso_motorista") is False:
+    if dados.get("caso_comum") is False:
         lista = dados.get("lista_nova") or []
         lista = [str(i).strip() for i in lista
                  if isinstance(i, str) and 8 <= len(str(i).strip()) <= 140]

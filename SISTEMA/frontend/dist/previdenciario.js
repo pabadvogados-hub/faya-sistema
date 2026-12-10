@@ -27,7 +27,8 @@
     ".prev-ben h3{font-family:Newsreader,Spectral,Merriweather,Georgia,serif;font-size:16px;margin:0 0 4px}" +
     ".prev-ben ul{margin:4px 0 8px;padding-left:18px;font-size:13px;line-height:1.5}" +
     ".prev-chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}" +
-    ".prev-tab-ativo{font-weight:700}";
+    ".prev-tab-ativo{font-weight:700}" +
+    "@media (max-width:760px){.prev-tela{padding:18px 14px 40px}.prev-grid{grid-template-columns:minmax(0,1fr)}.prev-tab{font-size:12.5px}}";
 
   function injetarCss() {
     if (document.getElementById("ss-prev-estilos")) return;

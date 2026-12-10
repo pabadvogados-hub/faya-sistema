@@ -8,7 +8,7 @@
 /* ---------------------------------------------------------- TOKENS: ESCURO */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="escuro"] {
   --cm-bg: #171114;                 /* fundo: petroleo profundo (~#171114) */
-  --cm-sup: #1E3327;                /* barra lateral e topo (degrau 1) */
+  --cm-sup: #211A1D;                /* barra lateral e topo (degrau 1) */
   --cm-sup-2: #4A0E20;              /* cartoes (degrau 2) */
   --cm-sup-3: #4A0E20;              /* hover e campos elevados (degrau 3) */
   --cm-vidro: rgba(33, 26, 29, .72);
@@ -16,9 +16,9 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   --cm-borda: rgba(154, 91, 12, .15);
   --cm-borda-on: rgba(154, 91, 12, .40);
   --cm-brilho: #7CC49B;             /* brilho da marca (uso sutil) */
-  --cm-ink: #F5F2F2;                /* creme: 14:1 sobre #171114 */
-  --cm-ink-2: #6F5E63;              /* ~7:1 sobre #4A0E20 */
-  --cm-ink-3: #6F5E63;              /* ~5:1 sobre #4A0E20 */
+  --cm-ink: #F2E8EA;                /* 15:1 sobre #171114 */
+  --cm-ink-2: #B3A2A7;              /* 7,4:1 sobre #171114 */
+  --cm-ink-3: #B3A2A7;              /* 7,4:1 sobre #171114 */
   --cm-grade: rgba(154, 91, 12, .075);
   --cm-halo: rgba(47, 107, 74, .20);
   --cm-sombra: 0 1px 0 rgba(245, 242, 242, .035) inset, 0 18px 40px -24px rgba(0, 0, 0, .75);

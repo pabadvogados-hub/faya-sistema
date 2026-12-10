@@ -249,3 +249,14 @@ html[data-identidade="advp-claro"][data-tema="claro"] .ss-fa,
 html[data-identidade="advp-claro"][data-tema="claro"] .sidebar-toggle {
   color: #7A1F35 !important;
 }
+
+/* ------------------------------------------------------------ ESCURO: textos da paleta escura */
+html[data-identidade="advp"][data-tema="escuro"] .ry-barra-tit,
+html[data-identidade="advp"][data-tema="escuro"] .ry-barra-ctrl .ry-barra-tit {
+  color: #E3AE62 !important;
+}
+html[data-identidade="advp"][data-tema="escuro"][data-visual][data-visual-tema] {
+  --cm-ink-2: #B3A2A7;
+  --cm-ink-3: #B3A2A7;
+  --cm-ink: #F2E8EA;
+}

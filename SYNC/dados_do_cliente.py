@@ -17,7 +17,7 @@ Cada campo tem um dono:
   CNH ............ nome completo, CPF, RG + orgao, nascimento, sexo, nacionalidade
   CTPS ........... PIS, numero/serie e os VINCULOS (empresa, CNPJ, admissao, saida)
   COMPROVANTE .... SO O ENDERECO. O titular e IGNORADO de proposito: a conta
-                   quase nunca esta no nome do motorista (regra da Advogada).
+                   quase nunca esta no nome do segurado (regra da Advogada).
   TRANSCRICAO .... estado civil, e-mail e o tipo da acao (o resto nao)
   CARD/CRM ....... telefone
 
@@ -149,7 +149,7 @@ Como decidir o "tipo":
   correspondência que mostre um endereço. VALE mesmo que o titular não seja o
   cliente: aqui só interessa o endereço.
 - "outro": qualquer outra coisa (holerite, TRCT, extrato, selfie,
-  print de conversa, foto de caminhão, foto de estrada etc.).
+  print de conversa, selfie, foto de documento antigo etc.).
 
 "legivel" é false quando a foto está ruim a ponto de os dados principais do
 documento não saírem (escura, tremida, cortada, com reflexo, muito distante,
@@ -667,9 +667,6 @@ def qualificacao(docs, texto_conversa="", entrevista=None, card=None):
         if not dados.get("endereco") and pelo_cep.get("logradouro"):
             por("endereco", pelo_cep["logradouro"], "ViaCEP (pelo CEP)")
 
-    if not dados.get("profissao"):
-        dados["profissao"] = u"Motorista"
-        leitura["origem"]["profissao"] = "padrão"
     if not dados.get("nacionalidade"):
         dados["nacionalidade"] = u"brasileiro"
         leitura["origem"]["nacionalidade"] = "padrão"

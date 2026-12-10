@@ -21,24 +21,24 @@ import time
 
 from . import papeis as PAP
 from .juridico import equipe as _EQ
+from . import tarefas_tipos as TT
 
 LIMITE_DIA = 5
 
-# (rotulo na tela, ato da ficha, skill do motor de producao) — as de MT._SKILL_PRODUCAO
+# (rotulo na tela, ato da ficha, skill de producao) — os atos são os TIPOS_PREVIDENCIARIOS de tarefas_tipos.py;
+# as skills são as agentes/skills previdenciárias do .claude (previdenciario, calculista, revisor-pecas)
 SKILLS = (
-    ('Recurso ordinário', 'RECURSO ORDINARIO', 'ro-recurso-ordinario'),
-    ('Apelação', 'APELACAO', 'ro-recurso-ordinario'),
-    ('Embargos de declaração', 'EMBARGOS DE DECLARACAO', 'embargos-declaracao'),
-    ('Contrarrazões', 'CONTRARRAZOES DE RO', 'contrarrazoes-ro'),
-    ('Contraminuta', 'CONTRAMINUTA', 'contrarrazoes-ro'),
-    ('Réplica', 'REPLICA', 'replica'),
-    ('Razões finais por memoriais', 'RAZOES FINAIS / MEMORIAIS', 'razoes-finais'),
-    ('Cálculos e liquidação', 'APRESENTACAO DE CALCULOS', 'liquidacao-previa'),
-    ('Petição inicial', 'PETICAO INICIAL', 'peticao-inicial-reclamante'),
-    ('Contestação', 'CONTESTACAO', 'contestacao-reclamada'),
+    ('Petição inicial', TT.PETICAO_INICIAL, 'previdenciario'),
+    ('Réplica', TT.REPLICA, 'previdenciario'),
+    ('Quesitos', TT.QUESITOS, 'previdenciario'),
+    ('Impugnação de laudo', TT.IMPUGNACAO_LAUDO, 'previdenciario'),
+    ('Recurso ao CRPS', TT.RECURSO_CRPS, 'previdenciario'),
+    ('Recurso à Turma Recursal', TT.RECURSO_TURMA_RECURSAL, 'previdenciario'),
+    ('Recurso ao TRF', TT.RECURSO_TRF, 'previdenciario'),
+    ('Liquidação e cumprimento', TT.LIQUIDACAO_CUMPRIMENTO, 'calculista'),
 )
-SEM_SKILL = ('Recurso especial', 'Agravo de instrumento', 'Recurso extraordinário', 'Agravo interno',
-             'Manifestação sobre laudo', 'Impugnação aos cálculos', 'Especificação de provas')
+SEM_SKILL = ('Recurso extraordinário', 'Agravo interno', 'Manifestação sobre laudo', 'Impugnação aos cálculos',
+             'Especificação de provas')
 
 
 def _revisores():

@@ -34,10 +34,9 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 #*/5 8-21 * * *  cd $R && flock -n /tmp/esc-alarme.lock $PY SYNC/alarme_qualificado.py --enviar >> /var/log/escritorio/alarme.log 2>&1
 #0 10,13,16,19 * * *  cd $R && flock -n /tmp/esc-quentes.lock $PY SYNC/fluxo_quentes_esc.py --enviar >> /var/log/escritorio/quentes.log 2>&1
 #5 10 * * *  cd $R && flock -n /tmp/esc-fechamento.lock $PY SYNC/fluxo_fechamento_esc.py --enviar >> /var/log/escritorio/fechamento.log 2>&1
-#*/15 9-17 * * 1-5  cd $R && flock -w 600 /tmp/esc-fluxo-saiu.lock $PY SYNC/fluxo_saiu_esc.py --enviar >> /var/log/escritorio/fluxo-saiu.log 2>&1
-#*/10 8-21 * * *  cd $R && flock -w 600 /tmp/esc-fluxo-saiu.lock $PY SYNC/fluxo_saiu_esc.py --varrer >> /var/log/escritorio/fluxo-saiu.log 2>&1
-#0 18 * * 1-5  cd $R && flock -w 600 /tmp/esc-fluxo-saiu.lock $PY SYNC/fluxo_saiu_esc.py --resumo >> /var/log/escritorio/fluxo-saiu.log 2>&1
-#30 13 * * *  cd $R && $PY SYNC/termometro_leads.py >> /var/log/escritorio/termometro.log 2>&1
+# NAO SE APLICA (previdenciario): fluxo_saiu_esc.py e a regua "voce ja saiu da empresa?" (trabalhista).
+# Fora do crontab; o script sai sozinho sem FLUXO_SAIU_ATIVO=1.
+#30 13 * * *  cd $R && $PY SYNC/termometro_leads.py >> /var/log/escritorio/termometro.log 2>&1   # classificador previdenciario (funil unico)
 #0 14 * * 1-5  cd $R && flock -n /tmp/esc-aferido.lock $PY SYNC/termometro_tarefa.py --enviar >> /var/log/escritorio/termometro.log 2>&1
 #*/20 8-20 * * *  cd $R && flock -n /tmp/esc-com-baixa.lock $PY SYNC/comercial.py --baixa --enviar >> /var/log/escritorio/comercial.log 2>&1
 #0 18 * * 1-5  cd $R && $PY SYNC/comercial.py --painel --enviar >> /var/log/escritorio/comercial.log 2>&1
@@ -55,7 +54,7 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 #*/30 7-22 * * *  cd $R && flock -n /tmp/esc-contratacao.lock $PY SYNC/contratacao_watcher.py --executar >> /var/log/escritorio/contratacao.log 2>&1
 #0 8,13,19 * * *  cd $R && $PY SYNC/cobranca_assinatura.py --enroll-etapa --enviar >> /var/log/escritorio/cobranca-assinatura.log 2>&1
 #2,12,22,32,42,52 9-19 * * 1-5  cd $R/SYNC && flock -n /tmp/esc-vigia-assinatura.lock $PY -W ignore vigia_assinatura.py --aplicar >> /var/log/escritorio/vigia-assinatura.log 2>&1
-# varredura dos documentos que o cliente mandou: confere com o checklist da area, arquiva no Drive e, quando
+# varredura dos documentos que o cliente mandou: confere com o checklist previdenciario, arquiva no Drive e, quando
 # completa, leva o card para a Producao (rodar ANTES da cobranca de documentos). Teste a mao sem --executar.
 #0 10 * * 1-5  cd $R && flock -n /tmp/esc-varredura.lock $PY SYNC/varredura_provas.py --executar >> /var/log/escritorio/varredura-provas.log 2>&1
 #30 14 * * 1-5  cd $R && flock -n /tmp/esc-varredura.lock $PY SYNC/varredura_provas.py --executar >> /var/log/escritorio/varredura-provas.log 2>&1
@@ -69,6 +68,8 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 # ---------- PRODUCAO DE PECAS / OPERACIONAL (ligar com Claude + Drive + publicacoes) ----------
 #*/2 * * * *  cd $R && flock -n /tmp/esc-pecas-agente.lock $PY SYNC/pecas_agente.py >> /var/log/escritorio/pecas-agente.log 2>&1
 #* * * * *  cd $R && flock -n /tmp/esc-operador.lock $PY SYNC/operador_agente.py >> /var/log/escritorio/operador.log 2>&1
+# PENDENTE DE ADAPTACAO (inicial trabalhista: skill peticao-inicial-reclamante, MOD_RT). Nao ligar ate a versao previdenciaria.
+# O script sai sozinho sem PRODUCAO_WATCHER_ATIVO=1.
 #0 9,15 * * *  cd $R && flock -n /tmp/esc-producao.lock $PY SYNC/producao_watcher.py --executar >> /var/log/escritorio/producao.log 2>&1
 #*/5 7-21 * * *  cd $R && flock -n /tmp/esc-aviso-producao.lock $PY SYNC/aviso_producao.py --enviar >> /var/log/escritorio/aviso-producao.log 2>&1
 #3,23,43 8-20 * * 1-5  cd $R/SISTEMA/backend && flock -n /tmp/esc-distribuicao.lock $PY $R/SYNC/vigia_distribuicao.py --aplicar >> /var/log/escritorio/distribuicao.log 2>&1
@@ -121,7 +122,7 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 # Destino: RELATORIO_VACUO_DESTINO (ou TEL_ALERTA_EQUIPE). Janela padrao: ultimas 72h (VACUO_HORAS_PADRAO).
 #40 8,13 * * 1-5  cd $R && flock -n /tmp/esc-vacuo.lock $PY SYNC/varredura_sem_resposta.py --enviar >> /var/log/escritorio/vacuo.log 2>&1
 
-# Fila dos qualificados ("Qualificado" nos quadros das areas) vira tarefa do dia, do mais antigo
+# Fila dos qualificados ("Em qualificação" no funil comercial) vira tarefa do dia, do mais antigo
 # para o mais novo, em porcoes por pessoa (FILA_QUENTES_POR_DIA). Uma tarefa por lead, nao duplica.
 # Quem recebe: FILA_QUENTES_USUARIOS (ids) > VENDEDORES_EMAILS > TAREFA_RESPONSAVEL_EMAIL > titular.
 #0 7 * * 1-5  cd $R && flock -n /tmp/esc-fila-qualif.lock $PY SYNC/fila_quentes_tarefas.py --aplicar >> /var/log/escritorio/fila-qualificados.log 2>&1
@@ -201,8 +202,8 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 # =============================================================================
 
 # ---------- CONTRATACAO (ligar com o WhatsApp D-API conectado) ----------
-# Lembrete diario (1 por dia, ate 5) para quem esta na coluna "Documentos" dos quadros de AREA
-# (areas tributarias: divida, recuperacao, planejamento, contencioso, SED). O quadro Contratacao (20) fica com o
+# Lembrete diario (1 por dia, ate 5) para quem esta na coluna "Documentos" do funil comercial (quadro 10,
+# unico: nao ha quadros de area). O quadro Contratacao (20) fica com o
 # contratacao_watcher. So envia em dia util, das 9h as 19h (COBRANCA_DOCS_JANELA). Card com IA
 # desligada (atendimento manual) nao recebe nada. Depois do 5o toque avisa TEL_ALERTA_EQUIPE.
 #0 10 * * 1-5  cd $R && flock -n /tmp/esc-docs-contrato.lock $PY SYNC/cobranca_docs_contrato.py --enviar >> /var/log/escritorio/cobranca-docs-contrato.log 2>&1
@@ -219,10 +220,8 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 # Consulta os andamentos pelo SYNC (SNC_API_URL); sem o SYNC configurado, nao abre nada.
 #*/30 8-19 * * 1-5  cd $R && flock -n /tmp/esc-sentenca-aviso.lock $PY SYNC/tarefa_sentenca_aviso.py --executar >> /var/log/escritorio/sentenca-aviso.log 2>&1
 
-# ---------- FISCAL DOS FLUXOS ----------
-# Relatorio do dia como TAREFA para a dona das tarefas (FISCAL_PAPEL), so em dia util, as 11h.
-# Nao conserta nada e nao manda mensagem. Uma tarefa por dia (idempotente).
-#0 11 * * 1-5  cd $R && flock -n /tmp/esc-fiscal.lock $PY SYNC/fiscal_diario.py --entregar >> /var/log/escritorio/fiscal.log 2>&1
+# ---------- FISCAL DOS FLUXOS: NAO SE APLICA (robo tributario herdado) ----------
+# fiscal_diario.py foi DESLIGADO e tirado do crontab. Ele sai sozinho sem FISCAL_DIARIO_ATIVO=1.
 
 # ---------- SEM CRON (bibliotecas e ferramentas de uso manual) ----------
 # transcricao_drive.py ......... biblioteca (contratacao_watcher, producao_watcher, checklist_documentos)

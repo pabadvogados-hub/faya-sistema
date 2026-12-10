@@ -1,4 +1,10 @@
 # -*- coding: utf-8 -*-
+# ============================================================================
+# NAO SE APLICA AO FAYA BARREIROS (previdenciario) NA FORMA ATUAL. DESLIGADO.
+# Taxonomia trabalhista de motorista de caminhao (CT-e, MDF-e, vale-pedagio, FGTS, CCT) e
+# tipos de juntada do PJe trabalhista. Adaptar = nova taxonomia previdenciaria (INSS, CNIS,
+# laudos, PPP) e novo plano de juntada. Pendente. Fora do crontab. Nao roda sem JUNTADA_PJE_ATIVO=1.
+# ============================================================================
 """
 JUNTADA PJe - monta os anexos do protocolo a partir dos documentos ja separados e da peca pronta.
 
@@ -434,4 +440,6 @@ def main():
 
 
 if __name__ == "__main__":
+    if os.getenv('JUNTADA_PJE_ATIVO') != '1':
+        sys.exit('juntada_pje.py desligado para o Faya Barreiros (taxonomia trabalhista, pendente de adaptacao). JUNTADA_PJE_ATIVO=1 para forcar.')
     main()

@@ -1,4 +1,11 @@
 # -*- coding: utf-8 -*-
+# ============================================================================
+# NAO SE APLICA AO FAYA BARREIROS (previdenciario) NA FORMA ATUAL. DESLIGADO.
+# Motor de producao da INICIAL TRABALHISTA: skill peticao-inicial-reclamante, modelo MOD_RT,
+# dossie com reclamada/CCT/horas extras/liquidacao. Adaptar = skill e modelo previdenciarios
+# (peticao inicial de beneficio, INSS como parte contraria). Pendente. Fora do crontab.
+# Nao roda sem PRODUCAO_WATCHER_ATIVO=1.
+# ============================================================================
 """
 MOTOR DA PRODUCAO DA INICIAL - pipeline Produção (18), etapa
 "Produção do Requerimento". Plugado em 12/08/2026 (Advogada); dorme ate ter card + credito.
@@ -1201,6 +1208,8 @@ def status():
 
 
 if __name__ == "__main__":
+    if os.getenv('PRODUCAO_WATCHER_ATIVO') != '1':
+        sys.exit('producao_watcher.py desligado para o Faya Barreiros (inicial trabalhista, pendente de adaptacao). PRODUCAO_WATCHER_ATIVO=1 para forcar.')
     ap = argparse.ArgumentParser()
     ap.add_argument("--executar", action="store_true")
     ap.add_argument("--status", action="store_true")

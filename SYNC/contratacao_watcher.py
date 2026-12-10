@@ -273,23 +273,13 @@ def _dias_uteis_desde(quando, hoje=None):
 
 
 def _e_motorista(cid):
-    """O video do 3o dia fala de cabine, patio e holerite: nao se aplica a esta operacao. Quem nao e motorista
-    (operador de betoneira, gestante, madeira) segue com o lembrete de texto."""
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=15)
-    try:
-        r = con.execute("select coalesce(tag,''), coalesce(origem,'') from wa_conversas where id=?",
-                        (cid,)).fetchone()
-    finally:
-        con.close()
-    if not r:
-        return False
-    tag, origem = r[0].upper(), r[1].lower()
-    # o video de 3o dia era de outra operacao; aqui todo reclamante segue com o lembrete de texto
+    """Previdenciario: o video do 3o dia (cabine, patio, holerite) era de outra operacao e nao se
+    aplica aqui. Sempre False: todo segurado segue com o lembrete de texto."""
     return False
 
 
 # (01/12/2026) O ramo da "campanha GR" herdado da base (kit segurado ate a vendedora confirmar o
-# produto + etiqueta RECLAMANTE) foi removido: essa campanha nao existe neste escritorio.
+# produto + etiqueta de campanha antiga) foi removido: essa campanha nao existe neste escritorio.
 
 
 def _vendedora_que_fechou(cid):
@@ -319,7 +309,7 @@ def _tarefa_para_vendedora(cid, nome, tel, dias, faltam, executar):
              (nome or "Sem nome")[:30], " NEM ".join(FALTA_CURTO[f].upper() for f in faltam) or "OS DOCUMENTOS",
              tel or ""),
          "texto": LQ._limpo(
-             "Ele fechou a ação trabalhista há %d dias e ainda não mandou %s, mesmo com os "
+             "Ele fechou o caso previdenciário há %d dias e ainda não mandou %s, mesmo com os "
              "lembretes%s. Liga para ele hoje: é a ligação que destrava.\n\nVale a foto da CNH aberta ou o "
              "arquivo da CNH digital, e o endereço pode ser escrito na conversa, completo e com CEP. A "
              "carteira de trabalho não trava mais o contrato. A automação parou de cobrar; se o documento "
@@ -1294,11 +1284,8 @@ def fase_intake(est, cfg, executar):
         _guardar_log_intake(cid, nome, log)
         print("    --- log intake (final) ---")
         print("    " + log[-1200:].replace("\n", "\n    "))
-        # A trava da reclamada foi desligada no mesmo dia 14/10/2026, por
-        # ordem da Advogada: "nao quero iva me mandando mensagem para confirmar a
-        # reclamada". Sem o nome, o contrato sai com a mencao padrao "em
-        # desfavor do seu empregador" e a contratacao segue. Nao existe mais
-        # falha de reclamada para o vigia tratar, e por isso nao ha aviso aqui.
+        # Previdenciario: a parte contraria do contrato e sempre o INSS, entao nao ha
+        # trava de "parte contraria" para o vigia tratar, e por isso nao ha aviso aqui.
         if not ok:
             tent = c.get("intake_tentativas", 0) + 1
             c["intake"] = "falhou"

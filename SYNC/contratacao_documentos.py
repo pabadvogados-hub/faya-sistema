@@ -10,7 +10,7 @@ assinado com os {{campos}} do modelo a mostra:
 1. O pedido inicial passa a ser de TRES documentos:
      CNH  +  comprovante de endereco  +  CTPS (digital ou foto)
 
-2. "Precisamos que ele envie nessa fase ou CTPS ou o nome da reclamada para
+2. "Precisamos que ele envie nessa fase ou CTPS ou o CNIS para
     preenchermos o contrato, procuracao e declaracao de hipossuficiencia."
    Entao a CTPS nao e obrigatoria em si: o que nao pode faltar e SABER CONTRA
    QUEM se vai entrar. CTPS resolve (traz o vinculo) e o cliente dizer o nome
@@ -442,17 +442,17 @@ def avaliar(docs_recebidos, texto_conversa="", dados_do_caso=None,
         else:
             faltando.append("comprovante_residencia")
 
-    # --- CTPS OU o nome da reclamada: NAO trava mais (Advogada, 15/10/2026) -----
-    # Pela regra de 14/10, sem o nome da empresa o contrato sai "em desfavor do
-    # seu empregador" (INTAKE/main.py, CAMPOS_COM_PADRAO). Antes o card ficava
+    # --- CTPS OU vinculo conhecido: NAO trava mais (Advogada, 15/10/2026) -----
+    # Previdenciario: a parte contraria e sempre o INSS; o vinculo so serve de referencia
+    # (tempo de contribuicao). Antes o card ficava
     # preso e o lembrete pedia a CTPS sem fim (o #481 levou 76 lembretes).
     if not tem_ctps:
         if _tem_empresa(texto_conversa, dados):
-            obs.append(u"Sem CTPS, mas a empresa reclamada já é conhecida: "
+            obs.append(u"Sem CTPS, mas o vinculo ja e conhecido: "
                        u"contrato segue.")
         else:
-            obs.append(u"Sem CTPS e sem o nome da empresa: o contrato segue "
-                       u"\"em desfavor do seu empregador\" (regra de 14/10).")
+            obs.append(u"Sem CTPS e sem vinculo informado: o contrato segue "
+                       u"\"em face do INSS\"; pedir o CNIS.")
 
     pronto = not faltando
     if pronto:
