@@ -2,7 +2,8 @@
    1. Status de cada conector (Notion, Tramitacao Inteligente, LegalMail) e botao "Testar".
    2. Notion: importar prazos ou processos (modo simulado sem token) + mapeamento de colunas.
    3. LegalMail: ler a caixa (IMAP, se configurado), upload manual ou exemplo simulado.
-   4. Historico de importacoes, com CSV para os modulos de destino.
+   4. Historico de importacoes, com CSV para download.
+   5. Enviar uma importacao para a Agenda (prazos e intimacoes) ou Processos: previa primeiro, gravacao so com confirmacao.
    Item "Integracoes" no menu lateral (so admin). Depende de advp-base.js (window.ESCR). Sem emoji. */
 (function () {
   "use strict";
@@ -10,7 +11,7 @@
   window.__escIntegracoesPrev = true;
   var R = window.ESCR, el = R.el, ico = R.ico;
   var API = "/api/integracoes_prev", ROTA = "/integracoes-prev";
-  var estado = { aberta: false, raiz: null, conteudo: null, displayAnterior: "", status: null, resultado: null, msg: null };
+  var estado = { aberta: false, raiz: null, conteudo: null, displayAnterior: "", status: null, resultado: null, msg: null, envio: null };
 
   var CSS = ".ip-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}" +
     ".ip-tela h1{font-family:Newsreader,Spectral,Georgia,serif;font-size:26px;color:#7A1F35;margin:0 0 4px}" +
@@ -138,7 +139,8 @@
     var botao = el("button", { class: "ip-btn", text: "Importar do Notion", on: { click: function () {
       botao.disabled = true;
       R.api(API + "/notion/importar", { method: "POST", body: { tipo: sel.value } }).then(function (r) {
-        estado.resultado = { titulo: "Notion: " + sel.value + " (" + r.modo + ")", dados: r };
+        estado.resultado = { titulo: "Notion: " + sel.value + " (" + r.modo + ")", dados: r, destino: sel.value === "prazos" ? "agenda" : "processos" };
+        estado.envio = null;
         msg("Lidos " + r.total + " registros. Importação " + r.importacao_id + " guardada.");
       }).catch(function (e) { msg(e.message, true); });
     } } });
@@ -173,7 +175,8 @@
     var arq = el("input", { type: "file", accept: ".eml,.txt,.html,.htm,.pdf,.json" });
     card.appendChild(el("button", { class: "ip-btn", text: "Ler caixa de e-mail", on: { click: function () {
       R.api(API + "/legalmail/ler-caixa", { method: "POST", body: {} }).then(function (r) {
-        estado.resultado = { titulo: "LegalMail: caixa de e-mail", dados: r };
+        estado.resultado = { titulo: "LegalMail: caixa de e-mail", dados: r, destino: "agenda" };
+        estado.envio = null;
         msg(r.total + " intimação(ões) em " + r.mensagens + " mensagem(ns).");
       }).catch(function (e) { msg(e.message, true); });
     } } }));
@@ -181,13 +184,15 @@
       if (!arq.files || !arq.files[0]) { msg("Escolha um arquivo.", true); return; }
       var f = new FormData(); f.append("arquivo", arq.files[0]);
       R.api(API + "/legalmail/upload", { method: "POST", body: f }).then(function (r) {
-        estado.resultado = { titulo: "LegalMail: " + arq.files[0].name, dados: r };
+        estado.resultado = { titulo: "LegalMail: " + arq.files[0].name, dados: r, destino: "agenda" };
+        estado.envio = null;
         msg(r.total + " intimação(ões) lida(s).");
       }).catch(function (e) { msg(e.message, true); });
     } } })]));
     card.appendChild(el("button", { class: "ip-btn s", text: "Usar exemplo (simulado)", on: { click: function () {
       R.api(API + "/legalmail/exemplo", { method: "POST" }).then(function (r) {
-        estado.resultado = { titulo: "LegalMail: exemplo ficticio", dados: r };
+        estado.resultado = { titulo: "LegalMail: exemplo ficticio", dados: r, destino: "agenda" };
+        estado.envio = null;
         msg("Exemplo lido: " + r.total + " intimações.");
       }).catch(function (e) { msg(e.message, true); });
     } } }));
@@ -210,7 +215,80 @@
     sec.appendChild(el("div", { style: "overflow:auto" }, [tab]));
     if (d.importacao_id) {
       sec.appendChild(el("button", { class: "ip-btn s", text: "Baixar CSV para importar", on: { click: function () { baixarCsv(d.importacao_id); } } }));
+      if (r.destino) {
+        sec.appendChild(el("button", { class: "ip-btn", text: "Enviar para a Agenda / Processos", on: { click: function () { enviarPrevia(r); } } }));
+      }
     }
+    return sec;
+  }
+
+  /* ------------------------------------------------------------ envio aos modulos (previa antes de gravar) */
+  function enviarPrevia(r) {
+    var id = r.dados.importacao_id, destino = r.destino;
+    R.api(API + "/importacoes/" + id + "/enviar", { method: "POST", body: { destino: destino, confirmar: false } }).then(function (p) {
+      estado.envio = { previa: p, importacaoId: id, destino: destino };
+      msg("Prévia pronta. Nada foi gravado ainda: confira e confirme.");
+    }).catch(function (e) { msg(e.message, true); });
+  }
+
+  function confirmarEnvio() {
+    var e = estado.envio;
+    if (!e) return;
+    R.api(API + "/importacoes/" + e.importacaoId + "/enviar", { method: "POST", body: { destino: e.destino, confirmar: true } }).then(function (p) {
+      estado.envio = null;
+      if (e.destino === "agenda") {
+        msg("Agenda: " + p.criados + " criado(s), " + p.duplicados + " já existiam.");
+      } else {
+        msg("Processos: " + p.novas + " novo(s), " + (p.ja_cadastradas || []).length + " já cadastrado(s).");
+      }
+    }).catch(function (err) { msg(err.message, true); });
+  }
+
+  function cancelarEnvio() {
+    estado.envio = null;
+    desenhar();
+  }
+
+  function tabelaSimples(rows) {
+    var cols = rows.length ? Object.keys(rows[0]) : [];
+    return el("div", { style: "overflow:auto" }, [el("table", { class: "ip-tab" }, [
+      el("thead", {}, [el("tr", {}, cols.map(function (c) { return el("th", { text: c }); }))]),
+      el("tbody", {}, rows.slice(0, 300).map(function (row) {
+        return el("tr", {}, cols.map(function (c) { return el("td", { text: String(row[c] == null ? "" : row[c]) }); }));
+      }))
+    ])]);
+  }
+
+  function secaoEnvio() {
+    var e = estado.envio, p = e.previa, agenda = e.destino === "agenda";
+    var sec = el("section", { class: "ip-card", style: "margin-top:18px" }, [
+      el("h3", { text: "Prévia: enviar para " + (agenda ? "a Agenda" : "Processos") })
+    ]);
+    var erros = p.erros || [], ja = p.ja_cadastradas || [];
+    if (agenda) {
+      sec.appendChild(el("p", { class: "ip-lin", text: p.total_validas + " pronto(s) para gravar; " + erros.length + " com erro ou pendente(s)." }));
+    } else {
+      sec.appendChild(el("p", { class: "ip-lin", text: (p.novas || 0) + " nova(s); " + ja.length + " já cadastrada(s); " + erros.length + " com erro." }));
+    }
+    sec.appendChild(el("p", { class: "ip-nota", text: "Prévia: nada foi gravado ainda." }));
+    if (agenda && p.validas && p.validas.length) {
+      sec.appendChild(el("p", { class: "ip-nota", text: "Serão gravados:" }));
+      sec.appendChild(tabelaSimples(p.validas));
+    }
+    if (ja.length) {
+      sec.appendChild(el("p", { class: "ip-nota", text: "Já cadastrados (não serão gravados de novo):" }));
+      sec.appendChild(tabelaSimples(ja));
+    }
+    if (erros.length) {
+      sec.appendChild(el("p", { class: "ip-nota", text: "Não serão gravados (conferir no Notion/LegalMail):" }));
+      sec.appendChild(tabelaSimples(erros));
+    }
+    var podeGravar = agenda ? p.total_validas > 0 : (p.novas || 0) > 0;
+    var confirmar = el("button", { class: "ip-btn", text: "Confirmar gravação", on: { click: function () {
+      confirmar.disabled = true; confirmarEnvio();
+    } } });
+    confirmar.disabled = !podeGravar;
+    sec.appendChild(el("div", {}, [confirmar, el("button", { class: "ip-btn s", text: "Cancelar", on: { click: cancelarEnvio } })]));
     return sec;
   }
 
@@ -253,6 +331,7 @@
     }
     var res = tabelaResultado(estado.resultado);
     if (res) raiz.appendChild(res);
+    if (estado.envio) raiz.appendChild(secaoEnvio());
     raiz.appendChild(historico());
   }
 

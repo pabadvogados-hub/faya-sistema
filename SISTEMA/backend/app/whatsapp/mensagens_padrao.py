@@ -27,8 +27,8 @@ def escritorio() -> str:
 
 def nome_advogada() -> str:
     """Como o robô cita quem responde pelo escritório: .env > equipe.json (papel titular) > genérico.
-    O escritório tem dois sócios (Dra. Faya Milla M. M. Barreiros e Colaboradora (a definir)):
-    sem nome configurado, o robô diz 'a equipe do escritório' (a frase usa 'a %s')."""
+    Titular: Dra. Faya Milla M. M. Barreiros. Equipe operacional: João Vitor (responsável pelos prazos).
+    Sem nome configurado, o robô diz 'a equipe do escritório' (a frase usa 'a %s')."""
     for k in ('SDR_ADVOGADA_RESPONSAVEL', 'ADVOGADA_RESPONSAVEL_NOME'):
         v = (os.getenv(k) or '').strip()
         if v:

@@ -11,7 +11,7 @@ Nada aqui usa IA: e conta em cima do que o sistema ja registra. A cada acesso:
   base de analise     comercial_base.json (premissas, metas, ticket). Sem o arquivo, valem as metas do .env.
 
 Vendedores: duas vagas configuraveis no .env (COMERCIAL_VENDEDOR_1/2 = nome, COMERCIAL_VENDEDOR_1/2_EMAIL),
-com comissao por contrato distribuido (COMERCIAL_COMISSAO_1/2).
+com comissao por contrato protocolado (COMERCIAL_COMISSAO_1/2).
 """
 import json
 import math
@@ -37,7 +37,7 @@ _RAIZ = __import__('pathlib').Path(__file__).resolve().parents[4]
 
 BANCO = (os.getenv('SISTEMA_DB') or str(_RAIZ / 'SISTEMA/backend/sistema_esc.db'))
 ESTADO_CONTRATACAO = str(_RAIZ / 'SYNC/contratacao_state.json')
-PRODUTOS = ('trabalhista',)
+PRODUTOS = ('previdenciario',)
 DIAS_PARADO = 2                                           # alerta de quem fechou e esta parado ha mais de 2 dias
 ESTADO_COMERCIAL = str(_RAIZ / 'SYNC/comercial_state.json')      # robo da mesa: 'dona_atribuida' (quem conduziu)
 BASE = str(_RAIZ / 'SYNC/comercial_base.json')
@@ -67,27 +67,31 @@ MOEDAS_EQUIPE_EXEMPLOS = {'Pausa': 'café especial, cinema, livraria, sobremesa'
                     'Encontro': 'jantar a dois, teatro, show, passeio', 'Grande experiência': 'dia de spa, um curso, um eletrônico'}
 TAREFA_PROTOCOLO = int(os.getenv('COMERCIAL_TAREFA_PROTOCOLO', '0') or 0)   # tipo de tarefa PROTOCOLO no sistema juridico (0 = nao usa)
 CONV = 'onsite_conversion.messaging_conversation_started_7d'
-# Tipos de processo que contam como contrato "fora da esteira". Faya Barreiros: nenhum (o produto é tributário;
-# o motor de contratos ainda é o trabalhista, ver docs/AJUSTES_CRM_PENDENTES.md).
-TIPOS_RECLAMANTE = set()
-HON = {'HONORÁRIOS FINAIS', 'HONORÁRIOS INICIAIS', 'HONORÁRIOS CONSULTORIAS', 'HONORÁRIOS POR MENSALIDADE', 'TMP',
-       'HONORÁRIOS DE SUCUMBÊNCIA', 'AUDIENCIA FISICA'}
-EXITO = {'HONORÁRIOS FINAIS', 'HONORÁRIOS DE SUCUMBÊNCIA'}
-AVULSO = {'HONORÁRIOS INICIAIS', 'AUDIENCIA FISICA'}
+# Tipos de processo do segurado no sistema jurídico que contam como contrato "fora da esteira".
+# [CONFERIR] tipos de processo previdenciário do Faya no ADVBOX. Vazio = nenhum contrato fora da esteira.
+TIPOS_SEGURADO = set()
+# Honorários do Faya: análise/planejamento pago (fixo, à vista ou parcelado) e êxito sobre atrasados (parcelas e
+# sucumbência). [CONFERIR] os nomes exatos das categorias no ADVBOX: estes são placeholders, não existem ainda.
+CAT_ANALISE = 'HONORÁRIOS ANÁLISE E PLANEJAMENTO'        # [CONFERIR]
+CAT_EXITO = 'HONORÁRIOS DE ÊXITO'                         # [CONFERIR]
+CAT_SUCUMBENCIA = 'HONORÁRIOS DE SUCUMBÊNCIA'             # [CONFERIR]
+HON = {CAT_ANALISE, CAT_EXITO, CAT_SUCUMBENCIA}
+EXITO = {CAT_EXITO, CAT_SUCUMBENCIA}
+AVULSO = {CAT_ANALISE}
 FERIADOS = {date(2026, 10, 12), date(2026, 11, 2), date(2026, 11, 15), date(2026, 11, 20), date(2026, 12, 25),
             date(2027, 1, 1), date(2027, 2, 8), date(2027, 2, 9), date(2027, 3, 26), date(2027, 4, 21),
             date(2027, 5, 1), date(2027, 5, 27), date(2027, 9, 7), date(2027, 10, 12), date(2027, 11, 2),
             date(2027, 11, 15), date(2027, 11, 20), date(2027, 12, 25)}
 # Colunas de perda do funil comercial (whatsapp/funis.py > MOTIVO_PERDA). Uma coluna só: o motivo fica na nota.
 PERDAS = {'Perdidos': 'Perdido (motivo na nota do card)',
-          'Desqualificado': 'Desqualificado (fora do perfil, sem CNPJ ou dívida baixa)'}
+          'Desqualificado': 'Desqualificado (fora do perfil, sem tempo de contribuição, sem CNIS ou já tem advogado)'}
 # Rotulo legivel de cada origem de campanha (ver whatsapp/funis.py)
-ANUNCIO = {'Campanha Dívida PGFN': 'Dívida PGFN', 'Campanha Execução Fiscal': 'Execução fiscal',
-           'Campanha CND e Certidão Travada': 'CND travada', 'Campanha Recuperação de Créditos': 'Recuperação de créditos',
-           'Campanha Planejamento Tributário': 'Planejamento tributário', 'Campanha Geral': 'Geral',
-           'Campanha Formulario': 'Formulário'}
-EMPRESA = re.compile(r'\b(LTDA|EIRELI|EPP|S/?A)\b|TRANSPORT|LOGIST|ENGENHARIA|EQUIPAMENTO|GEST[AÃ]O|COM[EÉ]RCIO|IND[UÚ]STRIA',
-                     re.I)
+ANUNCIO = {'Campanha Aposentadoria': 'Aposentadoria', 'Campanha Auxílio por Incapacidade': 'Incapacidade',
+           'Campanha BPC/LOAS': 'BPC/LOAS', 'Campanha Revisão de Benefício': 'Revisão de benefício',
+           'Campanha Pensão por Morte': 'Pensão por morte', 'Campanha Descontos no Benefício': 'Descontos no benefício',
+           'Campanha Geral': 'Geral'}
+# pessoa jurídica no nome do contato: não é segurado (o escritório atende só pessoa física)
+PJ = re.compile(r'\b(LTDA|EIRELI|EPP|S/?A)\b', re.I)
 PLACEHOLDER = re.compile(r'nao informado|sobrenome|a confirmar', re.I)
 MESES = ('jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez')
 DIAS_SEM = ('seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom')
@@ -187,32 +191,37 @@ CURTO = {'hoje': 'hoje', 'semana': 'esta semana', 'semana_passada': 'semana pass
 
 # vocabulario do produto: a tela e a mesma, so as palavras mudam
 VOC = {
-    'trabalhista': {
-        'produto': 'Pessoa física', 'ico': '⚖', 'contrato': 'contrato', 'contratos': 'contratos', 'Contrato': 'Contrato',
+    'previdenciario': {
+        'produto': 'Previdenciário', 'ico': '§', 'contrato': 'contrato', 'contratos': 'contratos', 'Contrato': 'Contrato',
         'Contratos': 'Contratos', 'fechado': 'fechado', 'fechados': 'fechados', 'tit_contratos': 'Contratos fechados',
-        'libera': 'libera quando o card entra em Distribuição', 'libera_quando': 'quando o card entra em Distribuição',
-        'libera_card': 'Cada card que entra em Distribuição libera', 'Em_dist': 'Em distribuição', 'dist_txt': 'em Distribuição',
-        'dist_desde': 'em Distribuição desde', 'a_dist': 'à distribuição', 'virar': 'virar processo', 'processos': 'processos',
-        'fluxo': 'Do Fechou à Produção', 'honorario': 'honorário esperado', 'anuncios': 'campanhas do Meta',
-        'sit': ['Já saiu', 'Trabalha', 'Não disse'], 'sit_txt': ['já saiu', 'trabalha', 'não disse'],
-        'sit_pl': ['já saíram', 'trabalham', 'não disseram'], 'sit_card': ['Já saíram da empresa', 'Ainda trabalham', 'Não disseram'],
-        'primeira': '1ª ligação ao lead', 'parte_sit': 'Parte dos leads trabalhistas que já saiu da empresa', 'conv_quem': 'leads trabalhistas',
-        'fases': [['dist', '⚖', 'Em distribuição'], ['revisao', '✎', 'Inicial em revisão'], ['zapsign', '✍', 'No ZapSign'],
-                  ['docs', '⌛', 'Esperando documentos'], ['perdido', '✕', 'Perdidos']],
-        'desde_inicio': 'desde o início', 'status_dist': 'em distribuição', 'nenhum_esperando': 'Nenhum contrato esperando a Distribuição.',
-        'com_tit': 'Comissões: quando o card entra em Distribuição',
-        'com_sub': 'Comissão por caso que entra em Distribuição (valores por vendedor no .env). A comissão entra no mês em que o card é '
-                   'colocado em Distribuição: atraso do jurídico no protocolo não atrasa o comercial. Toque na linha para ver contrato a contrato.',
-        'a_liberar': 'a liberar quando o card entrar em Distribuição'},
+        'libera': 'libera quando o card chega ao Protocolo', 'libera_quando': 'quando o card chega ao Protocolo',
+        'libera_card': 'Cada card que chega ao Protocolo libera', 'Em_dist': 'Em protocolo', 'dist_txt': 'em protocolo',
+        'dist_desde': 'em protocolo desde', 'a_dist': 'ao protocolo', 'virar': 'virar requerimento ou processo',
+        'processos': 'requerimentos e processos', 'fluxo': 'Do Fechou à Produção', 'honorario': 'honorário esperado',
+        'anuncios': 'campanhas do Meta',
+        # [CONFERIR] a situação do benefício usa os códigos do termômetro do CRM (saiu / trabalhando); o rótulo previdenciário é este
+        'sit': ['Cessado ou negado', 'Ainda não pediu', 'Não disse'],
+        'sit_txt': ['cessado ou negado', 'ainda não pediu', 'não disse'],
+        'sit_pl': ['cessados ou negados', 'ainda não pediram', 'não disseram'],
+        'sit_card': ['Benefício cessado ou negado', 'Ainda não pediu no INSS', 'Não disse'],
+        'primeira': '1ª ligação ao lead', 'parte_sit': 'Parte dos leads previdenciários com benefício cessado ou negado',
+        'conv_quem': 'leads previdenciários',
+        'fases': [['dist', '§', 'No protocolo'], ['revisao', '✎', 'Documentos em revisão'], ['zapsign', '✍', 'No ZapSign'],
+                  ['docs', '◷', 'Esperando documentos'], ['perdido', '✕', 'Perdidos']],
+        'desde_inicio': 'desde o início', 'status_dist': 'em protocolo', 'nenhum_esperando': 'Nenhum contrato esperando o Protocolo.',
+        'com_tit': 'Comissões: quando o card chega ao Protocolo',
+        'com_sub': 'Comissão por caso que chega ao Protocolo (valores por vendedor no .env). [CONFERIR] a regra de comissão do Faya. '
+                   'A comissão entra no mês em que o card é colocado no Protocolo. Toque na linha para ver contrato a contrato.',
+        'a_liberar': 'a liberar quando o card chegar ao Protocolo'},
 }
-VOC['trabalhista'].update({
-    'fluxo_sub': 'Quanto tempo o cliente leva do Fechou até o card chegar na Produção, pela semana em que fechou, e quantos se perdem no caminho. Toque nos números para ver caso a caso.',
+VOC['previdenciario'].update({
+    'fluxo_sub': 'Quanto tempo o cliente leva do Fechou até o card chegar à Produção, pela semana em que fechou, e quantos se perdem no caminho. Toque nos números para ver caso a caso.',
     'fluxo_nota': 'Na semana em andamento a média conta só quem já chegou na Produção; quem ainda está na contratação aparece na última coluna.',
-    'chegaram': 'Chegaram na Produção', 'na_dest': 'Na Produção', 'parados_sub': 'ainda na contratação: os que mais correm risco',
-    'ate_dist': 'a distribuição', 'funil_sub': 'De lead ao card em Distribuição.', 'trab_sub': 'convertem bem menos · voltam na revisita',
-    'nd_sub': 'a IA pergunta na 1ª resposta', 'conv_sit': 'Lead trabalhista, por situação', 'tempo_tit': 'Tempo no fluxo de contratação',
-    'acompanha': 'Cada contrato que você acompanha até a Distribuição é comissão garantida no seu mês.',
-    'sua_comissao': '💰 Sua comissão libera quando o card entra em Distribuição'})
+    'chegaram': 'Chegaram à Produção', 'na_dest': 'Na Produção', 'parados_sub': 'ainda na contratação: os que mais correm risco',
+    'ate_dist': 'o protocolo', 'funil_sub': 'De lead ao card no Protocolo.', 'trab_sub': 'por área do benefício',
+    'nd_sub': 'a IA pergunta na 1ª resposta', 'conv_sit': 'Lead previdenciário, por situação', 'tempo_tit': 'Tempo no fluxo de contratação',
+    'acompanha': 'Cada contrato que você acompanha até o Protocolo é comissão garantida no seu mês.',
+    'sua_comissao': 'Sua comissão libera quando o card chega ao Protocolo'})
 
 
 def _periodo(chave, hoje):
@@ -350,7 +359,7 @@ def _advbox():
             break
         off += 1000
     # tarefa de PROTOCOLO no sistema juridico: a peca vai para protocolo antes de o card entrar em
-    # Distribuicao no CRM; sem isto a comissao da mesa ficaria invisivel no relatorio.
+    # Protocolo no CRM; sem isto a comissao da mesa ficaria invisivel no relatorio.
     protocolo = {}
     try:
         for t in (adv.listar_tarefas(task_id=TAREFA_PROTOCOLO, limit=100) or []):
@@ -417,8 +426,8 @@ def _fontes(forcar=False):
         return novo
 
 
-# ------------------------------------------------------------------ esteira de contratacao + distribuicao no sistema jurídico
-FASES = {'dist': 'Em distribuição ou distribuído', 'revisao': 'Inicial em revisão', 'zapsign': 'Contrato no ZapSign',
+# ------------------------------------------------------------------ esteira de contratacao + protocolo no sistema jurídico
+FASES = {'dist': 'No protocolo ou protocolado', 'revisao': 'Inicial em revisão', 'zapsign': 'Contrato no ZapSign',
          'docs': 'Esperando documentos', 'perdido': 'Perdido no CRM', 'outro': 'Outra etapa'}
 
 
@@ -457,10 +466,8 @@ def _fase(card):
     e = ' '.join(_norm(etapa))
     if 'perdido' in e:
         return 'perdido', 'Perdido no CRM'
-    if pipe == 11 or 'distribuid' in e:
-        return 'dist', etapa
-    if 'distribuicao' in e:
-        return 'dist', 'Em distribuição'                 # etapa "Protocolo" da Producao: libera a comissao
+    if pipe == 11 or e.startswith(('protocolo', 'judicial', 'pericia', 'implantado')):
+        return 'dist', etapa                             # chegou ao Protocolo (INSS ou judicial), Perícia ou Implantado
     if 'revis' in e:
         return 'revisao', 'Inicial em revisão'
     if 'zapsign' in e or 'contrato para assinatura' in e:      # nome do quadro em whatsapp/funis.py
@@ -468,7 +475,7 @@ def _fase(card):
     if 'document' in e:
         return 'docs', etapa
     if pipe == 10:
-        return 'outro', 'Voltou para Leads: ' + etapa
+        return 'outro', 'Voltou para o funil: ' + etapa
     return 'outro', etapa
 
 
@@ -482,7 +489,7 @@ CONECTIVO = ('e', 'de', 'da', 'do', 'das', 'dos', 'em', 'y')
 
 
 def _empresa(pasta):
-    """Empresa (a reclamada) pelo nome da pasta do processo: 'FULANO X EMPRESA' vira 'EMPRESA'.
+    """Parte contrária (empresa ou INSS) pelo nome da pasta do processo: 'FULANO X INSS' vira 'INSS'.
     Sigla curta em maiuscula fica como esta (JSL, VLI, MJL, LTDA), conectivo vai para minuscula."""
     partes = re.split(r'\s+[xX]\s+', str(pasta or ''), maxsplit=1)
     if len(partes) < 2 or not partes[1].strip():
@@ -512,16 +519,16 @@ def _casa_manual(m, c, a):
 
 
 def _distribuicao(contratos, processos):
-    """Casa o contrato com o processo de reclamante no sistema jurídico pelo nome do cliente (o do contrato; senao o do
-    WhatsApp). Mesma regra do atualizar_ate_hoje.py. Sem CNJ = ainda nao distribuido."""
-    cand = [p for p in processos if p['type'] in TIPOS_RECLAMANTE and p['criado'] >= '2026-07-15']
+    """Casa o contrato com o processo do segurado no sistema jurídico pelo nome do cliente (o do contrato; senao o do
+    WhatsApp). Mesma regra do atualizar_ate_hoje.py. Sem CNJ = ainda nao protocolado."""
+    cand = [p for p in processos if p['type'] in TIPOS_SEGURADO and p['criado'] >= '2026-07-15']
     for c in contratos:
         if c.get('advbox_fixo'):
             achou = c['advbox_fixo']
             c['advbox'], c['cnj'] = achou, achou.get('cnj') or ''
-            c['distribuido_em'] = ((achou.get('dist') or '')[:10] or None) if c['cnj'] else None
+            c['protocolado_em'] = ((achou.get('dist') or '')[:10] or None) if c['cnj'] else None
             if c['cnj']:
-                c['fase'], c['etapa'] = 'dist', 'Distribuído (fora da esteira)'
+                c['fase'], c['etapa'] = 'dist', 'Protocolado (fora da esteira)'
             continue
         alvo = _norm(_nome_limpo(c))
         achou, acoes = None, []
@@ -542,10 +549,10 @@ def _distribuicao(contratos, processos):
         c['acoes'] = sorted(acoes, key=lambda a: a.get('criado') or '')
         c['advbox'] = achou
         c['cnj'] = (achou or {}).get('cnj') or ''
-        c['distribuido_em'] = None
+        c['protocolado_em'] = None
         if c['cnj']:
-            c['distribuido_em'] = (achou.get('dist') or '')[:10] or None
-            c['fase'], c['etapa'] = 'dist', 'Distribuído'
+            c['protocolado_em'] = (achou.get('dist') or '')[:10] or None
+            c['fase'], c['etapa'] = 'dist', 'Protocolado'
 
 
 def _meta_gr_dias():
@@ -553,7 +560,7 @@ def _meta_gr_dias():
     return {}
 
 def _base_produto(base, produto):
-    """Base de analise do produto (um produto so: trabalhista)."""
+    """Base de analise do produto (um produto so: previdenciario)."""
     return base
 
 def _rateio(b, f):
@@ -681,7 +688,7 @@ def _contratos(con, base, processos, hoje):
     # mesmo card e o 2o contrato ficava invisivel. Entram aqui, depois da deduplicacao por nome, porque dois contratos do mesmo
     # cliente seriam lidos como duplicata; e sem advbox, para nao casarem com o processo do
     # caso anterior. A comissao continua liberando pelo historico do card: _liberacao so olha
-    # entrada em Distribuicao com data >= a do pedido, ou seja, a do caso novo.
+    # entrada em Protocolo com data >= a do pedido, ou seja, a do caso novo.
     for x in (base.get('contratos_extras') or []):
         pedido = str(x.get('pedido_em') or '')[:10]
         cid_x = str(x.get('cid') or '')
@@ -703,7 +710,7 @@ def _contratos(con, base, processos, hoje):
                     'origem': (ANUNCIO.get(card['origem'], card['origem'])
                                if card and card['origem'] else 'Org\u00e2nico'),
                     'da_base': True, 'dias': (hoje - dped).days, 'tem_card': card is not None,
-                    'advbox': None, 'cnj': '', 'distribuido_em': None, 'extra': True})
+                    'advbox': None, 'cnj': '', 'protocolado_em': None, 'extra': True})
     for c in out:
         if c['advbox'] and c['advbox'].get('cliente'):
             c['cliente'] = _nome(re.sub(r'\bLEAD\b', '', c['advbox']['cliente'], flags=re.I))
@@ -721,14 +728,14 @@ def _contratos(con, base, processos, hoje):
 
 
 def _liberacao(con, contratos, manuais=None):
-    """Comissao da vendedora: ela pontua e recebe quando o card e colocado em Distribuicao (etapa
+    """Comissao da vendedora: ela pontua e recebe quando o card e colocado em Protocolo (etapa
     "Protocolo" da Producao, ou "Protocolado"), para que atraso do juridico no protocolo nao atrase o comercial.
     Data = primeira entrada do card nessas etapas DEPOIS do fechamento (historico do quadro, hora de Brasilia). O board
     Clientes nao conta: o card passa por la por outros motivos (testemunha, clique em "Novo Cliente"). Sem historico: a
-    data de distribuicao do processo no sistema jurídico (contrato fora da esteira)."""
+    data de protocolo do processo no sistema jurídico (contrato fora da esteira)."""
     entradas = {}
     for r in con.execute("select conversa_id, criado_em from wa_board_hist where bloqueado=0 and para_pipeline=18 and "
-                         "para_etapa like '%istribui%'"):
+                         "para_etapa in ('Protocolo', 'Protocolado')"):
         quando = _br(r[1])
         if quando:
             entradas.setdefault(str(r[0]), []).append(quando.date().isoformat())
@@ -740,13 +747,13 @@ def _liberacao(con, contratos, manuais=None):
         elif quando:
             c['liberado'], c['liberado_em'] = True, quando
         elif c['cnj']:
-            c['liberado'], c['liberado_em'] = True, c['distribuido_em']
+            c['liberado'], c['liberado_em'] = True, c['protocolado_em']
         else:
             c['liberado'], c['liberado_em'] = False, None
         # ---------- por ACAO: cada processo do cliente pontua quando libera
         acoes = c.get('acoes') or []
         for a in acoes:
-            a['liberado'], a['liberado_em'], a['motivo'] = False, None, 'aguardando distribuição'
+            a['liberado'], a['liberado_em'], a['motivo'] = False, None, 'aguardando protocolo'
             if c['perdido']:
                 a['motivo'] = 'fora da comissão'
                 continue
@@ -754,7 +761,7 @@ def _liberacao(con, contratos, manuais=None):
             if a.get('cnj'):
                 a['liberado'] = True
                 a['liberado_em'] = (a.get('dist') or '')[:10] or None
-                a['motivo'] = 'distribuída'
+                a['motivo'] = 'protocolada'
             elif a.get('protocolo_em'):
                 a['liberado'], a['liberado_em'] = True, a['protocolo_em']
                 a['motivo'] = 'encaminhada para protocolo'
@@ -765,7 +772,7 @@ def _liberacao(con, contratos, manuais=None):
         if acoes and not c['perdido']:
             if c['liberado'] and not any(a['liberado'] for a in acoes):
                 acoes[0]['liberado'], acoes[0]['liberado_em'] = True, c['liberado_em']
-                acoes[0]['motivo'] = 'card em Distribuição'
+                acoes[0]['motivo'] = 'card em protocolo'
             libs = [a for a in acoes if a['liberado']]
             c['acoes_liberadas'] = len(libs)
             if libs and not c['liberado']:
@@ -777,7 +784,7 @@ def _liberacao(con, contratos, manuais=None):
 
 
 def _fora_da_esteira(con, base, processos, esteira, hoje):
-    """Contratos fechados FORA da esteira: processo de reclamante aberto no sistema jurídico desde o inicio da
+    """Contratos fechados FORA da esteira: processo do segurado aberto no sistema jurídico desde o inicio da
     serie, de pessoa fisica que nao passou pela esteira. Conta uma vez por cliente: data do 1o processo do periodo, numero
     CNJ do que tiver. Excecoes em base['fora_esteira_excluir'] (ex.: a parte contraria de um acordo, execucao de cliente
     antigo). Dona do card e origem vem da conversa do CRM com o mesmo nome."""
@@ -786,11 +793,11 @@ def _fora_da_esteira(con, base, processos, esteira, hoje):
     ja |= {' '.join(_norm(_nome_limpo(c))[:2]) for c in esteira}
     grupos = {}
     for p in processos:
-        if p['type'] not in TIPOS_RECLAMANTE or p['criado'] < str(INICIO):
+        if p['type'] not in TIPOS_SEGURADO or p['criado'] < str(INICIO):
             continue
         for cli in p['clientes']:
             nn = ' '.join(_norm(cli))
-            if (not nn or EMPRESA.search(cli or '') or PLACEHOLDER.search(' '.join(_norm(cli))) or nn in excluir
+            if (not nn or PJ.search(cli or '') or PLACEHOLDER.search(' '.join(_norm(cli))) or nn in excluir
                     or nn in ja or ' '.join(nn.split()[:2]) in ja):
                 continue
             grupos.setdefault(nn, {'nome': cli, 'procs': []})['procs'].append(p)
@@ -817,7 +824,7 @@ def _fora_da_esteira(con, base, processos, esteira, hoje):
                     'nome_wa': '', 'nome_contrato': g['nome'], 'cliente': _nome(re.sub(r'\bLEAD\b', '', g['nome'], flags=re.I)),
                     'vendedora': vend, 'quem': (dona or 'sem card') + ' · fora da esteira',
                     'fase': 'dist' if com_cnj else 'outro',
-                    'etapa': ('Distribuído' if com_cnj else (procs[0]['etapa'] or 'no sistema jurídico').capitalize()) + ' (fora da esteira)',
+                    'etapa': ('Protocolado' if com_cnj else (procs[0]['etapa'] or 'no sistema jurídico').capitalize()) + ' (fora da esteira)',
                     'origem': (ANUNCIO.get(card['origem'], card['origem']) if card and card['origem'] else 'Fora da esteira'),
                     'da_base': bool(criado and criado.date() < dpedido - timedelta(days=7)), 'dias': (hoje - dpedido).days,
                     'tem_card': card is not None, 'fora_esteira': True, 'card_id': card['id'] if card else None,
@@ -826,8 +833,8 @@ def _fora_da_esteira(con, base, processos, esteira, hoje):
 
 
 def _perda_distribuicao(contratos, hoje, dias=30):
-    """Do fechamento a distribuicao: dos contratos fechados ha mais de `dias` dias (safra madura),
-    quantos viraram processo distribuido, quantos desistiram ou se perderam e quantos seguem parados. Duplicata nao
+    """Do fechamento a protocolo: dos contratos fechados ha mais de `dias` dias (safra madura),
+    quantos viraram processo protocolado, quantos desistiram ou se perderam e quantos seguem parados. Duplicata nao
     conta. A desistencia vira a margem da previsibilidade: para a meta virar processo, e preciso fechar mais."""
     maduros = [c for c in contratos if c['pedido'] >= str(INICIO) and c['data'] <= hoje - timedelta(days=dias)
                and not c.get('duplicado')]
@@ -835,14 +842,14 @@ def _perda_distribuicao(contratos, hoje, dias=30):
     dist = [c for c in maduros if c['liberado']]
     perd = [c for c in maduros if c['perdido']]
     par = [c for c in maduros if c not in dist and c not in perd]
-    sit = lambda c: 'chegou à distribuição' if c in dist else ('desistiu ou se perdeu' if c in perd else 'parado: ' + c['etapa'])
-    return {'n': n, 'distribuido': len(dist) / n if n else 0.0, 'desistiu': len(perd) / n if n else 0.0,
+    sit = lambda c: 'chegou ao protocolo' if c in dist else ('desistiu ou se perdeu' if c in perd else 'parado: ' + c['etapa'])
+    return {'n': n, 'protocolado': len(dist) / n if n else 0.0, 'desistiu': len(perd) / n if n else 0.0,
             'parado': len(par) / n if n else 0.0, 'dias': dias,
             'linhas': [[dm(c['data']), c['cliente'], c['quem'], sit(c)] for c in sorted(maduros, key=lambda c: c['pedido'])]}
 
 
-def _comissao(c, P, txt='a liberar quando o card entrar em Distribuição'):
-    """(valor, situacao, mes_da_comissao) do contrato: card colocado em Distribuicao."""
+def _comissao(c, P, txt='a liberar quando o card entrar em protocolo'):
+    """(valor, situacao, mes_da_comissao) do contrato: card colocado em Protocolo."""
     if not c['vendedora'] or c['perdido']:
         return 0.0, 'sem comissão da mesa', None
     taxa = float(P.get(TAXA_CONTRATO[c['vendedora']], 0) or 0)
@@ -893,9 +900,8 @@ def _whatsapp(con, ini, fim):
 
 
 def _situacoes(con, ids):
-    """Situacao do lead: 'Já saiu' se o termometro diz saiu OU a conversa tem as expressoes do fluxo
-    "voce ja saiu?" (o termometro troca a situacao por 'fechou'/'contatado' quando o lead avanca e o dado se perde);
-    'Trabalha' se o termometro diz trabalhando e nao ha sinal de saida; senao 'Não disse'."""
+    """Situacao do benefício do lead: 'Cessado ou negado' se o termometro diz saiu (código herdado; [CONFERIR]);
+    'Ainda não pediu' se o termometro diz trabalhando; senao 'Não disse'."""
     ids = list(ids)
     term = {r['conversa_id']: r['situacao'] or '' for r in con.execute('select conversa_id, situacao from lead_termometro')}
     falas = {}
@@ -909,7 +915,7 @@ def _situacoes(con, ids):
     for cid in ids:
         t = term.get(cid, '')
         saiu = t == 'saiu'
-        out[cid] = 'Já saiu' if saiu else ('Trabalha' if t == 'trabalhando' else 'Não disse')
+        out[cid] = 'Cessado ou negado' if saiu else ('Ainda não pediu' if t == 'trabalhando' else 'Não disse')  # [CONFERIR] códigos do termômetro
     return out
 
 
@@ -922,7 +928,7 @@ def _leads(con, ini, fim, pipes=PIPES_ESC, sitfn=None):
     out = []
     for r in linhas:
         out.append({'cid': r['id'], 'lead': _nome(r['contato_nome']), 'quando': _br(r['criado_em']),
-                    'reclamante': bool(r['e_reclamante']) or 'RECLAMANTE' in r['tag'].upper(),
+                    'segurado': bool(r['e_reclamante']) or 'RECLAMANTE' in r['tag'].upper(),
                     'anuncio': r['origem'].startswith('Campanha'),
                     'origem': ANUNCIO.get(r['origem'], r['origem']) if r['origem'] else 'Orgânico/sem origem',
                     'situacao': sit.get(r['id'], 'Não disse'),
@@ -943,7 +949,7 @@ def _perdas(con, ini, fim):
     return list(ult.values())
 
 
-def _conversao(con, contratos, hoje, produto='trabalhista'):
+def _conversao(con, contratos, hoje, produto='previdenciario'):
     """Conversao por produto, anuncio e situacao (mesma regra do painel das 18h)."""
     fechou = {int(c['cid']): c['pedido'] for c in contratos if not c['perdido'] and c['cid'].isdigit()}
     fechou.update({c['card_id']: c['pedido'] for c in contratos if c.get('fora_esteira') and c.get('card_id') and not c['perdido']})
@@ -959,7 +965,7 @@ def _conversao(con, contratos, hoje, produto='trabalhista'):
         if not dia:
             continue
         mot = bool(r['e_reclamante']) or 'RECLAMANTE' in r['tag'].upper()
-        chaves = [('produto', 'Pessoa física' if mot else 'Outros assuntos'),
+        chaves = [('produto', 'Segurado' if mot else 'Outros assuntos'),
                   ('anuncio', ANUNCIO.get(r['origem'], r['origem']) if r['origem'] else 'Orgânico/sem origem')]
         if mot:
             chaves.append(('situacao', sit.get(r['id'], 'Não disse')))
@@ -1014,10 +1020,10 @@ def _fechamento_2026(transacoes, hoje, P):
     avulso = soma['avulso'] / decorridos * restantes
     tl, ta = float(P.get('taxa_lanc', 0.9)), float(P.get('taxa_atraso', 0.5))
     linhas = [('rec', 'Recebido em %d até agora' % hoje.year, soma['rec'], 1.0),
-              ('fixo', 'Lançado a receber até 31/12: mensalidades, consultorias e TMP', soma['fixo'], tl),
-              ('exito', 'Lançado a receber até 31/12: êxito (parcelas de acordo e execução)', soma['exito'], tl),
+              ('fixo', 'Lançado a receber até 31/12: análises e planejamentos (fixo)', soma['fixo'], tl),
+              ('exito', 'Lançado a receber até 31/12: êxito sobre atrasados (parcelas e sucumbência)', soma['exito'], tl),
               ('atras', 'Atrasados de %d (venceram e não foram pagos)' % hoje.year, soma['atras'], ta),
-              ('avulso', 'Iniciais e audiências até 31/12, no ritmo do ano', avulso, 1.0)]
+              ('avulso', 'Análises e planejamentos até 31/12, no ritmo do ano', avulso, 1.0)]
     return {'linhas': [{'k': k, 'item': n, 'valor': v, 'parte': p, 'entra': v * p} for k, n, v, p in linhas],
             'itens': it, 'total': sum(v * p for _, _, v, p in linhas)}
 
@@ -1030,7 +1036,7 @@ def _data_br(iso):
         return '·'
 
 
-def _linhas_comissao(contratos, taxa, P, txt='a liberar quando o card entrar em Distribuição'):
+def _linhas_comissao(contratos, taxa, P, txt='a liberar quando o card entrar em protocolo'):
     """Uma linha por ACAO, com a empresa e o motivo da liberacao. Contrato sem processo no sistema jurídico
     continua com uma linha so, como antes."""
     out = []
@@ -1105,7 +1111,7 @@ def _provisao(base, fech, contratos, hoje):
 # ------------------------------------------------------------------ custo por contrato
 def _custo_periodo(base, ini, fim, contratos, meta_dias, hoje):
     """Custo do comercial num periodo qualquer, dia a dia: cada custo mensal entra pela fracao dos dias (mes de 30 dias
-    = 1/30 por dia), a midia e o gasto real do Meta nos dias e a comissao e a parte que distribui dos contratos do
+    = 1/30 por dia), a midia e o gasto real do Meta nos dias e a comissao e a parte que chega ao protocolo dos contratos do
     periodo. Mesmos itens do custo por contrato do mes (mes fechado da o mesmo numero)."""
     P = base['premissas']
     g = lambda k, d=0: float(P.get(k, d) or 0)
@@ -1132,7 +1138,7 @@ def _custo_periodo(base, ini, fim, contratos, meta_dias, hoje):
         d += timedelta(days=1)
     per = [c for c in contratos if not c['perdido'] and ini <= c['data'] <= fim]
     com = sum(g(TAXA_CONTRATO[c['vendedora']]) for c in per if c['vendedora']) * g('pct_dist')
-    soma('Comissões por contrato (parte que distribui)', com)
+    soma('Comissões por contrato (parte que chega ao protocolo)', com)
     total = sum(itens.values())
     return {'itens': [[k, v] for k, v in itens.items() if v], 'total': total, 'contratos': len(per),
             'custo': total / len(per) if per else None}
@@ -1172,8 +1178,8 @@ def _custo_mes(base, mes, modo, contratos, meta_dias, hoje):
                (g('sal_v1') * (1 + g('encargos')) + g('ajuda_v1')) * frac_raf,
                'encargos estimados em %s' % pct(g('encargos'))),
               (V2 + ': remuneração', g('custo_v2') * frac, 'premissas'),
-              (('Comissões por contrato distribuído (' + V1 + ' %s, ' + V2 + ' %s)') % (brl(g('com_v1')), brl(g('com_v2'))), com_contr,
-               'parte que distribui (%s)' % pct(g('pct_dist'))),
+              (('Comissões por contrato protocolado (' + V1 + ' %s, ' + V2 + ' %s)') % (brl(g('com_v1')), brl(g('com_v2'))), com_contr,
+               'parte que chega ao protocolo (%s)' % pct(g('pct_dist'))),
               ('Número central do WhatsApp', g('telefonia') * frac, 'sistema jurídico'),
               ('ZapSign', g('zapsign') * frac, 'sistema jurídico'),
               ('IA do atendimento (API)', g('api_ia') * frac, 'sistema jurídico'),
@@ -1228,7 +1234,7 @@ def _fluxo_contratacao(hoje, D, semanas=4):
     return _fluxo_agrega(L, hoje, D, semanas)
 
 
-def montar(periodo='semana', forcar=False, produto='trabalhista'):
+def montar(periodo='semana', forcar=False, produto='previdenciario'):
     agora = datetime.now()
     hoje = agora.date()
     base = _base()
@@ -1237,7 +1243,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
     fontes = _fontes(forcar)
     adv = fontes.get('advbox') or {}
     meta_dias = fontes.get('meta') or {}
-    produto = 'trabalhista'
+    produto = 'previdenciario'
     V = VOC[produto]
     S = V['sit']
     ini, fim, rotulo = _periodo(periodo, hoje)
@@ -1294,7 +1300,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
                       'sub': 'Entrada no fluxo de contratação, sem os perdidos. "base" = lead que já estava no CRM há mais de 7 dias.',
                       'cols': cols_c, 'rows': [linha_contr(c) for c in reversed(per)]}
     D['carteira'] = {'tit': 'Carteira contratada · %s' % rotulo.lower(),
-                     'sub': '%s × %s esperados por contrato (ticket %s × %s que distribui × %s de êxito).'
+                     'sub': '%s × %s esperados por contrato (ticket %s × %s que chega ao protocolo × %s de êxito).'
                             % (len(per), brl(valor), brl(g('ticket')), pct(g('pct_dist')), pct(g('taxa_exito'))),
                      'cols': ['Data', 'Cliente', 'Valor esperado'],
                      'rows': [[dm(c['data']), c['cliente'], brl(valor)] for c in reversed(per)]}
@@ -1324,7 +1330,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
                   'cols': cols_c, 'rows': [linha_contr(c) for c in reversed(do_mes)]}
 
     # ---------- previsibilidade: o que for necessario para bater a meta, pelas ultimas 2 semanas
-    # e pela perda entre fechar e distribuir. Uma coluna por meta real (escritorio e cada vendedor), sem degraus
+    # e pela perda entre fechar e protocolar. Uma coluna por meta real (escritorio e cada vendedor), sem degraus
     # abaixo ("meta decrescente nao faz sentido"). Janela movel de 14 dias, recalculada a cada acesso.
     c14 = [c for c in validos if ini14 <= c['data'] <= hoje]
     perda = _perda_distribuicao(contratos, hoje)
@@ -1370,10 +1376,10 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
                 'contratos': len(c14), 'ligacoes': len(lig14),
                 'atendidas': sum(1 for x in lig14 if x['status'] == 'atendeu'), 'colunas': colunas,
                 'mes': {'rotulo': mes_rot(mes), 'meta': mm['meta'], 'feitos': len(do_mes)}}
-    D['perda_dist'] = {'tit': 'Do fechamento à distribuição: contratos fechados há mais de 30 dias (%d)' % perda['n'],
-                       'sub': 'Distribuídos %s · desistiram ou se perderam %s · ainda parados %s. A previsibilidade usa a '
+    D['perda_dist'] = {'tit': 'Do fechamento ao protocolo: contratos fechados há mais de 30 dias (%d)' % perda['n'],
+                       'sub': 'Protocolados %s · desistiram ou se perderam %s · ainda parados %s. A previsibilidade usa a '
                               'desistência como margem: para a meta virar processo, é preciso fechar mais.'
-                              % (pct(perda['distribuido']), pct(perda['desistiu']), pct(perda['parado'])),
+                              % (pct(perda['protocolado']), pct(perda['desistiu']), pct(perda['parado'])),
                        'cols': ['Fechou em', 'Cliente', 'Quem', 'Situação'],
                        'rows': perda['linhas']}
     D['previsao'] = {'tit': 'Previsibilidade: o que aconteceu de %s a %s' % (dm(ini14), dm(hoje)),
@@ -1438,7 +1444,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
                     'sub': 'Contratos fechados no período × ticket médio. O que de fato entrou está na aba Provisão.',
                     'cols': ['Item', 'Valor', 'De onde vem'],
                     'rows': [['Receita projetada', brl(ret['receita']),
-                              ('%d contrato(s) × %s esperados por contrato (ticket %s × %s que distribui × %s de êxito)'
+                              ('%d contrato(s) × %s esperados por contrato (ticket %s × %s que chega ao protocolo × %s de êxito)'
                                % (len(per), brl(valor), brl(g('ticket')), pct(g('pct_dist')), pct(g('taxa_exito'))))],
                              ['Mídia no Meta Ads', brl(gasto_per), 'gasto real do Meta nos dias do período'],
                              ['Custo do comercial', brl(cp['total']), 'mídia, conteúdo, equipe, comissões e ferramentas (o mesmo do custo por contrato)'],
@@ -1536,7 +1542,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
     D['lig_outros'] = {'tit': 'Ligações de outras pessoas · %s (%d)' % (rotulo.lower(), len(outros_lig)),
                        'cols': cols_lig, 'rows': [r for r in rows_lig if r[1] not in VENDEDORAS]}
 
-    # ---------- comissoes (card colocado em Distribuicao, no mes em que entrou)
+    # ---------- comissoes (card colocado em Protocolo, no mes em que entrou)
     desde = [c for c in contratos if c['pedido'] >= str(INICIO)]
     com = {}
     for v in VENDEDORAS:
@@ -1548,19 +1554,19 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
         n_acoes = sum(len(c.get('acoes') or []) or 1 for c in L)
         n_lib = sum(int(c.get('acoes_liberadas') or 0) for c in L)
         n_lib_mes = sum(int(c.get('acoes_liberadas') or 0) for c in lib_mes)
-        com[v] = {'fechados': len(L), 'distribuidos': len(lib), 'liberada': taxa * n_lib,
+        com[v] = {'fechados': len(L), 'protocolados': len(lib), 'liberada': taxa * n_lib,
                   'liberada_mes': taxa * n_lib_mes, 'a_liberar': taxa * max(0, n_acoes - n_lib),
                   'taxa': taxa, 'desde': 'desde a estreia (%s)' % dm(date.fromisoformat(
                       base.get('estreia_v1', str(INICIO)))) if v == V1 else 'desde o início'}
         D['com_' + v.lower()] = {
             'tit': 'Comissões da %s: %s liberados, %s a liberar' % (v, brl(com[v]['liberada']), brl(com[v]['a_liberar'])),
-            'sub': '%s por contrato que entra em Distribuição. Não há comissão por atendimento ou ligação.' % brl(taxa),
+            'sub': '%s por contrato que entra em protocolo. Não há comissão por atendimento ou ligação.' % brl(taxa),
             'cols': ['Fechou em', 'Cliente', 'Ação (empresa) e processo', 'Liberada em', 'Comissão', 'Situação'],
             'rows': _linhas_comissao(L, taxa, P, V['a_liberar']),
             'nota': 'A comissão entra no mês em que a ação é liberada: atraso do jurídico no '
                     'protocolo não atrasa o comercial. Conta POR AÇÃO, então a mesma pessoa com dois processos pontua '
                     'duas vezes, cada um no mês em que libera. Libera por: processo com número, tarefa de PROTOCOLO no '
-                    'sistema jurídico, liberação registrada na base, ou card em Distribuição no CRM.'}
+                    'sistema jurídico, liberação registrada na base, ou card em protocolo no CRM.'}
     fora = [c for c in desde if not c['vendedora'] and not c['perdido']]
     desistiu = [c for c in desde if c['perdido']]
     fora_est = [c for c in contratos if c.get('fora_esteira')]
@@ -1595,7 +1601,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
                        'cols': ['Lead', 'Etapa'], 'rows': sorted([list(nomes[c]) for c in contatados if c in nomes])}
     D['atenderam'] = {'tit': 'Leads que atenderam a ligação · %s (%d)' % (rotulo.lower(), len(atenderam)),
                       'cols': ['Lead', 'Etapa'], 'rows': sorted([list(nomes[c]) for c in atenderam if c in nomes])}
-    D['dist_per'] = {'tit': 'Contratos do período já distribuídos (%d)' % len(dist_per), 'cols': cols_c,
+    D['dist_per'] = {'tit': 'Contratos do período já protocolados (%d)' % len(dist_per), 'cols': cols_c,
                      'rows': [linha_contr(c) for c in dist_per]}
     motivos = {}
     for p in perdas:
@@ -1640,7 +1646,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
     fech = _fechamento_2026(adv['transacoes'], hoje, P) if adv.get('transacoes') else None
     prov = _provisao(base, fech, contratos, hoje)
     COLS = [('C', 'Já recebido em 2026'), ('D', 'Receita fixa'), ('E', 'Outras carteiras (estoque)'),
-            ('F', 'Outras áreas: casos novos'), ('G', 'Sentenças'), ('H', 'Execuções, acordos e ganhos antigos'),
+            ('F', 'Casos novos (ritmo histórico)'), ('G', 'Sentenças'), ('H', 'Execuções, acordos e ganhos antigos'),
             ('I', 'Carteira em andamento'), ('J', 'Contratos novos')]
     for a in prov['anos']:
         D['ano_%d' % a['ano']] = {'tit': '%d: %s (%s da meta)' % (a['ano'], brl_curto(a['K']), pct(a['M'])),
@@ -1654,7 +1660,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
         return [rot_cls.get(s['classe'], s['classe']), s['ref'] or '·', s['cnj'] or '·', s['fonte'][:60],
                 brl(s['cons']), brl(s['base']), brl(s['otim']), s['semestre']]
     D['prov_G'] = {'tit': 'Sentenças: carteira ganha (%d)' % len(sent),
-                   'sub': 'Sem desconto de recuperação judicial (no TRT6 só a 2ª reclamada está em RJ). Apuração de %s.' % base.get('apuracao', ''),
+                   'sub': 'Apuração de %s.' % base.get('apuracao', ''),
                    'cols': cols_s, 'rows': [lin_s(s) for s in sorted(sent, key=lambda s: -s['base'])]}
     for k in ('provavel', 'possivel', 'acordo_em_pagamento'):
         L = [s for s in sent if s['classe'] == k]
@@ -1671,11 +1677,11 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
                    'cols': ['Área', 'Ativos', 'Médio por encerrado', 'Valor do estoque'],
                    'rows': [[o[0], o[1], brl(o[4]), brl(o[5])] for o in base.get('outras', [])],
                    'nota': 'Entra no caixa pela régua de quartis a partir de %d.' % int(g('ano_piso', 2027))}
-    D['prov_F'] = {'tit': 'Outras áreas: casos novos',
-                   'sub': 'Completa o estoque até o ritmo histórico de %s por ano (reclamada, cível e parcerias, média de 2 anos).' % brl(g('exito_outras')),
+    D['prov_F'] = {'tit': 'Casos novos (ritmo histórico)',
+                   'sub': 'Completa o estoque até o ritmo histórico de %s por ano (parcerias e outras áreas, média de 2 anos).' % brl(g('exito_outras')),
                    'cols': ['Ano', 'Ritmo histórico', 'Estoque', 'Casos novos'],
                    'rows': [[a['ano'], brl(g('exito_outras')), brl(a['E']), brl(a['F'])] for a in prov['anos'] if a['ano'] > 2026]}
-    D['prov_I'] = {'tit': 'Carteira em andamento (distribuídos, sem sentença)',
+    D['prov_I'] = {'tit': 'Carteira em andamento (protocolados, sem sentença)',
                    'cols': ['Grupo', 'Processos', 'Valor por processo', 'Total'],
                    'rows': [[x[0], x[1], brl(x[3]), brl(x[4])] for x in base.get('grupos', [])]}
     D['prov_D'] = {'tit': 'Receita fixa (o que não é êxito)',
@@ -1751,7 +1757,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
                    'advbox': fontes.get('advbox_em'), 'meta': fontes.get('meta_em'),
                    'base': base.get('apuracao'), 'erros': erros},
         'visao': {'custo': cp, 'retorno': ret, 'retorno_real': rr, 'conversao': len(per) / n_leads if n_leads else None,
-                  'conv_reclamante': next((x['pct'] for x in conversao['produto'] if x['nome'] == 'Pessoa física'), None),
+                  'conv_segurado': next((x['pct'] for x in conversao['produto'] if x['nome'] == 'Segurado'), None),
                   'contratos': len(per), 'por_quem': {q: sum(1 for c in per if c['quem'] == q) for q in sorted({c['quem'] for c in per})},
                   'da_base': sum(1 for c in per if c['da_base']), 'carteira': len(per) * valor, 'valor_contrato': valor,
                   'leads': n_leads, 'sit': sit, 'leads_anuncio': leads_anuncio, 'gasto': gasto_per,
@@ -1792,7 +1798,7 @@ def montar(periodo='semana', forcar=False, produto='trabalhista'):
     return out
 
 
-def montar_mesa(vendedora, forcar=False, produto='trabalhista'):
+def montar_mesa(vendedora, forcar=False, produto='previdenciario'):
     """Mesa de UM vendedor para o Inicio dele: o que fez hoje, na semana e no mes, a meta real
     dele, a previsibilidade (quantas ligacoes faltam pela regua das ultimas 2 semanas: a dela,
     ou a da mesa enquanto ela nao tiver contrato na janela), a comissao dela e as medalhas por marco da meta."""
@@ -1805,7 +1811,7 @@ def montar_mesa(vendedora, forcar=False, produto='trabalhista'):
     adv = fontes.get('advbox') or {}
     ini_mes, ini14 = hoje.replace(day=1), hoje - timedelta(days=13)
     seg = hoje - timedelta(days=hoje.weekday())
-    produto = 'trabalhista'
+    produto = 'previdenciario'
     con = _con()
     try:
         do_produto = lambda x: True
@@ -1844,7 +1850,7 @@ def montar_mesa(vendedora, forcar=False, produto='trabalhista'):
         l14 = lig_entre(lig14, ini14, hoje)
     lig_por = len(l14) / len(c14) if c14 else None
     taxa_at = at(l14) / len(l14) if l14 else None
-    # o que for necessario para a meta virar processo: 1 em cada 3 se perde antes de distribuir
+    # o que for necessario para a meta virar processo: 1 em cada 3 se perde antes de protocolar
     perda = _perda_distribuicao(contratos, hoje)
     margem = 1 - perda['desistiu'] if perda['n'] and perda['desistiu'] < 0.9 else 1.0
     fechar = int(math.ceil(round(meta / margem, 6))) if meta else 0
@@ -1881,14 +1887,14 @@ def montar_mesa(vendedora, forcar=False, produto='trabalhista'):
                   'lig_mes_feitas': len(l_mes)},
         'comissao': {'taxa': taxa, 'liberada_mes': taxa * sum(1 for c in lib if (c['liberado_em'] or '')[:7] == mes),
                      'liberada': taxa * len(lib), 'a_liberar': taxa * (len(desde) - len(lib)), 'fechados': len(desde),
-                     'distribuidos': len(lib)},
+                     'protocolados': len(lib)},
         'medalhas': [{'pct': m[0], 'nome': m[1], 'ico': m[2], 'ganhou': pct_meta >= m[0]} for m in marcos],
-        # comissao quando o card entra em Distribuicao: o que esta em jogo e o que ela pode fazer
+        # comissao quando o card entra em Protocolo: o que esta em jogo e o que ela pode fazer
         'distribuicao': {'em_jogo': taxa * len(pend), 'taxa': taxa,
                          'pendentes': [{'id': c['cid'], 'cliente': c['cliente'].split()[0] if c['cliente'] else '',
                                         'data': dm(c['data']), 'dias': c['dias'], 'etapa': c['etapa'],
                                         'acao': acao.get(c['fase'], 'conferir com a equipe')} for c in pend],
-                         'distribuidos': [{'id': c['cid'], 'cliente': c['cliente'].split()[0] if c['cliente'] else '',
+                         'protocolados': [{'id': c['cid'], 'cliente': c['cliente'].split()[0] if c['cliente'] else '',
                                            'em': dm(date.fromisoformat(c['liberado_em'])) if c['liberado_em'] else 'data a lançar'}
                                           for c in sorted(lib, key=lambda c: c['liberado_em'] or '', reverse=True)]},
         'contratos': [{'id': c['cid'], 'data': dm(c['data']), 'cliente': c['cliente'].split()[0] if c['cliente'] else '',
@@ -1912,7 +1918,7 @@ def _mesa_completa(vendedora):
 
 def _slcoin(vendedora, pcs, metas=()):
     """Carteira de moedas da equipe, calculada do que ja existe, sem gravar nada:
-    ligacao atendida com 2 min ou mais = 1; contrato fechado = 10; card em Distribuicao = 20;
+    ligacao atendida com 2 min ou mais = 1; contrato fechado = 10; card em Protocolo = 20;
     missoes do dia (so dia util): Comeco forte (ligacoes ate as 11h >= metade da media diaria dela, minimo 3) = 3 e
     Dia cheio (atendidas no dia > a media diaria dela, minimo 2) = 5; sequencia de dias uteis com Dia cheio: 3 = 10 e
     5 = 25 (e recomeca). As medias sao dos 10 dias uteis anteriores, entao a missao sobe quando ela melhora.
@@ -2067,7 +2073,7 @@ def _resumo_produtos(rs):
                   'comissao_mes': sum(c['liberada_mes'] for c in r['comissoes'].values()),
                   'em_jogo': sum(c['a_liberar'] for c in r['comissoes'].values()),
                   'perdidos': sum(x[1] for x in r['perdas']), 'fila_ligar': v.get('fila_ligar')}
-    t = res['trabalhista']
+    t = res['previdenciario']
     soma = lambda k: (t.get(k) or 0)
     custo_total = (t['custo'] or {}).get('total', 0)
     cons = {'vendas': soma('vendas'), 'leads': soma('leads'), 'ligacoes': soma('ligacoes'), 'atendidas': soma('atendidas'),
@@ -2080,16 +2086,17 @@ def _resumo_produtos(rs):
 
 def montar_geral(periodo='semana', forcar=False):
     """Resumo do produto (rota /geral)."""
-    rs = {p: montar(periodo, forcar and p == 'trabalhista', p) for p in PRODUTOS}
+    rs = {p: montar(periodo, forcar and p == 'previdenciario', p) for p in PRODUTOS}
     res, cons = _resumo_produtos(rs)
-    ref = rs['trabalhista']
+    ref = rs['previdenciario']
     return {'geral': True, 'gerado_em': ref['gerado_em'], 'periodo': ref['periodo'], 'fontes': ref['fontes'],
             'produtos': res, 'consolidado': cons, 'drill': {}}
 
 
 def montar_unico(periodo='semana', forcar=False):
-    """Painel do Comercial (um produto so: trabalhista)."""
-    return montar(periodo, forcar, 'trabalhista')
+    """Painel do Comercial (um produto so). A tela pede produto=todos e so aceita a resposta com 'unico': True;
+    sem essa marca ela fica em 'Contando...' para sempre (foi o que aconteceu no Santos & Soares)."""
+    return dict(montar(periodo, forcar, 'previdenciario'), unico=True)
 
 
 @router.get('/minha-mesa')
@@ -2107,13 +2114,13 @@ def minha_mesa(vendedora: str = Query(None, description='so para admin: nome do 
 @router.get('/painel')
 def painel(periodo: str = Query('semana', description='hoje | semana | semana_passada | mes | mes_passado'),
            atualizar: bool = Query(False, description='renova sistema jurídico e Meta agora (se tiverem mais de 1 min)'),
-           produto: str = Query('trabalhista', description='trabalhista | todos'),
+           produto: str = Query('previdenciario', description='previdenciario | todos'),
            user=Depends(requer_admin)):
     # def (e nao async): roda em thread. O servico tem 1 worker so; consulta pesada em async congelaria o sistema.
     per = periodo if periodo in ('hoje', 'semana', 'semana_passada', 'mes', 'mes_passado') else 'semana'
     if produto == 'todos':
         return montar_unico(per, forcar=atualizar)
-    return montar(per, forcar=atualizar, produto=produto if produto in PRODUTOS else 'trabalhista')
+    return montar(per, forcar=atualizar, produto=produto if produto in PRODUTOS else 'previdenciario')
 
 
 @router.get('/geral')

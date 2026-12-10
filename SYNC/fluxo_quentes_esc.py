@@ -64,7 +64,7 @@ QUADROS_AREA = (40, 41, 42, 43, 44)             # Familia, Imobiliario, Civel, T
 PIPELINES = (PIPELINE,) + QUADROS_AREA
 ETAPA_ORIGEM = 'Caixa de Entrada'
 ETAPAS_ENTRADA = (ETAPA_ORIGEM,)                # funis.ETAPAS_ENTRADA
-ETAPA_QUENTE = 'Qualificado'              # funis.AGUARDANDO_DRA: so existe nos quadros de area
+ETAPA_QUENTE = 'Em qualificação'          # funis.EM_TRIAGEM (antigo 'Qualificado')
 ETAPA_DESQUALIFICADO = 'Desqualificado'    # funis.DESQUALIFICADO: Triagem e quadros de area
 FLUXO_REAQUECE = 'reaquecimento_quente'   # regua de mensagens
 FLUXO_LIGACAO = 'ligacao_agendar'         # respondeu, fila da doutora
@@ -156,8 +156,8 @@ def classificar_resposta(texto):
     env = dict(os.environ)
     env.pop('ANTHROPIC_API_KEY', None)         # assinatura, nunca API
     prompt = (
-        'Voce le respostas de leads de um escritorio de advocacia (familia e sucessoes, '
-        'imobiliario, civel/consumidor, trabalhista e previdenciario).\n'
+        'Voce le respostas de leads de um escritorio de advocacia previdenciario ('
+        'aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte).\n'
         'Classifique a mensagem abaixo em uma destas opcoes:\n'
         '  ja_tem_acao  = a pessoa diz que JA tem advogado cuidando do assunto, ja entrou '
         'com acao ou ja esta sendo atendida por outro escritorio\n'

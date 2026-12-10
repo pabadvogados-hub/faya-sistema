@@ -1,19 +1,18 @@
 {
-  "_doc": "Quem é quem no motor das tarefas. 'id' é o id da tabela usuarios do sistema (Usuários > lista). Faya Barreiros: a Dra. Faya Milla M. M. Barreiros (id 1) é o titular, admin, revisor e dono das tarefas; o id 2 é o usuário de automação; o o id 3 é o sócio/colaborador indicado no cadastro (a definir), assina e revisa. Para mudar quem faz o que, aponte o papel para outra pessoa aqui, sem mexer em código. Variáveis ESC_USUARIO_<CHAVE>_ID no .env sobrescrevem o id.",
+  "_doc": "Quem é quem no motor das tarefas (Faya Barreiros, previdenciário). 'id' é o id da tabela usuarios do sistema (Usuários > lista). Dra. Faya Milla M. M. Barreiros (id 1, OAB/BA 64.723 e OAB/SP 308.385) é a titular: admin, revisora, dona das tarefas e quem decide. O id 2 é o usuário de automação. João Vitor (id 3) é o operacional: responsável pelos prazos e pelas tarefas do dia (papel 'operacional', ver app/papeis.py). Para mudar quem faz o que, aponte o papel para outra pessoa aqui, sem mexer em código. Variáveis ESC_USUARIO_<CHAVE>_ID no .env sobrescrevem o id.",
   "pessoas": {
     "titular": {
       "id": 1,
       "nome": "Dra. Faya Milla M. M. Barreiros",
-      "oab": "OAB/BA 64.723"
+      "oab": "OAB/BA 64.723 e OAB/SP 308.385"
     },
     "automacao": {
       "id": 2,
       "nome": "Assistente IA (automação)"
     },
-    "socio": {
+    "operacional": {
       "id": 3,
-      "nome": "Sócio/colaborador (a definir)",
-      "oab": "OAB/SP 308.385"
+      "nome": "João Vitor"
     }
   },
   "papeis": {
@@ -22,16 +21,20 @@
     "revisora": "titular",
     "producao": "titular",
     "controladoria_humana": "titular",
+    "coordenacao": "titular",
     "protocolo": "titular",
     "dona_das_tarefas": "titular",
     "automacao": "automacao",
-    "socio": "socio"
+    "operacional": "operacional"
   },
   "apelidos": {
     "dr": "titular",
+    "dra": "titular",
+    "faya": "titular",
     "assistente": "automacao",
     "ia": "automacao",
     "controladoria": "automacao",
-    "faya": "titular"
+    "joao": "operacional",
+    "joao vitor": "operacional"
   }
 }

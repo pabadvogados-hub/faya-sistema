@@ -2,10 +2,10 @@ EXEMPLO FICTICIO (modo simulado). Nao contem dados de cliente real.
 
 LegalMail - Intimacoes do dia (exemplo)
 
-Processo 0000004-44.2026.8.05.0004 - Tribunal de Justica da Bahia
+Processo 0000004-05.2026.8.05.0004 - Tribunal de Justica da Bahia
 Disponibilizado em 09/12/2026. Intime-se a parte autora para, no prazo de 15 (quinze) dias, manifestar-se sobre a contestacao.
 
-Processo 0000005-55.2026.4.03.0005 - TRF3
+Processo 0000005-74.2026.4.03.0005 - TRF3
 Data de disponibilizacao: 09/12/2026. Fica a parte intimada para apresentar contrarrazoes no prazo de 15 dias.
 
 Processo 0000006-66.2026.5.05.0006 - TRT5

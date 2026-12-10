@@ -27,7 +27,7 @@ USO:  python SYNC/varredura_provas.py [--executar]   # sem flag = simulacao
 ESC_SIMULAR=1 no ambiente forca a simulacao mesmo com --executar (nem WhatsApp, nem Drive,
 nem gravacao no banco). Estado: varredura_provas_state.json (por nome, lido pela cobranca)
 e varredura_provas_registro.json (por conversa e midia, do organizador_drive).
-Config (config/.env): GOOGLE_PASTA_RECLAMANTE, TEL_ALERTA_EQUIPE, ESC_TOKEN_GOOGLE,
+Config (config/.env): GOOGLE_PASTA_PREVIDENCIARIO, TEL_ALERTA_EQUIPE, ESC_TOKEN_GOOGLE,
 ESC_TIMBRADO_DOCX, ESC_MEDIA_DIR, SISTEMA_DB/ESC_DB, VARREDURA_PAPEL_TAREFA. Nenhum id de
 pasta do Drive e nenhum telefone ficam escritos aqui.
 """
@@ -75,7 +75,7 @@ REGISTRO = os.getenv("VARREDURA_REGISTRO") or os.path.join(_DIR, "varredura_prov
 DB = (os.getenv("SISTEMA_DB") or os.getenv("ESC_DB")
       or "/opt/escritorio/SISTEMA/backend/sistema_esc.db")
 MEDIA_BASE = os.getenv("ESC_MEDIA_DIR", "/opt/escritorio/media")
-PASTA_CLIENTES = (os.getenv("GOOGLE_PASTA_RECLAMANTE") or "").strip()   # pasta-mae dos clientes
+PASTA_CLIENTES = (os.getenv('GOOGLE_PASTA_PREVIDENCIARIO') or os.getenv('GOOGLE_PASTA_RECLAMANTE') or "").strip()   # pasta-mae dos clientes
 TOKEN_GOOGLE = os.getenv("ESC_TOKEN_GOOGLE", "") or (
     "/opt/escritorio/config/token.json" if os.path.exists("/opt/escritorio/config/token.json")
     else os.path.join(_RAIZ, "config", "token.json"))
@@ -623,7 +623,7 @@ def pastas_cliente_completo(nome, cid=None):
     """(raiz, pasta_docs_id, pasta_atos_id) do cliente.
 
     A raiz vem do card (drive_pasta_id, gravado pelo intake) quando `cid` e dado; senao e a
-    subpasta com o nome do cliente dentro de GOOGLE_PASTA_RECLAMANTE. Sem as subpastas
+    subpasta com o nome do cliente dentro de GOOGLE_PASTA_PREVIDENCIARIO. Sem as subpastas
     DOCUMENTOS DO CLIENTE / ATOS INTERNOS, devolve a propria raiz no lugar delas.
     Sem pasta-mae configurada e sem pasta no card: (None, None, None), sem chamar o Drive.
     """
@@ -989,7 +989,7 @@ def rodar(executar=False):
                 continue
         if not docs_id:
             print(f"  [{nome}] pasta do cliente nao encontrada (card sem drive_pasta_id e "
-                  f"GOOGLE_PASTA_RECLAMANTE {'vazio' if not PASTA_CLIENTES else 'sem a pasta dele'}).")
+                  f"GOOGLE_PASTA_PREVIDENCIARIO {'vazio' if not PASTA_CLIENTES else 'sem a pasta dele'}).")
             continue
         print(f"  [{nome}] conversa {cid} | midias novas: {len(novas)}"
               + (" (cobranca ja encerrada; captando mesmo assim)" if encerrado else ""))

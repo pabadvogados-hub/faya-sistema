@@ -8,10 +8,10 @@ from ..database import Base
 
 class NumeroWhatsapp(Base):
     """Cada numero conectado (multi-numero): linha do escritorio (atendimento de todas as areas)
-    e, opcional, uma segunda linha so para empresas."""
+    e, opcional, uma segunda linha de recepção (agente 'empresas' = recepção de segurados)."""
     __tablename__ = 'wa_numeros'
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    nome: Mapped[str] = mapped_column(String(120))                 # "Atendimento" / "Empresas"
+    nome: Mapped[str] = mapped_column(String(120))                 # "Atendimento" / "Recepção"
     telefone: Mapped[str] = mapped_column(String(30), default='')  # 55DDDNUMERO
     # Credenciais Z-API deste numero
     zapi_instance: Mapped[str] = mapped_column(String(120), default='')
@@ -20,7 +20,7 @@ class NumeroWhatsapp(Base):
     # A IA responde neste numero?
     atende_ia: Mapped[bool] = mapped_column(Boolean, default=True)
     # Qual agente atende: 'atendimento' (todas as areas; 'reclamante' e o nome antigo, mesmo robo)
-    # ou 'empresas' (recepcao da defesa de empresas)
+    # ou 'empresas' (nome antigo da recepção de segurados, ver recepcao_empresas.py)
     agente: Mapped[str] = mapped_column(String(30), default='atendimento')
     # A IA so responde quem ja trouxe um assunto juridico identificavel? (filtro opcional)
     so_reclamante: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -34,7 +34,7 @@ class NumeroWhatsapp(Base):
 
 
 class Pipeline(Base):
-    """Um funil/quadro do CRM (o funil comercial tributário, quadro 10; pós-venda 11, 18, 20). IDs fixos em funis.py."""
+    """Um funil/quadro do CRM (o funil comercial previdenciário, quadro 10; pós-venda 11, 18, 20). IDs fixos em funis.py."""
     __tablename__ = 'wa_pipelines'
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     nome: Mapped[str] = mapped_column(String(120))
@@ -73,13 +73,13 @@ class Conversa(Base):
     contato_nome: Mapped[str] = mapped_column(String(200), default='')
     foto_url: Mapped[str] = mapped_column(String(600), default='')
     # ===== Ficha do cliente/lead =====
-    tag: Mapped[str] = mapped_column(String(80), default='')          # etiqueta; a IA grava a area: DIVIDA_FISCAL/RECUPERACAO/PLANEJAMENTO/CONTENCIOSO_FISCAL/SED/EMPRESA
+    tag: Mapped[str] = mapped_column(String(80), default='')          # etiqueta; a IA grava a area: INCAPACIDADE/APOSENTADORIA/PLANEJAMENTO/BPC/PENSAO/REVISAO/DESCONTOS/OUTRO
     origem: Mapped[str] = mapped_column(String(80), default='')       # Campanha / Indicacao / Conteudo / WhatsApp
     responsavel: Mapped[str] = mapped_column(String(120), default='') # quem cuida
     email: Mapped[str] = mapped_column(String(200), default='')
     handle: Mapped[str] = mapped_column(String(120), default='')      # @ do social
     valor: Mapped[float] = mapped_column(default=0.0)                 # valor de venda
-    # De que produto e este card: uma das áreas tributárias (areas.py) ou 'empresarial'.
+    # De que produto e este card: um dos temas previdenciários de produto_card.PRODUTOS (vazio = tema a definir).
     # NAO se troca por aqui nem pelo PATCH /conversas/{id}/dados: so pelo
     # PATCH /conversas/{id}/produto, que checa papel, valida, versiona e registra quem mudou.
     # A regra inteira esta em app/produto_card.py. Gatilhos no banco barram valor inventado,

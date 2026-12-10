@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Onde o robô de atendimento larga o card do lead (funil comercial tributário, quadro TRIAGEM).
+"""Onde o robô de atendimento larga o card do lead (funil comercial previdenciário, quadro TRIAGEM).
 
   - lead novo, robô ainda conversando            -> "Em qualificação";
-  - triagem terminada (robô encaminhou)          -> "Qualificado" (a SDR/sócio marca a R1);
-  - assunto fora do perfil ou sem CNPJ           -> "Desqualificado" (feito pela equipe).
+  - triagem terminada (robô encaminhou)          -> "Em qualificação" (a equipe segue a partir daí);
+  - assunto fora do perfil                       -> "Desqualificado" (feito pela equipe).
 
-Depois disso quem move é a equipe (POP comercial): Falta agendar R1 -> R1 agendada -> R1 feita ->
-Parecer vendido -> Parecer em elaboração -> R2 agendada -> Proposta -> Fechou! Contrato enviado ->
-Contrato assinado -> Em execução. O robô nunca move para trás (`so_avanca`) e nunca cobra pagamento:
-o valor do parecer e do contrato é combinado pela equipe, por escrito.
+Depois disso quem move é a equipe (POP comercial): Análise / planejamento vendido -> Documentos ->
+Proposta -> Fechou! Contrato enviado -> Protocolo administrativo (INSS) -> Judicial -> Perícia ->
+Implantado. O robô nunca move para trás (`so_avanca`) e nunca cobra pagamento: o valor da análise
+e do contrato é combinado pela equipe, por escrito.
 """
 from . import funis
 

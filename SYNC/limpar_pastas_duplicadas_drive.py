@@ -15,7 +15,7 @@ O que este script faz, por pasta duplicada:
 
 A pasta boa (--fica) e a que o cadastro e as notas do card apontam, e e a unica que fica.
 
-Pasta-mae: --pasta-mae ou, sem ela, GOOGLE_PASTA_RECLAMANTE do config/.env (a pasta onde o intake
+Pasta-mae: --pasta-mae ou, sem ela, GOOGLE_PASTA_PREVIDENCIARIO do config/.env (a pasta onde o intake
 cria as pastas de cliente). Nenhum id fica escrito em codigo.
 
 USO:
@@ -49,7 +49,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--nome', required=True, help='nome EXATO da pasta do cliente')
     ap.add_argument('--fica', required=True, help='id da pasta boa (a que fica)')
-    ap.add_argument('--pasta-mae', default='', help='id da pasta-mae (padrao: GOOGLE_PASTA_RECLAMANTE)')
+    ap.add_argument('--pasta-mae', default='', help='id da pasta-mae (padrao: GOOGLE_PASTA_PREVIDENCIARIO)')
     ap.add_argument('--sub-versoes', default=os.getenv('DRIVE_SUBPASTA_VERSOES') or SUB_VERSOES_PADRAO,
                     help='subpasta da pasta boa que recebe os arquivos soltos das duplicadas')
     ap.add_argument('--criar-sub', action='store_true',
@@ -58,9 +58,9 @@ def main(argv=None):
     ap.add_argument('--simular', action='store_true', help='nao toca no Drive')
     a = ap.parse_args(argv)
 
-    mae = (a.pasta_mae or os.getenv('GOOGLE_PASTA_RECLAMANTE') or '').strip()
+    mae = (a.pasta_mae or (os.getenv('GOOGLE_PASTA_PREVIDENCIARIO') or os.getenv('GOOGLE_PASTA_RECLAMANTE') or '')).strip()
     if not mae:
-        sys.exit('pasta-mae vazia: passe --pasta-mae ou configure GOOGLE_PASTA_RECLAMANTE no config/.env')
+        sys.exit('pasta-mae vazia: passe --pasta-mae ou configure GOOGLE_PASTA_PREVIDENCIARIO no config/.env')
     nome = a.nome.strip()
 
     if a.simular:

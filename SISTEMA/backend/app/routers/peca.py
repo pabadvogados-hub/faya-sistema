@@ -1,5 +1,6 @@
-"""Modulo Gerar Peca - agentes juridicos por area (Familia e Sucessoes, Imobiliario, Civel,
-Trabalhista, Previdenciario) com lista FECHADA de pecas, no timbrado da Faya Barreiros, e Analise de Documentos por caso.
+"""Modulo Gerar Peca - agentes previdenciarios da Faya Barreiros por area (concessao, revisoes, outras_acoes,
+recursos_processo, analise_planejamento), com lista FECHADA de pecas (juridico/agentes_pecas.json), no timbrado
+da Dra. Faya, e Analise de Documentos por caso.
 
 Endpoints:
   GET  /api/peca/agentes           areas -> pecas -> variantes/materias (chaves para /gerar)
@@ -41,7 +42,7 @@ router = APIRouter(prefix='/api/peca', tags=['peca'])
 # Lista da tela antiga (modo generico, sem agente de area). A tela nova usa /api/peca/agentes.
 TIPOS_PECA = [
     'PETICAO INICIAL', 'CONTESTACAO', 'REPLICA', 'RAZOES FINAIS',
-    'RECURSO ORDINARIO', 'RECURSO DE REVISTA', 'CONTRARRAZOES',
+    'RECURSO INOMINADO', 'RECURSO AO CRPS', 'CONTRARRAZOES',
     'EMBARGOS DE DECLARACAO', 'AGRAVO DE INSTRUMENTO', 'MANIFESTACAO',
 ]
 PREFIXO_ANALISE = 'ANALISE:'
@@ -49,7 +50,7 @@ PREFIXO_ANALISE = 'ANALISE:'
 
 class GerarPecaRequest(BaseModel):
     tipo_peca: Optional[str] = ''     # chave 'PREV_INICIAL:bpc_loas', rotulo exibido ou tipo antigo da tela
-    area: Optional[str] = ''          # previdenciario | trabalhista | civel
+    area: Optional[str] = ''          # concessao | revisoes | outras_acoes | recursos_processo | analise_planejamento
     peca: Optional[str] = ''          # id da peca na lista fechada (ex.: PREV_INICIAL)
     variante: Optional[str] = ''      # tipo/materia (ex.: bpc_loas, consumidor)
     modelo_ref: Optional[str] = ''    # opcional: forca um modelo da Dra. (arquivo em juridico/modelos/pecas)
@@ -64,7 +65,7 @@ class GerarPecaRequest(BaseModel):
 
 
 class AnaliseRequest(BaseModel):
-    area: str                         # previdenciario | trabalhista | civel
+    area: str                         # concessao | revisoes | outras_acoes | recursos_processo | analise_planejamento
     tipo: Optional[str] = ''          # checklist/variante/chave (ex.: bpc_loas, consumidor, TRAB_RECLAMACAO:verbas)
     cliente_nome: str
     drive_link: Optional[str] = ''
@@ -203,8 +204,8 @@ async def _processar_job(job_id: str, extras: Optional[dict] = None):
             if jurisprudencia_final.strip():
                 job.progresso_msg = 'Buscando jurisprudencia verificada (Jurisprudencias.ai)...'
                 await db.commit()
-                # sem area (tela antiga): TJSP e STJ, os tribunais das areas principais do escritorio
-                tribunais = tuple((info or {}).get('tribunais') or ('tjsp', 'stj'))
+                # sem area (tela antiga): TRF1, TRF3, TNU e STJ, os tribunais previdenciarios do escritorio
+                tribunais = tuple((info or {}).get('tribunais') or ('trf1', 'trf3', 'tnu', 'stj'))
                 bloco = await asyncio.to_thread(bloco_verificado, jurisprudencia_final, tribunais)
                 if bloco:
                     jurisprudencia_final = bloco + '\n\nObservacoes adicionais informadas:\n' + job.jurisprudencia

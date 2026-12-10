@@ -8,7 +8,8 @@ Cobre:
   4) CRPS/INSS: processo administrativo, Lei 9.784/1999 art. 66 (dias corridos, prorrogacao para dia util);
   5) TRF1 (SJBA): ponto facultativo excepcional de 13/02 e 18/02/2026 (Decisao TRF1 Presi 114/2026);
   6) pendencias: TRT5 2026/2027 e TJBA 2027 saem com AVISO PENDENTE, nunca silenciosos;
-  7) nenhum tribunal de RS (TJRS, TRF4, TRT4) no calendario.
+  7) STJ 2027 (Carnaval, Corpus Christi; julho pendente);
+  8) nenhum tribunal de RS (TJRS, TRF4, TRT4) no calendario.
 
 Os resultados esperados vem de um ORACULO INDEPENDENTE (listas de datas abaixo, copiadas das fontes
 citadas), sem usar o motor. Fontes: TJBA Decreto Judiciario 1050/2025 (art. 5, 2026); TJBA DJE 4.168 (01/12/2026)
@@ -141,7 +142,7 @@ ok(any('PENDENTE' in a for a in r5b['avisos']), 'TJBA 2027 (parcial) sai com AVI
 r5c = PF.calcular_prazo_detalhado('2026-03-02', 10, 'TRF1', '1a Vara Federal de Salvador')
 ok(any('PENDENTE' in a for a in r5c['avisos']), 'TRF1 2026 (portaria SJBA pendente) sai com AVISO PENDENTE')
 r5d = PF.calcular_prazo_detalhado('2026-03-02', 10, 'STJ', '')
-ok(any('sem calendario' in a for a in r5d['avisos']), 'STJ sem calendario cadastrado sai com AVISO')
+ok(any('NAO cadastrado' in a for a in r5d['avisos']), 'STJ 2026 (sem calendario anual cadastrado) sai com AVISO', r5d['avisos'])
 
 print('== 6) nenhum calendario de RS no motor')
 tr = PT._tribunais()
@@ -153,6 +154,20 @@ ok(PT.ramo('TRF1', 'Juizado Especial Federal de Salvador') == 'jef', 'TRF1 juiza
 ok(PT.ramo('CRPS', '') == 'administrativo', 'CRPS -> administrativo')
 ok(PT.calcular('2026-03-02', 5, 'TJSP', 'Foro Central Civel', hoje=date(2026, 3, 2))['termo_final'] == '2026-03-10',
    'TJSP preservado: 5 uteis de 02/03/2026 vencem 10/03/2026')
+
+print('== 7) STJ 2027 (Calendario STJ/CJF 2027, PDF oficial): Carnaval 08 e 09/02 e Corpus Christi 27/05')
+ok(PT.dia_de_expediente('2027-02-08', 'STJ', '') is False and PT.dia_de_expediente('2027-02-09', 'STJ', '') is False,
+   'Carnaval 08 e 09/02/2027 sem expediente no STJ')
+ok(PT.dia_de_expediente('2027-05-27', 'STJ', '') is False, 'Corpus Christi 27/05/2027 sem expediente no STJ')
+# oraculo: disponibilizado seg 05/02/2027; 08 e 09 Carnaval; 10/02 publicacao; inicio 11/02; 5 dias uteis -> 17/02
+pub7, ini7, termo7_esp = oraculo_uteis(D('2027-02-05'), 5, {D('2027-02-08'), D('2027-02-09'), D('2027-05-27')})
+ok(termo7_esp == D('2027-02-17'), 'oraculo: 5 dias uteis a partir de 05/02/2027 -> 17/02/2027', termo7_esp)
+r7 = PF.calcular_prazo_detalhado('2027-02-05', 5, 'STJ', '')
+ok(r7['publicacao'] == '2027-02-10' and r7['inicio_contagem'] == '2027-02-11', 'STJ: publicacao 10/02 e inicio 11/02/2027',
+   (r7['publicacao'], r7['inicio_contagem']))
+ok(r7['termo_final'] == '2027-02-17', 'STJ: termo final 17/02/2027 (Carnaval pulado)', r7['termo_final'])
+r7b = PF.calcular_prazo_detalhado('2027-06-29', 10, 'STJ', '')
+ok(any('PENDENTE' in a for a in r7b['avisos']), 'STJ 2027 sai com AVISO PENDENTE (suspensao de julho nao confirmada)', r7b['avisos'])
 
 print()
 if FALHAS:

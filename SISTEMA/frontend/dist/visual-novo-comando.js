@@ -101,10 +101,13 @@
   var ACOES = [
     { t: "Nova conversa", s: "WhatsApp do escritório", ico: "chat", faz: function () { ir("/chat", function () { clicarBotao("+ Novo cliente"); }); } },
     { t: "Novo lead", s: "Entra no funil do CRM", ico: "lead", faz: function () { ir("/crm", function () { clicarBotao("+ Novo cliente"); }); } },
-    { t: "Prazos e agenda", s: "Prazos calculados e audiências", ico: "relogio", faz: function () { ir("/agenda"); } },
+    { t: "Agenda previdenciária", s: "Prazos, audiências e perícias", ico: "relogio", faz: function () { ir("/agenda-prev"); } },
+    { t: "Processos e RPVs", s: "Processos judiciais e precatórios", ico: "dinheiro", faz: function () { ir("/processos-prev"); } },
+    { t: "Parcerias de cálculo", s: "Demandas de advogados parceiros", ico: "balanca", faz: function () { ir("/parcerias"); } },
+    { t: "INSS administrativo", s: "Requerimentos, exigências e recursos", ico: "peca", faz: function () { ir("/inss-adm"); } },
     { t: "Produzir peça", s: "Peças no timbrado", ico: "peca", faz: function () { ir("/operacional"); } },
     { t: "Tarefas", s: "Da equipe, com prazo", ico: "check", faz: function () { ir("/tarefas"); } },
-    { t: "Financeiro", s: "Cobranças e Asaas", ico: "dinheiro", faz: function () { ir("/financeiro"); } }
+    { t: "Financeiro Faya", s: "Entradas, saídas e caixa (com acesso)", ico: "dinheiro", fin: true, faz: function () { ir("/fin-faya"); } }
   ];
 
   /* ------------------------------------------------ (1) trilho lateral */
@@ -208,7 +211,15 @@
 
   /* ------------------------------------------------ dados reais (painel do gestor) */
   var DADOS = { resumo: undefined, escritorio: null, eventos: [], ultimo: 0, erroAg: false, emResumo: 0, emEsc: 0, emEv: 0,
-    dia: undefined, prazos: undefined, rpvs: undefined, parc: undefined, r1: undefined, ai: "", emDia: 0, emPrev: 0, emR1: 0, emAi: 0 };
+    dia: undefined, prazos: undefined, rpvs: undefined, parc: undefined, inss: undefined, pericias: undefined, r1: undefined,
+    fin: undefined, ai: "", emDia: 0, emPrev: 0, emR1: 0, emAi: 0, emEu: 0 };
+  /* permissao: so mostra o Financeiro Faya para quem tem acesso (o servidor confere de novo em cada rota) */
+  function carregaEu() {
+    if (!token() || Date.now() - DADOS.emEu < 300000) return;
+    DADOS.emEu = Date.now();
+    api("/api/painel-gestor/eu").then(function (j) { DADOS.fin = !!(j && j.financeiro); pintaCentro(); })
+      .catch(function () { DADOS.fin = false; pintaCentro(); });
+  }
   function carregaResumo(forca) {
     if (!token()) return;
     if (!forca && Date.now() - DADOS.emResumo < 60000) return;
@@ -304,7 +315,7 @@
   }
   function listaPaleta() {
     var q = sem(palIn.value.trim()), grupos = [];
-    var acoes = ACOES.map(function (a) { return { t: a.t, s: a.s, ico: I[a.ico], faz: a.faz }; });
+    var acoes = ACOES.filter(function (a) { return !a.fin || DADOS.fin; }).map(function (a) { return { t: a.t, s: a.s, ico: I[a.ico], faz: a.faz }; });
     acoes.push({ t: "Painel do Gestor", s: "Agentes trabalhando", ico: I.grade, faz: function () { ir("/painel-gestor.html"); } });
     acoes.push({ t: "Alternar claro / escuro", s: "Aparência", ico: I.lua, faz: function () {
       if (window.ESCAparencia) window.ESCAparencia.aplicar(H.getAttribute("data-tema") === "claro" ? "escuro" : "claro");
@@ -366,7 +377,7 @@
     'html[data-visual-tema="comando"] #cm-central .cm-b-agentes{grid-column:span 12;grid-row:auto;min-width:0}',
     'html[data-visual-tema="comando"] #cm-central .ss-com{grid-column:span 4;min-width:0;display:flex;flex-direction:column}',
     'html[data-visual-tema="comando"] #cm-central .cm-ag-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}',
-    'html[data-visual-tema="comando"] #cm-central .cm-b-acoes{grid-column:span 12;min-width:0}',
+    'html[data-visual-tema="comando"] #cm-central .cm-b-acoes{grid-column:span 8;min-width:0}',
     'html[data-visual-tema="comando"] #cm-central .cm-b-integ{grid-column:span 12}',
     'html[data-visual-tema="comando"] #cm-central .cm-acoes{grid-template-columns:repeat(3,minmax(0,1fr))}',
     'html[data-visual-tema="comando"] #cm-central .cm-bt button{font:600 10.5px/1 var(--cm-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--cm-ouro,#D9B45A);background:none;border:0;padding:4px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}',
@@ -436,17 +447,20 @@
       '<p class="ss-frase" aria-live="polite"><i aria-hidden="true"></i><span></span></p>' +
       '<button type="button" id="cm-cmd">' + I.cmd + "<span>Buscar cliente, abrir módulo ou executar uma ação…</span><kbd>" + ATALHO + "</kbd></button>" +
       '<div class="cm-bento">' +
-        '<section class="cm-b ss-principal" aria-label="O que precisa de você agora"><div class="cm-bt"><b>' + I.alvo + 'O que precisa de você agora</b><button type="button" data-ir="/agenda">Agenda ' + I.ir + "</button></div>" +
+        '<section class="cm-b ss-principal" aria-label="O que precisa de você agora"><div class="cm-bt"><b>' + I.alvo + 'O que precisa de você agora</b><button type="button" data-ir="/agenda-prev">Agenda ' + I.ir + "</button></div>" +
           '<div class="ss-foco"><strong data-ref="total">—</strong><div><span data-ref="foco">Montando a sua mesa…</span><small data-ref="foco-sub"></small></div></div>' +
           '<ol class="ss-fila" data-ref="fila"></ol></section>' +
-        '<section class="cm-b ss-prev" aria-label="Prazos de hoje e amanhã"><div class="cm-bt"><b>' + I.relogio + 'Prazos de hoje e amanhã</b><button type="button" data-ir="/agenda">Agenda ' + I.ir + "</button></div>" +
+        '<section class="cm-b ss-prev" aria-label="Prazos de hoje e amanhã"><div class="cm-bt"><b>' + I.relogio + 'Prazos de hoje e amanhã</b><button type="button" data-ir="/agenda-prev">Agenda ' + I.ir + "</button></div>" +
           '<ol class="ss-prev-lista" data-ref="prazos"></ol></section>' +
-        '<section class="cm-b ss-prev" aria-label="RPVs a receber"><div class="cm-bt"><b>' + I.dinheiro + 'RPVs a receber</b><button type="button" data-ir="/processos">Processos ' + I.ir + "</button></div>" +
+        '<section class="cm-b ss-prev" aria-label="RPVs a receber"><div class="cm-bt"><b>' + I.dinheiro + 'RPVs a receber</b><button type="button" data-ir="/processos-prev">Processos ' + I.ir + "</button></div>" +
           '<div class="ss-com-num"><strong data-ref="rpv">—</strong><div><span>valor a receber</span><small data-ref="rpv-sub">aguardando a seção de RPVs</small></div></div>' +
           '<ol class="ss-prev-lista" data-ref="rpvs"></ol></section>' +
-        '<section class="cm-b ss-prev" aria-label="Demandas de cálculo com prazo"><div class="cm-bt"><b>' + I.balanca + 'Demandas de cálculo</b></div>' +
+        '<section class="cm-b ss-prev" aria-label="Demandas de cálculo com prazo"><div class="cm-bt"><b>' + I.balanca + 'Demandas de cálculo</b><button type="button" data-ir="/parcerias">Parcerias ' + I.ir + "</button></div>" +
           '<div class="ss-com-num"><strong data-ref="parc">—</strong><div><span>com prazo</span><small data-ref="parc-sub">parceiros que pediram cálculo</small></div></div>' +
           '<ol class="ss-prev-lista" data-ref="parc-itens"></ol></section>' +
+        '<section class="cm-b ss-prev" aria-label="INSS administrativo"><div class="cm-bt"><b>' + I.peca + 'INSS administrativo</b><button type="button" data-ir="/inss-adm">INSS ' + I.ir + "</button></div>" +
+          '<div class="ss-com-num"><strong data-ref="inss">—</strong><div><span>exigências a cumprir</span><small data-ref="inss-sub">vencidas ou a vencer em 7 dias</small></div></div>' +
+          '<ol class="ss-prev-lista" data-ref="inss-itens"></ol></section>' +
         '<div class="cm-b cm-b-agentes" hidden><div class="cm-bt"><b>' + I.robo + 'Agentes de IA</b><button type="button" data-ir="/painel-gestor.html">Escritório ' + I.ir + '</button></div><div class="cm-ag-lista"></div><div class="cm-feed"></div></div>' +
         '<section class="cm-b ss-com" aria-label="Comercial"><div class="cm-bt"><b>' + I.lead + 'Comercial</b></div>' +
           '<div class="ss-com-num"><strong data-ref="r1">—</strong><div><span>R1 agendadas</span><small data-ref="r1sub">diagnóstico gratuito marcado no funil</small></div></div>' +
@@ -458,6 +472,7 @@
     ACOES.forEach(function (a) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "cm-acao";
+      if (a.fin) { b.setAttribute("data-fin", "1"); b.hidden = true; }
       b.innerHTML = I[a.ico] + "<span><b></b><small></small></span>";
       b.querySelector("b").textContent = a.t; b.querySelector("small").textContent = a.s;
       b.addEventListener("click", a.faz);
@@ -470,7 +485,8 @@
       rpvSub: central.querySelector('[data-ref="rpv-sub"]'), rpvs: central.querySelector('[data-ref="rpvs"]'),
       parc: central.querySelector('[data-ref="parc"]'), parcSub: central.querySelector('[data-ref="parc-sub"]'),
       parcItens: central.querySelector('[data-ref="parc-itens"]'), r1: central.querySelector('[data-ref="r1"]'),
-      r1Sub: central.querySelector('[data-ref="r1sub"]'),
+      r1Sub: central.querySelector('[data-ref="r1sub"]'), inss: central.querySelector('[data-ref="inss"]'),
+      inssSub: central.querySelector('[data-ref="inss-sub"]'), inssItens: central.querySelector('[data-ref="inss-itens"]'),
       frase: central.querySelector(".ss-frase span")
     };
     /* acoes da central: um ouvinte so (os itens sao refeitos a cada atualizacao) */
@@ -494,7 +510,15 @@
     function card(id) { return cards[id] && Number(cards[id].valor) > 0 ? cards[id] : null; }
     var c, dia = DADOS.dia;
     var atr = (dia && dia.tarefas && dia.tarefas.atrasadas) || [], hoje = (dia && dia.tarefas && dia.tarefas.hoje) || [];
-    if ((c = card("prazos_hoje"))) it.push({ sev: "crit", t: c.valor + (c.valor === 1 ? " prazo fatal hoje" : " prazos fatais hoje"), d: c.detalhe || "", acao: "Abrir agenda", href: c.link || "/agenda" });
+    if ((c = card("prazos_hoje"))) it.push({ sev: "crit", t: c.valor + (c.valor === 1 ? " prazo fatal hoje" : " prazos fatais hoje"), d: c.detalhe || "", acao: "Abrir agenda", href: c.link || "/agenda-prev" });
+    /* previdenciario: so entra se a secao de prazos do painel nao trouxe o numero de hoje */
+    var ph = Array.isArray(DADOS.prazos) ? DADOS.prazos.filter(function (p) { return String(p.data || "").slice(0, 10) === isoHoje(); }).length : 0;
+    if (ph && !card("prazos_hoje")) it.push({ sev: "crit", t: ph + (ph === 1 ? " prazo previdenciário fatal hoje" : " prazos previdenciários fatais hoje"), d: "agenda previdenciária", acao: "Abrir agenda", href: "/agenda-prev" });
+    var ins = DADOS.inss || {}, insV = (ins.exigencias_vencidas || []).length, insA = (ins.exigencias_a_vencer_7d || []).length;
+    if (insV) it.push({ sev: "crit", t: insV + (insV === 1 ? " exigência do INSS vencida" : " exigências do INSS vencidas"), d: "prazo de 30 dias já passou", acao: "Abrir INSS", href: "/inss-adm" });
+    if (insA) it.push({ sev: "warn", t: insA + (insA === 1 ? " exigência do INSS vence" : " exigências do INSS vencem") + " em até 7 dias", d: "INSS administrativo", acao: "Abrir INSS", href: "/inss-adm" });
+    var atrasParc = Array.isArray(DADOS.parc) ? DADOS.parc.filter(function (d) { return d.situacao === "atrasada" || d.situacao === "critica"; }).length : 0;
+    if (atrasParc) it.push({ sev: "warn", t: atrasParc + (atrasParc === 1 ? " demanda de cálculo passou do prazo" : " demandas de cálculo passaram do prazo"), d: "parcerias", acao: "Abrir parcerias", href: "/parcerias" });
     atr.slice(0, 3).forEach(function (t) {
       it.push({ sev: "crit", t: t.titulo || "Tarefa atrasada", d: "venceu " + (dataCurta(t.compromisso) || "antes de hoje") + (t.cliente ? " · " + t.cliente : ""), acao: "Abrir tarefa", href: "/tarefas" });
     });
@@ -503,7 +527,7 @@
     if ((c = card("nao_lidas"))) it.push({ sev: "warn", t: c.valor + (c.valor === 1 ? " conversa com mensagem sem resposta" : " conversas com mensagem sem resposta"), d: c.detalhe || "", acao: "Responder", href: "/chat" });
     if (Array.isArray(DADOS.r1) && DADOS.r1.length) it.push({ sev: "ok", t: DADOS.r1.length + (DADOS.r1.length === 1 ? " R1 agendada" : " R1 agendadas"), d: "diagnóstico gratuito marcado no funil", acao: "Abrir funil", href: "/crm" });
     hoje.slice(0, 2).forEach(function (t) { it.push({ sev: "ok", t: t.titulo || "Tarefa para hoje", d: t.cliente || "para hoje", acao: "Abrir tarefa", href: "/tarefas" }); });
-    if ((c = card("prazos_7d")) && !card("prazos_hoje")) it.push({ sev: "ok", t: c.valor + (c.valor === 1 ? " prazo nos próximos 7 dias" : " prazos nos próximos 7 dias"), d: c.detalhe || "", acao: "Abrir agenda", href: c.link || "/agenda" });
+    if ((c = card("prazos_7d")) && !card("prazos_hoje")) it.push({ sev: "ok", t: c.valor + (c.valor === 1 ? " prazo nos próximos 7 dias" : " prazos nos próximos 7 dias"), d: c.detalhe || "", acao: "Abrir agenda", href: c.link || "/agenda-prev" });
     it.sort(function (a, b) { return ORDEM_SEV[a.sev] - ORDEM_SEV[b.sev]; });
     return it;
   }
@@ -536,13 +560,15 @@
     else h = f.slice(0, 9).map(itemFila).join("");
     setHtml(ref.fila, h);
     setTxt(ref.frase, DADOS.ai || fraseRegra(f));
+    central.querySelectorAll(".cm-acao[data-fin]").forEach(function (b) { b.hidden = !DADOS.fin; });
     pintaPrev();
     setTxt(ref.r1, DADOS.r1 === undefined ? "—" : DADOS.r1 === null ? "?" : String(DADOS.r1.length));
     setTxt(ref.r1Sub, DADOS.r1 === null ? "não consegui ler agora" : "diagnóstico gratuito marcado no funil");
   }
+  function ymd(d) { return d.getFullYear() + "-" + dois(d.getMonth() + 1) + "-" + dois(d.getDate()); }
+  function isoHoje() { return ymd(new Date()); }
   function diaRotulo(iso) {
     var s = String(iso || "").slice(0, 10), h = new Date(), am = new Date(h.getTime() + 864e5);
-    function ymd(d) { return d.getFullYear() + "-" + dois(d.getMonth() + 1) + "-" + dois(d.getDate()); }
     if (s === ymd(h)) return "Hoje";
     if (s === ymd(am)) return "Amanhã";
     return dataCurta(iso) || "—";
@@ -561,25 +587,49 @@
   /* previdenciario: prazos de hoje e amanha, RPVs a receber, demandas de calculo com prazo */
   function pintaPrev() {
     if (!ref.prazos) return;
-    var p = DADOS.prazos, r = DADOS.rpvs, c = DADOS.parc, h = vazioPrev(p, "Nenhum prazo para hoje ou amanhã.");
+    var p = DADOS.prazos, rp = DADOS.rpvs, r = rp && rp.itens, c = DADOS.parc, ins = DADOS.inss, per = DADOS.pericias;
+    /* prazos: agenda-prev/avisos (hoje e amanha) */
+    var h = vazioPrev(p, "Nenhum prazo para hoje ou amanhã.");
     if (!h) h = p.slice(0, 5).map(function (x) {
-      return linhaPrev(diaRotulo(x.data || x.prazo || x.vencimento) + (x.hora ? " " + x.hora : ""), x.titulo || x.tipo || "Prazo", [x.processo, x.cliente].filter(Boolean).join(" · "));
+      return linhaPrev(diaRotulo(x.data) + (x.hora ? " " + x.hora : ""), x.titulo || x.tipo_rotulo || "Prazo", [x.processo, x.cliente].filter(Boolean).join(" · "));
     }).join("");
     setHtml(ref.prazos, h);
-    setTxt(ref.rpv, Array.isArray(r) ? moeda(r.reduce(function (s, x) { return s + (Number(x.valor || x.valor_rpv) || 0); }, 0)) : "—");
-    setTxt(ref.rpvSub, Array.isArray(r) ? (r.length === 1 ? "1 RPV a receber" : r.length + " RPVs a receber") : r === "fora" ? "aguardando a seção de RPVs" : "não consegui ler agora");
-    h = vazioPrev(r, "Nenhuma RPV a receber no momento.");
-    if (!h) h = r.slice(0, 4).map(function (x) {
-      return linhaPrev(x.previsao ? "prev. " + dataCurta(x.previsao) : (x.tribunal || "RPV"), x.cliente || "Cliente", [x.processo, Number(x.valor) ? moeda(x.valor) : ""].filter(Boolean).join(" · "));
+    /* RPVs em aberto: processos-prev (kpis + itens) */
+    var rpOk = rp && typeof rp === "object";
+    setTxt(ref.rpv, rpOk ? moeda(rp.kpis.valor_abertos) : "—");
+    setTxt(ref.rpvSub, rpOk ? (rp.kpis.abertos === 1 ? "1 RPV em aberto" : rp.kpis.abertos + " RPVs em aberto") + (rp.kpis.a_conferir ? " · " + rp.kpis.a_conferir + " a conferir" : "")
+      : rp === "fora" ? "indisponível para este perfil" : rp === null ? "não consegui ler agora" : "carregando…");
+    h = vazioPrev(rpOk ? r : rp, "Nenhuma RPV em aberto.");
+    if (!h) h = r.slice().sort(function (a, b) { return (a.previsao || "9999") < (b.previsao || "9999") ? -1 : 1; }).slice(0, 4).map(function (x) {
+      return linhaPrev(x.previsao ? "prev. " + dataCurta(x.previsao) : (x.etapa_nome || "RPV"), x.cliente || "Cliente", [x.numero, x.etapa_nome, Number(x.valor) ? moeda(x.valor) : ""].filter(Boolean).join(" · "));
     }).join("");
     setHtml(ref.rpvs, h);
+    /* demandas de parceiros com prazo: parcerias/demandas (aberturas) */
     setTxt(ref.parc, Array.isArray(c) ? String(c.length) : "—");
-    setTxt(ref.parcSub, Array.isArray(c) ? (c.length === 1 ? "demanda de cálculo com prazo" : "demandas de cálculo com prazo") : c === "fora" ? "aguardando a seção de parcerias" : "não consegui ler agora");
+    setTxt(ref.parcSub, Array.isArray(c) ? (c.length === 1 ? "demanda de cálculo com prazo" : "demandas de cálculo com prazo") : c === "fora" ? "indisponível para este perfil" : c === null ? "não consegui ler agora" : "carregando…");
     h = vazioPrev(c, "Nenhuma demanda de cálculo com prazo.");
     if (!h) h = c.slice(0, 4).map(function (x) {
-      return linhaPrev(x.prazo ? (dataCurta(x.prazo) || "—") : "—", x.parceiro || x.cliente || "Parceiro", [x.tipo || "cálculo", x.processo].filter(Boolean).join(" · "));
+      return linhaPrev(dataCurta(x.prazo_interno || x.prazo_parceiro) || "—", x.parceiro_nome || "Parceiro", [x.caso, x.situacao_texto].filter(Boolean).join(" · "));
     }).join("");
     setHtml(ref.parcItens, h);
+    /* INSS administrativo: exigencias (inss_adm/resumo) e pericias da semana (inss_adm/pericias) */
+    var insOk = ins && typeof ins === "object";
+    var vencidas = insOk ? (ins.exigencias_vencidas || []) : [], aVencer = insOk ? (ins.exigencias_a_vencer_7d || []) : [];
+    var nEx = vencidas.length + aVencer.length;
+    setTxt(ref.inss, insOk ? String(nEx) : ins === "fora" ? "—" : ins === null ? "?" : "—");
+    setTxt(ref.inssSub, insOk ? (vencidas.length ? vencidas.length + " vencida" + (vencidas.length === 1 ? "" : "s") + " · " : "") +
+      (ins.kpis.pericias_semana || 0) + " perícia" + (ins.kpis.pericias_semana === 1 ? "" : "s") + " na semana"
+      : ins === "fora" ? "indisponível para este perfil" : "não consegui ler agora");
+    var linhasIns = vencidas.map(function (e) {
+      return linhaPrev("venceu " + dataCurta(e.prazo_fim), e.cliente || "Cliente", "exigência · " + Math.abs(e.dias_restantes) + " dia(s) de atraso");
+    }).concat(aVencer.map(function (e) {
+      return linhaPrev("vence " + dataCurta(e.prazo_fim), e.cliente || "Cliente", "exigência · faltam " + e.dias_restantes + " dia(s)");
+    })).concat((Array.isArray(per) ? per : []).slice(0, 3).map(function (q) {
+      return linhaPrev(dataCurta(q.data) + (q.hora ? " " + q.hora : ""), q.cliente || "Cliente", [q.tipo_txt, q.local].filter(Boolean).join(" · "));
+    }));
+    h = ins === undefined ? vazioPrev(undefined, "") : !insOk ? vazioPrev(ins, "") :
+      (linhasIns.length ? linhasIns.slice(0, 5).join("") : '<li class="ss-vazio-p">Nenhuma exigência ou perícia nos próximos dias.</li>');
+    setHtml(ref.inssItens, h);
   }
   var RETRATOS = { lua: 1, maya: 1, agatha: 1, neo: 1, renatinho: 1 };
   function quando(iso) {
@@ -649,7 +699,7 @@
     var d = new Date(), dt = DIAS[d.getDay()] + " · " + dois(d.getDate()) + " " + MESES[d.getMonth()] + " " + d.getFullYear();
     var cd = central.querySelector(".cm-data"); if (cd.textContent !== dt) cd.textContent = dt;
     if (novoAgora) { pintaCentro(); pintaAgentes(); pintaInteg(); }
-    carregaResumo(false); carregaEventos(); carregaDia(false); carregaPrev(false); carregaR1(); carregaFrase();
+    carregaResumo(false); carregaEventos(); carregaDia(false); carregaPrev(false); carregaR1(); carregaFrase(); carregaEu();
     grade.querySelectorAll(".mod-card").forEach(function (c) {
       var hh = c.querySelector("h3"), t = hh ? hh.textContent.trim().toLowerCase() : "";
       var ico = ICO[t] && ICO[t] !== ICO["início"] ? ICO[t] : reserva(t);
@@ -670,17 +720,31 @@
     api("/api/assistente/meu-dia?sem_texto=true").then(function (j) { DADOS.dia = j; pintaCentro(); pintaAgentes(); })
       .catch(function () { DADOS.dia = null; pintaCentro(); });
   }
-  function pedePrev(url) {
-    return api(url).then(function (j) { return Array.isArray(j) ? j : (j && Array.isArray(j.itens) ? j.itens : []); })
-      .catch(function (e) { return /404|sem json/.test(e.message) ? "fora" : null; });
+  /* rotas reais dos modulos previdenciarios; "fora" = sem acesso ou rota inexistente, null = erro de leitura */
+  function pedePrev(url, extrai) {
+    return api(url).then(function (j) { return extrai(j); })
+      .catch(function (e) { return /404|403|sem json/.test(e.message) ? "fora" : null; });
   }
+  var ABERTAS_PARC = ["recebida", "em_calculo", "revisao"];
   function carregaPrev(forca) {
     if (!token()) return;
     if (!forca && Date.now() - DADOS.emPrev < 120000) return;
     DADOS.emPrev = Date.now();
-    pedePrev("/api/agenda_prev/prazos?dias=2").then(function (v) { DADOS.prazos = v; pintaCentro(); });
-    pedePrev("/api/processos_prev/rpvs?situacao=a_receber").then(function (v) { DADOS.rpvs = v; pintaCentro(); });
-    pedePrev("/api/parcerias/demandas?com_prazo=1").then(function (v) { DADOS.parc = v; pintaCentro(); });
+    /* prazos de hoje e amanha (agenda-prev; a pessoa de João Vitor ve so os dela, o servidor filtra) */
+    pedePrev("/api/agenda-prev/avisos", function (j) { return (j.prazos_hoje || []).concat(j.prazos_amanha || []); })
+      .then(function (v) { DADOS.prazos = v; pintaCentro(); });
+    /* RPVs em aberto: KPIs + lista (processos-prev) */
+    pedePrev("/api/processos-prev/rpvs?filtro=aberto", function (j) { return { kpis: j.kpis || {}, itens: j.itens || [] }; })
+      .then(function (v) { DADOS.rpvs = v; pintaCentro(); });
+    /* demandas de parceiros em aberto com prazo (parcerias) */
+    pedePrev("/api/parcerias/demandas", function (j) {
+      return (j.demandas || []).filter(function (d) { return ABERTAS_PARC.indexOf(d.status) >= 0 && (d.prazo_interno || d.prazo_parceiro); });
+    }).then(function (v) { DADOS.parc = v; pintaCentro(); });
+    /* INSS: exigencias (vencidas e a vencer em 7 dias) + pericias agendadas da semana */
+    pedePrev("/api/inss_adm/resumo", function (j) { return j; }).then(function (v) { DADOS.inss = v; pintaCentro(); });
+    pedePrev("/api/inss_adm/pericias", function (j) {
+      return (j.itens || []).filter(function (p) { return p.situacao === "agendada"; });
+    }).then(function (v) { DADOS.pericias = v; pintaCentro(); });
   }
   function carregaR1() {
     if (!token() || Date.now() - DADOS.emR1 < 120000) return;

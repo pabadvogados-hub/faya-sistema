@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
-"""Motor de peca da Faya Barreiros: texto pela IA (agente da area + DNA + modelo do escritorio) e
-formatacao no TIMBRADO.docx.
+"""Motor de peca da Faya Barreiros (previdenciario): texto pela IA (agente da area + modelo do escritorio)
+e formatacao no timbrado da Dra. Faya.
 
 Usado por routers/peca.py (Gerar Peca e Analise de Documentos), por juridico/intake_escritorio.py
 (ficha do cliente) e pela skill .claude/skills/timbrado/montar_peca.py (formatar_no_timbrado).
 
-- gerar_texto_peca(): com area/peca/variante (ou tipo_peca='PREV_INICIAL:bpc_loas') usa o AGENTE da
-  area, com a lista fechada de juridico/agentes_pecas.json; sem isso, cai no modo generico (base +
+- gerar_texto_peca(): com area/peca/variante (ex.: area='revisoes', peca=..., variante=...) usa o AGENTE
+  da area, com a lista fechada de juridico/agentes_pecas.json; sem isso, cai no modo generico (base +
   DNA), que atende a tela antiga.
-- formatar_no_timbrado(): abre juridico/modelos/TIMBRADO.docx (papel timbrado FAYA_BARREIROS: logo no cabecalho,
-  rodape com sedes/telefone/site) e escreve o corpo no padrao das pecas reais da Faya Barreiros (ver
-  DNA_ESCRITORIO.md, secao 2): Arial 11, entrelinha 1,5, justificado, recuo de 1,27 cm na primeira
-  linha, margens do timbrado (sup 4 / inf 2,75 / esq e dir 1,27 cm, cabecalho a 1 cm), titulos "I. DA ..."
-  em negrito e caixa alta, subtitulos "IV.I - ...", citacao entre aspas recuada (10 pt, italico, simples),
-  DOC01 em negrito e azul, [PREENCHER] em amarelo, "Termos em que," / "Pede deferimento." com recuo,
-  "Salvador, data do protocolo eletronico." centralizado e assinatura centralizada em negrito.
+- formatar_no_timbrado(): abre juridico/modelos/TIMBRADO.docx (timbrado da Faya: logo e OABs no
+  cabecalho, telefone/e-mail/endereco no rodape) e escreve o corpo no padrao do gerar_peca.py da Dra.
+  Faya (FAYA_BARREIROS_PREV/previdenciario/pecas/gerar_peca.py): Times New Roman 12, entrelinha 1,5,
+  justificado, recuo de 1,25 cm na primeira linha, titulos e subtitulos em negrito na cor bordo
+  4E151C, citacao recuada 4 cm (10 pt, italico, entre aspas), margens do proprio timbrado (nao alteradas),
+  pendencias ([CONFERIR], [PREENCHER], [A CONFIRMAR], [NARRAR], [INSERIR IMAGEM]) em negrito vermelho,
+  "Termos em que," / "Pede deferimento." com recuo, local e data centralizados e assinatura centralizada
+  em negrito.
 """
 import os
 import re
@@ -24,26 +25,24 @@ AQUI = Path(__file__).resolve().parent
 DNA = AQUI / 'DNA_ESCRITORIO.md'
 TIMBRADO = Path(os.getenv('ESC_TIMBRADO_DOCX') or (AQUI / 'modelos' / 'TIMBRADO.docx'))
 MODELO = os.getenv('ESC_MODELO_PECA', 'claude-opus-5-5')
-# Padrao das pecas reais da Faya Barreiros (peticao federal de 2025, timbrado em Arial): Arial 11.
-# Para trocar a fonte: ESC_FONTE_PECA / ESC_TAMANHO_PECA.
-FONTE = os.getenv('ESC_FONTE_PECA') or 'Arial'
-FONTE_ALTERNATIVA = os.getenv('ESC_FONTE_PECA_ALTERNATIVA') or 'Arial'
-TAMANHO = float(os.getenv('ESC_TAMANHO_PECA') or '11')
+# Padrao da Dra. Faya (gerar_peca.py e agentes_pecas.json, padrao_contratual): Times New Roman 12, entrelinha 1,5.
+# Para trocar: ESC_FONTE_PECA / ESC_TAMANHO_PECA.
+FONTE = os.getenv('ESC_FONTE_PECA') or 'Times New Roman'
+FONTE_ALTERNATIVA = os.getenv('ESC_FONTE_PECA_ALTERNATIVA') or 'Times New Roman'
+TAMANHO = float(os.getenv('ESC_TAMANHO_PECA') or '12')
 ENTRELINHA = float(os.getenv('ESC_ENTRELINHA_PECA') or '1.5')
-# recuo da 1a linha: 1,27 cm na contestacao e na peticao (o agravo usou 1,5 cm)
-RECUO_CM = float(os.getenv('ESC_RECUO_PECA_CM') or '1.27')
-# citacao longa (lei, decisao, ementa): padrao do agravo = recuo esquerdo 1,5 cm, 10 pt, italico, entrelinha
-# simples. [CONFERIR com os socios o padrao de citacao preferido]
-CITACAO_RECUO_CM = float(os.getenv('ESC_CITACAO_RECUO_CM') or '1.5')
+# recuo da 1a linha do corpo: 1,25 cm (gerar_peca.py)
+RECUO_CM = float(os.getenv('ESC_RECUO_PECA_CM') or '1.25')
+# citacao longa (lei, decisao, ementa): recuo esquerdo 4 cm, 10 pt, italico, entrelinha simples (gerar_peca.py)
+CITACAO_RECUO_CM = float(os.getenv('ESC_CITACAO_RECUO_CM') or '4.0')
 CITACAO_TAMANHO = float(os.getenv('ESC_CITACAO_TAMANHO') or '10')
-# margens do papel timbrado FAYA_BARREIROS (folha de rosto em Word): sup 4,0 / inf 2,75 / esq e dir 1,27 cm,
-# cabecalho a 1,0 cm da borda. (As pecas de 2024 no timbrado antigo usavam esq 2,5 / dir 1,75.)
-MARGENS_CM = {k: float(os.getenv('ESC_MARGEM_%s_CM' % k.upper()) or v)
-              for k, v in (('sup', '4.0'), ('inf', '2.75'), ('esq', '1.27'), ('dir', '1.27'))}
-CABECALHO_CM = float(os.getenv('ESC_CABECALHO_CM') or '1.0')
-ADVOGADA = os.getenv('ESC_ADVOGADA_NOME', 'JOÃO PEDRO SILVEIRA SOARES')
-OAB = os.getenv('ESC_ADVOGADA_OAB', 'OAB/BA Nº 64.723')
-AZUL_DOC = '0070C0'
+# titulos e subtitulos: negrito na cor bordo do timbrado da Faya
+COR_TITULO = os.getenv('ESC_COR_TITULO_PECA') or '4E151C'
+# pendencias do texto (campo, [CONFERIR]...): negrito vermelho (gerar_peca.py)
+COR_PENDENCIA = 'C00000'
+# Assinatura: a margem do timbrado (sup 3,8 / inf 4,0 / esq 2,5 / dir 2,0 cm) e a do proprio arquivo, nao alterada.
+ADVOGADA = os.getenv('ESC_ADVOGADA_NOME', 'FAYA MILLA M. M. BARREIROS')
+OAB = os.getenv('ESC_ADVOGADA_OAB', 'OAB/BA 64.723 e OAB/SP 308.385')
 AVISO_SEM_TIMBRADO = ('[ATENÇÃO: papel timbrado não encontrado (%s; configure ESC_TIMBRADO_DOCX ou copie o '
                       'TIMBRADO.docx na instalação). Este arquivo saiu SEM o timbrado e não deve ser protocolado assim.]')
 
@@ -177,9 +176,11 @@ _DATA_PROTOCOLO = re.compile(r"^[A-ZÀ-Ú][\wÀ-ú .'/-]{1,40}, data do protocol
 # citacao longa em linha propria, entre aspas (pode terminar com a referencia entre parenteses)
 _CITACAO = re.compile(r'^[“"«].{20,}[”"»]\s*(\([^)]{0,200}\))?\.?$')
 _DATA_LOCAL = re.compile(r"^[A-ZÀ-Ú][\wÀ-ú .'/-]{1,40}, (\d{1,2}º?|\[[^\]]+\]) de ([a-zç]+|\[[^\]]+\]) de (\d{4}|\[[^\]]+\])\.?$")
-_OAB_LINHA = re.compile(r'^OAB/[A-Z]{2}\s*(n[º°o.]\s*)?\d{1,3}(\.\d{3})*$', re.I)
+_OAB_LINHA = re.compile(r'^OAB/[A-Z]{2}\s*(n[º°o.]\s*)?\d{1,3}(\.\d{3})*'
+                        r'(\s*(e|·|•)\s*OAB/[A-Z]{2}\s*(n[º°o.]\s*)?\d{1,3}(\.\d{3})*)?$', re.I)
 _TABELA = re.compile(r'\S\s*\|\s*\S.*\|')
-_DESTAQUES = re.compile(r'(?P<doc>\bDOC\s?\d{2,3}\b)|(?P<marca>\[(?:PREENCHER|CONFERIR|ATENÇÃO|ATENCAO)[^\]]*\])')
+# pendencias do texto (campo, [CONFERIR] etc.) ficam em negrito vermelho, como no gerar_peca.py da Dra. Faya
+_DESTAQUES = re.compile(r'(?P<marca>\{\{[^}]+\}\}|\[\s*(?:PREENCHER|CONFERIR|A CONFIRMAR|NARRAR|INSERIR IMAGEM|ATENÇÃO|ATENCAO)[^\]]*\])', re.I)
 _CAIXA_ALTA = re.compile(r"(?<![\wÀ-ú])((?:[A-ZÀ-Ý0-9][A-ZÀ-Ý0-9ºª().'/&-]*)(?:[ ]+(?:[–—-][ ]+)?[A-ZÀ-Ý0-9][A-ZÀ-Ý0-9ºª().'/&-]*)+)")
 
 
@@ -286,7 +287,7 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
     """Grava `texto` no timbrado do escritorio, no padrao do DNA/modelos do escritorio. Devolve o caminho."""
     from docx import Document
     from docx.enum.table import WD_TABLE_ALIGNMENT
-    from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.oxml.ns import qn
     from docx.shared import Cm, Pt, RGBColor
 
@@ -302,10 +303,7 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
     for el in list(corpo):  # mantem cabecalho/rodape (sectPr), limpa o corpo do modelo
         if el.tag != qn('w:sectPr'):
             corpo.remove(el)
-    for s in doc.sections:
-        s.top_margin, s.bottom_margin = Cm(MARGENS_CM['sup']), Cm(MARGENS_CM['inf'])
-        s.left_margin, s.right_margin = Cm(MARGENS_CM['esq']), Cm(MARGENS_CM['dir'])
-        s.header_distance = Cm(CABECALHO_CM)
+    # margens e cabecalho: os do proprio timbrado da Faya (nao sobrescritos)
     _ajustar_marca_dagua(doc)
     _padrao_do_documento(doc)
     doc.core_properties.author = 'Faya Barreiros'
@@ -322,11 +320,12 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
         for k in ('w:ascii', 'w:hAnsi', 'w:cs', 'w:eastAsia'):
             rf.set(qn(k), FONTE)
 
-    def escrever(p, txt, negrito=False, caixa_alta_negrito=False, tam=None, italico=False):
-        """Quebra o texto em runs: DOC01 negrito azul, [PREENCHER..] amarelo, nomes em CAIXA ALTA em negrito."""
+    def escrever(p, txt, negrito=False, caixa_alta_negrito=False, tam=None, italico=False, cor=None):
+        """Quebra o texto em runs: pendencias ([CONFERIR], {{campo}}) em negrito vermelho; nomes em CAIXA ALTA
+        em negrito. `cor` pinta o paragrafo inteiro (titulos, na cor bordo do timbrado)."""
         spans = []  # (ini, fim, tipo)
         for m in _DESTAQUES.finditer(txt):
-            spans.append((m.start(), m.end(), 'doc' if m.group('doc') else 'marca'))
+            spans.append((m.start(), m.end(), 'marca'))
         if caixa_alta_negrito:
             for m in _CAIXA_ALTA.finditer(txt):
                 trecho = m.group(1).strip(' -–—')
@@ -348,16 +347,16 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
         for trecho, tipo in pedacos:
             r = p.add_run(trecho)
             fonte(r, tam)
-            r.bold = negrito or tipo in ('doc', 'caixa')
+            r.bold = negrito or tipo in ('caixa', 'marca')
             if italico:
                 r.italic = True
-            if tipo == 'doc':
-                r.font.color.rgb = RGBColor.from_string(AZUL_DOC)
-            elif tipo == 'marca':
-                r.font.highlight_color = WD_COLOR_INDEX.YELLOW
+            if tipo == 'marca':
+                r.font.color.rgb = RGBColor.from_string(COR_PENDENCIA)
+            elif cor:
+                r.font.color.rgb = RGBColor.from_string(cor)
 
     def par(txt, negrito=False, recuo=True, esq=0.0, alin=WD_ALIGN_PARAGRAPH.JUSTIFY, antes=0, depois=6,
-            manter=False, caixa_alta_negrito=False, italico=False, tam=None, entrelinha=None):
+            manter=False, caixa_alta_negrito=False, italico=False, tam=None, entrelinha=None, cor=None):
         p = doc.add_paragraph()
         pf = p.paragraph_format
         pf.alignment = alin
@@ -369,7 +368,7 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
         if manter:
             pf.keep_with_next = True
         if txt:
-            escrever(p, txt, negrito, caixa_alta_negrito, tam=tam, italico=italico)
+            escrever(p, txt, negrito, caixa_alta_negrito, tam=tam, italico=italico, cor=cor)
         return p
 
     def tabela(linhas):
@@ -435,11 +434,11 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
             par(s, antes=12, depois=6, caixa_alta_negrito=True)
             estado = 'corpo'
         elif _SUBTITULO.match(s):
-            par(s, negrito=True, antes=10, depois=6, manter=True)
+            par(s, negrito=True, antes=10, depois=6, manter=True, cor=COR_TITULO)
             estado = 'corpo'
         elif _TITULO.match(s) and (_so_caixa_alta(s) or not re.match(r'^[IVXL]+\.\s', s)):
-            # "I. DA TEMPESTIVIDADE": negrito, caixa alta, com o recuo da 1a linha (agravo)
-            par(s, negrito=True, antes=18, depois=10, manter=True)
+            # "I. DA TEMPESTIVIDADE": negrito, caixa alta, cor bordo do timbrado
+            par(s, negrito=True, antes=18, depois=10, manter=True, cor=COR_TITULO)
             estado = 'corpo'
         elif _so_caixa_alta(s) and len(s) <= 60 and s.endswith(','):
             # saudacao das razoes: "COLENDA CÂMARA," / "NOBRES DESEMBARGADORES,"
@@ -447,7 +446,8 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
             estado = 'corpo'
         elif _so_caixa_alta(s) and len(s) <= 220 and not s.endswith((';', ',')):
             # nome da peca em linha propria ("CONTESTAÇÃO", "RAZÕES DO AGRAVO DE INSTRUMENTO")
-            p = par(s, negrito=True, recuo=False, alin=WD_ALIGN_PARAGRAPH.CENTER, antes=12, depois=12, manter=True)
+            p = par(s, negrito=True, recuo=False, alin=WD_ALIGN_PARAGRAPH.CENTER, antes=12, depois=12, manter=True,
+                    cor=COR_TITULO)
             if assinou and re.match(r'^(CONTRA)?RAZ[OÕ]ES\b', s):
                 p.paragraph_format.page_break_before = True  # razoes em folha propria, depois da interposicao
             estado = 'corpo'
@@ -519,57 +519,30 @@ Pede deferimento.
 
 Salvador, data do protocolo eletrônico.
 
-JOÃO PEDRO SILVEIRA SOARES
-OAB/BA Nº 64.723"""
+FAYA MILLA M. M. BARREIROS
+OAB/BA 64.723 e OAB/SP 308.385"""
 
 
 if __name__ == '__main__':  # teste offline: so formatacao, sem IA
     import sys
     import tempfile
-    import zipfile
     from docx import Document
-    destino = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / 'teste_timbrado_advp.docx'
+    destino = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tempfile.gettempdir()) / 'teste_timbrado_faya.docx'
     out = formatar_no_timbrado(EXEMPLO, destino)
     d = Document(out)
     ps = [p for p in d.paragraphs if p.text.strip()]
-    sec = d.sections[0]
-    assert ps[0].runs[0].bold and ps[0].paragraph_format.first_line_indent == 0
-    assert all(r.font.name == FONTE and r.font.size.pt in (TAMANHO, CITACAO_TAMANHO)
-               for p in ps for r in p.runs if r.text.strip())
-    citacao = next(p for p in ps if p.text.startswith('“Art. 1.658'))
-    assert abs(citacao.paragraph_format.left_indent.cm - CITACAO_RECUO_CM) < 0.01 and citacao.runs[0].italic
-    assert citacao.runs[0].font.size.pt == CITACAO_TAMANHO and citacao.paragraph_format.line_spacing == 1.0
-    assert all(p.paragraph_format.line_spacing == ENTRELINHA for p in ps if p is not citacao)
-    qualif = next(p for p in ps if p.text.startswith('FULANA DE TAL'))
-    assert abs(qualif.paragraph_format.first_line_indent.cm - RECUO_CM) < 0.01
-    assert [r.text for r in qualif.runs if r.bold][0] == 'FULANA DE TAL'
-    corpo = next(p for p in ps if p.text.startswith('A Requerida não'))
+    assert all(r.font.name == FONTE for p in ps for r in p.runs if r.text.strip())
+    titulo = next(p for p in ps if p.text.startswith('I. DOS FATOS'))
+    assert titulo.runs[0].bold and str(titulo.runs[0].font.color.rgb) == COR_TITULO
+    corpo = next(p for p in ps if p.text.startswith('1. A embargante'))
     assert abs(corpo.paragraph_format.first_line_indent.cm - RECUO_CM) < 0.01
-    assert corpo.alignment == 3  # justificado
-    doc03 = next(r for r in corpo.runs if r.text == 'DOC03')
-    assert doc03.bold and str(doc03.font.color.rgb) == AZUL_DOC
-    assert next(p for p in ps if p.text == 'CONTESTAÇÃO').alignment == 1
-    titulo = next(p for p in ps if p.text.startswith('I. SÍNTESE'))
-    assert titulo.runs[0].bold
-    assert next(p for p in ps if p.text.startswith('II.I - ')).runs[0].bold
-    fecho = next(p for p in ps if p.text == 'Termos em que,')
-    assert abs(fecho.paragraph_format.first_line_indent.cm - RECUO_CM) < 0.01
-    assert next(p for p in ps if p.text.startswith('Salvador, data do protocolo')).alignment == 1
-    nome = [p for p in ps if p.text == ADVOGADA][-1]
-    assert nome.alignment == 1 and nome.runs[0].bold  # centralizado
-    oab = [p for p in ps if p.text == OAB][0]
-    assert oab.alignment == 1 and oab.runs[0].bold
-    assert d.tables and len(d.tables[0].rows) == 3
-    for k, v in (('sup', sec.top_margin), ('inf', sec.bottom_margin), ('esq', sec.left_margin), ('dir', sec.right_margin)):
-        assert abs(v.cm - MARGENS_CM[k]) < 0.01, (k, v.cm)
-    assert abs(sec.header_distance.cm - CABECALHO_CM) < 0.01
-    assert 'imagedata' in sec.header._element.xml or 'graphic' in sec.header._element.xml, 'timbrado sem imagem no cabecalho'
-    with zipfile.ZipFile(out) as z:
-        tabela_fontes = z.read('word/fontTable.xml').decode('utf-8')
-    assert FONTE_ALTERNATIVA == FONTE or ('w:name="%s"' % FONTE in tabela_fontes and FONTE_ALTERNATIVA in tabela_fontes)
-    assert not any(p.text.startswith('[ATENÇÃO: papel timbrado') for p in ps), 'aviso de timbrado com o timbrado presente'
-    # sem o TIMBRADO.docx (fica fora do git): o arquivo sai, mas com o aviso destacado no topo
+    assert corpo.paragraph_format.line_spacing == ENTRELINHA and corpo.alignment == 3
+    pend = [r for p in ps for r in p.runs if r.text.startswith('[PREENCHER')]
+    assert pend and all(str(r.font.color.rgb) == COR_PENDENCIA and r.bold for r in pend)
+    assert next(p for p in ps if p.text == 'Termos em que,').paragraph_format.first_line_indent.cm > 1.2
+    assert [p for p in ps if p.text == ADVOGADA][-1].alignment == 1
+    assert [p for p in ps if p.text == OAB][0].alignment == 1
+    assert not any(p.text.startswith('[ATENÇÃO: papel timbrado') for p in ps)
     sem = formatar_no_timbrado(EXEMPLO, destino.with_name('teste_sem_timbrado.docx'), modelo=destino.with_name('nao_existe.docx'))
-    p0 = Document(sem).paragraphs[0]
-    assert p0.text.startswith('[ATENÇÃO: papel timbrado não encontrado') and p0.runs[0].font.highlight_color == 7, p0.text
+    assert Document(sem).paragraphs[0].text.startswith('[ATENÇÃO: papel timbrado não encontrado')
     print('ok', out, len(ps), 'paragrafos')

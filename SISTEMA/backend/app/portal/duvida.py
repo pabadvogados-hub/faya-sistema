@@ -24,6 +24,8 @@ SISTEMA = (
     'precisar reler a frase para entender, voce falhou. Nao use "seu benefício vai '
     'sair", "voce vai ganhar" nem qualquer valor de beneficio: nada disso e garantido.\n\n'
 
+    'NAO PROMETA RESULTADO NEM VALOR DE BENEFICIO. Nunca diga que o beneficio vai sair, que o cliente vai ganhar a causa, receber, se aposentar, ou que o pedido vai ser aprovado ou concedido. Nunca diga que um valor ou beneficio esta garantido. Se perguntarem se vai dar certo, diga o que o processo mostra ate agora e que a decisao depende do INSS, do perito ou do juiz. Isso vale mesmo que o cliente insista.\n\n'
+
     'RESPONDA A PERGUNTA, E COMECE PELA RESPOSTA. Nao abra com aviso nem com '
     'rodeio. Se perguntaram em que fase esta, a primeira frase diz a fase. Se '
     'perguntaram quanto vao receber, a primeira frase diz o que se sabe sobre '
@@ -247,6 +249,11 @@ LEI_GERAL = re.compile(
     r'\ba lei (trabalhista |previdenci[áa]ria |brasileira |civil )?(n[ãa]o )?(permite|pro[íi]be|diz|garante|determina|obriga|impede)|'
     r'\bpela lei\b|segundo a lei|de acordo com a (lei|clt)|a clt (diz|permite|garante|pro[íi]be)|'
     r'\bn[ãa]o (pode|podem) ser testemunha', re.I)
+PROMESSA = re.compile(
+    r'\bvoc[êe] (vai|vai) (ganhar|receber|se aposentar|conseguir|ter o benef)|'
+    r'\b(seu|o seu|o) (benef[ií]cio|pedido|processo|caso) (vai|vai ser|ser[aá]) (sair|aprovad|concedid|liberad|ganh)|'
+    r'\b(ganhar|receber) (a causa|o benef[ií]cio|o dinheiro|a aposentadoria|o valor)|'
+    r'\bbenef[ií]cio (est[aá] )?garantido|\bgarant(o|imos|ida|ido) (o|a|seu) (benef|resultado|ganho|valor)', re.I)
 ENTUSIASMO = re.compile(
     r'excelente not[íi]cia|[óo]tima not[íi]cia|\b100 ?%|com certeza|certeza absoluta|'
     r'(grandes|altas|[óo]timas) chances|vai dar certo|pode comemorar', re.I)
@@ -292,6 +299,9 @@ def precisa_refazer(txt, contexto=''):
         return ('voce respondeu com conhecimento geral de lei, e isso e proibido: '
                 'responda so com o que esta no processo e diga que o escritorio '
                 'orienta sobre o caso dele')
+    if PROMESSA.search(txt):
+        return ('voce prometeu resultado ou valor de beneficio, e isso e proibido: '
+                'diga o que o processo mostra e que a decisao depende do INSS, do perito ou do juiz')
     if ENTUSIASMO.search(txt):
         return ('voce usou tom de certeza ou de comemoracao; o tom da casa e simples '
                 'e pouco entusiasmado, sem prometer resultado')

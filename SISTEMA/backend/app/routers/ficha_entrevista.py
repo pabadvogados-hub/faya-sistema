@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Aba ENTREVISTA da ficha da EMPRESA devedora (triagem tributária, Faya Barreiros).
+"""Aba ENTREVISTA da ficha do SEGURADO (triagem previdenciária, Faya Barreiros).
 
 O modal "Ficha do cliente" do chat ao vivo tem campos genéricos e um campo de
-Anotações. A triagem tributária não cabe ali: são dezenas de perguntas sobre CNPJ,
-débitos, execuções, parcelamentos, transações e CAPAG. Esta aba põe cada pergunta em
-um campo de verdade, para a equipe EXTRAIR resposta por resposta depois.
+Anotações. A triagem previdenciária não cabe ali: são dezenas de perguntas sobre NB,
+DER, CNIS, PPP, DII, laudos, BPC, renda familiar e dependência. Esta aba põe cada
+pergunta em um campo de verdade, para a equipe EXTRAIR resposta por resposta depois.
 
 DESENHO
 - Tabela própria `ficha_entrevista`, chave/valor: (conversa_id, campo, valor).
@@ -13,8 +13,11 @@ DESENHO
   devolve, então mudar pergunta é editar este arquivo.
 - Router e tabela NOVOS. Não encosta em `atendimento.py`, no modelo `Conversa`
   nem em nenhum fluxo existente.
-- Dado não confirmado fica em branco: não se preenche CNPJ, CDA, valor ou data de memória.
-  Faixa de CAPAG, edital e prazo são conferidos no Regularize no dia ([CONFERIR]).
+- Dado não confirmado fica em branco: não se preenche NB, DER, DII, CID, salário ou
+  tempo de contribuição de memória. Tempo, carência e valores saem do CNIS e do
+  cálculo (POP-PREV-02); datas de prazo são conferidas no dia [CONFERIR].
+
+BASE: FAYA_BARREIROS_PREV (checklists CK-DIAG-PREV-01 a 06, POP-PREV-01).
 
 TRANSCRIÇÃO
 A equipe pode anexar aqui o arquivo da transcrição. Ele vai para a mesma pasta do
@@ -54,105 +57,155 @@ def _c(cid, label, tipo='texto', obrig=False, opcoes=None):
 # --- O esquema. Cada bloco vira um título; cada campo, um input. -------------
 # tipo: 'texto' (uma linha) | 'area' (várias linhas) | 'opcao' (select)
 BLOCOS = [
-    {'id': 'cliente', 'titulo': 'A empresa devedora',
-     'ajuda': 'Endereço da sede aqui libera a contratação sem esperar o comprovante. '
-              'Confira razão social e CNPJ no Cartão CNPJ, não na memória do cliente.',
+    {'id': 'identificacao', 'titulo': 'Identificação do segurado',
+     'ajuda': 'CPF, RG e NIT vêm do documento (CNH ou RG, CNIS). Nome completo como está no RG. '
+              'Não preencher de memória.',
      'campos': [
-         _c('razao_social', 'Razão social completa', obrig=True),
-         _c('cnpj', 'CNPJ (00.000.000/0000-00)', obrig=True),
-         _c('nome_fantasia', 'Nome fantasia'),
-         _c('endereco_cliente', 'Endereço completo da sede (rua, número, bairro, cidade/UF e CEP)', 'area', True),
-         _c('regime_tributario', 'Regime tributário', 'opcao', True,
-            ['', 'Simples Nacional', 'Lucro Presumido', 'Lucro Real', 'MEI', 'Não sabe']),
-         _c('porte', 'Porte', 'opcao', False, ['', 'MEI', 'ME', 'EPP', 'Demais']),
-         _c('atividade_principal', 'Atividade principal (CNAE, do Cartão CNPJ)'),
+         _c('nome', 'Nome completo (como no RG)', obrig=True),
+         _c('cpf', 'CPF (000.000.000-00)', obrig=True),
+         _c('rg', 'RG e órgão emissor'),
+         _c('nit', 'NIT ou PIS/PASEP (número de inscrição no INSS)'),
+         _c('data_nascimento', 'Data de nascimento (DD/MM/AAAA)', obrig=True),
+         _c('nacionalidade', 'Nacionalidade'),
+         _c('estado_civil', 'Estado civil', 'opcao', False,
+            ['', 'Solteiro(a)', 'Casado(a)', 'União estável', 'Divorciado(a)', 'Viúvo(a)', 'Separado(a)']),
+         _c('profissao', 'Profissão habitual (como trabalha de fato)'),
+         _c('endereco', 'Endereço completo (rua, número, bairro, cidade/UF e CEP)', 'area', True),
+         _c('telefone', 'Telefone (com DDD)'),
+         _c('email', 'E-mail'),
      ]},
-    {'id': 'representacao', 'titulo': 'Quem assina e quem decide',
-     'ajuda': 'A procuração é assinada pelo sócio administrador. Anote quem decide sobre acordo e recurso.',
+    {'id': 'beneficio', 'titulo': 'Benefício pretendido e pedido no INSS',
+     'ajuda': 'A resposta de "já pediu no INSS?" decide o caminho: novo pedido, recurso ao CRPS ou ação. '
+              'Sem NB e DER não se começa a triagem.',
      'campos': [
-         _c('representante', 'Sócio administrador que assina (nome completo)', obrig=True),
-         _c('representante_cpf', 'CPF do sócio que assina (000.000.000-00)', obrig=True),
-         _c('socios', 'Sócios: nome, participação e cargo de cada um', 'area'),
-         _c('quem_decide', 'Quem decide adesão, acordo e recurso dentro da empresa', 'area', True),
-         _c('telefone', 'Telefone do contato (com DDD)'),
-         _c('email', 'E-mail do contato'),
+         _c('beneficio_pretendido', 'Benefício que quer, perdeu ou quer revisar', 'opcao', True,
+            ['', 'Aposentadoria por tempo de contribuição', 'Aposentadoria por idade',
+             'Aposentadoria especial', 'Aposentadoria por pontos', 'Aposentadoria da pessoa com deficiência',
+             'Auxílio por incapacidade (auxílio-doença)', 'Aposentadoria por incapacidade permanente',
+             'Auxílio-acidente', 'BPC/LOAS', 'Pensão por morte', 'Revisão de benefício',
+             'Descontos indevidos ou RMC', 'Outro', 'Não sabe']),
+         _c('ja_pediu_inss', 'Já fez requerimento no INSS?', 'opcao', True,
+            ['', 'Não', 'Sim, foi negado', 'Sim, foi cessado', 'Sim, aguarda análise', 'Sim, foi concedido', 'Não sabe']),
+         _c('nb', 'NB (número do benefício) ou número do protocolo'),
+         _c('especie', 'Espécie do benefício (como consta na carta ou no Meu INSS)'),
+         _c('der', 'DER: data de entrada do requerimento (DD/MM/AAAA)'),
+         _c('dib', 'DIB: data de início do benefício, se concedido (DD/MM/AAAA)'),
+         _c('dcb', 'DCB: data de cessação, se houve (DD/MM/AAAA)'),
+         _c('rmi_carta', 'RMI e DIB como constam na carta de concessão [CONFERIR com a carta]', 'area'),
      ]},
-    {'id': 'debitos', 'titulo': 'Débitos e inscrições',
-     'ajuda': 'Um item por tributo ou inscrição. Peça o que a empresa recebeu da Receita ou da PGFN '
-              '(CDA, carta de cobrança, extrato).',
+    {'id': 'indeferimento', 'titulo': 'Indeferimento ou cessação',
+     'ajuda': 'O prazo do recurso ao CRPS corre da CIÊNCIA do ato, não da data da carta. '
+              'Anote a data da ciência e confira o prazo no dia [CONFERIR].',
      'campos': [
-         _c('debitos', 'Tributos devidos (IRPJ, CSLL, PIS, COFINS, ICMS, ISS e outros) e valor de cada um (R$)',
-            'area', True),
-         _c('entes_credores', 'Ente credor: União (PGFN ou Receita), Estado ou Município', obrig=True),
-         _c('inscricoes_divida_ativa', 'Número da inscrição em dívida ativa e da CDA, como está no documento', 'area'),
-         _c('valor_total_divida', 'Valor total do extrato, em R$ (conferir no dia)'),
-         _c('fase_divida', 'Fase da dívida', 'opcao', True,
-            ['', 'Declarada, ainda não inscrita', 'Inscrita em dívida ativa, sem execução',
-             'Execução fiscal ajuizada', 'Parcelada', 'Em transação', 'Discutida administrativamente', 'Não sabe']),
-         _c('origem_divida', 'Origem: declaração, auto de infração, compensação não homologada, outra', 'area'),
-         _c('datas_chave_prescricao', 'Datas-chave: constituição definitiva, inscrição em dívida ativa, '
-                                      'despacho que ordenou a citação, ajuizamento (sem elas não se fala em prescrição)',
+         _c('data_indeferimento', 'Data do indeferimento ou da cessação (DD/MM/AAAA)'),
+         _c('data_ciencia', 'Data da ciência (Meu INSS, carta ou comunicado) (DD/MM/AAAA)'),
+         _c('motivo_indeferimento', 'Motivo escrito na carta do INSS (transcrever como está)', 'area', True),
+         _c('recurso_crps', 'Recurso ao CRPS', 'opcao', False,
+            ['', 'Não apresentado', 'Protocolado', 'Julgado', 'Não sabe']),
+         _c('carta_anexada', 'A carta do INSS está com a família?', 'opcao', False,
+            ['', 'Sim, em PDF', 'Sim, em papel', 'Não', 'Não sabe']),
+     ]},
+    {'id': 'cnis', 'titulo': 'Histórico de contribuições e CNIS',
+     'ajuda': 'O CNIS é o extrato previdenciário completo, com remunerações. Pendências e indicadores dele '
+              'mudam a estratégia. Tempo e carência saem do CNIS e do cálculo, não de estimativa.',
+     'campos': [
+         _c('cnis_data_extracao', 'Data de emissão do CNIS (DD/MM/AAAA)'),
+         _c('cnis_pendencias', 'Pendências e indicadores do CNIS (vínculo sem remuneração, período em aberto, '
+                               'contribuição não reconhecida)', 'area'),
+         _c('vinculos', 'Vínculos: empregador ou contribuinte, período (início e fim), tipo (CTPS, '
+                        'contribuinte individual, facultativo, MEI, benefício)', 'area', True),
+         _c('periodos_sem_registro', 'Períodos trabalhados sem registro ou sem recolhimento (quem pagou, como comprova)',
             'area'),
+         _c('qualidade_segurado', 'Qualidade de segurado na data da incapacidade ou do óbito', 'opcao', False,
+            ['', 'Mantida', 'Perdida', 'Período de graça a conferir', 'Não sabe']),
+         _c('ctps_completa', 'CTPS: todas as páginas, inclusive as em branco após o último registro?', 'opcao', False,
+            ['', 'Sim, enviada', 'Não, falta página', 'Não tem CTPS', 'Não sabe']),
      ]},
-    {'id': 'execucao', 'titulo': 'Execução fiscal',
-     'ajuda': 'O prazo de embargos corre da intimação da garantia. Anote a data exata e confira no dia [CONFERIR].',
+    {'id': 'vinculos_especial', 'titulo': 'Atividade habitual e atividade especial (PPP/LTCAT)',
+     'ajuda': 'Tempo especial só conta com PPP ou LTCAT que indique o agente, a intensidade e a habitualidade. '
+              'Anote o EPI, mas não conclua pelo uso de EPI sem conferir o documento.',
      'campos': [
-         _c('execucao_ajuizada', 'Há execução fiscal ajuizada contra a empresa?', 'opcao', True,
+         _c('atividade_habitual', 'Atividade habitual e o que o segurado faz no dia a dia', 'area', True),
+         _c('ppp_empresas', 'Empresas com PPP ou LTCAT: nome, período, setor, cargo e agente nocivo '
+                            '(ruído, calor, químico, eletricidade, outro)', 'area'),
+         _c('ppp_responsavel', 'O PPP tem responsável técnico e carimbo da empresa?', 'opcao', False,
+            ['', 'Sim', 'Não', 'Não tem PPP', 'Não sabe']),
+         _c('intensidade_agente', 'Intensidade ou concentração do agente informada no PPP (dB, ppm, outra)', 'area'),
+         _c('uso_epi', 'Uso de EPI e se foi fornecido pela empresa (declaração do segurado)', 'area'),
+         _c('pre_reforma', 'Algum período é anterior a 13/11/2019 (regra de conversão)?', 'opcao', False,
             ['', 'Sim', 'Não', 'Não sabe']),
-         _c('execucoes_fiscais', 'Número do processo (CNJ), juízo, data da citação e data da intimação da penhora',
-            'area'),
-         _c('garantia_execucao', 'Garantia da execução', 'opcao', False,
-            ['', 'Sem garantia', 'Penhora de bens', 'Depósito', 'Seguro garantia', 'Fiança bancária',
-             'Bloqueio on-line (SISBAJUD)']),
-         _c('bens_penhorados', 'Bens penhorados ou bloqueados (valor e data)', 'area'),
-         _c('redirecionamento', 'Sócio ou outra empresa do grupo foi incluído no polo?', 'opcao', False,
-            ['', 'Não', 'Sim, sócio', 'Sim, outra empresa do grupo', 'Não sabe']),
      ]},
-    {'id': 'parcelamentos', 'titulo': 'Parcelamentos e transações', 'campos': [
-        _c('parcelamentos_transacoes', 'Parcelamentos ativos ou rescindidos: modalidade, número, data de adesão, '
-                                       'parcelas pagas e situação atual', 'area', True),
-        _c('transacao_anterior', 'Já aderiu a transação tributária antes?', 'opcao', False,
-           ['', 'Nunca', 'Aderiu e cumpre', 'Aderiu e foi rescindida', 'Não sabe']),
-        _c('transacao_rescindida', 'Se rescindida: data da rescisão (vedação de 2 anos, art. 18 da '
-                                   'Portaria PGFN 6.757/2022 [CONFERIR])'),
-        _c('creditos_a_recuperar', 'Créditos que a empresa tem a receber da Fazenda (pagamento indevido, '
-                                   'prejuízo fiscal, base de cálculo errada)', 'area'),
-    ]},
-    {'id': 'capag', 'titulo': 'CAPAG e transação',
-     'ajuda': 'A faixa é conferida no Regularize no dia da adesão. Faixas A e B não têm desconto: '
-              'a estratégia muda.',
+    {'id': 'incapacidade', 'titulo': 'Incapacidade (DII, DID e laudos)',
+     'ajuda': 'A DII é a data de início da incapacidade; a DID, a da doença. A DII se ancora no primeiro laudo '
+              'que a registra. Sem laudo com data, a perícia tende a fixar a DII no exame.',
      'campos': [
-         _c('capag_faixa', 'Faixa da CAPAG hoje (conferir no Regularize)', 'opcao', False,
-            ['', 'A', 'B', 'C', 'D', 'Não consultou']),
-         _c('capag_data_consulta', 'Data da consulta da CAPAG (DD/MM/AAAA)'),
-         _c('edital_vigente', 'Edital de adesão vigente no dia (prazo, entrada e desconto: [CONFERIR] no Regularize)'),
-         _c('capacidade_pagamento', 'Quanto a empresa consegue pagar por mês (R$) e de onde sai o caixa', 'area'),
+         _c('did', 'DID: data de início da doença, segundo o laudo (DD/MM/AAAA)'),
+         _c('dii', 'DII: data de início da incapacidade, segundo o primeiro laudo (DD/MM/AAAA)'),
+         _c('cid', 'CID da doença (como consta no laudo)'),
+         _c('laudos', 'Laudos, exames e atestados: data, médico, CID e o que afirmam', 'area', True),
+         _c('incapaz_atividade', 'O laudo afirma incapacidade para a atividade habitual?', 'opcao', False,
+            ['', 'Sim', 'Não', 'Não diz', 'Não sabe']),
+         _c('relatorio_medico', 'Relatório do médico assistente dizendo desde quando não pode trabalhar?', 'opcao', False,
+            ['', 'Sim', 'Não', 'Não sabe']),
+         _c('pericia_inss', 'Perícia do INSS: data, resultado e DII fixada pela perícia', 'area'),
+         _c('reabilitacao', 'Reabilitação profissional ou afastamento parcial indicados', 'area'),
+         _c('alta_programada', 'Houve alta programada ou cessação com data marcada?', 'opcao', False,
+            ['', 'Sim', 'Não', 'Não sabe']),
      ]},
-    {'id': 'contencioso', 'titulo': 'Processo administrativo e defesa',
-     'ajuda': 'O prazo corre da ciência do ato. Anote a data da ciência e confira o prazo no dia [CONFERIR].',
+    {'id': 'bpc', 'titulo': 'BPC/LOAS: renda e grupo familiar',
+     'ajuda': 'A renda per capita do grupo familiar é o que o INSS mais analisa. O CadÚnico precisa estar '
+              'atualizado antes de requerer. Renda e limite são conferidos no dia [CONFERIR].',
      'campos': [
-         _c('processo_administrativo', 'Auto de infração, impugnação, manifestação ou recurso: número do '
-                                       'processo administrativo e fase', 'area'),
-         _c('data_ciencia', 'Data da ciência do último ato (DD/MM/AAAA)'),
-         _c('ja_manifestou', 'Já apresentou defesa ou recurso?', 'opcao', False,
-            ['', 'Não', 'Sim, impugnação', 'Sim, recurso', 'Não sabe']),
-         _c('mandado_seguranca', 'Já há mandado de segurança sobre o mesmo ponto?', 'opcao', False,
-            ['', 'Não', 'Sim', 'Não sabe']),
+         _c('bpc_condicao', 'Condição para o BPC', 'opcao', False,
+            ['', 'Idoso (65 anos ou mais)', 'Pessoa com deficiência', 'Não se aplica', 'Não sabe']),
+         _c('impedimento_longo_prazo', 'Laudo indica impedimento de longo prazo (2 anos ou mais)?', 'opcao', False,
+            ['', 'Sim', 'Não', 'Não diz', 'Não se aplica']),
+         _c('cadunico', 'CadÚnico (folha-resumo)', 'opcao', False,
+            ['', 'Atualizado', 'Desatualizado', 'Não tem', 'Não sabe']),
+         _c('grupo_familiar', 'Grupo familiar: nome, parentesco, idade, renda de cada um (ou "sem renda")', 'area'),
+         _c('renda_familiar', 'Renda familiar total (R$) e de onde vem (salário, benefício, bico, pensão)', 'area'),
+         _c('despesas_saude', 'Despesas de saúde mensais com comprovante (abatem da renda)', 'area'),
+     ]},
+    {'id': 'pensao', 'titulo': 'Pensão por morte (dependência)',
+     'ajuda': 'Para a pensão, a qualidade de segurado do instituidor na data do óbito é o ponto principal. '
+              'União estável sem início de prova material costuma ser indeferida.',
+     'campos': [
+         _c('data_obito', 'Data do óbito (DD/MM/AAAA)'),
+         _c('qualidade_instituidor', 'Situação do instituidor na data do óbito', 'opcao', False,
+            ['', 'Segurado ativo', 'Aposentado', 'Em gozo de benefício', 'Sem qualidade de segurado', 'Não sabe']),
+         _c('dependentes', 'Dependentes: nome, parentesco, idade e situação', 'area'),
+         _c('dependencia_economica', 'Dependência econômica do dependente (quem sustentava)', 'area'),
+         _c('uniao_estavel', 'União estável', 'opcao', False,
+            ['', 'Não se aplica', 'Sim, com prova material', 'Sim, sem prova material', 'Não sabe']),
+         _c('filho_invalido', 'Filho maior inválido: invalidez anterior ao óbito?', 'opcao', False,
+            ['', 'Não se aplica', 'Sim', 'Não', 'Não sabe']),
+     ]},
+    {'id': 'revisao', 'titulo': 'Revisão de benefício',
+     'ajuda': 'A decadência de 10 anos conta do primeiro dia do mês seguinte ao primeiro pagamento (art. 103 da '
+              'Lei 8.213/1991). Sem essa data não se fala em decadência.',
+     'campos': [
+         _c('primeiro_pagamento', 'Data do primeiro pagamento do benefício (DD/MM/AAAA)'),
+         _c('ponto_revisao', 'O que se quer revisar: tempo especial, período não computado, RMI, teto, '
+                             'acréscimo de 25%, outro', 'area'),
+         _c('carta_concessao', 'Carta de concessão e memória de cálculo', 'opcao', False,
+            ['', 'Tem', 'Não tem', 'Pediu ao INSS e não recebeu']),
+         _c('hiscre', 'HISCRE (histórico de créditos) disponível?', 'opcao', False,
+            ['', 'Sim', 'Não', 'Não sabe']),
      ]},
     {'id': 'provas', 'titulo': 'Documentos e provas',
-     'ajuda': 'Anote as negativas: "não tem DCTF" e "nunca recebeu auto de infração" também entram.',
+     'ajuda': 'Anote as negativas: "não tem PPP" e "nunca recebeu notificação do INSS" também entram.',
      'campos': [
-         _c('documentos', 'Tem: DCTF, DARF pagas, extratos de parcelamento, CND ou CPEN, contrato social, '
-                          'procuração antiga', 'area'),
-         _c('negativas', 'NEGATIVAS expressas (nunca recebeu notificação, não tem parcelamento, etc.)', 'area', True),
-         _c('contador', 'Contador responsável e contato'),
+         _c('documentos', 'Tem: CNIS, CTPS, carnês, holerites, carta do INSS, extrato do benefício, '
+                          'certidões (nascimento, casamento, óbito), procuração antiga', 'area'),
+         _c('negativas', 'NEGATIVAS expressas (não tem PPP, nunca foi a perícia, não tem CadÚnico, etc.)', 'area', True),
+         _c('testemunhas', 'Testemunhas de vínculo ou de união estável (nome e contato)', 'area'),
      ]},
     {'id': 'urgencia', 'titulo': 'Prazos e urgência',
      'ajuda': 'Se algum prazo corre agora, ele vem primeiro. Não estime prazo de memória.',
      'campos': [
          _c('prazo_fatal', 'Prazo que corre agora: qual ato, data da ciência e prazo legal [CONFERIR]', 'area', True),
-         _c('penhora_iminente', 'Há penhora ou bloqueio marcado para os próximos dias?', 'opcao', False,
-            ['', 'Não', 'Sim', 'Não sabe']),
+         _c('risco_subsistencia', 'Benefício suspenso ou cortado e o segurado está sem renda?', 'opcao', False,
+            ['', 'Sim', 'Não', 'Não sabe']),
      ]},
 ]
 
@@ -264,7 +317,7 @@ async def anexar_transcricao(conversa_id: int, arquivo: UploadFile = File(...),
         raise HTTPException(404, 'Conversa nao encontrada')
     nome_lead, telefone, pasta_id = linha[0] or '', linha[1] or '', linha[2] or ''
     if not nome_lead.strip():
-        raise HTTPException(400, 'A conversa nao tem NOME do cliente. Preencha o nome na '
+        raise HTTPException(400, 'A conversa nao tem NOME do segurado. Preencha o nome na '
                                  'aba Ficha antes de anexar: a esteira procura a transcricao '
                                  'pelo nome do arquivo.')
 

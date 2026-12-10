@@ -95,7 +95,7 @@ SUBPASTA_DOCS = 'DOCUMENTOS DO CLIENTE'
 # Etiqueta que a equipe gruda no nome (na pasta ou no contato do WhatsApp) e que
 # nao faz parte do nome da pessoa. ADVOGADO fica DE FORA de proposito: "Antonio
 # Marcos Advogado" nao e o cliente Cliente Teste.
-_RUIDO = {'ESPOLIO', 'CLIENTE', 'TRABALHISTA',
+_RUIDO = {'ESPOLIO', 'CLIENTE', 'PREVIDENCIARIO', 'INSS',
           'NOVO', 'ANTIGO', 'LEAD', 'LEADS'}
 
 

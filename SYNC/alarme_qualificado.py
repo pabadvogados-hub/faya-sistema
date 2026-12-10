@@ -44,7 +44,7 @@ ESTADO = os.path.join(HERE, 'alarme_qualificado_state.json')
 CLAUDE_BIN = os.getenv('ESC_CLAUDE_BIN', os.path.expanduser('~/.local/bin/claude'))
 JANELA_DIAS = int(os.getenv('ALARME_JANELA_DIAS') or '7')     # so lead recente
 MAX_POR_RODADA = int(os.getenv('ALARME_MAX') or '8')
-ETAPA_ALVO = 'Qualificado'
+ETAPA_ALVO = 'Em qualificação'   # whatsapp/funis.py > EM_TRIAGEM
 
 # quem recebe o alarme: os telefones de ALARME_DESTINO (ou QUENTES_AVISO_TEL), mais o vendedor da vez
 # (roteamento_vendedoras.py, equipe em VENDEDORES). Tudo vazio = so a tarefa na tela.
@@ -109,7 +109,7 @@ def classificar(cid):
     env = dict(os.environ)
     env.pop('ANTHROPIC_API_KEY', None)          # o CLI usa o login dele
     prompt = (
-        'Voce faz a triagem de leads de um escritorio de advocacia de Sao Paulo (familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario). '
+        'Voce faz a triagem de leads de um escritorio de advocacia de Salvador/BA (previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte). '
         'Leia a conversa e responda em JSON puro, sem texto fora do JSON:\n'
         '{"violacao": true/false, "saiu": true/false, '
         '"data_saida": "quando saiu, do jeito que a pessoa falou, ou vazio se nao disse", '
@@ -163,7 +163,7 @@ def candidatos():
     out = []
     for cid, nome, tel, etapa, org in con.execute(
             "select id, contato_nome, contato_telefone, etapa, origem from wa_conversas "
-            "where pipeline_id=10 and criado_em >= ?", (corte,)):   # 10 = quadro Reclamantes
+            "where pipeline_id=10 and criado_em >= ?", (corte,)):   # 10 = funil comercial (TRIAGEM)
         if str(cid) in est['vistos']:
             continue
         if not tel or ''.join(c for c in str(tel) if c.isdigit())[-8:] in clientes:

@@ -59,7 +59,7 @@ ETAPAS = {
 }
 SAI_DA_FILA = ("Qualificado", "Qualificado")   # de onde a fila_ligacao le
 
-PROMPT = """Voce e o assistente do Faya Barreiros, escritorio de advocacia de Sao Paulo (familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario).
+PROMPT = """Voce e o assistente do Faya Barreiros, escritorio de advocacia de Salvador/BA (previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte).
 Acabou uma ligacao com um lead. Leia a transcricao e responda em JSON puro, sem texto fora do JSON:
 
 {"resumo": ["ate 5 linhas: o CASO da pessoa e o que foi decidido. Ligacao costuma comecar com conversa fiada (time, cidade, familia, outros processos do escritorio) - isso NAO entra no resumo"],
@@ -128,7 +128,7 @@ def extrair_ficha(transcricao, campos):
     lista = "\n".join(linhas)
 
     prompt = (
-        "Voce e o assistente do Faya Barreiros, escritorio de advocacia de Sao Paulo (familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario).\n"
+        "Voce e o assistente do Faya Barreiros, escritorio de advocacia de Salvador/BA (previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte).\n"
         "Abaixo esta a transcricao de uma ligacao com um cliente e, depois, a FICHA DE\n"
         "ENTREVISTA do escritorio. Preencha a ficha SO com o que a ligacao disse.\n\n"
         "REGRAS QUE NAO SE NEGOCIAM:\n"

@@ -413,9 +413,18 @@
     c.appendChild(el("p", { class: "prev-nota", style: "margin-top:12px", text: "Referência de apoio. Conferir a redação vigente da norma no banco de leis do pacote antes de citar em peça. Não prometer resultado ao cliente." }));
   }
 
+  /* Carga direta da URL: o roteador do bundle manda qualquer rota desconhecida (*) para "/".
+     Se a pessoa abriu ROTA direto, devolvemos a URL logo depois do redirecionamento (uma vez, por ate 4 s). */
+  var rotaInicialPendente = location.pathname === ROTA;
+  if (rotaInicialPendente) setTimeout(function () { rotaInicialPendente = false; }, 8000);
+  function devolverRotaInicial() {
+    if (!rotaInicialPendente) return;
+    if (location.pathname === "/") { rotaInicialPendente = false; history.pushState({}, "", ROTA); }
+  }
+
   injetarCss();
   R.vigiar(function () {
-    try { montarMenu(); sincronizar(); } catch (e) { if (window.console) console.warn("[previdenciario]", e); }
+    try { devolverRotaInicial(); montarMenu(); sincronizar(); } catch (e) { if (window.console) console.warn("[previdenciario]", e); }
   });
   window.ESCPrevidenciario = { abrir: function () { if (location.pathname !== ROTA) history.pushState({}, "", ROTA); } };
 })();

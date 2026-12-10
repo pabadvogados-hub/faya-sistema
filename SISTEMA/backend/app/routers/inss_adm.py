@@ -112,7 +112,7 @@ def _lista(itens):
 def _req_resumo(r: InssRequerimento) -> dict:
     return {
         'id': r.id, 'cliente': r.cliente, 'cpf_mascarado': R.cpf_mascarado(r.cpf),
-        'beneficio': r.beneficio, 'protocolo': r.protocolo, 'nb': r.nb,
+        'beneficio': r.beneficio, 'beneficio_nome': R.nome_beneficio(r.beneficio), 'protocolo': r.protocolo, 'nb': r.nb,
         'der': R.data_iso(r.der), 'canal': r.canal, 'canal_txt': R.CANAIS.get(r.canal, r.canal),
         'status': r.status, 'status_txt': R.STATUS_REQUERIMENTO.get(r.status, r.status),
         'ultima_consulta': R.data_iso(r.ultima_consulta), 'responsavel': r.responsavel,
@@ -123,7 +123,7 @@ def _req_resumo(r: InssRequerimento) -> dict:
 
 def _exig_dict(e: InssExigencia) -> dict:
     prazo = R.prazo_exigencia(e.ciencia, e.prazo_dias)
-    dias = (prazo - R.hoje()).days
+    dias = (prazo - R.hoje()).days if prazo else None
     return {
         'id': e.id, 'ciencia': R.data_iso(e.ciencia), 'prazo_dias': e.prazo_dias,
         'prazo_fim': R.data_iso(prazo), 'dias_restantes': dias, 'descricao': e.descricao,
@@ -152,7 +152,8 @@ async def _req_ou_404(db: AsyncSession, rid: int) -> InssRequerimento:
 @router.get('/catalogo')
 async def catalogo(_u: Usuario = Depends(usuario_atual)):
     return {
-        'status': R.STATUS_REQUERIMENTO, 'canais': R.CANAIS, 'beneficios': R.BENEFICIOS_SUGERIDOS,
+        'status': R.STATUS_REQUERIMENTO, 'canais': R.CANAIS,
+        'beneficios': [{'codigo': k, 'nome': v} for k, v in R.BENEFICIOS.items()],
         'situacoes_pericia': R.SITUACOES_PERICIA, 'tipos_pericia': R.TIPOS_PERICIA,
         'prazo_exigencia_dias': R.PRAZO_EXIGENCIA_DIAS, 'prazo_recurso_dias': R.PRAZO_RECURSO_CRPS_DIAS,
         'link_orientacoes_pericia': R.LINK_ORIENTACOES_PERICIA,
@@ -180,6 +181,8 @@ async def resumo(_u: Usuario = Depends(usuario_atual), db: AsyncSession = Depend
     nomes = {r.id: r.cliente for r in reqs}
     for e in exigencias:
         fim = R.prazo_exigencia(e.ciencia, e.prazo_dias)
+        if fim is None:
+            continue
         item = {'exigencia_id': e.id, 'requerimento_id': e.requerimento_id,
                 'cliente': nomes.get(e.requerimento_id, ''), 'prazo_fim': R.data_iso(fim),
                 'dias_restantes': (fim - hj).days}

@@ -1,4 +1,10 @@
 # -*- coding: utf-8 -*-
+# ============================================================================
+# NAO SE APLICA AO FAYA BARREIROS (previdenciario). DESLIGADO.
+# "Voce ja saiu da empresa?" e regua trabalhista (vinculo de emprego, quadro 43 Trabalhista,
+# pergunta sobre saida do emprego). Fora do crontab. Nao roda sem FLUXO_SAIU_ATIVO=1.
+# Nao apagar: fica de referencia caso um dia haja um fluxo de tempo de contribuicao.
+# ============================================================================
 """FLUXO "VOCE JA SAIU DA EMPRESA?" do Faya Barreiros.
 
 Quem estava trabalhando, ou nunca disse, quando falou com a gente recebe UMA mensagem escrita
@@ -419,6 +425,8 @@ def teste(fone):
 
 
 if __name__ == '__main__':
+    if os.getenv('FLUXO_SAIU_ATIVO') != '1':
+        sys.exit('fluxo_saiu_esc.py desligado para o Faya Barreiros (nao se aplica). FLUXO_SAIU_ATIVO=1 para forcar.')
     a = sys.argv
     if '--fila' in a:
         mostrar_fila(int(a[a.index('--fila') + 1]))

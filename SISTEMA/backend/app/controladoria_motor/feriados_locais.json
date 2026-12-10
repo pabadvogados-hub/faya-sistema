@@ -24,8 +24,8 @@
   "_doc_tribunais": "TRIBUNAIS: calendario forense por tribunal, SO com fonte oficial conferida. 'lei_fixos' (MM-DD), 'lei_faixas' ([MM-DD, MM-DD, nome]) e 'lei_pascoa' (dias em relacao ao Domingo de Pascoa) valem TODO ano; 'anos' -> {AAAA: {fonte, datas: {AAAA-MM-DD: descricao}}} vale so naquele ano (ato anual do tribunal); 'comarcas' -> {comarca: {fonte, anos: {...}}}. Ano sem calendario carregado = so feriado nacional + suspensao 20/12-20/01, e o prazo sai com AVISO para conferir. Na duvida NAO cadastre: feriado falso empurra o vencimento para frente. Conferido em 25/11/2026. TJSP/TRT2/TRF3 (escritorio em Sao Paulo/SP) conferidos em 01/12/2026; '_aviso' em cada tribunal lista o que ficou de fora de proposito.",
   "TRIBUNAIS": {
     "TJBA": {
-      "fonte": "Decreto Judiciario TJBA n. 1050/2025, de 04/12/2025 (DJE-BA n. 3.944, 05/12/2025), arts. 2, 4, 5, 6 e 8: https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf (2026). 2027: DJE-BA n. 4.168, 01/12/2026, trecho do expediente 2027 (art. 5, VIII a XVI; art. 6; art. 8) no Decreto Judiciario 1.847/2026 (copia do DJE, paginas 30-32). PARCIAL: incisos I a VII do art. 5 de 2027 nao lidos.",
-      "_aviso": "2027 PENDENTE de conferencia: o trecho lido nao traz os incisos I a VII do art. 5 (Carnaval, Quarta de Cinzas, Tiradentes, Sexta-feira Santa, Trabalhador, Sao Joao, 2 de julho de 2027). Antes de usar prazo de 2027, abrir o DJE-BA 4.168 p. 29-30 e completar. O 2 de julho de 2027 entra pela lei estadual fixa (lei_fixos).",
+      "fonte": "Decreto Judiciario TJBA n. 1050/2025, de 04/12/2025 (DJE-BA n. 3.944, 05/12/2025), arts. 2, 4, 5, 6 e 8: https://www.tjba.jus.br/portal/wp-content/uploads/2025/12/Decreto-1050-25_-expediente-forense-2026.pdf (2026). 2027: DJE-BA n. 4.168, 01/12/2026, trecho do expediente 2027 (art. 5, VIII a XVI; art. 6; art. 8) no Decreto Judiciario 1.847/2026 (copia do DJE, paginas 30-32). Copia publica do DJE-BA 4.168 (Decreto CGRAF 1.847/2026, https://www.tjba.jus.br/portal/wp-content/uploads/2026/12/Decreto-CGRAF-No-1847-26.pdf) tem so as paginas 30-32 (confirmada por extracao de texto em 10/12/2026: art. 5 VIII a XVI, art. 6, art. 8). PARCIAL: incisos I a VII do art. 5 de 2027 (pagina 29) nao localizados na web.",
+      "_aviso": "2027 PENDENTE de conferencia: o trecho lido nao traz os incisos I a VII do art. 5 (Carnaval, Quarta de Cinzas, Tiradentes, Sexta-feira Santa, Trabalhador, Sao Joao, 2 de julho de 2027). Antes de usar prazo de 2027, abrir o DJE-BA 4.168 p. 29 (nao existe na copia publica encontrada; buscar no DJE-BA ou com a secretaria) e completar. O 2 de julho de 2027 entra pela lei estadual fixa (lei_fixos).",
       "lei_fixos": {
         "07-02": "Independencia da Bahia (feriado estadual; TJBA Dec. 1050/2025, art. 5, VIII)"
       },
@@ -653,7 +653,7 @@
       }
     },
     "TRT5": {
-      "fonte": "PENDENTE (nao conferido): calendario anual do TRT5 de 2026 (Ato GP TRT5 n. 16, de 13/01/2026, que alterou a Resolucao Administrativa TRT5 n. 037/2025) e de 2027. Texto nao localizado. Datas citadas pela imprensa: 2 de julho (Independencia da Bahia) e Dia da Consciencia Negra (20/11), reportado por bahianoticias.com.br (MPT-BA ajusta calendario 2026, noticia 74126).",
+      "fonte": "PENDENTE (nao conferido): calendario anual do TRT5 de 2026 (Ato GP TRT5 n. 16, de 13/01/2026, que alterou a Resolucao Administrativa TRT5 n. 037/2025) e de 2027. Texto nao localizado. Datas citadas pela imprensa: 2 de julho (Independencia da Bahia) e Dia da Consciencia Negra (20/11), reportado por bahianoticias.com.br (MPT-BA ajusta calendario 2026, noticia 74126). Pesquisa de 10/12/2026: nenhum ato TRT5 2027 localizado; AASP (secundario, nao oficial) cita RA TRT5 n. 37/2025 (10/06/2025) como base do calendario 2026 (https://www.aasp.org.br/produtos-servicos/expediente-forense/feriados-forenses-2026/), nao conferido no DEJT.",
       "_aviso": "PENDENTE: calendario anual do TRT5 (2026 e 2027) nao cadastrado. Enquanto isso o motor conta so feriado nacional, feriado estadual (2 de julho), feriado municipal de Salvador e a suspensao 20/12-20/01, com AVISO em cada prazo. Cadastrar em 'anos' com o numero e a data do ato e a URL do DJT/DEJT-BA, so depois de conferido.",
       "lei_fixos": {
         "07-02": "Independencia da Bahia (feriado estadual; TRT5 e TJBA)"
@@ -680,6 +680,22 @@
                 "2027-12-08": "Nossa Senhora da Conceicao (feriado municipal de Salvador, presumido)"
               }
             }
+          }
+        }
+      }
+    },
+    "STJ": {
+      "fonte": "STJ: Calendario STJ/CJF 2027, PDF oficial https://www.stj.jus.br/sites/portalp/SiteAssets/documentos/calendario_stj_2027.pdf (marcacoes de feriado em cada mes; recesso 20/12/2026 a 06/01/2027 listado). Conferido em 10/12/2026 por renderizacao das paginas 5 a 27.",
+      "_aviso": "PENDENTE: suspensao de prazos de julho/2027 NAO confirmada (o calendario 2027 nao a marca; em 2026 foi Portaria STJ/GP 455/2026, 2 a 31/07, https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/29062026-Prazos-processuais-ficam-suspensos-entre-os-dias-2-e-31-de-julho.aspx). A Semana Santa (24 a 28/03/2027) esta marcada no calendario como periodo, nao como dia sem expediente, e NAO foi cadastrada. Portaria GDG do STJ com feriados e pontos facultativos de 2027 nao localizada.",
+      "anos": {
+        "2027": {
+          "fonte": "Calendario STJ/CJF 2027 (PDF oficial, ver fonte do STJ). Feriados cadastrados: Carnaval (08 e 09/02) e Corpus Christi (27/05); os demais feriados marcados no calendario sao nacionais e ja constam em feriados.py.",
+          "pendente": true,
+          "datas": {
+            "2027-02-08": "Carnaval (Calendario STJ/CJF 2027)",
+            "2027-02-09": "Carnaval (Calendario STJ/CJF 2027)",
+            "2027-05-27": "Corpus Christi (Calendario STJ/CJF 2027)",
+            "2027-12-08": "Dia da Justica (Calendario STJ/CJF 2027)"
           }
         }
       }

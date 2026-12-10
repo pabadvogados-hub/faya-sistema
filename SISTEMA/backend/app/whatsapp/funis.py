@@ -49,11 +49,11 @@ PIPE_PALESTRA = 'Palestra'
 # área previdenciária (whatsapp/areas.py) -> quadro. Todas caem no funil comercial único.
 QUADRO_DA_AREA = {'incapacidade': TRIAGEM, 'aposentadoria': TRIAGEM, 'planejamento': TRIAGEM, 'bpc': TRIAGEM,
                   'pensao': TRIAGEM, 'revisao': TRIAGEM, 'descontos': TRIAGEM, 'outro': TRIAGEM}
-AREA_DO_QUADRO = {TRIAGEM: 'incapacidade'}
+AREA_DO_QUADRO = {}     # o funil comercial é um só: a área do card vem da etiqueta/conversa, nunca do quadro
 QUADROS_AREA = ()       # nenhum quadro de área separado: um funil só
 
 # ---------------- Colunas do funil comercial (previdenciário) ----------------
-# Funil definido pela Dra. Faya (previdenciário; sem tributário):
+# Funil definido pela Dra. Faya (previdenciário):
 #   Caixa de Entrada (lead) > Em qualificação > Análise / planejamento vendido > Documentos > Proposta
 #   > Fechou! Contrato enviado > Protocolo administrativo (INSS) > Judicial > Perícia > Implantado
 #   > Perdidos > Desqualificado

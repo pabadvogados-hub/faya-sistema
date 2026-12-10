@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
-"""O produto (AREA TRIBUTARIA) de um card do Faya Barreiros.
+"""O produto (área previdenciária) de um card do Faya Barreiros.
 
-Áreas: DIVIDA (negociação de dívida com a PGFN/Receita), RECUPERACAO (recuperação de créditos),
-PLANEJAMENTO (planejamento tributário), CONTENCIOSO (contencioso fiscal), SED (cartório e produtor rural)
-e EMPRESARIAL (empresa, tema ainda não identificado). Todas as áreas ficam no MESMO funil comercial
-(quadro 10, whatsapp/funis.py): o produto vem da frase, da campanha ou da conversa, não do quadro.
+Produtos: os sete temas de whatsapp/areas.py (exceto OUTRO): incapacidade, aposentadoria,
+planejamento, BPC/LOAS, pensão por morte, revisão de benefício e descontos no benefício.
+Todos ficam no MESMO funil comercial (quadro 10, whatsapp/funis.py): o produto vem da frase,
+da campanha ou da conversa, não do quadro. Card de tema ainda não identificado (area 'outro')
+fica sem produto até a triagem definir.
 
-Os símbolos FAMILIA, IMOBILIARIO, CIVEL, TRABALHISTA e PREVIDENCIARIO são APELIDOS LEGADOS das áreas
-acima (routers/atendimento.py ainda os importa). Não criar produto novo com eles.
+Os gatilhos do banco (criar_esquema) aceitam SOMENTE os produtos de PRODUTOS. Cards gravados
+antes com produtos de outra operação continuam no banco até a equipe decidir o que fazer com eles.
 
 POR QUE ESTE MODULO EXISTE SEPARADO
 1. `produto_do_fechamento` e a fonte unica: painel, comercial e esteiras perguntam aqui,
@@ -24,27 +25,23 @@ import sqlite3
 import unicodedata
 from datetime import datetime, timezone
 
-DIVIDA = 'divida_fiscal'
-RECUPERACAO = 'recuperacao_creditos'
-PLANEJAMENTO = 'planejamento_tributario'
-CONTENCIOSO = 'contencioso_fiscal'
-SED = 'sed'
-EMPRESARIAL = 'empresarial'
+INCAPACIDADE = 'incapacidade'           # auxílio e aposentadoria por incapacidade (areas.py)
+APOSENTADORIA = 'aposentadoria'         # aposentadorias programadas
+PLANEJAMENTO = 'planejamento'           # análise/planejamento previdenciário
+BPC = 'bpc'                             # BPC/LOAS
+PENSAO = 'pensao'                       # pensão por morte
+REVISAO = 'revisao'                     # revisão de benefício já concedido
+DESCONTOS = 'descontos'                 # descontos indevidos no benefício
 OUTROS = 'outros'                       # so para o lado do Meta; nunca entra na coluna
-# apelidos legados (mesmo valor; nao sao produtos novos)
-FAMILIA = DIVIDA
-IMOBILIARIO = RECUPERACAO
-CIVEL = PLANEJAMENTO
-TRABALHISTA = CONTENCIOSO
-PREVIDENCIARIO = SED
-PRODUTOS = (DIVIDA, RECUPERACAO, PLANEJAMENTO, CONTENCIOSO, SED, EMPRESARIAL)
+# Legado: 'empresarial' era o produto da linha de empresas (outra operação). NÃO é produto deste
+# escritório e NÃO está em PRODUTOS: o nome fica só para campanhas_produto.py importar até ser ajustado.
+EMPRESARIAL = 'empresarial'
+PRODUTOS = (INCAPACIDADE, APOSENTADORIA, PLANEJAMENTO, BPC, PENSAO, REVISAO, DESCONTOS)
 _SQL_PRODUTOS = ', '.join("'%s'" % p for p in PRODUTOS)
 
 # Valor padrao do card por produto (0 = definido no contrato). Ajustavel por .env. NAO ha valor fixo aqui:
 # o parecer e o contrato (fixo parcelado + êxito) são combinados pela equipe.
 VALORES = {p: float(os.getenv('PRODUTO_VALOR_%s' % p.upper(), '0') or 0) for p in PRODUTOS}
-VALOR_TRABALHISTA = VALORES[CONTENCIOSO]
-VALOR_EMPRESARIAL = VALORES[EMPRESARIAL]
 
 # Quem pode trocar o produto alem dos administradores (e-mails separados por virgula).
 VENDEDORAS_PRODUTO = tuple(
@@ -58,43 +55,48 @@ QUADROS_EMPRESARIAL = ()
 QUADROS = ()
 QUADRO_ENTRADA = 10                     # funil comercial: nao decide produto sozinho
 
-ROTULO = {DIVIDA: 'NEGOCIACAO DE DIVIDAS (PGFN E CAPAG)', RECUPERACAO: 'RECUPERACAO DE CREDITOS',
-          PLANEJAMENTO: 'PLANEJAMENTO TRIBUTARIO', CONTENCIOSO: 'CONTENCIOSO FISCAL', SED: 'SED (CARTORIO E PRODUTOR RURAL)',
-          EMPRESARIAL: 'EMPRESARIAL (TEMA A IDENTIFICAR)', OUTROS: 'OUTROS'}
-ROTULO_CURTO = {DIVIDA: 'Negociação de dívidas', RECUPERACAO: 'Recuperação de créditos',
-                PLANEJAMENTO: 'Planejamento tributário', CONTENCIOSO: 'Contencioso fiscal',
-                SED: 'SED (cartório e produtor rural)', EMPRESARIAL: 'Empresarial'}
+ROTULO = {INCAPACIDADE: 'INCAPACIDADE (AUXILIO E APOSENTADORIA POR INCAPACIDADE)', APOSENTADORIA: 'APOSENTADORIA',
+          PLANEJAMENTO: 'ANALISE E PLANEJAMENTO PREVIDENCIARIO', BPC: 'BPC/LOAS', PENSAO: 'PENSAO POR MORTE',
+          REVISAO: 'REVISAO DE BENEFICIO', DESCONTOS: 'DESCONTOS NO BENEFICIO', OUTROS: 'OUTROS'}
+ROTULO_CURTO = {INCAPACIDADE: 'Incapacidade', APOSENTADORIA: 'Aposentadoria',
+                PLANEJAMENTO: 'Planejamento previdenciário', BPC: 'BPC/LOAS', PENSAO: 'Pensão por morte',
+                REVISAO: 'Revisão de benefício', DESCONTOS: 'Descontos no benefício'}
 
 # A frase do anuncio identifica o produto do lado do CRM; o nome da campanha, do lado do Meta.
+# Frases específicas (sem acento, minúsculas): palavra solta como "cirurgia" não define produto.
 FRASES = {
-    DIVIDA: ('pgfn', 'divida ativa', 'negociar divida', 'renegociar divida', 'certidao travada', 'cnd',
-             'parcelamento', 'capag', 'transacao'),
-    CONTENCIOSO: ('execucao fiscal', 'auto de infracao', 'autuacao', 'fui autuado', 'bloqueio da receita',
-                  'penhora', 'mandado de seguranca', 'intimacao da receita'),
-    RECUPERACAO: ('recuperar impostos', 'recuperar creditos', 'pago imposto a mais', 'pis e cofins a mais',
-                  'exclusao do icms', 'restituicao'),
-    PLANEJAMENTO: ('economizar imposto', 'economizar impostos', 'planejamento tributario', 'reduzir imposto',
-                   'regime tributario', 'lucro presumido', 'simples nacional'),
-    SED: ('cartorio', 'serventia', 'produtor rural', 'agronegocio'),
-    EMPRESARIAL: ('sou empresa', 'para minha empresa', 'minha empresa', 'meu cnpj'),
+    DESCONTOS: ('descontos no meu beneficio', 'desconto no meu beneficio', 'emprestimo no meu beneficio',
+                'consignado no beneficio', 'rmc', 'reserva de margem'),
+    REVISAO: ('revisar meu beneficio', 'revisao do beneficio', 'revisar a aposentadoria', 'revisao da aposentadoria',
+              'meu beneficio saiu errado'),
+    BPC: ('quero o bpc', 'quero o loas', 'beneficio assistencial', 'prestacao continuada'),
+    PENSAO: ('pensao por morte', 'quero a pensao', 'faleceu e quero', 'falecimento'),
+    INCAPACIDADE: ('auxilio doenca', 'auxilio por incapacidade', 'aposentadoria por invalidez', 'estou afastado',
+                   'afastado do trabalho', 'nao consigo trabalhar'),
+    PLANEJAMENTO: ('quando posso me aposentar', 'quando me aposento', 'planejamento previdenciario',
+                   'quanto falta para aposentar', 'simulacao de aposentadoria'),
+    APOSENTADORIA: ('quero me aposentar', 'quero a aposentadoria', 'aposentadoria por tempo',
+                    'aposentadoria especial', 'aposentadoria por idade'),
 }
 NOMES = {
-    DIVIDA: ('divida', 'pgfn', 'capag', 'transacao', 'cnd'),
-    CONTENCIOSO: ('execucao', 'autuacao', 'contencioso', 'penhora', 'bloqueio'),
-    RECUPERACAO: ('recuperacao', 'credito', 'restituicao'),
-    PLANEJAMENTO: ('planejamento', 'economia', 'regime'),
-    SED: ('cartorio', 'sed', 'rural', 'produtor'),
-    EMPRESARIAL: ('empresa', 'empresarial', 'b2b', 'corporativo'),
+    DESCONTOS: ('descontos', 'desconto', 'emprestimo', 'consignado'),
+    REVISAO: ('revisao', 'revisar'),
+    BPC: ('bpc', 'loas'),
+    PENSAO: ('pensao',),
+    INCAPACIDADE: ('incapacidade', 'auxilio'),
+    PLANEJAMENTO: ('planejamento', 'simulacao'),
+    APOSENTADORIA: ('aposentadoria', 'aposentar'),
 }
 # ordem de teste: o mais especifico primeiro
-_ORDEM = (EMPRESARIAL, SED, CONTENCIOSO, DIVIDA, RECUPERACAO, PLANEJAMENTO)
+_ORDEM = (DESCONTOS, REVISAO, BPC, PENSAO, INCAPACIDADE, PLANEJAMENTO, APOSENTADORIA)
 
-SERVICO = {EMPRESARIAL: 'a análise tributária da sua empresa',
-           DIVIDA: 'a negociação da sua dívida',
-           RECUPERACAO: 'a recuperação dos seus créditos',
-           PLANEJAMENTO: 'o planejamento tributário da sua empresa',
-           CONTENCIOSO: 'a defesa fiscal da sua empresa',
-           SED: 'o seu caso de cartório ou de produtor rural'}
+SERVICO = {INCAPACIDADE: 'a análise do seu caso de incapacidade',
+           APOSENTADORIA: 'a análise da sua aposentadoria',
+           PLANEJAMENTO: 'o planejamento da sua aposentadoria',
+           BPC: 'a análise do seu BPC/LOAS',
+           PENSAO: 'a análise do seu caso de pensão por morte',
+           REVISAO: 'a revisão do seu benefício',
+           DESCONTOS: 'a análise dos descontos no seu benefício'}
 
 MARCAS_KIT = ('boas-vindas', 'boas vindas', 'seja bem-vindo', 'seja bem vindo')
 MARCAS_CONTRATO = ('zapsign', 'contrato')
@@ -149,9 +151,21 @@ def _card(con, cid):
 
 def criar_esquema(con):
     """Coluna `produto`, tabela `wa_produto_hist` e gatilhos de valor valido. Idempotente.
-    Os gatilhos valem tambem para escrita feita por fora da API (script, SQL na mao)."""
+    Os gatilhos valem tambem para escrita feita por fora da API (script, SQL na mao).
+    Os gatilhos são recriados a cada startup (DROP + CREATE): trocar PRODUTOS basta reiniciar."""
     if not _tem_coluna(con, 'wa_conversas', 'produto'):
         con.execute('ALTER TABLE wa_conversas ADD COLUMN produto TEXT')
+    # Cards com produto de outra operação (valor fora de PRODUTOS) ficam como estão: não se apaga
+    # nem se reescreve dado sozinho. Só se conta, para a equipe decidir.
+    try:
+        fora = con.execute(
+            "select count(*) from wa_conversas where produto is not null and produto not in (%s)"
+            % _SQL_PRODUTOS).fetchone()[0]
+        if fora:
+            print('[produto_card] %d card(s) com produto fora da lista previdenciária; '
+                  'ficam como estão até a equipe decidir.' % fora, flush=True)
+    except sqlite3.Error:
+        pass
     con.executescript("""
         CREATE TABLE IF NOT EXISTS wa_produto_hist (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -243,10 +257,8 @@ def produto_da_frase(texto):
 
 
 def produto_do_lead(origem, primeira_fala, agente=''):
-    """De que produto e este lead: pela linha (Empresas), pela frase, e por fim pela campanha.
-    None quando nada identifica."""
-    if (agente or '') == 'empresas':
-        return EMPRESARIAL
+    """De que produto e este lead: pela frase e, se não houver, pela campanha.
+    None quando nada identifica. (`agente` não muda o produto: segunda linha é só canal.)"""
     p = produto_da_frase(primeira_fala)
     if p:
         return p

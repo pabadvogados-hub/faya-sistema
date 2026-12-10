@@ -6,7 +6,7 @@ Regua de 12 contatos para o lead que saiu da reuniao de fechamento sem assinar
 (a maior parte fecha entre o 8o e o 12o contato).
 
 Regras:
-  - Entra na regua: card na etapa "Pós-Reunião de Fechamento" com telefone e a
+  - Entra na regua: card na etapa "Proposta" com telefone e a
     etiqueta QUALIFICADO (dedup por final do telefone, 8 digitos).
   - Cadencia: toques nos dias D+0,1,2,4,6,8,10,12,14,17,20,25 (12 toques),
     enviados 1x/dia dentro da janela 8h-20h.

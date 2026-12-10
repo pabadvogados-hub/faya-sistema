@@ -2,7 +2,7 @@
 """O card anda sozinho quando a ligacao aconteceu.
 
 O vendedor liga pelo WhatsApp de dentro do sistema, a ligacao fica gravada e transcrita na
-conversa, e mesmo assim o card pode continuar numa coluna de ENTRADA do quadro Reclamantes.
+conversa, e mesmo assim o card pode continuar numa coluna de ENTRADA do funil comercial (quadro 10).
 Trabalhado de verdade, invisivel no quadro: o painel conta errado e o lead corre o risco de
 ser abordado como se fosse novo.
 
@@ -24,9 +24,11 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 
 DB = '/opt/escritorio/SISTEMA/backend/sistema_esc.db'
-BOARD = 10                                  # quadro Reclamantes
-ENTRADA = ('Caixa de Entrada', 'Campanha Fast-food', 'Campanha Supermercado',
-           'Campanha Acidente de Trabalho', 'Campanha Geral')
+BOARD = 10                                  # funil comercial (whatsapp/funis.py > TRIAGEM)
+# colunas de entrada + campanhas previdenciarias (whatsapp/funis.py > CAMPANHA_*)
+ENTRADA = ('Caixa de Entrada', 'Campanha Aposentadoria', 'Campanha Auxílio por Incapacidade',
+           'Campanha BPC/LOAS', 'Campanha Revisão de Benefício', 'Campanha Pensão por Morte',
+           'Campanha Descontos no Benefício', 'Campanha Geral')
 # "Contatado" era coluna do quadro de origem e NAO existe na Triagem deste escritorio (card sumia do quadro).
 # Equivalente no POP comercial: "Em Atendimento" = coluna "Em qualificação" (whatsapp/funis.py > EM_TRIAGEM).
 PARA = 'Em qualificação'

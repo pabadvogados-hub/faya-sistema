@@ -13,7 +13,7 @@ USO
   python SYNC/preprotocolo.py --cliente "X" --titulo "Contestacao" --peca c.pdf --manifesto docs.json --enviar
 
 --docs aceita uma pasta (ordem alfabetica dos arquivos; nome = nome do arquivo) ou arquivos separados por virgula.
---pasta-drive: id ou link da pasta do caso; sem ela, usa a pasta do cliente em GOOGLE_PASTA_RECLAMANTE.
+--pasta-drive: id ou link da pasta do caso; sem ela, usa a pasta do cliente em GOOGLE_PASTA_PREVIDENCIARIO.
 """
 import argparse
 import json

@@ -325,8 +325,16 @@
   }
 
   /* ------------------------------------------------------------ partida */
+  /* Carga direta da URL: o roteador do bundle manda rota desconhecida (*) para "/". Devolvemos a URL (uma vez, por ate 8 s). */
+  var rotaInicialPendente = location.pathname === ROTA;
+  if (rotaInicialPendente) setTimeout(function () { rotaInicialPendente = false; }, 8000);
+  function devolverRotaInicial() {
+    if (!rotaInicialPendente) return;
+    if (location.pathname === "/") { rotaInicialPendente = false; history.pushState({}, "", ROTA); }
+  }
+
   injetarCss();
   R.vigiar(function () {
-    try { montarMenu(); sincronizar(); } catch (e) { if (window.console) console.warn("[modelos-prev]", e); }
+    try { devolverRotaInicial(); montarMenu(); sincronizar(); } catch (e) { if (window.console) console.warn("[modelos-prev]", e); }
   });
 })();

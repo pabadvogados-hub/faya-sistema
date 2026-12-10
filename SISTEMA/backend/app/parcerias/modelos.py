@@ -33,6 +33,7 @@ class ParcDemanda(Base):
     tipo: Mapped[str] = mapped_column(String(120), default='')
     prazo_parceiro: Mapped[date | None] = mapped_column(Date, nullable=True)     # fatal do parceiro
     prazo_interno: Mapped[date | None] = mapped_column(Date, nullable=True)      # fatal - 2 dias uteis
+    tribunal: Mapped[str] = mapped_column(String(20), default='TJBA')            # calendario do prazo (TJBA padrao)
     status: Mapped[str] = mapped_column(String(20), default='recebida', index=True)
     valor: Mapped[float | None] = mapped_column(Float, nullable=True)
     observacoes: Mapped[str] = mapped_column(Text, default='')

@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Termometro de leads da Faya Barreiros: Triagem WhatsApp (quadro 10) e quadros de area
-(40 Familia e Sucessoes, 41 Imobiliario, 42 Civel/Consumidor, 43 Trabalhista, 44 Previdenciario).
-O quadro 30 (Empresas) fica FORA de proposito: e defesa de empresa, nao esta no POP comercial e
-o contato e tratado pela equipe. IDs e colunas vem de SISTEMA/backend/app/whatsapp/funis.py.
+Termometro de leads da Faya Barreiros (previdenciario): UM funil comercial (quadro 10, TRIAGEM).
+Nao ha mais quadros por area: o escritorio e todo previdenciario. Colunas vem de
+SISTEMA/backend/app/whatsapp/funis.py.
 
 Le as conversas do Sistema Faya Barreiros (sqlite local na VPS), classifica cada lead com
 Claude Haiku pelo POP comercial (docs/POP_COMERCIAL_FAYA_BARREIROS.md) e grava em lead_termometro:
@@ -14,7 +13,7 @@ Claude Haiku pelo POP comercial (docs/POP_COMERCIAL_FAYA_BARREIROS.md) e grava e
                frio        (sem indicio de caso; so clicou no anuncio)
                sem_caso    (fora das areas do escritorio ou nao e lead)
                sem_resposta(lead nunca mandou texto: classificado SEM gastar API)
-  situacao:    saiu | trabalhando | nao_informado (so faz sentido no trabalhista; demais = nao_informado)
+  situacao:    sempre nao_informado (campo legado; nao se aplica ao previdenciario)
   violacoes:   JSON com os TEMAS do caso (nome do campo mantido por compatibilidade)
   resumo:      1 linha pronta para a SDR/advogada ligar
 
@@ -24,8 +23,7 @@ rodada (compara max(id) de wa_mensagens).
 Efeitos no board (salvo com --dry):
   - tag do card ganha o marcador de temperatura (preserva o texto da tag existente;
     os marcadores sao lidos por comercial.py, lead_quente_tarefa.py e fluxo_saiu_esc.py);
-  - lead quentissimo na Caixa de Entrada de um quadro de AREA sobe para "Qualificado"
-    (qualificado, falta agendar). Na Triagem nao move: la nao existe essa coluna;
+  - lead quentissimo na Caixa de Entrada sobe para "Em qualificação" (falta a analise/agendamento);
   - ja tem advogado no mesmo caso: card das colunas de entrada/triagem vai para
     "Desqualificado" (motivo do POP); fora delas so ganha nota;
   - lead com 12+ contatos nossos SEM resposta e inscrito no fluxo 'reaquecimento'.
@@ -72,14 +70,14 @@ def _funis():
 
 F = _funis()
 PIPELINE_ESC_LEADS = F.TRIAGEM                    # 10 (nome mantido: outros scripts podem importar)
-QUADROS_AREA_LEAD = (F.FAMILIA, F.IMOBILIARIO, F.CIVEL, F.TRABALHISTA, F.PREVIDENCIARIO)
+QUADROS_AREA_LEAD = ()                             # legado: nenhum quadro de area separado
 PIPELINES = (F.TRIAGEM,) + QUADROS_AREA_LEAD
 ETAPA_CAIXA = F.CAIXA
 ETAPAS_ENTRADA = tuple(F.ETAPAS_ENTRADA)          # (Caixa de Entrada,)
-ETAPA_LEAD_QUENTE = F.AGUARDANDO_DRA              # destino do quentissimo (so existe nos quadros de area)
-ETAPAS_FECHADAS = tuple(F.MOTIVO_PERDA) + (F.DOCUMENTOS, F.CONTRATO, F.GANHO, "Fora das áreas")
+ETAPA_LEAD_QUENTE = F.EM_TRIAGEM                  # destino do quentissimo na entrada do funil
+ETAPAS_FECHADAS = tuple(F.MOTIVO_PERDA) + (F.DOCUMENTOS, F.CONTRATO, F.GANHO, F.IMPLANTADO, F.PERDIDO)
 # colunas em que o robo pode mover sozinho (lead ainda na entrada/triagem); nas outras o card esta com o time
-ETAPAS_MOVIVEIS = (F.CAIXA, F.EM_TRIAGEM, "Área a definir")
+ETAPAS_MOVIVEIS = (F.CAIXA, F.EM_TRIAGEM)
 ETAPA_DESQUALIFICADO = F.DESQUALIFICADO           # POP: "ja tem advogado no mesmo caso" = Desqualificado
 FLUXO_BIMESTRAL = "reaquecimento_bimestral"   # passa a ser anual: 4, 8 e 12 meses
 MIN_CONTATOS_REAQUECIMENTO = 12
@@ -106,32 +104,34 @@ create table if not exists lead_termometro (
 )
 """
 
-PROMPT = """Você é o classificador de leads do escritório tributário %s (Salvador/BA).
-Atuação do escritório: SÓ empresas, em matéria tributária, em todo o Brasil: negociação de dívidas com a PGFN e a
-Receita (transação, CAPAG, parcelamento), recuperação de créditos tributários, planejamento tributário,
-contencioso fiscal (autuação, execução fiscal, defesa) e SED (cartório e produtor rural).
+PROMPT = """Você é o classificador de leads do escritório Faya Barreiros Advocacia (Salvador/BA), previdenciário.
+Atuação do escritório: PESSOA FÍSICA (segurado e dependentes) em matéria previdenciária perante o INSS e a Justiça
+Federal/Estadual: aposentadoria (idade, tempo de contribuição, especial, rural), auxílio por incapacidade (doença ou
+acidente), BPC/LOAS, revisão de benefício, pensão por morte, descontos indevidos no benefício, perícia médica e
+planejamento previdenciário. NÃO atende empresa nem matéria tributária, trabalhista ou de família.
 
-Como o escritório atende (POP comercial): a SDR qualifica o lead e marca o ATENDIMENTO INICIAL, que é
-gratuito (R1, diagnóstico); se a empresa quer seguir, o parecer é vendido e quem fala de valores é o sócio. Você NÃO fala com o lead: só classifica.
+Como o escritório atende (POP comercial): a SDR qualifica o lead e marca o ATENDIMENTO INICIAL; se a pessoa quer seguir,
+a análise/planejamento é vendido e quem fala de valores é a titular. Você NÃO fala com o lead: só classifica.
 
 Você recebe a conversa de WhatsApp de um lead com o escritório e devolve APENAS um JSON válido, sem markdown, no formato:
-{"temperatura":"quentissimo|quente|morno|frio|sem_caso","situacao":"saiu|trabalhando|nao_informado","comercial":"segue|ja_tem_advogado|nao_quer|adiar","violacoes":["..."],"resumo":"..."}
+{"temperatura":"quentissimo|quente|morno|frio|sem_caso","situacao":"nao_informado","comercial":"segue|ja_tem_advogado|nao_quer|adiar","violacoes":["..."],"resumo":"..."}
 
 REGRAS DE TEMPERATURA:
-- "quentissimo": caso tributário da empresa com urgência atual (execução fiscal, bloqueio, penhora, certidão
-  travada, autuação com prazo correndo, risco de exclusão do Simples; OU pediu para marcar o diagnóstico agora).
-- "quente": caso tributário da empresa sem urgência atual, com CNPJ e dívida ou tema identificados.
-- "morno": há indício de caso tributário, mas falta informação essencial (CNPJ, valor, situação).
+- "quentissimo": caso previdenciário com urgência atual (benefício cessado ou negado há pouco, prazo de recurso
+  correndo, perícia marcada, data de cessação próxima, corte de benefício; OU pediu para marcar a análise agora).
+- "quente": caso previdenciário sem urgência atual, com NB ou dado do benefício, ou tempo de contribuição identificado.
+- "morno": há indício de caso previdenciário, mas falta informação essencial (idade, tempo de contribuição, CNIS, benefício).
 - "frio": sem indício de caso (conversa morreu no começo, só cumprimentos, curiosidade genérica).
-- "sem_caso": assunto fora do perfil (trabalhista, família, imóvel, previdência, pessoa física sem CNPJ), ou não é lead (fornecedor, parceria, propaganda, engano, spam).
+- "sem_caso": assunto fora do perfil (empresa, tributário, trabalhista, família, imóvel, criminal, bancário sem INSS), ou não é lead (fornecedor, parceria, propaganda, engano, spam).
 
-SITUAÇÃO: não se aplica ao escritório tributário: sempre "nao_informado".
+SITUAÇÃO: não se aplica ao previdenciário: sempre "nao_informado".
 
-VIOLACOES (nome antigo do campo; aqui são os TEMAS do caso, curtos): ex.: "dívida na PGFN", "execução fiscal",
-"CND travada", "transação tributária", "PIS e COFINS a recuperar", "planejamento do regime", "cartório". Não avalie mérito.
+VIOLACOES (nome antigo do campo; aqui são os TEMAS do caso, curtos): ex.: "auxílio por incapacidade negado",
+"aposentadoria por idade", "tempo especial", "BPC/LOAS", "revisão da vida toda", "pensão por morte",
+"desconto no benefício", "perícia marcada", "benefício cessado". Não avalie mérito.
 
 RESUMO: 1 linha (máx. 110 caracteres), telegráfica, o que a equipe precisa saber para ligar e marcar o
-atendimento inicial. Ex.: "Dívida de R$ 800 mil na PGFN, execução fiscal recebida; CNPJ no Lucro Real".
+atendimento inicial. Ex.: "Auxílio por incapacidade cessado há 20 dias, perícia de reconsideração; 2 anos de carência".
 Não prometa resultado nem diga se a pessoa tem direito. Sem emoji.
 
 CAMPO "comercial", a intenção do lead decide o destino dele:
@@ -145,8 +145,8 @@ Use-as para classificar: se a nota diz que já foi contatado, que tem advogado, 
 tanto quanto a fala do lead. Não contradiga o que o time registrou.
 
 ATENÇÃO, CTA DO ANÚNCIO: a primeira mensagem do lead costuma ser o botão pré-preenchido da campanha
-(ex.: "Quero saber sobre usucapião", "Quero saber sobre divórcio", "Quero saber meus direitos trabalhistas",
-"Quero falar com a doutora", "Vim pelo Instagram").
+(ex.: "Quero me aposentar", "Estou afastado do trabalho", "Quero o BPC", "Quero revisar meu benefício",
+"Faleceu e quero a pensão", "Descontos no meu benefício", "Vim pelo Instagram").
 Isso é frase pronta do anúncio, NÃO é relato do caso.
 Se a conversa tiver só isso (ou quase só isso), classifique "frio" com resumo tipo "Só clicou no anúncio, não contou o caso".
 Temas e situação só valem quando o lead relata com as palavras dele.
@@ -180,7 +180,7 @@ def classificar(client, nome, tag, texto, etapa="", notas=""):
            f"\nCONVERSA:\n{texto}")
     for tentativa in (1, 2):
         resp = client.messages.create(
-            model=MODELO, max_tokens=300, system=PROMPT % ESCRITORIO,
+            model=MODELO, max_tokens=300, system=PROMPT,
             messages=[{"role": "user", "content": msg}])
         bruto = resp.content[0].text
         m = re.search(r"\{.*\}", bruto, re.S)

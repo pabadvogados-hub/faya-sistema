@@ -3,8 +3,11 @@
 Tela: /integracoes-prev (dist/integracoes-prev.js), so admin.
 Os conectores (pacote app/integracoes_prev) devolvem listas normalizadas. Este router:
   - guarda o mapeamento de colunas do Notion e o historico de importacoes (tabelas ip_*);
-  - entrega o CSV no formato dos modulos de destino (formatos.py), para importacao;
-  - NAO grava nas tabelas de agenda, processos ou financeiro (outras frentes).
+  - entrega o CSV no formato dos modulos de destino (formatos.py), para download;
+  - envia a importacao para a Agenda (prazos do Notion e intimacoes do LegalMail) ou para
+    Processos (processos do Notion) em POST /importacoes/{id}/enviar. Sem "confirmar" so mostra
+    a previa; com "confirmar": true grava pelos importadores dos proprios modulos
+    (routers/agenda_prev.py e routers/processos_prev.py), sem repetir as regras aqui.
 """
 import asyncio
 from datetime import datetime
@@ -18,7 +21,11 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from ..database import Base, Usuario, engine, get_db
 from ..deps import requer_admin
+from ..agenda_prev import regras as agenda_regras
 from ..integracoes_prev import formatos, legalmail, notion, tramitacao
+from ..processos_prev import importacao as processos_importacao
+from . import agenda_prev as agenda_rota
+from . import processos_prev as processos_rota
 
 router = APIRouter(prefix='/api/integracoes_prev', tags=['integracoes_prev'])
 
@@ -74,6 +81,11 @@ class LerCaixaIn(BaseModel):
 
 class AndamentosIn(BaseModel):
     numero: str
+
+
+class EnviarIn(BaseModel):
+    destino: str = Field(..., pattern='^(agenda|processos)$')
+    confirmar: bool = False
 
 
 async def _mapeamento_de(db: AsyncSession, tipo: str) -> dict[str, str]:
@@ -244,3 +256,94 @@ async def csv_importacao(rid: int, destino: str = 'auto', user: Usuario = Depend
     return Response(content=formatos.gerar_csv(tipo, reg.itens or []).encode('utf-8'),
                     media_type='text/csv; charset=utf-8',
                     headers={'Content-Disposition': f'attachment; filename="{nome}"'})
+
+
+# ---------------------------------------------------------------- envio aos modulos de destino
+NOME_DESTINO = {'agenda': 'Agenda', 'processos': 'Processos'}
+
+
+def _destino_do_registro(reg: IpImportacao) -> str | None:
+    if reg.conector == 'legalmail':
+        return 'agenda'
+    if reg.conector == 'notion':
+        return formatos.DESTINO_DO_TIPO.get(reg.tipo)
+    return None
+
+
+def _previa(destino: str, validas: list, erros: list, **extra) -> dict:
+    return {'destino': destino, 'gravado': False, 'total_validas': len(validas),
+            'validas': validas[:300], 'erros': erros, **extra}
+
+
+async def _enviar_agenda_prazos(db: AsyncSession, user: Usuario, texto: str, confirmar: bool) -> dict:
+    linhas, erros = agenda_regras.ler_csv_prazos(texto)
+    ativos = await agenda_rota._responsaveis_ativos(db)
+    validas = []
+    for ln in linhas:
+        if ln['responsavel'] and ln['responsavel'] not in ativos:
+            erros.append({'linha': ln['linha'], 'motivo': f"responsável {ln['responsavel']!r} não está na lista da agenda"})
+            continue
+        validas.append({k: ln[k] for k in ('linha', 'titulo', 'data', 'cliente', 'processo', 'responsavel', 'concluido')})
+    if not confirmar:
+        return _previa('agenda', validas, erros)
+    res = await agenda_rota.importar_csv(agenda_rota.TextoIn(texto=texto), user=user, db=db)
+    return {'destino': 'agenda', 'gravado': True, 'total_validas': len(validas), 'criados': res['criados'],
+            'duplicados': res['duplicados'], 'erros': res['erros']}
+
+
+async def _enviar_agenda_legalmail(db: AsyncSession, user: Usuario, texto: str, confirmar: bool) -> dict:
+    intimacoes = agenda_regras.ler_legalmail_csv(texto)
+    validas, pendentes = [], []
+    for it in intimacoes:
+        if it['faltando']:
+            pendentes.append({'processo': it['numero'], 'motivo': 'faltando: ' + ', '.join(it['faltando'])})
+            continue
+        r, erro = agenda_rota._prazo_final(it['disponibilizacao'], it['dias'], it['contagem'], it['tribunal'])
+        if erro:
+            pendentes.append({'processo': it['numero'], 'motivo': erro})
+            continue
+        validas.append({'processo': it['numero'], 'tribunal': it['tribunal'],
+                        'disponibilizacao': it['disponibilizacao'], 'dias': it['dias'],
+                        'contagem': it['contagem'], 'prazo_final': r['vencimento']})
+    if not confirmar:
+        return _previa('agenda', validas, pendentes)
+    res = await agenda_rota.importar_legalmail(agenda_rota.TextoIn(texto=texto), user=user, db=db)
+    return {'destino': 'agenda', 'gravado': True, 'total_validas': len(validas), 'criados': res['criados'],
+            'duplicados': res['duplicados'], 'erros': res['pendentes']}
+
+
+async def _enviar_processos(db: AsyncSession, user: Usuario, texto: str, confirmar: bool) -> dict:
+    # a previa usa o mesmo parser do modulo; a contagem de novos/ja cadastrados vem do proprio endpoint
+    lidos = processos_importacao.importar_processos(texto)
+    validas = [{'cliente': v['cliente'], 'numero': v['numero'], 'tribunal': v['tribunal'],
+                'beneficio': v['beneficio'], 'fase': v['fase']} for v in lidos['validas']]
+    res = await processos_rota.importar_processos(
+        processos_rota.ImportarIn(csv=texto, confirmar=confirmar), u=user, db=db)
+    if not confirmar:
+        return _previa('processos', validas, res['erros'], novas=res['novas'], ja_cadastradas=res['ja_cadastradas'])
+    return {'destino': 'processos', 'gravado': res['gravado'], 'total_validas': len(validas),
+            'novas': res['novas'], 'ja_cadastradas': res['ja_cadastradas'], 'erros': res['erros']}
+
+
+@router.post('/importacoes/{rid}/enviar')
+async def enviar_importacao(rid: int, body: EnviarIn, user: Usuario = Depends(requer_admin),
+                            db: AsyncSession = Depends(get_db)):
+    """Sem confirmar: so a previa (nada gravado). Com confirmar=true: grava pelo importador do destino."""
+    await _garantir_tabelas()
+    reg = await db.get(IpImportacao, rid)
+    if reg is None:
+        raise HTTPException(404, 'Importacao nao encontrada')
+    esperado = _destino_do_registro(reg)
+    if esperado is None:
+        raise HTTPException(422, 'Esta importacao nao tem destino no sistema.')
+    if body.destino != esperado:
+        raise HTTPException(422, f'Esta importacao vai para {NOME_DESTINO[esperado]}.')
+    if esperado == 'processos':
+        texto = formatos.gerar_csv('processos', reg.itens or [])
+        return await _enviar_processos(db, user, texto, body.confirmar)
+    await agenda_rota._prepara(db)
+    if reg.conector == 'legalmail':
+        texto = formatos.gerar_csv('intimacoes', reg.itens or [])
+        return await _enviar_agenda_legalmail(db, user, texto, body.confirmar)
+    texto = formatos.gerar_csv('prazos', reg.itens or [])
+    return await _enviar_agenda_prazos(db, user, texto, body.confirmar)

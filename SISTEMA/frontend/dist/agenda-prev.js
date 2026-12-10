@@ -339,7 +339,11 @@
         celula.appendChild(cab);
         lista.forEach(function (i) { celula.appendChild(chip(i)); });
         if (podeArrastar()) {
-          celula.addEventListener("dragover", function (ev) { ev.preventDefault(); celula.classList.add("sobre"); });
+          celula.addEventListener("dragover", function (ev) {
+            ev.preventDefault();
+            ev.dataTransfer.dropEffect = "move";
+            celula.classList.add("sobre");
+          });
           celula.addEventListener("dragleave", function () { celula.classList.remove("sobre"); });
           celula.addEventListener("drop", function (ev) {
             ev.preventDefault();

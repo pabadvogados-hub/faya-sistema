@@ -41,7 +41,7 @@ FILA = C.env('QUENTES_FILA_ARQ') or os.path.join(C.HERE, 'quentes_fila.json')
 ESTADO = os.path.join(C.HERE, 'reaquecimento_reportados.json')
 DESTINOS = [d.strip() for d in (C.env('QUENTES_AVISO_TEL') or C.env('TEL_ALERTA_EQUIPE')).split(',') if d.strip()]
 CLAUDE_BIN = C.env('ESC_CLAUDE_BIN') or os.path.expanduser('~/.local/bin/claude')
-AREAS = 'família e sucessões, imobiliário e regularização, cível e consumidor, trabalhista e previdenciário'
+AREAS = 'previdenciário: aposentadoria, auxílio por incapacidade, BPC/LOAS, revisão de benefício, pensão por morte'
 
 
 def _json(path, padrao):
@@ -83,7 +83,7 @@ def sugerir_resposta(c, usar_ia):
         return sugestao_padrao(c)
     esc = C.escritorio() or 'o escritório'
     prompt = (
-        'Você escreve mensagens de WhatsApp para %s, escritório de advocacia tributária em Salvador/BA que atende empresas. '
+        'Você escreve mensagens de WhatsApp para %s, escritório de advocacia previdenciária em Salvador/BA que atende pessoas físicas (segurados e dependentes). '
         'Escreva a próxima mensagem que o escritório deve mandar para este lead, que acabou de responder.\n\n'
         'REGRAS OBRIGATÓRIAS:\n'
         '- objetivo único: combinar dia e horário do atendimento inicial gratuito com a equipe\n'

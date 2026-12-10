@@ -62,7 +62,7 @@ PIPELINES_PADRAO = [(funis.NOME[pid], funis.COLUNAS[pid]) for pid in funis.ORDEM
 # Etapa de destino quando o cliente termina de mandar os documentos
 PIPE_PRODUCAO = funis.PIPE_PRODUCAO
 ETAPA_PRODUCAO_INICIAL = 'Produção do Requerimento'
-# Quando a IA encaminha, o card vai para o quadro da AREA, coluna 'Qualificado' (ver coluna_lead.py)
+# Quando a IA encaminha, o card fica no funil comercial (TRIAGEM), coluna 'Em qualificação' (ver coluna_lead.py)
 PIPE_LEADS = funis.PIPE_LEADS
 # Quando o card cai em "Fechou! Contrato enviado" (contrato fechado), dispara sozinho
 # o fluxo que pede os documentos do cliente.
@@ -115,7 +115,7 @@ async def _id_pipeline(db, nome):
 async def _produto_pelo_quadro(db, conv, para_pid):
     """O lead que nasceu sem sinal ganha o produto quando chega num quadro que o diz.
 
-    Ex.: quem escreveu so "Bom dia" e foi parar no quadro de Empresas ganha o produto empresarial.
+    Ex.: quem escreveu so "Bom dia" e depois falou de aposentadoria ganha o produto aposentadoria, pela frase.
     O quadro de Triagem e a caixa de entrada e nao decide nada sozinho, e card que JA tem
     produto nao e tocado: se uma pessoa escolheu, a maquina nao desfaz.
     """
@@ -333,7 +333,7 @@ async def seed_pipelines():
 async def seed_numeros():
     """Cadastra as linhas a partir do .env, se ainda nao existirem (idempotente).
     WA_ATENDIMENTO_* (ou o nome antigo WA_RECLAMANTES_*) = linha do escritorio, IA de atendimento;
-    WA_EMPRESAS_* = segunda linha opcional so para empresas (IA desligada se WA_EMPRESAS_IA != 1).
+    WA_EMPRESAS_* = segunda linha opcional, recepção de segurados (IA desligada se WA_EMPRESAS_IA != 1).
     Credenciais ficam so no .env/banco; nada de numero ou token no codigo."""
     import os
     linhas = [
@@ -366,8 +366,8 @@ async def seed_numeros():
 
 
 async def _pipeline_padrao(db, numero=None):
-    """Quadro e coluna de entrada de um lead novo. A linha de Empresas cai no quadro de Empresas;
-    a do escritorio (e qualquer outra) cai na Triagem."""
+    """Quadro e coluna de entrada de um lead novo. Toda linha (inclusive a de recepção de segurados)
+    cai no funil comercial (Triagem): o escritório tem um funil só."""
     pid = funis.QUADRO_DO_AGENTE.get(getattr(numero, 'agente', None) or AGENTE_PADRAO, funis.RECLAMANTES)
     p = (await db.execute(select(Pipeline).where(Pipeline.id == pid))).scalar_one_or_none()
     if not p:
@@ -569,7 +569,7 @@ async def _processar_webhook(numero_id: int, request: Request, bg: BackgroundTas
                 await _mover_automatico(db, conv, dest[0], dest[1], 'auto:campanha', 'campanha:entrada')
                 if not (conv.tag or '').strip():
                     conv.tag = AREAS.tag(funis.AREA_DA_CAMPANHA.get(campanha))
-        # O PRODUTO DO CARD NASCE AQUI, pela campanha/frase ou pela linha (Empresas -> empresarial).
+        # O PRODUTO DO CARD NASCE AQUI, pela frase ou pela campanha (produto_card.produto_do_lead).
         # NAO CHUTA: sem sinal, fica vazio e e resolvido na troca de quadro.
         try:
             if not (getattr(conv, 'produto', None) or '').strip():
@@ -598,7 +598,7 @@ async def _processar_webhook(numero_id: int, request: Request, bg: BackgroundTas
             conv.e_reclamante = True
         if not (conv.tag or '').strip():
             if getattr(numero, 'agente', '') == 'empresas':
-                conv.tag = AREAS.tag(AREAS.EMPRESA)
+                conv.tag = AREAS.tag(AREAS.OUTRO)
             else:
                 _area = AREAS.detectar_area(low)
                 if _area:
@@ -771,7 +771,7 @@ async def _responder_ia(conversa_id: int, forcar: bool = False):
         if agente != 'empresas' and not conv.e_reclamante and atendente.eh_atendimento(hist):
             conv.e_reclamante = True
         if not (conv.tag or '').strip():
-            _area = AREAS.EMPRESA if agente == 'empresas' else AREAS.detectar_area_historico(hist)
+            _area = AREAS.OUTRO if agente == 'empresas' else AREAS.detectar_area_historico(hist)
             if _area:
                 conv.tag = AREAS.tag(_area)   # preenche a ficha com a area
         await db.commit()
@@ -1857,7 +1857,7 @@ def _rotulo_robo(autor: str) -> str:
     """Rotulo legivel do robo pelo autor gravado na mensagem ('ia:atendimento' / 'ia:empresas')."""
     a = (autor or '').lower()
     if a.startswith('ia:empresas'):
-        return 'Recepcao Empresas (IA)'
+        return 'Recepção de segurados (IA)'
     if a.startswith('ia:'):
         return atendente.NOME + ' (IA)'
     return autor
@@ -2091,7 +2091,7 @@ def _con_produto():
 
 
 class ProdutoReq(BaseModel):
-    produto: str                          # 'trabalhista' ou 'empresarial'
+    produto: str                          # um de produto_card.PRODUTOS (incapacidade, aposentadoria, ...)
     de_produto: Optional[str] = None      # o que a tela estava mostrando, para pegar conflito
     motivo: str = ''
 
@@ -2686,7 +2686,7 @@ async def _enviar_operacional(db, conv, texto, autor):
 
 
 class DocumentosReq(BaseModel):
-    area: Optional[str] = None       # previdenciario | trabalhista | civel | empresa (padrao: a do card)
+    area: Optional[str] = None       # incapacidade | aposentadoria | planejamento | bpc | pensao | revisao | descontos | outro (padrao: a do card)
     fluxo: bool = False              # True: liga o fluxo 'documentos' (lembra em 24h e 72h)
 
 

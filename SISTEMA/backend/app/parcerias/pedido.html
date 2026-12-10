@@ -38,6 +38,9 @@
     <label>Tipo de cálculo
       <select name="tipo" id="tipo" required></select>
     </label>
+    <label>Tribunal <span class="ajuda">(define o calendário do prazo)</span>
+      <select name="tribunal" id="tribunal" required></select>
+    </label>
     <label>Caso (descrição curta, sem nome completo do segurado)
       <input name="caso" id="caso" maxlength="300" required>
     </label>
@@ -69,7 +72,7 @@
   var token = location.pathname.split('/').filter(Boolean).pop();
   var base = '/api/parcerias/publico/' + encodeURIComponent(token);
   var f = document.getElementById('f'), erro = document.getElementById('erro');
-  var tipo = document.getElementById('tipo');
+  var tipo = document.getElementById('tipo'), tribunal = document.getElementById('tribunal');
   function mostrarErro(t) { erro.textContent = t || ''; }
   fetch(base + '/info').then(function (r) {
     if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || 'Link inválido.'); });
@@ -78,6 +81,7 @@
     document.getElementById('sub').textContent = 'Parceiro: ' + j.parceiro + '. Preencha os dados e anexe os documentos.';
     document.getElementById('ajuda-arq').textContent = 'Até ' + j.limite_arquivos + ' arquivos, ' + j.limite_mb + ' MB cada. PDF, imagem, Word, Excel, CSV, TXT ou ZIP.';
     j.tipos.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = t; tipo.appendChild(o); });
+    j.tribunais.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = t; if (t === j.tribunal_padrao) o.selected = true; tribunal.appendChild(o); });
   }).catch(function (e) {
     document.getElementById('msg-inicial').textContent = e.message || 'Link inválido. Peça o link atualizado ao escritório.';
     f.querySelectorAll('input,select,textarea,button').forEach(function (c) { c.disabled = true; });

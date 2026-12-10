@@ -16,8 +16,8 @@ DECISOES DELA (07/11/2026)
 
 POR QUE EXISTE A REGRA DO "NOME FRACO"
 Trocar nome de card as cegas e pior que nao trocar: o apelido no card ja travou a producao da
-inicial uma vez, e o nome de uma EMPRESA no card de um processo nao pode virar o nome do
-motorista so porque os dois tem "Silva". Entao o documento so vence quando o que esta la e
+inicial uma vez, e o nome de um familiar no card de um requerimento nao pode virar o nome do
+segurado so porque os dois tem "Silva". Entao o documento so vence quando o que esta la e
 reconhecidamente fraco, ou quando e um pedaco do nome do documento. Nome forte e diferente
 fica como esta: ali ha algo a entender, nao a sobrescrever.
 """
@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 LIGACOES = ('de', 'da', 'do', 'das', 'dos', 'e')
 SUFIXOS = ('junior', 'jr', 'filho', 'neto', 'sobrinho', 'segundo', 'terceiro')
 # Nome que nao e nome: o card ficou com um rotulo generico em vez da pessoa.
-GENERICOS = ('empresa', 'cliente', 'lead', 'contato', 'motorista', 'caminhoneiro',
+GENERICOS = ('empresa', 'cliente', 'lead', 'contato', 'segurado', 'aposentado', 'beneficiario',
              'desconhecido', 'sem nome', 'novo', 'teste', 'whatsapp', 'usuario')
 
 ORIGENS = ('cnh', 'contrato', 'cadastro', 'conversa', 'manual')
@@ -115,7 +115,7 @@ def e_pedaco_de(atual, candidato):
 
     Todas as palavras que identificam no nome atual precisam aparecer no candidato. Assim
     "Anselmo Júnior" cede para "FRANCISCO ANSELMO SILVA DORNELES" (Júnior e sufixo, nao conta),
-    mas "Transportes Silva Ltda" NAO cede para "JOAO SILVA", porque "transportes" e "ltda" nao
+    mas "Comercio Silva Ltda" NAO cede para "JOAO SILVA", porque "comercio" e "ltda" nao
     estao la: sao duas entidades diferentes, e trocar seria apagar informacao.
     """
     a, b = _palavras(atual), _palavras(candidato)
@@ -224,7 +224,7 @@ def atualizar_nome(con, cid, candidato, fonte, quem='sistema', nota=True):
 FONTE_POR_EXTENSO = {
     'cnh': 'na CNH enviada pelo cliente',
     'contrato': 'no contrato assinado',
-    'cadastro': 'do cadastro juridico',
+    'cadastro': 'do cadastro do cliente',
     'conversa': 'da resposta do cliente na conversa',
     'manual': 'de quem digitou',
 }
@@ -233,8 +233,8 @@ FONTE_POR_EXTENSO = {
 def aplicar_do_documento(cid, nome_doc, db_path, fonte='cnh', log=None):
     """A porta que as ESTEIRAS usam: abre o banco, garante o esquema e aplica.
 
-    Existe para a regra viver num lugar so. Sem ela, a esteira do GR e a do trabalhista
-    teriam cada uma a sua copia de "abre, garante, chama", e duas copias viram duas regras
+    Existe para a regra viver num lugar so. Sem ela, cada esteira (contratacao, producao)
+    teria a sua copia de "abre, garante, chama", e duas copias viram duas regras
     no dia em que alguem mexer em uma.
 
     NUNCA levanta: falhar aqui nao pode parar a esteira, porque o contrato do cliente vale

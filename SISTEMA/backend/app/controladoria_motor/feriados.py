@@ -98,7 +98,7 @@ def _mapa(ano: int, uf: str, comarca: str) -> dict:
 
 
 def em_suspensao(d: date) -> bool:
-    """Suspensao de prazos processuais: 20/12 a 20/01 (art. 775-A CLT; art. 220 CPC).
+    """Suspensao de prazos processuais: 20/12 a 20/01 (art. 220 CPC; trabalhista via art. 769 CLT) [CONFERIR].
     O prazo nao corre; se a intimacao cai dentro, so comeca em 21/01."""
     if (d.month == 12 and d.day >= 20):
         return True

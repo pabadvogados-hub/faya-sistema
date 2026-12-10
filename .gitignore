@@ -30,6 +30,8 @@ CACHE/
 CADASTROS/
 *.db
 *.db*
+# base de leis do previdenciario: precisa ir para o repo (sem dado pessoal)
+!SISTEMA/backend/app/modelos_prev/leis/banco_leis.db
 *.sqlite
 *.sqlite3
 *.pdf
@@ -63,8 +65,6 @@ CADASTROS/
 # configuracao e catalogos que o sistema PRECISA para subir (sem dado pessoal)
 !SISTEMA/backend/app/controladoria_motor/*.json
 !SISTEMA/backend/app/juridico/equipe.json
-!SISTEMA/backend/app/tributario/fixtures/*.json
-!SISTEMA/backend/app/tributario/fixtures/*.pdf
 !SISTEMA/backend/app/juridico/clientes_empresa.json
 
 # =============================================================================

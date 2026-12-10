@@ -568,16 +568,17 @@ if (PG_EMBED) document.addEventListener("click", function (ev) {
 /* cartao: numero grande em mono cobre + barra de proporcao entre os cartoes da mesma secao
    (so com os numeros que vieram do servidor: nada de serie historica inventada) */
 function cardHTML(c, maxSec, nNum, destaque) {
-  var sem = c.valor == null, v = sem ? 0 : Number(c.valor) || 0;
+  /* texto: valor ja formatado (ex.: R$); sem barra de proporcao quando nao ha numero */
+  var sem = c.valor == null && c.texto == null, v = sem ? 0 : Number(c.valor) || 0;
   var barra = "";
-  if (!sem && nNum >= 2) {
+  if (!sem && c.valor != null && nNum >= 2) {
     var pct = maxSec > 0 ? Math.round(v / maxSec * 100) : 0;
     barra = '<span class="barra" aria-hidden="true"><i style="width:' + Math.max(pct ? 3 : 0, pct) + '%"></i></span>' +
       (destaque ? '<span class="barra-leg">' + pct + "% do maior indicador da seção</span>" : "");
   }
   return '<a class="card vid hov' + (destaque ? " destaque" : "") + '" href="' + esc(c.link || "#") + '"' + (c.link ? "" : ' onclick="return false"') + '>' +
     '<span class="topo-c"><span class="rot">' + esc(c.rotulo) + "</span>" + (c.link ? IC.seta.replace('class="ico"', 'class="ico seta"') : "") + "</span>" +
-    '<span class="val' + (sem ? " sem" : "") + '">' + (sem ? "sem dados" : esc(v.toLocaleString("pt-BR"))) + "</span>" +
+    '<span class="val' + (sem ? " sem" : "") + '">' + (sem ? "sem dados" : esc(c.texto != null ? c.texto : v.toLocaleString("pt-BR"))) + "</span>" +
     (c.detalhe ? '<span class="det">' + esc(c.detalhe) + "</span>" : "") + barra + "</a>";
 }
 var NSEC = 0;
@@ -608,33 +609,116 @@ function secoesOrdenadas() {
   var ks = Object.keys(s).sort(function (a, b) { var ia = ORDEM.indexOf(a), ib = ORDEM.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
   return ks.map(function (k) { return s[k]; }).filter(Boolean);
 }
-/* indicadores dos módulos previdenciários: cada um expõe GET /api/<mod>/indicadores -> {titulo, cards, lista}
-   (mesmo formato das seções do /resumo). Módulo que ainda não existe no servidor (404) vira uma seção
-   "sem dados" e não derruba o resto do painel. */
-var PREV_FONTES = [
-  ["prev_previdenciario", "/api/previdenciario/indicadores", "Captação e contratos"],
-  ["prev_agenda", "/api/agenda_prev/indicadores", "Agenda previdenciária"],
-  ["prev_inss", "/api/inss_adm/indicadores", "Requerimentos no INSS"],
-  ["prev_processos", "/api/processos_prev/indicadores", "Processos judiciais e RPV"],
-  ["prev_parcerias", "/api/parcerias/indicadores", "Demandas de parceiros"],
-  ["prev_financeiro", "/api/fin_faya/indicadores", "Financeiro do mês"]
-];
-function apiModulo(path) {
+/* seções dos módulos previdenciários, lidas nas rotas reais de cada módulo (só leitura).
+   Cada seção sai no formato do /resumo: {titulo, cards: [{rotulo, valor, texto, detalhe, link}], lista: [{titulo, sub, link}]}.
+   valor = número (conta); texto = valor já formatado (R$, %). Erro de uma rota vira "sem dados" só nessa seção.
+   Financeiro Faya: só para quem tem acesso (EU.financeiro); sem acesso a seção não aparece. */
+var BRL = function (v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); };
+var DATA_CURTA = function (iso) { var m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? m[2] + "/" + m[1] : "—"; };
+var PARC_ABERTAS = ["recebida", "em_calculo", "revisao"];
+function jsonApi(path) {
   return fetch(path, { headers: { Authorization: "Bearer " + token() }, cache: "no-store" }).then(function (r) {
     if (r.status === 401) { sair(true); throw Erro(401, "Sessão expirada"); }
     if (!r.ok) throw Erro(r.status, "Erro " + r.status);
-    if ((r.headers.get("content-type") || "").indexOf("json") < 0) throw Erro(404, "rota ainda não existe no servidor");
     return r.json();
   });
 }
+function contaCard(id, rotulo, n, detalhe, link) { return { id: id, rotulo: rotulo, valor: n == null ? null : Number(n), detalhe: detalhe || "", link: link || "" }; }
+function valorCard(id, rotulo, v, detalhe, link) { return { id: id, rotulo: rotulo, valor: null, texto: v == null ? null : BRL(v), detalhe: detalhe || "", link: link || "" }; }
+var PREV_FONTES = [
+  ["prev_previdenciario", "Cálculos e análises", function () {
+    return jsonApi("/api/previdenciario/analises?limite=200").then(function (j) {
+      var itens = j.itens || [];
+      return { cards: [contaCard("prev_analises", "Análises salvas", itens.length, "cálculos EC 103 gravados", "/previdenciario")], lista: [] };
+    });
+  }],
+  ["prev_agenda", "Agenda previdenciária", function () {
+    return Promise.all([jsonApi("/api/agenda-prev/avisos"), jsonApi("/api/agenda-prev/itens?situacao=v")]).then(function (r) {
+      var av = r[0], vencidos = r[1].total || 0, hj = av.prazos_hoje || [], am = av.prazos_amanha || [];
+      return {
+        cards: [contaCard("prev_prazos_hoje", "Prazos de hoje", hj.length, "fatais, não concluídos", "/agenda-prev"),
+                contaCard("prev_prazos_amanha", "Prazos de amanhã", am.length, "fatais, não concluídos", "/agenda-prev"),
+                contaCard("prev_vencidos", "Vencidos em aberto", vencidos, "prazo passado e não concluído", "/agenda-prev")],
+        lista: hj.concat(am).slice(0, 5).map(function (p) {
+          return { titulo: p.titulo || p.tipo_rotulo || "Prazo", sub: [DATA_CURTA(p.data) + (p.hora ? " " + p.hora : ""), p.processo, p.cliente].filter(Boolean).join(" · "), link: "/agenda-prev" };
+        })
+      };
+    });
+  }],
+  ["prev_inss", "INSS administrativo", function () {
+    return jsonApi("/api/inss_adm/resumo").then(function (j) {
+      var k = j.kpis || {}, vencidas = j.exigencias_vencidas || [], aVencer = j.exigencias_a_vencer_7d || [];
+      return {
+        cards: [contaCard("inss_analise", "Em análise", k.em_analise, "requerimentos", "/inss-adm"),
+                contaCard("inss_exig", "Com exigência", k.com_exigencia, "requerimentos", "/inss-adm"),
+                contaCard("inss_pericias", "Perícias na semana", k.pericias_semana, "agendadas nos próximos 7 dias", "/inss-adm"),
+                contaCard("inss_recursos", "Recursos abertos", k.recursos_abertos, "prazo de recurso no CRPS", "/inss-adm"),
+                contaCard("inss_vencidas", "Exigências vencidas", vencidas.length, "prazo de 30 dias passou", "/inss-adm"),
+                contaCard("inss_a_vencer", "Exigências a vencer", aVencer.length, "vencem em até 7 dias", "/inss-adm")],
+        lista: vencidas.concat(aVencer).slice(0, 5).map(function (e) {
+          var atras = e.dias_restantes < 0;
+          return { titulo: e.cliente || "Cliente", sub: "exigência · " + (atras ? "venceu " : "vence ") + DATA_CURTA(e.prazo_fim) +
+            " · " + (atras ? Math.abs(e.dias_restantes) + " dia(s) de atraso" : "faltam " + e.dias_restantes + " dia(s)"), link: "/inss-adm" };
+        })
+      };
+    });
+  }],
+  ["prev_processos", "Processos judiciais e RPV", function () {
+    return Promise.all([jsonApi("/api/processos-prev/rpvs?filtro=aberto"), jsonApi("/api/processos-prev/processos")]).then(function (r) {
+      var rp = r[0], k = rp.kpis || {}, procs = r[1].total || 0;
+      var proximas = (rp.itens || []).slice().sort(function (a, b) { return (a.previsao || "9999") < (b.previsao || "9999") ? -1 : 1; });
+      return {
+        cards: [contaCard("proc_total", "Processos cadastrados", procs, "com número CNJ", "/processos-prev"),
+                contaCard("rpv_abertas", "RPVs em aberto", k.abertos, "sem pagamento registrado", "/processos-prev"),
+                valorCard("rpv_valor", "Valor a receber", k.valor_abertos, "soma das RPVs em aberto", "/processos-prev"),
+                contaCard("rpv_conferir", "A conferir", k.a_conferir, "número ou valor pendente", "/processos-prev"),
+                valorCard("rpv_recebido", "Valor pago", k.valor_pago, k.pagos ? k.pagos + " RPV(s) paga(s)" : "nenhuma paga ainda", "/processos-prev")],
+        lista: proximas.slice(0, 4).map(function (x) {
+          return { titulo: x.cliente || "Cliente", sub: (x.previsao ? "previsão " + DATA_CURTA(x.previsao) : (x.etapa_nome || "RPV")) +
+            (x.numero ? " · " + x.numero : ""), link: "/processos-prev" };
+        })
+      };
+    });
+  }],
+  ["prev_parcerias", "Demandas de parceiros", function () {
+    return jsonApi("/api/parcerias/resumo").then(function (j) {
+      var pont = j.pontualidade == null ? null : j.pontualidade + "%";
+      return {
+        cards: [contaCard("parc_andamento", "Em andamento", j.em_andamento, "recebidas, em cálculo ou em revisão", "/parcerias"),
+                contaCard("parc_atencao", "Atenção", j.atencao, "faltam 2 dias úteis ou menos", "/parcerias"),
+                contaCard("parc_atrasadas", "Atrasadas", j.atrasadas, "passaram do prazo", "/parcerias"),
+                contaCard("parc_entregues", "Entregues no mês", j.entregues_mes, "", "/parcerias"),
+                valorCard("parc_receber", "A receber", j.a_receber, "demandas faturadas ainda não pagas", "/parcerias"),
+                { id: "parc_pont", rotulo: "Pontualidade", valor: null, texto: pont, detalhe: "entregas dentro do prazo do parceiro", link: "/parcerias" }],
+        lista: (j.parceiros || []).slice(0, 4).map(function (p) {
+          return { titulo: p.nome || "Parceiro", sub: p.qtd + " demanda(s) · " + p.ativos + " em aberto", link: "/parcerias" };
+        })
+      };
+    });
+  }],
+  ["prev_financeiro", "Financeiro do escritório", function () {
+    return jsonApi("/api/fin_faya/resumo").then(function (j) {
+      var a = j.atual || null, d = j.despesas || null;
+      return {
+        cards: [valorCard("fin_entradas", "Entradas do mês", a && a.total, a ? a.n + " lançamento(s)" : "sem entradas no mês", "/fin-faya"),
+                valorCard("fin_caixa", "Caixa (12%)", a && a.caixa, "reserva do caixa sobre as entradas", "/fin-faya"),
+                valorCard("fin_saidas", "Despesas do mês", d && d.total, d ? (d.previsao ? "previsão, ainda sem lançamento" : "lançadas no mês") : "sem despesas no mês", "/fin-faya"),
+                valorCard("fin_sobra", "Sobra do mês", j.sobra, "entradas líquidas menos despesas", "/fin-faya"),
+                contaCard("fin_vencidas", "Despesas vencidas", d && d.vencidas, d && d.vencidas ? BRL(d.vencido) + " em atraso" : "nenhuma em atraso", "/fin-faya")],
+        lista: []
+      };
+    });
+  }]
+];
 function carregarPrev() {
-  return Promise.all(PREV_FONTES.map(function (f) {
-    return apiModulo(f[1]).then(function (j) {
-      return [f[0], { titulo: j.titulo || f[2], cards: j.cards || [], lista: j.lista || [] }];
+  var fontes = PREV_FONTES.filter(function (f) { return f[0] !== "prev_financeiro" || (EU && EU.financeiro); });
+  return Promise.all(fontes.map(function (f) {
+    return f[2]().then(function (s) {
+      return [f[0], { titulo: f[1], cards: s.cards, lista: s.lista }];
     }, function (e) {
       if (e.status === 401) throw e;
-      return [f[0], { titulo: f[2], cards: [{ id: "sem_" + f[0], rotulo: "Indicadores", valor: null,
-        detalhe: "módulo ainda não ligado neste servidor", link: "" }], lista: [] }];
+      return [f[0], { titulo: f[1], cards: [{ id: "erro_" + f[0], rotulo: "Indicadores", valor: null,
+        detalhe: "não consegui ler agora", link: "" }], lista: [] }];
     });
   })).then(function (pares) {
     var out = {}; pares.forEach(function (p) { out[p[0]] = p[1]; }); return out;

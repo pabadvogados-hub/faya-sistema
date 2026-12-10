@@ -1,7 +1,7 @@
 """Modulo Intake - fase de contratacao (roda juridico/intake_escritorio.run_intake).
 
-ATENCAO: e uma operacao REAL - cria a pasta do cliente no Drive, sobe ficha, contrato e
-procuracao e grava cliente e processo no sistema. Assinatura (ZapSign) so com ESC_INTAKE_ZAPSIGN=1.
+ATENCAO: e uma operacao REAL - cria a pasta do segurado no Drive, sobe ficha, contrato, procuracao
+e declaracao de hipossuficiencia e grava cliente e processo no sistema. Assinatura (ZapSign) so com ESC_INTAKE_ZAPSIGN=1.
 Para ensaiar, use modo_teste (nada sai da maquina).
 """
 import sys

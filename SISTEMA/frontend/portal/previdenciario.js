@@ -79,10 +79,17 @@
       "</section>";
   }
 
+  // O index.html guarda o login em localStorage (chave esc_portal_token);
+  // a variavel TOKEN dele e um "let" e nao fica em window.
+  function tokenDoPortal() {
+    try { return localStorage.getItem("esc_portal_token") || ""; } catch (e) { return ""; }
+  }
+
   function carregar(alvo) {
-    if (!window.TOKEN) return;
+    var token = tokenDoPortal();
+    if (!token) return;
     estilo();
-    fetch("/api/portal/previdenciario", { headers: { Authorization: "Bearer " + window.TOKEN } })
+    fetch("/api/portal/previdenciario", { headers: { Authorization: "Bearer " + token } })
       .then(function (r) { if (!r.ok) throw new Error("status " + r.status); return r.json(); })
       .then(function (d) {
         var box = document.createElement("div");

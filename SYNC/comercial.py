@@ -45,11 +45,12 @@ import roteamento_vendedoras as ROTA  # noqa: E402
 DB = '/opt/escritorio/SISTEMA/backend/sistema_esc.db'
 ESTADO = os.path.join(HERE, 'comercial_state.json')
 PIPELINE = 10
-ETAPAS_FILA = ('Caixa de Entrada', 'Campanha Fast-food', 'Campanha Supermercado', 'Campanha Acidente de Trabalho',
-               'Campanha Geral', 'Qualificado', 'Qualificado', 'Contatado')
+ETAPAS_FILA = ('Caixa de Entrada', 'Campanha Aposentadoria', 'Campanha Auxílio por Incapacidade',
+               'Campanha BPC/LOAS', 'Campanha Revisão de Benefício', 'Campanha Pensão por Morte',
+               'Campanha Descontos no Benefício', 'Campanha Geral', 'Em qualificação')
 ETAPA_FECHOU = 'Fechou! Contrato enviado'
 ETAPA_DESQUALIFICADO = 'Desqualificado'
-ETAPA_TRABALHANDO = 'Em Negociação'
+ETAPA_TRABALHANDO = 'Proposta'                 # funis.PROPOSTA (negociacao apos o atendimento)
 ETAPA_SEM_INTERESSE = 'Perdidos'
 ETAPA_SEM_RESPOSTA = 'Perdidos'
 ETAPAS_ENCERRAM = (ETAPA_FECHOU, ETAPA_DESQUALIFICADO, ETAPA_SEM_INTERESSE, ETAPA_SEM_RESPOSTA)
@@ -368,8 +369,7 @@ def _contagem_crm(corte, est):
                 crm[info['v']]['fechou'].append((c.get('nome') or info['n'] or str(cid)).split()[0])
     except Exception as e:
         print(f'(contratos via vigia indisponiveis: {str(e)[:80]})')
-    AVANCO = ('Qualificado', 'Contatado', 'Em Negociação',
-              'Pré fechamento [fluxo aquecimento]')
+    AVANCO = ('Em qualificação', 'Análise / planejamento vendido', 'Documentos', 'Proposta')
     antes = est.get('snapshot_crm', {})
     for cid, cur in atual.items():
         old = antes.get(cid)
@@ -409,7 +409,7 @@ def _contagem_crm(corte, est):
 
 def _conversao_produto(inicio=None):
     """Conversao por assunto, anuncio e situacao. Leads = conversas que chegaram no periodo nos quadros
-    Reclamantes, Clientes, Producao, Contratacao e Palestra. Contrato = entrada na esteira de contratacao,
+    Funil comercial, Clientes, Producao, Contratacao e Palestra. Contrato = entrada na esteira de contratacao,
     sem os perdidos."""
     inicio = inicio or (date.today() - timedelta(days=90))
     con = _con()
@@ -428,8 +428,8 @@ def _conversao_produto(inicio=None):
             "from wa_conversas where pipeline_id in (10, 11, 18, 20, 31) and replace(criado_em,'T',' ') >= ?",
             ((datetime.combine(inicio, datetime.min.time()) + timedelta(hours=3)).strftime('%Y-%m-%d %H:%M:%S'),)):
         dia = (datetime.fromisoformat(criado) - timedelta(hours=3)).date()
-        reclamante = bool(cam) or 'RECLAMANTE' in tag.upper()
-        chaves = [('produto', 'Reclamante' if reclamante else 'Outros assuntos'),
+        reclamante = bool(cam) or 'PREVIDENCI' in tag.upper()
+        chaves = [('produto', 'Previdenciário' if reclamante else 'Outros assuntos'),
                   ('anuncio', origem.replace('Campanha ', '') if origem else 'Orgânico/sem origem')]
         if reclamante:
             chaves.append(('situacao', {'saiu': 'Já saiu', 'trabalhando': 'Trabalha'}.get(sit.get(cid, ''), 'Não disse')))
@@ -458,7 +458,7 @@ def _conversao_produto(inicio=None):
     L = ['', f'🎯 *Conversão por produto* · contratos/leads que chegaram desde {inicio:%d/%m} · e no mês']
     L += linha('produto')
     L += ['_Por anúncio:_'] + linha('anuncio')
-    L += ['_Reclamante por situação:_'] + linha('situacao')
+    L += ['_Previdenciário por situação:_'] + linha('situacao')
     L += [f'Contratos de leads antigos (base) no mês: {max(0, base_mes)}']
     return L
 
@@ -534,7 +534,7 @@ def _conversao_do_modulo(modulo):
         return [f"• {x['nome']}: {x['contratos']}/{x['leads']} ({p(x['pct'])}) · mês {x['contratos_mes']}/{x['leads_mes']} "
                 f"({p(x['pct_mes'])})" for x in cv[dim]]
     return (['', '🎯 *Conversão* · contratos/leads desde o início da série · e no mês'] + linhas('produto')
-            + ['_Reclamante por situação (já saiu x trabalha):_'] + linhas('situacao')
+            + ['_Previdenciário por situação (já saiu x trabalha):_'] + linhas('situacao')
             + ['_Por anúncio:_'] + linhas('anuncio'))
 
 
@@ -598,7 +598,7 @@ def painel(desde=None, enviar=False):
                        'contratos': ct_total, 'a_receber': a_receber, 'crm': c2}
     if modulo:
         t = modulo['visao']['mes']
-        L += ['', '*No mês*', f'⚖ Trabalhista: *{t["contratos"]} de {t["meta"]}* contratos']
+        L += ['', '*No mês*', f'⚖ Previdenciário: *{t["contratos"]} de {t["meta"]}* contratos']
     if primeira_vez:
         L += ['', '(leitor do CRM ligado agora: cards avançados começam a contar amanhã)']
     try:

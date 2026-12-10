@@ -15,7 +15,8 @@ Variaveis (ver SISTEMA/backend/ENV_FRENTE_B.md):
   TEL_REVISORA             WhatsApp da Dra. Advogada (relatorio semanal de audiencias)
   VENDEDORES_EMAILS        "email:id_usuario:nome,..." dono de card do comercial
   SITE_URL                 site do escritorio (kit de boas-vindas)
-  GOOGLE_PASTA_RECLAMANTE  id da pasta RECLAMANTE no Drive do escritorio
+  GOOGLE_PASTA_PREVIDENCIARIO  id da pasta PREVIDENCIARIO (pasta-mae dos clientes) no Drive do escritorio
+                           (fallback: GOOGLE_PASTA_RECLAMANTE, nome antigo)
 """
 import os
 from pathlib import Path
@@ -76,4 +77,4 @@ AGENDA_EMAIL_PRINCIPAL = valor('AGENDA_EMAIL_PRINCIPAL')
 REVISORA_EMAIL = valor('REVISORA_EMAIL')
 TITULAR_EMAIL = valor('TITULAR_EMAIL')
 TEL_ALERTA_EQUIPE = valor('TEL_ALERTA_EQUIPE')
-GOOGLE_PASTA_RECLAMANTE = valor('GOOGLE_PASTA_RECLAMANTE')
+GOOGLE_PASTA_PREVIDENCIARIO = valor('GOOGLE_PASTA_PREVIDENCIARIO') or valor('GOOGLE_PASTA_RECLAMANTE')

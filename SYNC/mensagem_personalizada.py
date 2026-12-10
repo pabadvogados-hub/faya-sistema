@@ -23,7 +23,7 @@ DB = '/opt/escritorio/SISTEMA/backend/sistema_esc.db'
 CLAUDE = os.getenv('ESC_CLAUDE_BIN', os.path.expanduser('~/.local/bin/claude'))
 AGORA_BR = datetime.utcnow() - timedelta(hours=3)
 
-REGRAS = """Voce escreve mensagens de WhatsApp em nome do escritorio Faya Barreiros, de Sao Paulo (familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario).
+REGRAS = """Voce escreve mensagens de WhatsApp em nome do escritorio Faya Barreiros, de Salvador/BA (previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte).
 
 TAREFA: retomar o contato com um trabalhador que procurou o escritorio ha algumas semanas e perguntar se ele ainda esta na mesma empresa ou se ja saiu.
 

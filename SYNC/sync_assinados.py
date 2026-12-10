@@ -49,7 +49,7 @@ from googleapiclient.http import MediaInMemoryUpload
 DB = os.getenv('SISTEMA_DB', '/opt/escritorio/SISTEMA/backend/sistema_esc.db')
 LOG = os.path.join(HERE, 'sync_assinados_log.json')          # ao lado do script, nunca relativo
 TOKEN_DRIVE = os.getenv('ESC_TOKEN_GOOGLE', '/opt/escritorio/config/token.json')
-RAIZ_RECLAMANTE = os.getenv('GOOGLE_PASTA_RECLAMANTE', '')
+RAIZ_PREVIDENCIARIO = (os.getenv('GOOGLE_PASTA_PREVIDENCIARIO') or os.getenv('GOOGLE_PASTA_RECLAMANTE') or '')
 SUBPASTA = 'DOCUMENTOS DO CLIENTE'
 DIAS = 30
 STOP = {'DE', 'DA', 'DO', 'DOS', 'DAS', 'E', 'LTDA', 'ME', 'EIRELI'}
@@ -116,7 +116,7 @@ def pasta_no_drive(dv, cliente_nome):
         return None, 'nome curto demais'
     r = dv.files().list(
         q=("'%s' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false"
-           % RAIZ_RECLAMANTE), fields='files(id,name)', pageSize=1000).execute()
+           % RAIZ_PREVIDENCIARIO), fields='files(id,name)', pageSize=1000).execute()
     iguais = [f for f in r.get('files', []) if norm(f['name']) == alvo]
     if len(iguais) == 1:
         return iguais[0]['id'], 'pasta pelo nome exato'

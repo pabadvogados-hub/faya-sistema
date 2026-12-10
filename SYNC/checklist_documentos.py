@@ -325,10 +325,10 @@ def montar(nome, telefone, checklist, cid=None):
     itens = list(checklist)
     prompt = (
         "Voce prepara a LISTA DE DOCUMENTOS que sera cobrada por WhatsApp de "
-        "um cliente do Faya Barreiros (escritorio de familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario).\n\n"
+        "um cliente do Faya Barreiros (escritorio previdenciario (aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte)).\n\n"
         "Abaixo estao o RELATO DO CASO (transcricao da reuniao de fechamento "
         "ou ficha do cliente) e a LISTA BASE, que e a lista padrao da AREA do caso "
-        "(familia e sucessoes, imobiliario, civel/consumidor, trabalhista ou previdenciario).\n\n"
+        "(previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte).\n\n"
         "PASSO 1: decida pelo relato se a LISTA BASE serve para este caso (caso COMUM da area) ou se o caso e "
         "ESPECIAL e a lista base nao serve (ex.: assunto de outra area, situacao fora do padrao da area).\n\n"
         "PASSO 2a, SE FOR COMUM: confira a lista base e aponte APENAS os "

@@ -1,8 +1,9 @@
-"""PARCERIAS - validacao e gravacao dos anexos enviados pelo parceiro (pasta de midia do sistema)."""
+"""PARCERIAS - validacao, gravacao privada e migracao dos anexos de parceiro (nunca na pasta publica /media)."""
 from __future__ import annotations
 
 import os
 import re
+import shutil
 import uuid
 from datetime import date
 from pathlib import Path
@@ -37,9 +38,44 @@ MIME = {
 
 
 def media_dir() -> Path:
-    # mesmo padrao do main_vps.py: ESC_MEDIA_DIR ou <backend>/media (servida em /media)
+    # pasta PUBLICA do sistema (servida em /media): ESC_MEDIA_DIR ou <backend>/media. NAO guarda anexos de parceiro.
     padrao = Path(__file__).resolve().parents[2] / 'media'
     return Path(os.getenv('ESC_MEDIA_DIR', str(padrao)))
+
+
+def raiz_privada() -> Path:
+    """Pasta PRIVADA dos anexos de parceiro. Nunca e montada como estatica: so sai pela rota autenticada.
+    Padrao: <pasta-pai da midia>/privado (ex.: .../faya_teste/privado/parcerias/AAAA/uuid.ext)."""
+    env = os.getenv('PARCERIAS_PRIVADO_DIR', '').strip()
+    return Path(env) if env else media_dir().parent / 'privado'
+
+
+def caminho_absoluto(caminho: str) -> Path:
+    """Caminho do disco a partir do relativo guardado no banco. ValueError se sair da pasta privada."""
+    raiz = raiz_privada().resolve()
+    alvo = (raiz / caminho).resolve()
+    if raiz not in alvo.parents or not alvo.is_file():
+        raise ValueError('anexo indisponível')
+    return alvo
+
+
+def migrar_midia_publica() -> int:
+    """Move os anexos que ja foram gravados na midia publica (media/parcerias) para a pasta privada,
+    mantendo o caminho relativo (parcerias/AAAA/uuid.ext), entao o banco continua valendo. Devolve quantos moveu."""
+    antigo = media_dir() / 'parcerias'
+    if not antigo.is_dir():
+        return 0
+    movidos = 0
+    for origem in [p for p in antigo.rglob('*') if p.is_file()]:
+        destino = raiz_privada() / origem.relative_to(media_dir())
+        if destino.exists():
+            continue  # nunca sobrescreve: se houver duplicata, o arquivo antigo fica para conferencia
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(origem), str(destino))
+        movidos += 1
+    if not any(p.is_file() for p in antigo.rglob('*')):
+        shutil.rmtree(antigo, ignore_errors=True)
+    return movidos
 
 
 def nome_seguro(nome: str) -> str:
@@ -75,17 +111,15 @@ def validar_lote(arquivos: list[tuple[str, bytes]]) -> list[tuple[str, bytes, st
 
 
 def gravar(lote: list[tuple[str, bytes, str]], hoje: date) -> list[dict]:
-    """Grava o lote ja validado (validar_lote) na pasta de midia. Nome no disco = uuid (nao revela o original)."""
+    """Grava o lote ja validado (validar_lote) na pasta PRIVADA. Nome no disco = uuid (nao revela o original)."""
     pasta_rel = Path('parcerias') / str(hoje.year)
-    (media_dir() / pasta_rel).mkdir(parents=True, exist_ok=True)
+    (raiz_privada() / pasta_rel).mkdir(parents=True, exist_ok=True)
     salvos = []
     for nome, dados, ext in lote:
         rel = pasta_rel / f'{uuid.uuid4().hex}{ext}'
-        (media_dir() / rel).write_bytes(dados)
+        (raiz_privada() / rel).write_bytes(dados)
         salvos.append({'nome': nome, 'mime': MIME.get(ext, 'application/octet-stream'),
                        'tamanho': len(dados), 'caminho': rel.as_posix()})
     return salvos
 
 
-def url_publica(caminho: str) -> str:
-    return '/media/' + caminho

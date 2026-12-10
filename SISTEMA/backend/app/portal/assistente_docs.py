@@ -252,5 +252,7 @@ def bloco_para_contexto(pergunta, eventos, traduzir, ler_doc, pasta_drive):
     if not partes:
         return ''
     return ('\n' + '=' * 40 + '\nDOCUMENTOS LIDOS PARA ESTA PERGUNTA. Use o texto deles para explicar, em '
-            'portugues simples, o que foi decidido e o que isso muda para o cliente. Diga a data do documento. '
-            'Se o documento nao responder, diga que nao encontrou.\n\n' + '\n\n'.join(partes))
+            'portugues simples, o que foi decidido e o que isso muda no andamento do caso. Diga a data do documento. '
+            'Se o documento nao responder, diga que nao encontrou. NAO PROMETA RESULTADO NEM VALOR DE BENEFICIO: '
+            'nao diga que o beneficio vai sair, que o cliente vai ganhar ou receber, nem cite valor em reais. '
+            'O proximo passo depende do INSS, do perito ou do juiz.\n\n' + '\n\n'.join(partes))

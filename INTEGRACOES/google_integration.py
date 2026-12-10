@@ -102,27 +102,28 @@ def duplicar_template(drive_service, template_id: str, nome_cliente: str, data: 
 
 def criar_pasta_cliente(drive_service, nome_cliente: str) -> str:
     """
-    Cria a pasta do cliente dentro de RECLAMANTE com as 3 subpastas padrao:
+    Cria a pasta do cliente dentro de PREVIDENCIARIO (pasta de clientes, GOOGLE_PASTA_PREVIDENCIARIO;
+    fallback GOOGLE_PASTA_RECLAMANTE para .env antigo) com as 3 subpastas padrao:
     - ATOS INTERNOS
     - DOCUMENTOS DO CLIENTE
     - PASTA DO CLIENTE
     Retorna o ID da pasta principal criada.
     """
-    pasta_reclamante_id = os.getenv("GOOGLE_PASTA_RECLAMANTE", "")
-    if not pasta_reclamante_id:
-        raise RuntimeError("GOOGLE_PASTA_RECLAMANTE nao configurado no config/.env (id da pasta RECLAMANTE no Drive)")
+    pasta_previdenciario_id = (os.getenv("GOOGLE_PASTA_PREVIDENCIARIO") or os.getenv("GOOGLE_PASTA_RECLAMANTE", "")).strip()
+    if not pasta_previdenciario_id:
+        raise RuntimeError("GOOGLE_PASTA_PREVIDENCIARIO nao configurado no config/.env (id da pasta PREVIDENCIARIO no Drive)")
 
     nome_alvo = nome_cliente.upper().strip()
     MIME_DIR = 'application/vnd.google-apps.folder'
 
     try:
         # IDEMPOTENTE desde 21/10/2026 (Advogada). Antes esta funcao criava as cegas, e o intake do
-        # Cliente Amostra, que falhou tres vezes em 14/10, deixou QUATRO pastas com o mesmo
-        # nome em RECLAMANTE. Com nome repetido o arquivador do WhatsApp se recusa a escolher
+        # cliente de exemplo, que falhou tres vezes, deixou QUATRO pastas com o mesmo
+        # nome em PREVIDENCIARIO. Com nome repetido o arquivador do WhatsApp se recusa a escolher
         # (trava de sigilo) e o documento do cliente cai na pasta de leads.
         escapado = nome_alvo.replace("'", "\\'")
         achadas = drive_service.files().list(
-            q=(f"'{pasta_reclamante_id}' in parents and mimeType='{MIME_DIR}' "
+            q=(f"'{pasta_previdenciario_id}' in parents and mimeType='{MIME_DIR}' "
                f"and trashed=false and name='{escapado}'"),
             fields='files(id, name, webViewLink)', pageSize=50).execute().get('files', [])
         if len(achadas) > 1:
@@ -135,7 +136,7 @@ def criar_pasta_cliente(drive_service, nome_cliente: str) -> str:
                 except HttpError:
                     return 0
             achadas.sort(key=lambda f: _tamanho(f['id']), reverse=True)
-            print(f"ATENCAO: {len(achadas)} pastas com o nome {nome_alvo} em RECLAMANTE. "
+            print(f"ATENCAO: {len(achadas)} pastas com o nome {nome_alvo} em PREVIDENCIARIO. "
                   f"Reuso a de id {achadas[0]['id']} (a com mais conteudo) e NAO crio outra. "
                   "Limpar as duplicadas a mao.")
         if achadas:
@@ -147,7 +148,7 @@ def criar_pasta_cliente(drive_service, nome_cliente: str) -> str:
             pasta_cliente = drive_service.files().create(body={
                 'name': nome_alvo,
                 'mimeType': MIME_DIR,
-                'parents': [pasta_reclamante_id]
+                'parents': [pasta_previdenciario_id]
             }, fields='id, webViewLink').execute()
             pasta_id = pasta_cliente['id']
             pasta_link = pasta_cliente.get('webViewLink', '')
@@ -177,7 +178,7 @@ def criar_pasta_cliente(drive_service, nome_cliente: str) -> str:
         return None
 
 
-def buscar_proximo_contrato(drive_service, nome_cliente="", empresa="", area="TRABALHISTA"):
+def buscar_proximo_contrato(drive_service, nome_cliente="", empresa="", area="PREVIDENCIARIO"):
     """
     Busca o proximo numero sequencial de contrato na planilha de controle
     e registra o novo contrato na proxima linha.
@@ -216,7 +217,7 @@ def buscar_proximo_contrato(drive_service, nome_cliente="", empresa="", area="TR
         ws.cell(row=nova_linha, column=4, value=nome_cliente.upper())  # D: Nome
         ws.cell(row=nova_linha, column=6, value=datetime.now())  # F: Data cadastro
         ws.cell(row=nova_linha, column=8, value=numero_contrato)  # H: CT.
-        ws.cell(row=nova_linha, column=9, value=empresa.upper())  # I: Parte contraria
+        ws.cell(row=nova_linha, column=9, value=(empresa or "INSS").upper())  # I: Parte contraria (INSS, sempre, no previdenciario)
         ws.cell(row=nova_linha, column=10, value=area)  # J: Area
 
         # Salvar e fazer upload de volta
@@ -306,8 +307,9 @@ def gerar_documentos_cliente(drive_service, docs_service, nome_cliente: str,
         '{{Nacionalidade}}': dados.get('nacionalidade', ''),
         '{{Estado civil do cliente}}': dados.get('estado_civil', ''),
         '{{Estado Civil}}': dados.get('estado_civil', ''),
-        '{{Profissão do cliente}}': dados.get('profissao', 'Motorista'),
-        '{{Profissão}}': dados.get('profissao', 'Motorista'),
+        # nunca inventar: sem profissao informada, fica vazio (o advogado preenche)
+        '{{Profissão do cliente}}': dados.get('profissao', ''),
+        '{{Profissão}}': dados.get('profissao', ''),
         '{{ENDEREÇO DO CLIENTE}}': endereco_limpo,
         # a PROCURACAO nao tem a palavra "Rua" antes do campo, entao aqui vai
         # o endereco COMPLETO; sem isso sai "domiciliado a dos Coqueirais"
@@ -317,17 +319,16 @@ def gerar_documentos_cliente(drive_service, docs_service, nome_cliente: str,
         '{{CEP}}': dados.get('cep', ''),
         '{{telefone do cliente}}': dados.get('telefone', ''),
         '{{e-mail do cliente}}': dados.get('email', ''),
-        '{{NOME DA AÇÃO}}': dados.get('tipo_acao', 'Reclamatoria Trabalhista'),
-        # TODO contrato sai sem o nome da reclamada (Advogada, 15/10/2026): os
+        '{{NOME DA AÇÃO}}': dados.get('tipo_acao', 'Benefício previdenciário'),
+        # TODO contrato sai sem o nome da parte contraria (INSS): os
         # dois campos entram SEMPRE vazios e o CAMPOS_COM_PADRAO poe "em
-        # desfavor do seu empregador" no contrato e limpa o campo solto da
+        # face do INSS" no contrato e limpa o campo solto da
         # procuracao. A decisao dela: "a gente vai ter documentos de procuracao
         # que vao dar essa substancia para o contrato. Ele nao vai ficar vago".
         #
-        # Veio do caso Cliente Amostra, cujo contrato saiu "em desfavor de
-        # JAQUELINE RODRIGUES CORREIA", nome do emprego REGISTRADO dele de 2023
-        # a 2025, quando o caso era o trabalho sem carteira no CEASA em 2026.
-        # Em acao de reconhecimento de vinculo a reclamada nunca esta na CTPS.
+        # Veio de um caso real (dado omitido), cujo contrato saiu "em desfavor de
+        # <nome de terceiro>", nome do emprego REGISTRADO dele de 2023
+        # a 2025, quando o caso era outro. No previdenciario o sujeito passivo e sempre o INSS.
         #
         # `qual_empresa` continua valendo FORA dos documentos: a planilha de
         # contratos e o ADVBOX seguem recebendo a parte contraria.
@@ -360,7 +361,7 @@ def gerar_documentos_cliente(drive_service, docs_service, nome_cliente: str,
             # ATENCAO (24/09/2026): era aqui que o contrato saia com os
             # {{campos}} do modelo. O `if valor` pulava o campo vazio e o
             # marcador FICAVA no documento, que ia assinado para o cliente
-            # (CT. 100/2026, Henrique Exemplo). Agora campo vazio tambem gera
+            # (CT. 100/2026, cliente de exemplo). Agora campo vazio tambem gera
             # pedido: o OPCIONAL some limpo e o ESSENCIAL e barrado na
             # conferencia logo abaixo.
             # Cidade sem divisao por bairros (Advogada, 01/10/2026): com a marca
@@ -396,8 +397,8 @@ def gerar_documentos_cliente(drive_service, docs_service, nome_cliente: str,
                     documentId=doc_id, body={'requests': requests}).execute()
 
             if para_log_padrao:
-                print("   %s: sem o nome da reclamada, saiu a mencao padrao "
-                      "(em desfavor do seu empregador)" % nome_arquivo)
+                print("   %s: sem a parte contraria, saiu a mencao padrao "
+                      "(em face do INSS)" % nome_arquivo)
             faltando = conferir_preenchimento(drive_service, doc_id)
             faltando += conferir_recados(drive_service, doc_id)
             if dados.get('_bairro_nao_existe'):
@@ -543,17 +544,16 @@ CAMPOS_OPCIONAIS = {
 CAMPOS_COM_PADRAO = {
     # Campo que, faltando, NAO barra: o texto do modelo e trocado por uma
     # mencao padrao e o documento segue (Advogada, 14/10/2026: "pode entao fazer em
-    # desfavor do seu empregador mesmo... e a gente deixa isso como padrao,
+    # desfavor do INSS mesmo... e a gente deixa isso como padrao,
     # porque dai voce nao fica travando por causa disso").
     #
     # Troca o TRECHO INTEIRO, nao o campo: o modelo diz "em desfavor de
-    # {{NOME DA EMPRESA}}", e por "do seu empregador" no campo daria "em
-    # desfavor de do seu empregador".
+    # {{NOME DA EMPRESA}}", e por "em face do INSS" no campo daria "em
+    # face do INSS" duplicado: o trecho inteiro e trocado.
     #
-    # Em acao de reconhecimento de vinculo a CTPS nao traz a reclamada e nunca
-    # vai trazer, entao esse e o caso NORMAL do escritorio, nao a excecao.
+    # No previdenciario o INSS e sempre a parte contraria: a mencao padrao e o caso normal.
     '{{NOME DA EMPRESA}}': [
-        ('em desfavor de {{NOME DA EMPRESA}}', 'em desfavor do seu empregador'),
+        ('em desfavor de {{NOME DA EMPRESA}}', 'em face do INSS'),
     ],
     # Na PROCURACAO o campo aparece solto entre pontos ("...iguais poderes.
     # {{nome da empresa}}. {{data e cidade}}"). Ali a mencao nao cabe, entao o
@@ -577,7 +577,7 @@ def _apagar_campo_opcional(chave):
     """Pedidos que tiram o marcador E a pontuacao que sobraria em volta.
 
     O preambulo e uma frase com virgulas ("brasileiro, {{Estado civil}},
-    Motorista"). Trocar so o marcador por vazio deixa ", ," no meio do texto
+    Aposentado"). Trocar so o marcador por vazio deixa ", ," no meio do texto
     assinado. A ordem importa: as variantes com pontuacao vao primeiro.
     """
     pedidos = []
@@ -599,8 +599,8 @@ def _apagar_campo_opcional(chave):
 
 _RECADO_NO_DOCUMENTO = (
     # recado da automacao que NUNCA pode aparecer no documento do cliente.
-    # Em 02/10/2026 o contrato CT. 101/2026 (Clóvis) foi assinado com
-    # "em desfavor de Nao identificada - Reclamante relatou ... (nome e
+    # Caso real (exemplo de contrato com recado vazado, ja corrigido):
+    # "em face de Nao identificada - Segurado relatou ... (nome e
     # CPF/CNPJ nao informados na transcricao); necessario confirmar". Nao havia
     # {{marcador}} sobrando: havia TEXTO, e a conferencia so olhava marcador.
     "nao informado na transcricao", "não informado na transcrição",

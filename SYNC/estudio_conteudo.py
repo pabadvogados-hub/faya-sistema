@@ -33,7 +33,7 @@ DB = "/opt/escritorio/SISTEMA/backend/sistema_esc.db"
 CLAUDE_BIN = os.getenv("ESC_CLAUDE_BIN", os.path.expanduser("~/.local/bin/claude"))
 
 # o que o escritorio faz, para a peca nascer no assunto certo
-CONTEXTO = """O escritorio e o Faya Barreiros, de Sao Paulo/SP, liderado pela
+CONTEXTO = """O escritorio e o Faya Barreiros, de Salvador/BA/SP, liderado pela
 Dra. Faya Barreiros de Oliveira Silva (OAB/BA 64.723). Carro-chefe: usucapiao, divorcio, inventario,
 planejamento sucessorio e patrimonial, compra e venda, distrato e regularizacao de imoveis; tambem
 guarda, alimentos, consumidor, trabalhista e previdenciario. Quem le e pessoa comum: fala simples, direta, didatica,

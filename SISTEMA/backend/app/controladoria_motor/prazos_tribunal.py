@@ -14,7 +14,7 @@ Regras de contagem
     civel / previdenciario (TJMG, TRF6) .... CPC art. 219
     trabalhista (TRT) ...................... CLT art. 775
     juizado especial (JEC/JEF) ............. Lei 9.099/1995 art. 12-A (JEF: Lei 10.259/2001 art. 1o)
-  Suspensao 20/12 a 20/01 ................. CPC art. 220 / CLT art. 775-A
+  Suspensao 20/12 a 20/01 ................. CPC art. 220 (trabalhista: aplicado pelo CLT art. 769) [CONFERIR]
 
 Dia util forense = seg-sex, fora dos feriados NACIONAIS (feriados.py), fora da suspensao 20/12-20/01 e
 fora do calendario do tribunal cadastrado em feriados_locais.json -> TRIBUNAIS (so fonte oficial
@@ -184,7 +184,7 @@ def motivo_nao_util(d, tribunal: str = '', comarca: str = '') -> str | None:
     if info:
         return info[0]
     if F.em_suspensao(d):
-        return 'suspensao de prazos 20/12 a 20/01 (CPC art. 220 / CLT art. 775-A)'
+        return 'suspensao de prazos 20/12 a 20/01 (CPC art. 220; trabalhista via CLT art. 769) [CONFERIR]'
     return None
 
 
@@ -238,11 +238,12 @@ def ramo(tribunal: str, orgao: str = '', classe: str = '') -> str:
 
 
 FUNDAMENTO = {
-    'trabalhista': 'CLT art. 775 (dias uteis); suspensao 20/12-20/01 pelo art. 775-A',
+    'trabalhista': 'CLT art. 775 (dias uteis, redacao da Lei 13.467/2017); suspensao 20/12-20/01 por CPC art. 220 '
+                   'aplicado subsidiariamente (CLT art. 769) [CONFERIR]',
     'civel': 'CPC art. 219 (dias uteis) e art. 224; suspensao 20/12-20/01 pelo art. 220',
     'federal': 'CPC art. 219 (dias uteis) e art. 224; suspensao 20/12-20/01 pelo art. 220',
-    'jec': 'Lei 9.099/1995 art. 12-A (dias uteis); CPC art. 224 e art. 220 subsidiarios',
-    'jef': 'Lei 10.259/2001 art. 1o c/c Lei 9.099/1995 art. 12-A (dias uteis); CPC art. 224 e art. 220 subsidiarios',
+    'jec': 'Lei 9.099/1995 art. 12-A (dias uteis); CPC art. 224 e art. 220 subsidiarios [CONFERIR: suspensao 20/12-20/01 nos juizados]',
+    'jef': 'Lei 10.259/2001 art. 1o c/c Lei 9.099/1995 art. 12-A (dias uteis); CPC art. 224 e art. 220 subsidiarios [CONFERIR: suspensao 20/12-20/01 nos juizados]',
     'administrativo': 'Lei 9.784/1999 art. 66 (dias corridos, contagem continua, exclui o dia do comeco, prorroga o '
                       'vencimento para o 1o dia util seguinte; sem suspensao de 20/12 a 20/01)',
 }
@@ -338,7 +339,9 @@ def calcular(disponibilizacao, dias: int | None, tribunal: str, orgao: str = '',
                                                    'inicio da contagem' if d_ == inicio else 'vencimento',
                                                    'inicio' if d_ == inicio else 'vencimento'))
     if r in ('jec', 'jef') and any('suspensao' in (p['motivo'] or '') for p in pulados):
-        avisos.append('Juizado: suspensao 20/12-20/01 aplicada (CPC art. 220 subsidiario); conferir.')
+        avisos.append('[CONFERIR] Juizado: suspensao 20/12-20/01 aplicada pelo CPC art. 220 subsidiario. Base: '
+                      'Enunciado 198 do FONAJE (titulo no indice; texto integral e TNU/Turma Recursal nao conferidos). '
+                      'Se a Turma Recursal nao aplicar a suspensao, o termo deve ser recalculado.')
 
     interno = vencimento_interno(termo, sig, comarca)
     out.update(dias=dias, termo_final=termo.isoformat(), vencimento_interno=interno.isoformat(),

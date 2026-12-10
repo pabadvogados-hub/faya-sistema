@@ -119,8 +119,8 @@ def sugerir_resposta(c):
     env = dict(os.environ)
     env.pop('ANTHROPIC_API_KEY', None)          # o CLI usa o login dele
     prompt = (
-        'Voce escreve mensagens de WhatsApp para um escritorio de advocacia de Sao Paulo '
-        '(familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario). Escreva a proxima mensagem que o '
+        'Voce escreve mensagens de WhatsApp para um escritorio de advocacia de Salvador/BA '
+        '(previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte). Escreva a proxima mensagem que o '
         'escritorio deve mandar para este lead, que acabou de responder.\n\n'
         'REGRAS OBRIGATORIAS:\n'
         '- objetivo unico: confirmar dia e horario da LIGACAO da nossa equipe\n'

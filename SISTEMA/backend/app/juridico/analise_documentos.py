@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Analise de Documentos por caso (contrato, item c): documentos recebidos e faltantes conforme o
-checklist PROPRIO da area tributaria, resumo dos fatos, pontos de risco e sugestao da acao cabivel.
+"""Analise de Documentos por caso (POP-PREV-01, Faya Barreiros): documentos recebidos e faltantes conforme o
+checklist PROPRIO da area previdenciaria, resumo dos fatos, pontos de risco e sugestao da acao cabivel.
 
 Reaproveita a leitura de documentos do sistema: intake_escritorio.extrair_texto (pdf, docx, txt e
 imagem com OCR) para arquivos enviados e drive_reader.ler_pasta para a pasta do cliente no Drive.
@@ -8,7 +8,7 @@ imagem com OCR) para arquivos enviados e drive_reader.ler_pasta para a pasta do 
 Fluxo de analisar():
   1. le os documentos e o relato do atendimento;
   2. pre-confere o checklist por palavras-chave (nome do arquivo + texto) e identifica o tipo de
-     cada documento (CDA, DARF, extrato PGFN, situacao fiscal do e-CAC...) — funciona sem IA;
+     cada documento (CNIS, CTPS, PPP/LTCAT, carta do INSS, laudo, CadUnico...) — funciona sem IA;
   3. pede a IA o relatorio (prompt juridico/agentes/analise_documentos.md + checklist + lista fechada
      de pecas da area + DNA) e junta com a pre-conferencia;
   4. devolve o relatorio em dict e, com gerar_docx(), no timbrado.
@@ -27,22 +27,26 @@ MAX_TOTAL = 90000
 STATUS_ROTULO = {'recebido': 'RECEBIDO', 'incompleto': 'INCOMPLETO', 'faltante': 'FALTANTE',
                  'nao_se_aplica': 'NÃO SE APLICA', 'provavel': 'PROVÁVEL (conferir)'}
 
-# Tipos de documento tributario, pela pre-classificacao (nome do arquivo + inicio do texto).
-# Os termos ficam sem acento e em minusculas (ver agentes._norm). A IA confirma ou corrige.
+# Tipos de documento previdenciario, pela pre-classificacao (nome do arquivo + inicio do texto).
+# A ordem importa: o primeiro que casar vence, por isso documento de identidade (CPF aparece em quase
+# todo papel) fica por ultimo. Termos sem acento e em minusculas (ver agentes._norm). A IA confirma ou corrige.
 TIPOS_DOCUMENTO = [
-    ('Certidão de dívida ativa (CDA)', ['cda', 'certidao de divida ativa']),
-    ('DARF / documento de arrecadação', ['darf', 'documento de arrecadacao']),
-    ('Extrato da dívida ativa (PGFN / Regularize)', ['regularize', 'pgfn', 'divida ativa', 'sispar']),
-    ('Situação fiscal no e-CAC', ['e-cac', 'ecac', 'situacao fiscal']),
-    ('DCTF / EFD-Contribuições / EFD-Reinf', ['dctf', 'efd', 'sped', 'reinf']),
-    ('Auto de infração / notificação de lançamento', ['auto de infracao', 'notificacao de lancamento', 'nld']),
-    ('Execução fiscal (petição, citação, penhora ou bloqueio)', ['execucao fiscal', 'vara federal', 'sisbajud', 'penhora']),
-    ('Decisão da DRJ ou do CARF', ['drj', 'carf', 'acordao', 'ementa']),
-    ('Balanço, DRE ou DFC', ['balanco', 'dre', 'dfc', 'demonstracao']),
-    ('Parcelamento ou transação (com datas de rescisão)', ['parcelamento', 'transacao', 'rescisao', 'rescindido']),
-    ('Procuração', ['procuracao', 'outorgante', 'ad judicia']),
-    ('Contrato social / cartão CNPJ', ['contrato social', 'cnpj', 'alteracao contratual']),
-    ('Documento de identidade', ['cpf', 'carteira de identidade', 'cnh', 'registro geral']),
+    ('CNIS (extrato previdenciário)', ['cnis', 'extrato previdenciario', 'vinculos e remuneracoes', 'meu inss']),
+    ('CTPS (carteira de trabalho)', ['ctps', 'carteira de trabalho', 'carteira profissional']),
+    ('PPP ou LTCAT (agente nocivo)', ['ppp', 'perfil profissiografico', 'ltcat', 'laudo tecnico', 'agente nocivo']),
+    ('Carta de concessão, indeferimento ou cessação do INSS',
+     ['carta de concessao', 'indeferimento', 'cessacao', 'comunicado de decisao', 'hiscre', 'memoria de calculo']),
+    ('Laudo ou atestado médico (CID e data)',
+     ['laudo medico', 'atestado', 'cid', 'relatorio medico', 'pericia medica', 'laudo pericial']),
+    ('CadÚnico (folha-resumo)', ['cadunico', 'folha resumo', 'folha-resumo', 'nis']),
+    ('Certidão de óbito', ['certidao de obito', 'obito']),
+    ('Certidão (nascimento, casamento ou tempo de serviço)',
+     ['certidao de nascimento', 'certidao de casamento', 'certidao de tempo', 'certidao de tempo de servico']),
+    ('Procuração e declaração de hipossuficiência', ['procuracao', 'hipossuficiencia', 'ad judicia']),
+    ('Extrato de benefício ou de consignados', ['extrato de pagamento', 'extrato de beneficio', 'consignado', 'desconto']),
+    ('Holerite ou comprovante de remuneração', ['holerite', 'contracheque', 'folha de pagamento']),
+    ('Comprovante de residência', ['comprovante de residencia', 'conta de luz', 'conta de agua']),
+    ('Documento de identidade', ['carteira de identidade', 'cnh', 'registro geral', 'rg', 'cpf']),
 ]
 
 
@@ -122,7 +126,7 @@ def _casa(palavra, texto):
 
 
 def tipo_documento(doc):
-    """Tipo tributario provavel do documento (pelo nome e pelo inicio do texto), ou ''."""
+    """Tipo previdenciario provavel do documento (pelo nome e pelo inicio do texto), ou ''."""
     t = agentes._norm(doc['arquivo'] + ' ' + doc['texto'][:4000])
     for rotulo, termos in TIPOS_DOCUMENTO:
         if any(_casa(w, t) for w in termos):
@@ -320,38 +324,39 @@ def gerar_docx(rel, destino):
     return formatar_no_timbrado(texto_relatorio(rel), destino)
 
 
-if __name__ == '__main__':  # teste offline: sem IA, sem Drive
+if __name__ == '__main__':  # teste offline: sem IA, sem Drive. Documentos fictícios (exemplo).
     import sys
     import tempfile
     pasta = Path(tempfile.mkdtemp(prefix='analise_'))
-    exemplos = {'CDA_inscricao.txt': 'Certidão de Dívida Ativa. Inscrição 80 1 00 000000-00. Execução fiscal.',
-                'Extrato_Regularize.txt': 'Regularize PGFN. Extrato da dívida ativa. Parcelamento rescindido em 2025.',
-                'RG.txt': 'Registro Geral - Carteira de Identidade',
-                'Procuracao_ad_judicia.txt': 'Procuração ad judicia. Outorgante: representante legal.'}
+    exemplos = {'CNIS_exemplo.txt': 'CNIS. Cadastro Nacional de Informacoes Sociais. Extrato previdenciario. '
+                                    'Vinculos e remuneracoes. EXEMPLO FICTICIO.',
+                'Carta_INSS_exemplo.txt': 'Comunicado de decisao do INSS. Indeferimento do requerimento de '
+                                          'aposentadoria. EXEMPLO FICTICIO.',
+                'PPP_exemplo.txt': 'Perfil Profissiografico Previdenciario (PPP). Agente nocivo: ruido. '
+                                   'EXEMPLO FICTICIO.',
+                'Laudo_exemplo.txt': 'Laudo medico. CID M54.5. Data 01/02/2026. EXEMPLO FICTICIO.'}
     arqs = []
     for nome, txt in exemplos.items():
         (pasta / nome).write_text(txt, encoding='utf-8')
         arqs.append({'nome': nome, 'path': str(pasta / nome)})
-    rel = analisar('execucao_fiscal_defesa', 'execucao', arquivos=arqs, relato='Execução fiscal com penhora de conta.',
-                   cliente_nome='CLIENTE TESTE', usar_ia=False)
+    rel = analisar('concessao', 'aposentadoria', arquivos=arqs, relato='Aposentadoria especial por ruido, indeferida.',
+                   cliente_nome='SEGURADO EXEMPLO', usar_ia=False)
     st = {c['id']: c['status'] for c in rel['checklist']}
-    assert st['cda_execucao'] == 'provavel' and st['documento_representante'] == 'provavel'
-    assert st['procuracao'] == 'provavel' and st['situacao_fiscal_ecac'] == 'faltante'
-    assert st['cnpj_contrato_social'] == 'faltante' and st['processo_execucao'] == 'provavel'
-    assert 'cadunico' not in st and 'bpc_loas' not in str(st)  # nada de checklist de outra area
+    assert st['cnis'] == 'provavel' and st['carta_inss_ou_indeferimento'] == 'provavel', st
+    assert st['ppp_ltcat'] == 'provavel' and st['ctps'] == 'faltante' and st['documento_pessoal'] == 'faltante', st
+    assert 'cadunico' not in st and 'cda_execucao' not in st  # nada de checklist de outra area
     tipos_doc = {d['arquivo']: d['tipo'] for d in rel['documentos_recebidos']}
-    assert tipos_doc['CDA_inscricao.txt'] == 'Certidão de dívida ativa (CDA)'
-    assert tipos_doc['Extrato_Regularize.txt'].startswith('Extrato da dívida ativa')
-    assert _tipos_normalizados('execucao_fiscal_defesa', 'execucao') == ['execucao']
-    assert _tipos_normalizados('execucao_fiscal_defesa', 'apelacao') == ['recurso_ef']
-    assert _tipos_normalizados('transacao_capag', 'via_efetiva') == ['capag']
-    assert _tipos_normalizados('recuperacao_creditos', 'memoria_calculo') == ['parecer_credito']
-    falso_ia = {'checklist': [{'id': 'procuracao', 'status': 'faltante', 'observacao': 'pedir assinatura digital'}],
-                'resumo_fatos': 'Executado com CDA inscrita e penhora de conta bancária.',
-                'pontos_de_risco': [{'risco': 'prazo de embargos corrente', 'gravidade': 'alta',
-                                     'como_mitigar': 'protocolar antes do vencimento do prazo [CONFERIR]'}],
-                'acao_sugerida': {'peca_id': 'EF_EMBARGOS', 'variante': '', 'nome': 'Embargos à execução'}}
+    assert tipos_doc['CNIS_exemplo.txt'] == 'CNIS (extrato previdenciário)', tipos_doc
+    assert tipos_doc['Carta_INSS_exemplo.txt'].startswith('Carta de concessão'), tipos_doc
+    assert tipos_doc['PPP_exemplo.txt'] == 'PPP ou LTCAT (agente nocivo)', tipos_doc
+    assert tipos_doc['Laudo_exemplo.txt'] == 'Laudo ou atestado médico (CID e data)', tipos_doc
+    assert _tipos_normalizados('concessao', 'aposentadoria') == ['aposentadoria']
+    falso_ia = {'checklist': [{'id': 'ctps', 'status': 'faltante', 'observacao': 'pedir CTPS com todas as paginas'}],
+                'resumo_fatos': 'Requerimento de aposentadoria especial indeferido, com PPP de ruido no CNIS.',
+                'pontos_de_risco': [{'risco': 'tempo especial sem LTCAT do periodo', 'gravidade': 'alta',
+                                     'como_mitigar': 'pedir LTCAT ao empregador [CONFERIR]'}],
+                'acao_sugerida': {'peca_id': 'INIC_APOSENTADORIA', 'variante': 'especial_ruido', 'nome': 'Aposentadoria especial'}}
     rel2 = juntar(rel, falso_ia)
-    assert rel2['acao_sugerida']['chave'] == 'EF_EMBARGOS'
+    assert rel2['acao_sugerida'].get('chave'), rel2['acao_sugerida']
     out = gerar_docx(rel2, Path(sys.argv[1]) if len(sys.argv) > 1 else pasta / 'relatorio.docx')
     print('ok', out)

@@ -419,7 +419,7 @@
       el("span", { class: "inss-nota", text: "Última consulta: " + dataBR(d.ultima_consulta) })
     ]));
     corpo.appendChild(el("dl", { class: "inss-dl" }, [
-      el("dt", { text: "Espécie" }), el("dd", { text: d.beneficio || "–" }),
+      el("dt", { text: "Espécie" }), el("dd", { text: d.beneficio ? d.beneficio + (d.beneficio_nome ? " · " + d.beneficio_nome : "") : "–" }),
       el("dt", { text: "CPF" }), el("dd", { text: d.cpf_mascarado }),
       el("dt", { text: "Protocolo" }), el("dd", { text: d.protocolo || "–" }),
       el("dt", { text: "NB" }), el("dd", { text: d.nb || "–" }),
@@ -446,7 +446,7 @@
           el("dt", { text: "Prazo do recurso" }), el("dd", { text: dataBR(d.recurso_prazo) })
         ]),
         el("div", {}, [chip(pr[0], pr[1])]),
-        el("p", { class: "inss-aviso-norma", text: "Prazo de 30 dias contados da ciência da decisão (Decreto 3.048/99, art. 305, §1º). Conferir o texto vigente antes de peticionar." }),
+        el("p", { class: "inss-aviso-norma", text: "Prazo de 30 dias contados da ciência da decisão (Decreto 3.048/99, art. 305, §1º), calculado como processo administrativo: exclui o dia da ciência e, se o vencimento cair em fim de semana ou feriado nacional, vai para o próximo dia útil (Lei 9.784/1999, art. 66). [CONFERIR] Base: Decreto 3.048/99, art. 305, §1º (texto integral no Planalto). Conferir antes de peticionar." }),
         el("div", { class: "inss-linha" }, [
           btn("Virar processo judicial", "raio", "inss-btn-p", function () { virarProcesso(d); })
         ]),
@@ -457,7 +457,7 @@
 
     /* exigencias */
     var bEx = el("div", { class: "inss-bloco" }, [el("h4", {}, [ico("doc", 16), el("span", { text: "Exigências" })])]);
-    bEx.appendChild(el("p", { class: "inss-aviso-norma", text: "Prazo de " + ((est.cat && est.cat.prazo_exigencia_dias) || 30) + " dias contados da ciência (IN PRES/INSS 128/2022, art. 566). Conferir a regra vigente no DOU, pois houve alteração recente." }));
+    bEx.appendChild(el("p", { class: "inss-aviso-norma", text: "Prazo de " + ((est.cat && est.cat.prazo_exigencia_dias) || 30) + " dias contados da ciência, na contagem do processo administrativo (Lei 9.784/1999, art. 66), com prorrogação para dia útil. Se a carta de exigência indicar outro prazo, vale o da carta. [CONFERIR] Base: IN PRES/INSS 128/2022, art. 566; a IN PRES/INSS 212/2026 alterou esse artigo (prazos suspensos na exigência e regra de desistência)." }));
     (d.exigencias || []).forEach(function (e) { bEx.appendChild(cardExigencia(d, e, g)); });
     if (!(d.exigencias || []).length) bEx.appendChild(el("p", { class: "inss-nota", text: "Nenhuma exigência registrada." }));
     bEx.appendChild(formExigencia(d, g));
@@ -638,7 +638,19 @@
     var cpf = inp("text", "", { placeholder: editando ? "Guardado (mascarado). Digite só para trocar." : "000.000.000-00", inputmode: "numeric" });
     var beneficio = inp("text", v.beneficio, { list: "inss-especies", placeholder: "Ex.: B41" });
     var datalist = el("datalist", { id: "inss-especies" });
-    (cat.beneficios || []).forEach(function (b) { datalist.appendChild(el("option", { value: b })); });
+    var especies = {};
+    (cat.beneficios || []).forEach(function (b) {
+      var cod = typeof b === "string" ? b : b.codigo, nome = typeof b === "string" ? "" : b.nome;
+      if (nome) especies[cod] = nome;
+      datalist.appendChild(el("option", { value: cod, label: nome || cod }));
+    });
+    var dicaEspecie = el("p", { class: "inss-nota", "aria-live": "polite" });
+    var mostrarDica = function () {
+      var c = (beneficio.value || "").trim().toUpperCase();
+      dicaEspecie.textContent = especies[c] ? c + " · " + especies[c] : (c && Object.keys(especies).length ? "Código fora da lista de espécies citadas: confira no extrato do benefício." : "");
+    };
+    beneficio.addEventListener("input", mostrarDica);
+    mostrarDica();
     var protocolo = inp("text", v.protocolo);
     var der = inp("date", v.der);
     var nb = inp("text", v.nb);
@@ -651,7 +663,7 @@
     var form = el("div", { class: "inss-grade-form" }, [
       campo("Cliente", cliente, true),
       campo("CPF (opcional)", cpf),
-      campo("Espécie (código)", beneficio), campo("Protocolo", protocolo),
+      el("div", {}, [campo("Espécie (código)", beneficio), dicaEspecie]), campo("Protocolo", protocolo),
       campo("DER", der), campo("NB", nb),
       campo("Canal", canal), campo("Status", status),
       campo("Ciência do indeferimento", ciencia), campo("Responsável", resp),

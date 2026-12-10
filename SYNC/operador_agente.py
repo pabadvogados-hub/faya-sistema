@@ -87,7 +87,7 @@ O QUE VOCÊ TEM (você roda como o usuário do sistema):
 - Código do sistema, só para entender as regras (NÃO edite): {BACKEND}/app (routers/*.py) e robôs em /opt/escritorio/SYNC.
 - Integrações: sys.path.insert(0, '/opt/escritorio/INTEGRACOES') e dotenv.load_dotenv('/opt/escritorio/config/.env').
   - google_integration.autenticar_google() devolve (drive, docs) da conta do escritório. Clientes ficam em
-    RECLAMANTE (id em GOOGLE_PASTA_RECLAMANTE no .env) > NOME DO CLIENTE > ATOS INTERNOS / DOCUMENTOS DO CLIENTE /
+    PREVIDENCIARIO (id em GOOGLE_PASTA_PREVIDENCIARIO no .env) > NOME DO CLIENTE > ATOS INTERNOS / DOCUMENTOS DO CLIENTE /
     PASTA DO CLIENTE.
   - sistema_juridico: o escritorio nao usa sistema juridico externo; tarefas e processos ficam no banco.
 - Sua pasta de trabalho: {work} (arquivos temporários e o que gerar para a pessoa).

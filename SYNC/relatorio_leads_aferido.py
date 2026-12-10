@@ -191,8 +191,7 @@ def trilha(con, cid, baixas):
     return linhas, fatos
 
 
-PROMPT = """Voce coordena o time comercial do escritorio de advocacia %s (areas: familia e sucessoes,
-imobiliario e regularizacao, civel e consumidor, trabalhista e previdenciario). Antes do relatorio de retornos,
+PROMPT = """Voce coordena o time comercial do escritorio de advocacia previdenciario %s (aposentadoria, incapacidade, BPC/LOAS, revisao, pensao). Antes do relatorio de retornos,
 leia a TRILHA deste lead e diga a situacao REAL dele com a equipe. Hoje e %s.
 
 Como o escritorio atende (POP comercial): a SDR qualifica o lead e agenda o ATENDIMENTO INICIAL, que e gratuito;

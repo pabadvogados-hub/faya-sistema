@@ -17,6 +17,13 @@
   + "flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:18px 26px 48px;"
   + "color:var(--ff-fg);background:var(--ff-bg);font-family:'Public Sans',Inter,system-ui,sans-serif;font-size:14px;line-height:1.45}"
   + ".ff-tela *{box-sizing:border-box}.ff-tela [hidden]{display:none!important}"
+  + ".ff-tela .ff-in,.ff-tela input.ff-in,.ff-tela select.ff-in,.ff-tela textarea{background:#FFFFFF!important;color:#2A1A1E!important;border:1px solid #A67C1E!important;opacity:1!important}"
+  + ".ff-tela input[type=checkbox]{background:auto!important}"
+  + ".ff-tela .ff-btn{background:#7A1F35!important;color:#FBF1E4!important;border:1px solid #7A1F35!important;opacity:1!important}"
+  + ".ff-tela .ff-btn.ff-ghost{background:transparent!important;color:#7A1F35!important;border:1px solid #A67C1E!important}"
+  + ".ff-tela .ff-btn.ff-ouro{background:#C9A23A!important;color:#2A1A1E!important;border-color:#C9A23A!important}"
+  + ".ff-tela .ff-btn[disabled]{opacity:.5!important}"
+  + ".ff-tela td,.ff-tela th{color:#2A1A1E}.ff-tela th{color:#7A1F35!important}"
   + ".ff-tela button,.ff-tela input,.ff-tela select{font:inherit;color:inherit}.ff-tela button{cursor:pointer}"
   + ".ff-tela :focus-visible{outline:2px solid var(--ff-ouro);outline-offset:2px}"
   + ".ff-top{border-radius:10px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;"
@@ -97,7 +104,7 @@
   + ".ff-rel-tot span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ff-ouro);font-weight:600}"
   + ".ff-rel-tot b{font-size:18px;color:var(--ff-bordo);font-variant-numeric:tabular-nums}"
   + ".ff-tela tfoot td{font-weight:600;border-top:2px solid var(--ff-ouro);border-bottom:0}"
-  + ".ff-dnav{display:flex;align-items:center;gap:8px}.ff-dnav .mesd{font-family:Newsreader,Georgia,serif;font-size:22px;color:var(--ff-bordo);min-width:11rem;text-align:center;text-transform:capitalize}"
+  + ".ff-dnav{display:flex;align-items:center;gap:8px}.ff-dnav .mesd{font-family:Newsreader,Georgia,serif;font-size:22px;color:var(--ff-bordo);min-width:11rem;text-align:center}"
   + ".ff-priv{font-size:12px;color:var(--ff-muted)}"
   + ".ff-tela td input[type=checkbox]{width:18px;height:18px;accent-color:var(--ff-ok);cursor:pointer}"
   + "@media (max-width:760px){.ff-hm{display:none!important}.ff-tela{padding:14px 14px 40px}}"
@@ -829,7 +836,7 @@
           h("div", { class: "ff-card ff-kpi" }, [h("span", { class: "l" }, "Em aberto"), h("span", { class: "v" }, brl(d.total - d.pago)), h("span", { class: "n" }, venc.length ? venc.length + (venc.length > 1 ? " vencidas · " : " vencida · ") + brl(venc.reduce(function (s, i) { return s + i.valor; }, 0)) : "Nada vencido")]),
           h("div", { class: "ff-card ff-kpi" }, [h("span", { class: "l" }, "Extras"), h("span", { class: "v" }, brl(extras)), h("span", { class: "n" }, "Despesas só deste mês")])
         ]),
-        d.previsao ? h("p", { class: "ff-aviso" }, "Mês ainda não editado: a lista mostra as despesas fixas como previsão. Ao alterar qualquer linha ou incluir uma despesa, o mês é gravado.") : null,
+        d.previsao ? h("p", { class: "ff-aviso" }, "Mês ainda não editado: a lista mostra as despesas fixas como previsão. Ao alterar qualquer linha ou incluir uma despesa, o mês é gravado.") : h("span", { hidden: true }),
         h("div", { class: "ff-card" }, [h("h2", {}, "Nova despesa"),
           h("p", { class: "ff-hint" }, "Extra vale só para o mês aberto. Fixa entra neste mês e se repete nos próximos. Estas despesas ficam guardadas só para você."), form]),
         h("div", { class: "ff-card" }, [h("h2", {}, "Vencimentos do mês"),
