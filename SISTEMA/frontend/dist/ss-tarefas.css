@@ -6,7 +6,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
   font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
   color: var(--cm-ink-3, #6F5E63); font-weight: 500;
-  border-bottom: 1px solid var(--cm-borda, rgba(138, 100, 20,.15)) !important;
+  border-bottom: 1px solid var(--cm-borda, rgba(154, 91, 12,.15)) !important;
 }
 
 /* ---------------------------------------------------------- LINHA: hover com leve realce */
@@ -14,11 +14,11 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   transition: background-color .16s ease, box-shadow .16s ease;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody tr:hover {
-  background-color: rgba(138, 100, 20, .055) !important;
-  box-shadow: inset 2px 0 0 rgba(138, 100, 20, .55);
+  background-color: rgba(154, 91, 12, .055) !important;
+  box-shadow: inset 2px 0 0 rgba(154, 91, 12, .55);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td {
-  border-bottom: 1px solid var(--cm-borda, rgba(138, 100, 20,.10)) !important;
+  border-bottom: 1px solid var(--cm-borda, rgba(154, 91, 12,.10)) !important;
 }
 
 /* ---------------------------------------------------------- HIERARQUIA: titulo forte, partes discretas */
@@ -26,7 +26,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   color: var(--cm-ink, #F5F2F2);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(3) {
-  color: var(--cm-ink-2, #8A7A7F); font-size: 12px; letter-spacing: .02em;
+  color: var(--cm-ink-2, #6F5E63); font-size: 12px; letter-spacing: .02em;
 }
 
 /* ---------------------------------------------------------- PRAZOS EM MONO */
@@ -39,7 +39,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 /* prazo fatal destacado (coluna 5 com conteudo): pilula vermelha, critico */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5):not(:empty) > * {
   display: inline-block; padding: 2px 8px; border-radius: 999px;
-  border: 1px solid rgba(220, 80, 70, .45); background: rgba(185, 28, 28, .16);
+  border: 1px solid rgba(210, 103, 127, .45); background: rgba(163, 38, 47, .16);
   color: #A3262F !important; font-weight: 600;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5):not(:empty) {
@@ -48,7 +48,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 
 /* ---------------------------------------------------------- CHECKBOX E ICONES: bem visiveis */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table input[type=checkbox] {
-  accent-color: #8A6414; width: 15px; height: 15px; cursor: pointer;
+  accent-color: #9A5B0C; width: 15px; height: 15px; cursor: pointer;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:first-child {
   white-space: nowrap;
@@ -68,13 +68,13 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   color: #7A1F35;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(3) {
-  color: #3c5759;
+  color: #2F6B4A;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(5):not(:empty) > * {
-  color: #A3262F !important; background: rgba(185, 28, 28, .08); border-color: rgba(185, 28, 28, .35);
+  color: #A3262F !important; background: rgba(163, 38, 47, .08); border-color: rgba(163, 38, 47, .35);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody tr:hover {
-  background-color: rgba(156, 106, 53, .07) !important;
+  background-color: rgba(166, 124, 30, .07) !important;
 }
 
 /* ---------------------------------------------------------- MOVIMENTO SUAVE */

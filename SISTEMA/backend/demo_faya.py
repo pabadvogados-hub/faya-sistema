@@ -184,7 +184,7 @@ RPVS = [
     ('Carla Exemplo Demo', cnj_valido(2005, 2025, '4', '03'), 'TRF3 - 1ª Vara Previdenciária (fictícia)',
      'RPV', 'g1', 22150.00, 'Em andamento', '2026-11-03', 'Requisição expedida ao TRF3', 'Acompanhar depósito', 30, None),
     ('Luiz Teste Exemplo', cnj_valido(2006, 2021, '4', '01'), 'TRF1 - 2ª Vara Federal (fictícia)',
-     'Alvará', 'g2', 8700.00, 'Arquivado', '2025-12-01', 'Pago e encerrado', 'Arquivar autos', 30, '2026-08-21'),
+     'Alvará', 'pago', 8700.00, 'Arquivado', '2025-12-01', 'Pago e encerrado', 'Arquivar autos', 30, '2026-08-21'),
     ('Gabriela Demo Exemplo', cnj_valido(2007, 2019, '8', '05'), 'TJBA - 3ª Vara (fictícia)',
      'RPV', 'pago', 15400.00, 'Em andamento', '2026-02-10', 'Pago: honorário recebido', '', 30, '2026-04-08'),
     ('Marta Modelo Demo', cnj_valido(2008, 2024, '4', '01'), 'TRF1 - 9ª Vara Federal (fictícia)',

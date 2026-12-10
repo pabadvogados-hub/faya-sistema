@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Licoes da conferencia pela Lua, com a moderacao da advogada titular.
+"""Licoes da conferencia pelo Assistente, com a moderacao da advogada titular.
 
-A equipe aponta a Lua quando uma publicacao foi tratada errado; a Lua registra a licao aqui (`propor`), e cada licao
+A equipe aponta o Assistente quando uma publicacao foi tratada errado; o Assistente registra a licao aqui (`propor`), e cada licao
 abre uma tarefa PRIVADA da titular (papel 'titular' da juridico/equipe.json), so com o link. So ela decide: aprovada, a
 licao entra na memoria de conferencia (leitura das publicacoes e analise) pelo arquivo ARQUIVO; recusada, fica so no
 historico. Nada entra em memoria sem o clique dela.
@@ -106,8 +106,8 @@ def propor(c, por_uid, por_nome, licao, o_certo='', o_que_o_sistema_fez='', proc
             'A tarefa se conclui sozinha quando a senhora decidir.' % _link(lid))
     campos = ['tipo', 'titulo', 'descricao', 'data', 'prioridade', 'status', 'origem', 'origem_ref', 'criado_por',
               'criado_em', 'atualizado_em']
-    valores = ['REVISAO', 'APROVAR LIÇÃO DA LUA (nº %d)' % lid, desc, dia, 'normal', 'aberta', 'licao_lua',
-               'licao:%d' % lid, 'Lua', agora, agora]
+    valores = ['REVISAO', 'APROVAR LIÇÃO DO ASSISTENTE (nº %d)' % lid, desc, dia, 'normal', 'aberta', 'licao_assistente',
+               'licao:%d' % lid, 'Assistente', agora, agora]
     if 'privada' in _cols(c, 'tarefas'):
         campos.append('privada')
         valores.append(1)

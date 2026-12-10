@@ -17,8 +17,8 @@ ligar na segunda seguinte.
 Este script le a transcricao da ligacao e escreve de volta:
   1. RESUMO do que foi tratado, na nota da conversa (uma linha por assunto);
   2. TAREFA de retorno com data, na tabela tarefas (aparece no modulo Tarefas);
-  3. ETAPA do card: quem foi contatado sai de "Qualificado" e vai para
-     "Contatado", "Pos-Reuniao de Fechamento" ou "Desqualificado" -
+  3. ETAPA do card: quem foi contatado sai de "Em qualificação" e vai para
+     "Em qualificação", "Proposta" ou "Desqualificado" (colunas de whatsapp/funis.py) -
      e e isso que faz a pessoa sumir da fila de ligacao do dia seguinte;
   4. TEMPERATURA nova no termometro (a ligacao vale mais que o chat);
   5. campos da FICHA DE ENTREVISTA que deram para extrair da conversa.
@@ -52,12 +52,12 @@ CABECA = "=== LIGACAO PELO WHATSAPP"
 # wa_conversas.etapa guarda o NOME da coluna, nao o id. A primeira versao deste
 # script gravou o id (87) e o card sumiu do quadro ate alguem corrigir a mao.
 ETAPAS = {
-    "contatado": "Contatado",
-    "fechou": "Pos-Reuniao de Fechamento",
+    "contatado": "Em qualificação",             # funis.EM_TRIAGEM (antigo "Contatado", que nao existe mais)
+    "fechou": "Proposta",                       # funis.PROPOSTA (pos-reuniao de fechamento)
     "desqualificado": "Desqualificado",
-    "qualificado": "Qualificado",
+    "qualificado": "Em qualificação",
 }
-SAI_DA_FILA = ("Qualificado", "Qualificado")   # de onde a fila_ligacao le
+SAI_DA_FILA = ("Em qualificação",)   # de onde a fila_ligacao le
 
 PROMPT = """Voce e o assistente do Faya Barreiros, escritorio de advocacia de Salvador/BA (previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte).
 Acabou uma ligacao com um lead. Leia a transcricao e responda em JSON puro, sem texto fora do JSON:
@@ -77,9 +77,10 @@ Regras:
 - desfecho "nao_atendeu" se a transcricao nao tem conversa de verdade.
 - "quando": HOJE e {hoje} ({diasemana}). Converta o que a pessoa falou para data real.
   Se ficou de "voltar a falar" sem dia, use 3 dias uteis a frente.
-- "empresa" e a RECLAMADA: onde o lead trabalha ou trabalhou. O atendente costuma citar
-  outras empresas como exemplo de processos que o escritorio ja tem - essas NAO sao a
-  reclamada. Se a pessoa falou o nome do patrao ou da transportadora dela, esse e o valor.
+- "empresa" e o VINCULO de trabalho (empregador) que conta para o tempo de contribuicao:
+  onde o lead trabalhou, com carteira ou como autonomo. O atendente costuma citar outras
+  empresas como exemplo de casos que o escritorio ja tem - essas NAO sao o vinculo do lead.
+  Se a pessoa falou o nome do patrao ou da empresa em que trabalhou, esse e o valor.
 - campo da ficha que a ligacao nao disse fica string vazia. NUNCA invente.
 
 TRANSCRICAO:
@@ -221,8 +222,7 @@ FUNIL_FECHADO = {
     20: None,                                   # Contratação
     18: None,                                   # Produção
     11: None,                                   # Clientes
-    10: {"Pós-Reunião de Fechamento", "Fechou! Contrato enviado",
-         "Elaboração de Contrato", "Contrato assinado"},   # Reclamantes: so o fim do funil
+    10: {"Proposta", "Fechou! Contrato enviado"},   # Funil comercial: so o fim do funil
 }
 
 
@@ -541,7 +541,7 @@ def segunda_passada(db, a, campos_ficha):
     # ---- segunda passada: ficha a partir da CONVERSA inteira ----------------
     # O laco de cima trata cada ligacao UMA vez e carimba "=== POS-LIGACAO". Só
     # que quem move o card e gente, e move depois de desligar: 2 minutos apos a
-    # ligacao o card ainda esta em "Qualificado", o portao do funil fecha, a
+    # ligacao o card ainda esta em "Em qualificação", o portao do funil fecha, a
     # ficha e pulada e a marca fica gasta. Quando o card vira "Fechou!", ninguem
     # volta. Isto aqui volta: olha o funil e a ficha, nao a marca, e rele as
     # TRANSCRICOES DA LIGACAO (nunca chat solto).

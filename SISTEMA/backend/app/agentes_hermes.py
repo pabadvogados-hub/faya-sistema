@@ -1,24 +1,24 @@
 # -*- coding: utf-8 -*-
-"""A Lua no Hermes: o Hermes pensa, o Sistema Faya Barreiros age (fatia 1).
+"""O assistente no motor de IA: o motor pensa, o Sistema Faya Barreiros age (fatia 1).
 
 POR QUE
-A Lua de hoje enxerga só as últimas 16 mensagens e esquece o que a responsável ensinou: "nunca no
-ADVBOX" foi repetido três vezes. No Hermes ela ganha memória, skills e a alma da IVA. As mãos
+O assistente de hoje enxerga só as últimas 16 mensagens e esquece o que a responsável ensinou: "mandar sem
+aprovação" foi repetido três vezes. No motor de IA ele ganha memória, skills e as regras do escritório. As mãos
 continuam no Sistema Faya Barreiros: toda ação passa pelo executar() de hoje, com as travas de hoje.
 
 O QUE ESTE MÓDULO GUARDA
-Funções puras ou com dependências injetadas, para testar sem banco, sem rede e sem Hermes
+Funções puras ou com dependências injetadas, para testar sem banco, sem rede e sem o motor de IA
 (tests/test_lua_hermes.py, T1 a T18). O routers/agentes.py só as chama.
 
 AS TRÊS TRAVAS QUE NASCEM AQUI
-1. Rota interna: só com a chave certa, vinda de dentro do servidor, e sempre como a responsável (uid 5),
+1. Rota interna: só com a chave certa, vinda de dentro do servidor, e sempre como a responsável (uid da ficha),
    nunca com o uid que vier no corpo.
-2. Operador técnico vindo do Hermes vira prévia e só roda com o "sim" da responsável. Ele é um terminal
-   por procuração, e é por ali que passaria uma ordem escondida num PDF da reclamada.
-3. Trava do processual (decisão D7 da gestão): a Lua vê o prazo processual para conferir, mas a
+2. Operador técnico vindo do motor de IA vira prévia e só roda com o "sim" da responsável. Ele é um terminal
+   por procuração, e é por ali que passaria uma ordem escondida num PDF da parte contrária.
+3. Trava do processual (decisão D7 da gestão): o assistente vê o prazo processual para conferir, mas a
    responsável só vê o fatal interno do escritório (D-2 úteis).
 
-Spec: LUA_HERMES/SPEC_lua_hermes.md, seções 8, 9, 10 e 12-A.
+Especificação de origem: seções 8, 9, 10 e 12-A do desenho do assistente (fora deste repositório).
 """
 import datetime as dt
 import hmac
@@ -34,7 +34,7 @@ import urllib.request
 from . import agentes_cerebro as AC     # camada S (13/11/2026): a ficha de cada assistente, fonte única
 
 LUA_UID = AC.LUA_UID
-AGENTE = "%s (Hermes)" % AC.FICHAS[LUA_UID]["agente"]
+AGENTE = "%s (IA)" % AC.FICHAS[LUA_UID]["agente"]
 SESSAO = AC.FICHAS[LUA_UID]["sessao"]
 PASTA_SIGILO = os.environ.get("LUA_SIGILO_PASTA", "")      # só para teste: troca a pasta das marcas de sigilo
 TAMANHO_MINIMO_DA_CHAVE = 24
@@ -43,16 +43,16 @@ INTERRUPTOR = AC.FICHAS[LUA_UID]["interruptor"]      # LUA_CEREBRO_ARQUIVO no .e
 MEMORIA = AC.FICHAS[LUA_UID]["memoria"]              # LUA_MEMORIA_ARQUIVO no .env
 HERMES_URL = os.environ.get("LUA_HERMES_URL", "http://127.0.0.1:8644/v1/chat/completions")
 
-# Endereços de dentro do servidor. O MCP da Lua chama a rota direto em 127.0.0.1:8000, sem passar
+# Endereços de dentro do servidor. O MCP do assistente chama a rota direto em 127.0.0.1:8000, sem passar
 # pelo nginx; por isso uma chamada com cabeçalho de proxy é tratada como vinda de fora.
 _DE_DENTRO = {"127.0.0.1"}
 _CABECALHOS_DE_PROXY = ("x-forwarded-for", "x-real-ip", "forwarded")
 
-# Chaves que o Hermes nunca escolhe: o "sim" é da responsável e quem age é sempre ela.
+# Chaves que o motor de IA nunca escolhe: o "sim" é da responsável e quem age é sempre ela.
 CHAVES_PROIBIDAS = ("confirmado", "forcar", "uid", "usuario_id")
 
-# Ferramentas que, vindas do Hermes, sempre viram prévia. As que já têm prévia no motor de hoje
-# (mensagem_cliente, responder_lead, mover_lead, advbox_*, sistema_api) seguem pelo executar().
+# Ferramentas que, vindas do motor de IA, sempre viram prévia. As que já têm prévia no motor de hoje
+# (mensagem_cliente, responder_lead, mover_lead, sistema_api) seguem pelo executar().
 SEMPRE_PREVIA = {"operador_tecnico", "dar_ciencia", "cancelar_compromisso", "enviar_email", "encaminhar_email"}
 # Decisão D26 (08/11/2026): depois de ler texto de fora no turno, nenhuma ação interna roda sem prévia e sim.
 ROTULOS_DA_PREVIA = {
@@ -79,11 +79,11 @@ TETO_PREVIA = 9000
 ARQUIVO_SIGILO = AC.FICHAS[LUA_UID]["sigilo"]        # LUA_SIGILO_ARQUIVO no .env
 MARCA_DE_ANEXO = "[Anexo "
 AVISO_SEGREDO = "Processo em segredo de justiça: não leve nada destes autos para fora do escritório."      # a frase de lua_autos.py
-# Depois que a conversa fecha (o Hermes passou do tempo limite), a prévia não chegaria à pessoa: nada disso roda.
-_ESCRITA_POR_PREVIA_NA_FERRAMENTA = {"mensagem_cliente", "responder_lead", "mover_lead", "advbox_criar_tarefa", "advbox_andamento",
+# Depois que a conversa fecha (o motor de IA passou do tempo limite), a prévia não chegaria à pessoa: nada disso roda.
+_ESCRITA_POR_PREVIA_NA_FERRAMENTA = {"mensagem_cliente", "responder_lead", "mover_lead",
                                      "enviar_para_assinatura"}     # camada P (12/11/2026): ZapSign com prévia na ferramenta
 
-# Um turno da Lua por vez: duas abas ou voz e texto juntos embaralhariam o que cada turno fez.
+# Um turno do assistente por vez: duas abas ou voz e texto juntos embaralhariam o que cada turno fez.
 TRAVA_DO_TURNO = threading.Lock()
 # Camada S: uma trava por pessoa. Duas pessoas com assistente conversam ao mesmo tempo, sem fila entre elas.
 _TRAVAS_DO_TURNO = {LUA_UID: TRAVA_DO_TURNO}
@@ -97,12 +97,12 @@ def trava_do_turno(uid):
 
 
 class HermesIndisponivel(Exception):
-    """O Hermes não respondeu (fora do ar, erro 5xx, chave recusada ou limite de uso)."""
+    """O motor de IA não respondeu (fora do ar, erro 5xx, chave recusada ou limite de uso)."""
 
 
 # ----------------------------------------------------------------- interruptor (T1, T2)
 def motor_da_lua(uid, arquivo_interruptor=INTERRUPTOR):
-    """'hermes' só para a Lua com o interruptor ligado. Na dúvida, o motor de hoje."""
+    """'hermes' (motor de IA) só para o assistente da titular com o interruptor ligado. Na dúvida, o motor de hoje."""
     if uid != LUA_UID:
         return "atual"
     try:
@@ -257,7 +257,7 @@ def previa_fiel(previa, args):
 
 
 def executar_pela_rota(nome, entrada, executar, criar_pendente, ctx=None, leu_de_fora=False):
-    """Executa uma ferramenta pedida pelo Hermes, como a responsável e com as travas de hoje.
+    """Executa uma ferramenta pedida pelo motor de IA, como a responsável e com as travas de hoje.
 
     executar(ctx, nome, entrada) é o executar() oficial do routers/agentes.py.
     criar_pendente(ctx, nome, entrada, previa) grava a prévia e devolve o código dela.
@@ -430,16 +430,16 @@ def gravar_resposta(con, uid, conversa, resposta, acoes, fontes=None):
 
 
 def gravar_turno(con, uid, conversa, pergunta, resposta, acoes, autor_id=None):
-    """Pergunta e resposta na mesma tabela de hoje, para a Advogada continuar lendo a conversa da Lua.
+    """Pergunta e resposta na mesma tabela de hoje, para a Advogada continuar lendo a conversa do assistente.
 
-    No caminho real a pergunta é gravada ANTES de chamar o Hermes (gravar_pergunta), porque o
+    No caminho real a pergunta é gravada ANTES de chamar o motor de IA (gravar_pergunta), porque o
     confirmar_acao só aceita o "sim" que já estiver no banco. Esta função junta os dois passos.
     """
     gravar_pergunta(con, uid, conversa, pergunta, autor_id)
     gravar_resposta(con, uid, conversa, resposta, acoes)
 
 
-# ----------------------------------------------------------------- contexto para o Hermes (T13, T14)
+# ----------------------------------------------------------------- contexto para o motor de IA (T13, T14)
 SEMANA = ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo")
 
 
@@ -463,12 +463,12 @@ def montar_mensagem(texto, agora, via, orientacoes, pendentes, pessoa="responsá
     return "\n".join(linhas)
 
 
-# ----------------------------------------------------------------- Hermes e reserva (T15)
+# ----------------------------------------------------------------- motor de IA e reserva (T15)
 def _hoje():
     return dt.date.today()
 
 
-# 10/11/2026: sem saldo, o Hermes devolve o aviso do provedor como se fosse a resposta do assistente (veio em inglês)
+# 10/11/2026: sem saldo, o motor de IA devolve o aviso do provedor como se fosse a resposta do assistente (veio em inglês)
 _AVISO_DE_COBRANCA = re.compile(r"(?is)^\s*(?:billing or credits exhausted|http 40[12]:)|openrouter reported that billing")
 
 
@@ -486,21 +486,21 @@ def perguntar(mensagem, chave, url=HERMES_URL, sessao=SESSAO, timeout=600):
             dados = json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         if e.code >= 500 or e.code in (401, 403, 429):
-            raise HermesIndisponivel("Hermes respondeu %s" % e.code) from e
+            raise HermesIndisponivel("o motor de IA respondeu %s" % e.code) from e
         raise
     except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as e:
-        raise HermesIndisponivel("Hermes fora do ar: %s" % e) from e
+        raise HermesIndisponivel("motor de IA fora do ar: %s" % e) from e
     try:
         texto = dados["choices"][0]["message"]["content"].strip()
     except (KeyError, IndexError, TypeError, AttributeError) as e:
-        raise HermesIndisponivel("resposta do Hermes sem texto") from e
+        raise HermesIndisponivel("resposta do motor de IA sem texto") from e
     if _AVISO_DE_COBRANCA.search(texto):
         raise HermesIndisponivel("provedor recusou por cobrança ou crédito")
     return texto
 
 
 def ler_memoria(arquivo=MEMORIA):
-    """O MESMO arquivo de lições do Hermes, para a reserva não voltar esquecida (fonte única)."""
+    """O MESMO arquivo de lições do motor de IA, para a reserva não voltar esquecida (fonte única)."""
     try:
         with open(arquivo, encoding="utf-8") as f:
             return f.read()
@@ -509,7 +509,7 @@ def ler_memoria(arquivo=MEMORIA):
 
 
 def perguntar_com_reserva(texto, perguntar_hermes, motor_atual, ler_memoria, avisar):
-    """Hermes primeiro. Se ele cair, o motor de hoje responde com a mesma memória e a Advogada é avisada."""
+    """Motor de IA primeiro. Se ele cair, o motor de hoje responde com a mesma memória e a Advogada é avisada."""
     try:
         return perguntar_hermes(texto)
     except (HermesIndisponivel, OSError) as e:
@@ -605,7 +605,7 @@ def datas_processuais(saida, pfi):
 
 
 # ----------------------------------------------------------------- o turno (G2)
-# As ferramentas rodam em outra requisição (o Hermes chama a rota interna enquanto o conversar() espera).
+# As ferramentas rodam em outra requisição (o motor de IA chama a rota interna enquanto o conversar() espera).
 # O turno guarda, por pessoa, as datas processuais e as ações que essas chamadas produziram. Vale porque o
 # backend roda com --workers 1 (um processo só); com mais de um processo, isto passa a ser uma tabela.
 _TURNOS = {}
@@ -652,7 +652,7 @@ def _e_escrita(nome, entrada):
 
 
 def _leu_de_fora(uid=LUA_UID):
-    """Sem turno aberto (o Hermes seguiu depois do tempo limite), não dá para saber: vale como se tivesse lido."""
+    """Sem turno aberto (o motor de IA seguiu depois do tempo limite), não dá para saber: vale como se tivesse lido."""
     with _TRAVA_TURNOS:
         turno = _TURNOS.get(uid)
         return turno is None or bool(turno.get("leu_de_fora"))
@@ -719,12 +719,12 @@ def acoes_sem_processual(acoes, mapa, comuns=()):
 
 
 # ----------------------------------------------------------------- o "sim" de verdade (A3 a A6)
-# O motor de hoje aceita como sim qualquer frase curta com "cria", "faz" ou "manda". Pelo Hermes, em que um documento
+# O motor de hoje aceita como sim qualquer frase curta com "cria", "faz" ou "manda". Pelo motor de IA, em que um documento
 # pode ter enganado o modelo, o servidor exige um sim sem assunto novo, para a última prévia, uma ação por sim.
 _NUCLEO_DO_SIM = {"sim", "pode", "podes", "confirmo", "confirmado", "confirma", "autorizo", "ok", "okay", "isso", "claro",
                   "certo", "beleza", "blz", "positivo", "fechado", "bora", "manda", "mande", "envia", "envie", "faz",
                   "faça", "faca", "segue", "siga", "perfeito", "exato", "correto"}
-_COMPLEMENTO_DO_SIM = {"mandar", "enviar", "fazer", "seguir", "ser", "por", "favor", "lua", "doutora", "mesmo", "vai", "em",
+_COMPLEMENTO_DO_SIM = {"mandar", "enviar", "fazer", "seguir", "ser", "por", "favor", "lua", "assistente", "doutora", "mesmo", "vai", "em",
                        "frente"}
 TETO_DO_SIM = 60
 
@@ -739,7 +739,7 @@ def e_um_sim(texto):
 
 
 def _barrar_confirmacao(entrada, ultima_msg, ultima_previa, uid=LUA_UID, chama=None):
-    """Motivo para recusar um confirmar_acao vindo do Hermes, ou None. Na dúvida, recusa.
+    """Motivo para recusar um confirmar_acao vindo do motor de IA, ou None. Na dúvida, recusa.
     chama(f) chama o fecho com o uid quando a rota é de várias pessoas (camada S)."""
     chama = chama or (lambda f: f())
     nome = AC.exigir(uid)["nome_curto"]
@@ -778,7 +778,7 @@ def garantir_previas(resposta, previas):
 
 
 def reserva_sem_repetir(uid, motor_atual):
-    """Se o Hermes caiu DEPOIS de já agir, o motor de hoje não refaz o pedido (sairia tarefa em dobro):
+    """Se o motor de IA caiu DEPOIS de já agir, o motor de hoje não refaz o pedido (sairia tarefa em dobro):
     a responsável recebe a lista do que já foi feito. Sem ação feita no turno, a reserva segue normal (G10)."""
     def reserva(texto, memoria):
         with _TRAVA_TURNOS:
@@ -786,18 +786,18 @@ def reserva_sem_repetir(uid, motor_atual):
             feitas = list(turno.get("acoes") or [])[:12]
             feitas += ["Preparei a prévia de código %s, que espera o seu sim" % p.get("codigo") for p in turno.get("previas") or []]
         if feitas:
-            return ("O Hermes caiu no meio do pedido. Antes de cair, eu já fiz:\n" +
+            return ("O motor de IA caiu no meio do pedido. Antes de cair, eu já fiz:\n" +
                     "\n".join("- %s" % a for a in feitas) + "\nConfira e me diga o que falta.")
         return motor_atual(texto, memoria)
     return reserva
 
 
-# ----------------------------------------------------------------- o turno da Lua no Hermes (G3, G4)
+# ----------------------------------------------------------------- o turno do assistente no motor de IA (G3, G4)
 def turno_hermes(texto, via, agora, orientacoes, pendentes, perguntar_hermes, motor_atual, ler_memoria, avisar,
                  processuais, previas=None, comuns=None, pessoa="responsável"):
-    """Contexto, Hermes (ou reserva), trava do processual e sem travessão. Devolve (resposta, trocas, pela_reserva).
+    """Contexto, motor de IA (ou reserva), trava do processual e sem travessão. Devolve (resposta, trocas, pela_reserva).
 
-    processuais() é chamada DEPOIS da resposta, porque as ferramentas só rodam durante a pergunta ao Hermes.
+    processuais() é chamada DEPOIS da resposta, porque as ferramentas só rodam durante a pergunta ao motor de IA.
     A reserva recebe o texto original da responsável: o motor de hoje monta o próprio contexto.
     """
     mensagem = montar_mensagem(texto, agora, via, orientacoes, pendentes, pessoa=pessoa)
@@ -956,7 +956,7 @@ def _interno_no_formato(valor, pfi):
 
 def texto_sem_processual(texto, pfi):
     """Texto livre (descrição de tarefa, resumo de ação): a data que vem logo depois de 'processual' ou de 'fatal' sem
-    'interno', na mesma frase, vira o fatal interno (fiscal, achado 1: a prosa do ADVBOX "Prazo processual: 28/09")."""
+    'interno', na mesma frase, vira o fatal interno (fiscal, achado 1: a prosa de uma publicação com "Prazo processual: 28/09")."""
     if not isinstance(texto, str) or not _PALAVRA_PROCESSUAL.search(texto):
         return texto
     partes, pos = [], 0

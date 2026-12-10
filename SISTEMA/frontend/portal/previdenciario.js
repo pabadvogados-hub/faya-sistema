@@ -4,16 +4,16 @@
 (function () {
   "use strict";
   var ID = "pv-meu-beneficio";
-  var CSS = ".pv-bloco{background:#fff;border:1px solid #e7e0e2;border-radius:16px;padding:18px;margin:0 0 14px;display:grid;gap:14px;font-family:'Public Sans',Inter,system-ui,sans-serif;color:#2A1A1E}" +
+  var CSS = ".pv-bloco{background:#FFFFFF;border:1px solid #E3DADC;border-radius:16px;padding:18px;margin:0 0 14px;display:grid;gap:14px;font-family:'Public Sans',Inter,system-ui,sans-serif;color:#2A1A1E}" +
     ".pv-selo{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A67C1E}" +
     ".pv-topo h2{font-family:Newsreader,Spectral,Georgia,serif;font-size:22px;color:#7A1F35;margin:4px 0 0}" +
     ".pv-grupo h3{font-family:Newsreader,Spectral,Georgia,serif;font-size:17px;color:#7A1F35;margin:0 0 6px}" +
-    ".pv-aviso{font-size:13px;background:#F1E3E7;border-radius:10px;padding:10px 12px;margin:0;color:#5a1628}" +
-    ".pv-nota{font-size:13px;color:#6b5a5f;margin:4px 0}" +
-    ".pv-caso{border-top:1px solid #efe9eb;padding-top:10px}.pv-caso summary{cursor:pointer;font-size:15px}.pv-caso small{display:block;color:#6b5a5f}" +
+    ".pv-aviso{font-size:13px;background:#F1E3E7;border-radius:10px;padding:10px 12px;margin:0;color:#2A1A1E}" +
+    ".pv-nota{font-size:13px;color:#6F5E63;margin:4px 0}" +
+    ".pv-caso{border-top:1px solid #E3DADC;padding-top:10px}.pv-caso summary{cursor:pointer;font-size:15px}.pv-caso small{display:block;color:#6F5E63}" +
     ".pv-fases,.pv-orient,.pv-docs{padding-left:20px;margin:6px 0;display:grid;gap:6px;font-size:14px}" +
-    ".pv-fases span,.pv-docs span{display:block;color:#4a3a3e}.pv-docs small{display:block;color:#6b5a5f}" +
-    ".pv-botao{display:inline-block;background:#7A1F35;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none;cursor:pointer;font-size:14px}" +
+    ".pv-fases span,.pv-docs span{display:block;color:#2A1A1E}.pv-docs small{display:block;color:#6F5E63}" +
+    ".pv-botao{display:inline-block;background:#7A1F35;color:#FFFFFF;border:0;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none;cursor:pointer;font-size:14px}" +
     ".pv-botao:hover{background:#9A2E48}";
   function estilo() {
     if (document.getElementById("pv-estilo")) return;

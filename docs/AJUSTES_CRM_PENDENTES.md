@@ -8,7 +8,7 @@
 - Campanhas e frases de anúncio mapeadas para as áreas.
 
 ## Nomes que ainda aparecem fora dessa pasta
-Cada arquivo abaixo tem nomes do funil ou das áreas herdados da base (tributário, trabalhista, familiar, cível). Antes de
+Cada arquivo abaixo tem nomes do funil ou das áreas herdados da base (áreas de outras especialidades, empresa e trabalhista). Antes de
 ligar o sistema para o escritório, trocar pelos nomes de `funis.py` e `areas.py`. Para achar, rodar a busca nas pastas
 de `SISTEMA/backend/app` e `SISTEMA/frontend/dist`:
 
@@ -20,15 +20,15 @@ de `SISTEMA/backend/app` e `SISTEMA/frontend/dist`:
 | `SISTEMA/backend/app/whatsapp/coluna_lead.py` | nomes de coluna antigos ("R1 agendada" e similares) |
 | `SISTEMA/backend/app/agentes_fluxos.py` | `COLUNAS_SEGURAS` e `FECHADAS` com os nomes antigos |
 | `SISTEMA/backend/app/routers/campanhas_produto.py` | `COLUNA_DE_OURO` e as pastas de produto trabalhista e empresarial |
-| `SISTEMA/backend/app/routers/comercial_kpi.py` | regras de comissão e contrato do produto tributário/trabalhista; reescrever com o modelo do escritório (honorários fixos, análise e êxito) |
-| `SISTEMA/backend/app/whatsapp/atendente.py`, `recepcao_empresas.py`, `juridico/analise_documentos.py` | textos e regras de empresa/tributário (fora do escopo previdenciário) |
+| `SISTEMA/backend/app/routers/comercial_kpi.py` | regras de comissão e contrato do produto de outras áreas; reescrever com o modelo do escritório (honorários fixos, análise e êxito) |
+| `SISTEMA/backend/app/whatsapp/atendente.py`, `recepcao_empresas.py`, `juridico/analise_documentos.py` | textos e regras de empresa (fora do escopo previdenciário) |
 | `SISTEMA/backend/app/routers/infinitum_webhook.py` | apelidos de área; só importa se o Infinitum for usado |
 | `SISTEMA/backend/app/routers/peca.py`, `protocolo_numero.py`, `fiscal.py`, `tarefas_atividade.py`, `portal/jornada.py`, `routers/base_fluxos.py` | nomes de coluna e de produto antigos |
 | `SISTEMA/backend/seed_equipe.py`, `routers/agentes.py`, `ficha_entrevista.py` | equipe e papéis de peça da base (equipe atual: titular e operacional, ver `papeis.py`) |
 | `SISTEMA/backend/app/juridico/` e `controladoria_motor/` | módulo de peças trabalhistas e controladoria de prazos da base (ver `docs/JURIDICO.md`) |
 
 ## Painel comercial (`routers/comercial_kpi.py`)
-- Ainda calcula contratos e comissões de produto trabalhista e tributário (tipos de processo, moedas da equipe,
+- Ainda calcula contratos e comissões de produto de outras áreas (tipos de processo, moedas da equipe,
   "já saiu da empresa").
 - Falta reescrever a regra de comissão e de contrato com o modelo do escritório (valor da análise, honorário fixo e
   êxito) e tirar a visão de produto. Enquanto isso, esconder o menu Comercial para o escritório.

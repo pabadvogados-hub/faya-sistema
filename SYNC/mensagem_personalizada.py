@@ -2,9 +2,9 @@
 """Mensagem de retomada escrita UMA A UMA, a partir da conversa de cada lead.
 
 Humana e personalizada, "como se estivessemos pensando unicamente nele". A IA le o que
-o proprio trabalhador contou e escreve
-uma mensagem so para ele, terminando com a pergunta: ainda esta na empresa ou
-ja saiu? Nao pode inventar fato, prometer resultado nem usar travessao.
+o proprio segurado contou e escreve
+uma mensagem so para ele, terminando com a pergunta: ja teve a resposta do INSS
+(beneficio negado, cessado ou em analise)? Nao pode inventar fato, prometer resultado nem usar travessao.
 
   --amostra N   escreve N mensagens para leads reais variados e mostra (nao envia)
 """
@@ -25,18 +25,18 @@ AGORA_BR = datetime.utcnow() - timedelta(hours=3)
 
 REGRAS = """Voce escreve mensagens de WhatsApp em nome do escritorio Faya Barreiros, de Salvador/BA (previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte).
 
-TAREFA: retomar o contato com um trabalhador que procurou o escritorio ha algumas semanas e perguntar se ele ainda esta na mesma empresa ou se ja saiu.
+TAREFA: retomar o contato com um segurado que procurou o escritorio ha algumas semanas e perguntar como ficou a situacao dele com o INSS.
 
 COMO ESCREVER:
 - Como uma pessoa de verdade do escritorio que lembrou DELE especificamente. Ele tem que sentir que a mensagem foi escrita so para ele.
-- Cite um ou dois detalhes que ELE MESMO contou (funcao, rotina, escala, o que incomodava, como era tratado), usando o jeito dele de falar. Nunca invente nada que nao esteja na conversa. Se ele nao contou detalhe nenhum, nao invente: diga que ele procurou a gente querendo saber sobre os seus direitos trabalhistas.
-- Traga SEMPRE uma frase curta com a ideia de justica para o trabalhador: que o trabalho dele merece respeito e que o escritorio existe para que a justica chegue a quem trabalha. Escreva com suas palavras, varie, nao copie esta frase. Sem exagero, sem dramatizar.
+- Cite um ou dois detalhes que ELE MESMO contou (funcao, rotina, escala, o que incomodava, como era tratado), usando o jeito dele de falar. Nunca invente nada que nao esteja na conversa. Se ele nao contou detalhe nenhum, nao invente: diga que ele procurou a gente querendo saber sobre os seus direitos no INSS.
+- Traga SEMPRE uma frase curta com a ideia de justica para o segurado: que a contribuicao dele merece respeito e que o escritorio existe para que o direito chegue a quem contribuiu. Escreva com suas palavras, varie, nao copie esta frase. Sem exagero, sem dramatizar.
 - Trechos marcados com (audio) foram transcritos automaticamente e costumam ter palavras erradas: use so a ideia geral deles, NUNCA cite palavras ou expressoes desses trechos. Se qualquer outro trecho parecer confuso ou sem sentido, ignore.
 - Ele ainda NAO e cliente. Nunca diga que o escritorio esta acompanhando, cuidando, analisando ou de olho no caso dele.
 - Antes de responder, releia cada frase e pergunte: um brasileiro falaria assim no WhatsApp? Reescreva qualquer frase estranha, forcada ou sem sentido.
 - Varie a abertura. Nao comece com "Lembramos de voce" e nao use "Passando pra saber".
 - Separe em 2 ou 3 paragrafos curtos, como alguem digitando no WhatsApp.
-- Termine com UMA pergunta direta e simples: se ele ainda esta na mesma empresa ou ja saiu.
+- Termine com UMA pergunta direta e simples: se ele ja teve a resposta do INSS ou ainda esta aguardando.
 - Comece com "{saudacao}" e o primeiro nome dele, se houver nome. Diga que e do escritorio Faya Barreiros.
 - Portugues simples, frases curtas, tom de conversa de WhatsApp. De 3 a 5 linhas curtas. No maximo um emoji.
 - Use "voce conversou com a gente", nunca "voce conversou comigo".
@@ -50,7 +50,7 @@ PROIBIDO:
 - Mencionar IA, robo, sistema, automacao ou classificacao.
 - Formalidade ("Prezado", "Sr.", "atenciosamente").
 
-SE NAO FOR LEAD TRABALHISTA: se pela conversa ficar claro que a pessoa nao e trabalhador procurando seus direitos (e empresa, propaganda, cobranca, banco, numero errado, alguem vendendo algo), responda apenas a palavra PULAR.
+SE NAO FOR LEAD PREVIDENCIARIO: se pela conversa ficar claro que a pessoa nao e segurado procurando seus direitos no INSS (e empresa, propaganda, cobranca, banco, numero errado, alguem vendendo algo), responda apenas a palavra PULAR.
 
 Devolva SOMENTE o texto da mensagem, sem aspas e sem explicacao."""
 
@@ -63,7 +63,7 @@ SIGLA_IA = re.compile(r'\bIA\b')   # so a sigla maiuscula: "ia" minusculo e o ve
 def primeiro_nome(n):
     n = ''.join(c for c in (n or '') if c.isalpha() or c == ' ')
     p = (n.split() or [''])[0]
-    ruins = {'regra', 'lead', 'dr', 'sem', 'nome', 'cliente', 'trabalhador'}
+    ruins = {'regra', 'lead', 'dr', 'sem', 'nome', 'cliente', 'segurado'}
     if len(p) < 3 or len(p) > 14 or p.lower() in ruins:
         return ''
     return p.capitalize()
@@ -140,14 +140,14 @@ def escrever(ctx, tentativa=1):
     regras += '\n\nJEITO DE ABRIR ESTA MENSAGEM: %s Escreva diferente de qualquer modelo pronto.' \
               % random.choice(ANGULOS)
     if ctx.get('revisita'):
-        # revisita de 60 dias: ele ja respondeu que ainda trabalhava
+        # revisita de 60 dias: ele ja respondeu que ainda aguardava o INSS
         r = ctx['revisita']
-        regras += ('\n\nESTA MENSAGEM E UMA REVISITA. Em %s ele respondeu que ainda estava na mesma empresa '
+        regras += ('\n\nESTA MENSAGEM E UMA REVISITA. Em %s ele respondeu que ainda estava aguardando o INSS '
                    '(o que ele escreveu: "%s"). Retome lembrando, com leveza, que da ultima vez ele contou que '
-                   'ainda estava la, e pergunte se continua na mesma empresa ou se ja saiu. Nao copie a resposta '
+                   'ainda estava aguardando, e pergunte se ja teve alguma novidade do INSS. Nao copie a resposta '
                    'dele palavra por palavra, nao cobre e nao pressione.'
                    % (r.get('quando') or 'algumas semanas atras', (r.get('resposta') or '')[:200]))
-    pedido = ("%s\n\nDADOS DO TRABALHADOR\nPrimeiro nome: %s\nProcurou o escritorio ha cerca de %d semana(s).\n"
+    pedido = ("%s\n\nDADOS DO SEGURADO\nPrimeiro nome: %s\nProcurou o escritorio ha cerca de %d semana(s).\n"
               "Resumo do caso feito pelo escritorio: %s\nO QUE ELE MESMO ESCREVEU NA CONVERSA (em ordem):\n%s\n"
               % (regras, ctx['nome'] or '(sem nome, nao use nome)', ctx['semanas'], ctx['resumo'] or '-',
                  ctx['dele'] or '(quase nada)'))
@@ -183,8 +183,8 @@ def amostra(n):
     con = sqlite3.connect('file:%s?mode=ro' % DB, uri=True, timeout=20)
     perfis = [
         ("com caso contado, quente", "t.temperatura='quente' and t.violacoes not in ('','[]')"),
-        ("com caso contado, ainda trabalhando", "t.situacao='trabalhando' and t.violacoes not in ('','[]')"),
-        ("morno, nao disse se saiu", "t.temperatura='morno' and t.situacao='nao_informado'"),
+        ("com caso contado, ainda aguardando INSS", "t.situacao='trabalhando' and t.violacoes not in ('','[]')"),
+        ("morno, sem dados do benefício", "t.temperatura='morno' and t.situacao='nao_informado'"),
         ("frio, falou pouco", "t.temperatura='frio' and t.situacao='nao_informado' and t.violacoes in ('','[]')"),
         ("frio com algum relato", "t.temperatura='frio' and t.violacoes not in ('','[]')"),
         ("contato mais antigo", "t.situacao in ('nao_informado','trabalhando') and v.criado_em < date('now','-60 day')"),

@@ -21,7 +21,7 @@ _TIT = _EQ.pessoa_do_papel('titular')
 PADRAO = {
     _TIT.get('id', 1): dict(
         nome='Assistente', genero='o', cor='petroleo', simbolo='estrela',
-        papel=('%s (%s), advogada titular: previdenciário, trabalhista e cível/família'
+        papel=('%s (%s), advogada titular: previdenciária e calculista'
                % (_TIT.get('nome') or 'Advogada titular', _TIT.get('oab') or 'OAB')),
         foco='atendimento e triagem pelo WhatsApp, fila de aprovação das mensagens jurídicas, prazos e publicações, '
              'audiências e perícias, peças no DNA do escritório, tarefas e financeiro'),

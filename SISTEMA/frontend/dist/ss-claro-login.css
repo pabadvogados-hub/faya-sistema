@@ -1,23 +1,23 @@
 /* Faya Barreiros - tela de login (marca) + tema claro completo.
-   Cores: petroleo #7A1F35, cobre #8A6414 (no claro: cobre escuro #8A6414), papel #F5F2F2.
+   Cores: petroleo #7A1F35, cobre #9A5B0C (no claro: cobre escuro #9A5B0C), papel #F5F2F2.
    Titulos Newsreader, corpo Public Sans. Sem emoji. */
 
 /* ===================== LOGIN (vale nos dois temas) ===================== */
 body:has(.login-wrap) {
-  background: #22080b !important;
+  background: #171114 !important;
 }
 body:has(.login-wrap)::before {
   content: "";
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image: radial-gradient(rgba(138, 100, 20, .13) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(154, 91, 12, .13) 1px, transparent 1.2px);
   background-size: 26px 26px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
-          mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000000 30%, transparent 80%);
+          mask-image: radial-gradient(ellipse at 50% 40%, #000000 30%, transparent 80%);
 }
 body:has(.login-wrap)::after {
   content: "";
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 60% 45% at 50% 35%, rgba(138, 100, 20, .07), transparent 70%),
+  background: radial-gradient(ellipse 60% 45% at 50% 35%, rgba(154, 91, 12, .07), transparent 70%),
               radial-gradient(ellipse 80% 60% at 50% 110%, rgba(122, 31, 53, .9), transparent 70%);
 }
 .login-wrap {
@@ -46,18 +46,18 @@ body:has(.login-wrap)::after {
   box-sizing: border-box;
   padding: 40px 38px 34px !important;
   border-radius: 18px !important;
-  background: linear-gradient(180deg, rgba(15, 52, 55, .92), rgba(9, 38, 40, .94)) !important;
+  background: linear-gradient(180deg, rgba(33, 26, 29, .92), rgba(33, 26, 29, .94)) !important;
   border: 1px solid transparent !important;
   background-clip: padding-box !important;
-  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .65), 0 0 0 1px rgba(138, 100, 20, .10) !important;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .65), 0 0 0 1px rgba(154, 91, 12, .10) !important;
   isolation: isolate;
 }
 /* borda em degrade fino petroleo -> cobre */
 .login-card::before {
   content: "";
   position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
-  background: linear-gradient(135deg, #1f6b6e 0%, rgba(138, 100, 20, .75) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  background: linear-gradient(135deg, #2F6B4A 0%, rgba(154, 91, 12, .75) 100%);
+  -webkit-mask: linear-gradient(#000000 0 0) content-box, linear-gradient(#000000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   pointer-events: none; z-index: -1;
 }
@@ -71,10 +71,10 @@ body:has(.login-wrap)::after {
   letter-spacing: -.01em;
 }
 .login-card p, .login-card .login-sub {
-  color: #b9c9c7 !important;
+  color: #E3DADC !important;
 }
 .login-card label, .login-card .field > span, .login-card .label {
-  color: #d8c3a5 !important;
+  color: #F6DD9B !important;
   font-size: 11px !important;
   letter-spacing: .12em !important;
   text-transform: uppercase;
@@ -82,32 +82,32 @@ body:has(.login-wrap)::after {
 }
 .login-card .field input,
 .login-card input:not([type=checkbox]):not([type=radio]) {
-  background: #0a2629 !important;
+  background: #1E3327 !important;
   color: #F5F2F2 !important;
-  border: 1px solid rgba(120, 170, 165, .22) !important;
+  border: 1px solid rgba(124, 196, 155, .22) !important;
   border-radius: 10px !important;
-  caret-color: #8A6414;
+  caret-color: #9A5B0C;
   transition: box-shadow .15s ease, border-color .15s ease;
 }
-.login-card input::placeholder { color: #6f8b89 !important; opacity: 1; }
+.login-card input::placeholder { color: #6F5E63 !important; opacity: 1; }
 .login-card input:focus,
 .login-card input:focus-visible {
   outline: none !important;
-  border-color: #8A6414 !important;
-  box-shadow: 0 0 0 3px rgba(138, 100, 20, .35) !important;
+  border-color: #9A5B0C !important;
+  box-shadow: 0 0 0 3px rgba(154, 91, 12, .35) !important;
 }
 .login-card .btn, .login-card button[type=submit] {
-  background: linear-gradient(135deg, #e0bd8e 0%, #8A6414 55%, #a8763f 100%) !important;
-  color: #0b2b2d !important;
+  background: linear-gradient(135deg, #EBCB7A 0%, #9A5B0C 55%, #A67C1E 100%) !important;
+  color: #1E3327 !important;
   border: 0 !important;
   border-radius: 10px !important;
   font-weight: 700 !important;
   letter-spacing: .02em;
-  box-shadow: 0 10px 26px -10px rgba(138, 100, 20, .7) !important;
+  box-shadow: 0 10px 26px -10px rgba(154, 91, 12, .7) !important;
   transition: filter .15s ease, transform .15s ease;
 }
 .login-card .btn:hover, .login-card button[type=submit]:hover { filter: brightness(1.06); }
-.login-card .btn:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgba(138, 100, 20, .45) !important; }
+.login-card .btn:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgba(154, 91, 12, .45) !important; }
 .login-card .btn:active { transform: translateY(1px); }
 
 /* frase de marca no rodape */
@@ -117,7 +117,7 @@ body:has(.login-wrap)::after {
   text-align: center;
   font-family: "Public Sans", sans-serif;
   font-size: 12px; letter-spacing: .06em;
-  color: #7d9a97;
+  color: #7CC49B;
   pointer-events: none;
 }
 
@@ -129,10 +129,10 @@ body:has(.login-wrap)::after {
 /* ===================== TEMA CLARO (so html[data-tema="claro"]) ===================== */
 html[data-tema="claro"] {
   --ss-papel: #F5F2F2;
-  --ss-branco: #ffffff;
+  --ss-branco: #FFFFFF;
   --ss-texto: #7A1F35;
-  --ss-texto-2: #3b5658;
-  --ss-cobre-escuro: #8A6414;
+  --ss-texto-2: #2F6B4A;
+  --ss-cobre-escuro: #9A5B0C;
   --ss-borda: rgba(122, 31, 53, .14);
 }
 html[data-tema="claro"] body {
@@ -141,7 +141,7 @@ html[data-tema="claro"] body {
 }
 html[data-tema="claro"] .login-wrap,
 html[data-tema="claro"] body:has(.login-wrap) {
-  background-color: #22080b !important;
+  background-color: #171114 !important;
 }
 /* superficies brancas e bordas suaves */
 html[data-tema="claro"] .card,
@@ -151,13 +151,13 @@ html[data-tema="claro"] [class*="card"]:not(.login-card) {
 }
 /* textos escuros sobre fundo claro (estilo inline do bundle) */
 html[data-tema="claro"] [style*="color: rgb(255, 255, 255)"],
-html[data-tema="claro"] [style*="color:#fff"],
-html[data-tema="claro"] [style*="color: #fff"],
+html[data-tema="claro"] [style*="color:#FFFFFF"],
+html[data-tema="claro"] [style*="color: #FFFFFF"],
 html[data-tema="claro"] [style*="color: white"],
-html[data-tema="claro"] [style*="color:#ffffff"],
-html[data-tema="claro"] [style*="color: #ffffff"],
+html[data-tema="claro"] [style*="color:#FFFFFF"],
+html[data-tema="claro"] [style*="color: #FFFFFF"],
 html[data-tema="claro"] [style*="color: #F5F2F2"],
-html[data-tema="claro"] [style*="color: #e6ecf5"] {
+html[data-tema="claro"] [style*="color: #F5F2F2"] {
   color: var(--ss-texto) !important;
 }
 /* campos */
@@ -171,15 +171,15 @@ html[data-tema="claro"] select {
 html[data-tema="claro"] input:focus,
 html[data-tema="claro"] textarea:focus,
 html[data-tema="claro"] select:focus {
-  border-color: #8A6414 !important;
-  box-shadow: 0 0 0 3px rgba(138, 100, 20, .30) !important;
+  border-color: #9A5B0C !important;
+  box-shadow: 0 0 0 3px rgba(154, 91, 12, .30) !important;
   outline: none;
 }
 /* destaque cobre escuro (AA sobre branco) */
 html[data-tema="claro"] a { color: var(--ss-cobre-escuro); }
-html[data-tema="claro"] [style*="color: rgb(138, 100, 20)"],
-html[data-tema="claro"] [style*="color: #8A6414"],
-html[data-tema="claro"] [style*="color:#8A6414"] {
+html[data-tema="claro"] [style*="color: rgb(154, 91, 12)"],
+html[data-tema="claro"] [style*="color: #9A5B0C"],
+html[data-tema="claro"] [style*="color:#9A5B0C"] {
   color: var(--ss-cobre-escuro) !important;
 }
 /* tabelas */

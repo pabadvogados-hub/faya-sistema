@@ -5,10 +5,10 @@ O termometro roda uma vez por dia, entao um lead que chega a tarde ficaria um di
 ninguem saber que ele esta no ponto. Este alarme roda de 15 em 15 minutos e classifica NA HORA.
 
 Criterio de "ligar agora":
-  violacao trabalhista identificada  E  (a pessoa JA SAIU da empresa  OU  e caso urgente mesmo
-  estando na empresa: rescisao indireta, acidente ou doenca do trabalho).
-Quem ja saiu tem prescricao bienal correndo; quem esta sofrendo na empresa (salario atrasado,
-FGTS sem deposito, assedio, acidente) precisa de orientacao antes de qualquer decisao.
+  questao previdenciaria concreta  E  (o beneficio JA FOI NEGADO ou CESSADO  OU  e caso urgente:
+  pericia marcada, prazo de recurso correndo, beneficio suspenso, corte iminente).
+Quem teve decisao adversa do INSS tem prazo de recurso correndo; quem esta sem beneficio ou com
+pagamento suspenso precisa de orientacao antes de qualquer decisao.
 
 A leitura e feita pelo Claude Code do servidor (ESC_CLAUDE_BIN). Cada lead so dispara UMA vez.
 Destinos: o vendedor da vez (VENDEDORES) e os telefones de ALARME_DESTINO / QUENTES_AVISO_TEL.
@@ -102,28 +102,28 @@ def conversa(cid, limite=25):
 
 
 def classificar(cid):
-    """Devolve dict com violacao, saiu, urgente (bool), resumo e o porque. None em erro."""
+    """Devolve dict com violacao, decisao_adversa, urgente (bool), resumo e o porque. None em erro."""
     txt = conversa(cid)
     if len(txt) < 40:
         return None
     env = dict(os.environ)
     env.pop('ANTHROPIC_API_KEY', None)          # o CLI usa o login dele
     prompt = (
-        'Voce faz a triagem de leads de um escritorio de advocacia de Salvador/BA (previdenciario: aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte). '
+        'Voce faz a triagem de leads de um escritorio de advocacia previdenciario de Salvador/BA '
+        '(aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao de beneficio, pensao por morte). '
         'Leia a conversa e responda em JSON puro, sem texto fora do JSON:\n'
-        '{"violacao": true/false, "saiu": true/false, '
-        '"data_saida": "quando saiu, do jeito que a pessoa falou, ou vazio se nao disse", '
-        '"direitos": ["lista curta dos direitos citados na conversa"], '
+        '{"violacao": true/false, "decisao_adversa": true/false, '
+        '"data_decisao": "quando o INSS negou ou cessou, do jeito que a pessoa falou, ou vazio se nao disse", '
+        '"direitos": ["lista curta dos beneficios e direitos citados na conversa"], '
         '"caso": "ate 8 palavras", "porque": "ate 15 palavras", '
-        '"urgente": true/false, "tema": "rescisao indireta | acidente | outro"}\n\n'
-        'violacao = a conversa indica alguma irregularidade trabalhista concreta '
-        '(hora extra nao paga, intervalo cortado, sem registro, pagamento por fora, descontos indevidos, '
-        'acumulo de funcao, salario atrasado, FGTS nao depositado, assedio, acidente, etc).\n'
-        'saiu = a pessoa JA SAIU da empresa (foi demitida, pediu conta, contrato acabou). '
-        'Se ela ainda trabalha la, saiu=false. Se nao der para saber, saiu=false.\n'
-        'urgente = a pessoa AINDA esta na empresa, mas relata situacao grave que pede orientacao ja: '
-        'salario atrasado, FGTS sem deposito, assedio ou humilhacao, acidente ou doenca do trabalho, '
-        'afastamento, risco a saude. Na duvida, urgente=false.\n\n'
+        '"urgente": true/false, "tema": "beneficio negado | beneficio cessado | pericia | bpc | pensao | revisao | desconto | outro"}\n\n'
+        'violacao = a conversa indica alguma questao previdenciaria concreta '
+        '(beneficio negado ou cessado sem motivo, calculo errado, desconto indevido no beneficio, '
+        'pericia mal feita, BPC recusado, pensao negada, tempo de contribuicao nao reconhecido, etc).\n'
+        'decisao_adversa = a pessoa JA TEVE beneficio negado ou cessado pelo INSS. '
+        'Se nao der para saber, decisao_adversa=false.\n'
+        'urgente = a pessoa tem caso que pede orientacao ja: pericia marcada, prazo de recurso correndo, '
+        'beneficio suspenso ou com data de corte proxima, risco de perda de direito. Na duvida, urgente=false.\n\n'
         f'CONVERSA:\n{txt[:4000]}')
     try:
         r = subprocess.run([CLAUDE_BIN, '-p', '--model', 'sonnet', '--tools', '',
@@ -140,9 +140,9 @@ def classificar(cid):
         dirs = d.get('direitos') or []
         if isinstance(dirs, str):
             dirs = [dirs]
-        return {'violacao': bool(d.get('violacao')), 'saiu': bool(d.get('saiu')),
+        return {'violacao': bool(d.get('violacao')), 'decisao_adversa': bool(d.get('decisao_adversa')),
                 'urgente': bool(d.get('urgente')), 'tema': str(d.get('tema') or '')[:40],
-                'data_saida': str(d.get('data_saida') or '')[:40],
+                'data_decisao': str(d.get('data_decisao') or '')[:40],
                 'direitos': [str(x)[:48] for x in dirs if str(x).strip()][:6],
                 'caso': str(d.get('caso') or '')[:60], 'porque': str(d.get('porque') or '')[:90]}
     except Exception as e:
@@ -226,14 +226,14 @@ def texto_alarme(c, cl):
     L = ['🚨 *LIGAR AGORA* 🚨', '',
          f"*{c['nome'] or 'Sem nome'}*",
          f"📱 {c['telefone']}", '',
-         f"✅ Violacao: {cl['caso']}"]
-    saida = (cl.get('data_saida') or '').strip()
-    if cl.get('saiu'):
-        L.append('✅ JA SAIU da empresa' + (f': {saida}' if saida else ''))
-        L.append('   prescricao bienal ja correndo')
+         f"✅ Questao: {cl['caso']}"]
+    saida = (cl.get('data_decisao') or '').strip()
+    if cl.get('decisao_adversa'):
+        L.append('✅ BENEFICIO NEGADO OU CESSADO' + (f': {saida}' if saida else ''))
+        L.append('   prazo de recurso pode estar correndo: a advogada avalia logo')
     else:
-        L.append('⚠️ AINDA NA EMPRESA, caso urgente' + (f" ({cl['tema']})" if cl.get('tema') else ''))
-        L.append('   nao orientar pedido de demissao: a advogada avalia antes')
+        L.append('⚠️ Caso urgente' + (f" ({cl['tema']})" if cl.get('tema') else ''))
+        L.append('   nao prometer resultado: a advogada avalia antes')
     if cl.get('direitos'):
         L.append('')
         L.append('*Direitos que ele relatou:*')
@@ -271,12 +271,12 @@ def rodar(enviar):
         if cl is None:
             print(f"  #{c['id']} {c['nome'][:22]}: nao consegui ler, tenta depois")
             continue
-        qualificado = cl['violacao'] and (cl['saiu'] or cl.get('urgente'))
+        qualificado = cl['violacao'] and (cl['decisao_adversa'] or cl.get('urgente'))
         marca = 'QUALIFICADO' if qualificado else (
-            'violacao, mas ainda na empresa' if cl['violacao'] else 'sem violacao clara')
+            'questao, mas sem urgencia' if cl['violacao'] else 'sem questao clara')
         print(f"  #{c['id']} {(c['nome'] or '')[:22]:22s} -> {marca} | {cl['caso']}")
         est['vistos'][str(c['id'])] = {'em': datetime.now().isoformat(timespec='seconds'),
-                                       'violacao': cl['violacao'], 'saiu': cl['saiu'],
+                                       'violacao': cl['violacao'], 'decisao_adversa': cl['decisao_adversa'],
                                        'caso': cl['caso']}
         if qualificado:
             alarmes += 1

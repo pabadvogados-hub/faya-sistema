@@ -12,14 +12,16 @@
   var R = window.ESCR, el = R.el, ico = R.ico;
   var API = "/api/inss_adm", ROTA = "/inss-adm";
 
-  var CSS = ".inss-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text);--ia-bordo:#7A1F35;--ia-bordo-h:#9A2E48;--ia-bordo-suave:#F1E3E7;--ia-dourado:#A67C1E;--ia-dourado-claro:#EBCB7A}\n" +
+  var CSS = ".inss-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}\n" +
+    ":root{--ia-bordo:#7A1F35;--ia-bordo-h:#9A2E48;--ia-bordo-suave:#F1E3E7;--ia-dourado:#A67C1E;--ia-dourado-claro:#EBCB7A;--ia-ouro-soft:#F4EAD2;--ia-on-bordo:#FBF1E4}\n" +
+    "html[data-tema=\"escuro\"]{--ia-bordo:#D2677F;--ia-bordo-h:#E08297;--ia-bordo-suave:#3A1F28;--ia-dourado:#D9B45A;--ia-ouro-soft:#3A3120;--ia-on-bordo:#FBF1E4}\n" +
     ".inss-tela .inss-num,.inss-mono{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}\n" +
     ".inss-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 22px;padding-bottom:14px;border-bottom:2px solid var(--ia-bordo)}\n" +
     ".inss-cab h1{font-family:Newsreader,Spectral,Merriweather,Georgia,serif;font-size:25px;line-height:1.2;margin:0;color:var(--ia-bordo)}\n" +
     ".inss-cab p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:70ch}\n" +
     ".inss-acoes-top{display:flex;gap:8px;flex-wrap:wrap}\n" +
-    ".inss-btn-p{background:var(--ia-bordo);color:#fff;border-color:transparent}\n" +
-    ".inss-btn-p:hover:not(:disabled){background:var(--ia-bordo-h);color:#fff;border-color:transparent;filter:none}\n" +
+    ".inss-btn-p{background:var(--ia-bordo);color:var(--ia-on-bordo);border-color:transparent}\n" +
+    ".inss-btn-p:hover:not(:disabled){background:var(--ia-bordo-h);color:var(--ia-on-bordo);border-color:transparent;filter:none}\n" +
     ".inss-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}\n" +
     ".inss-kpi{position:relative;display:grid;gap:4px;padding:12px 14px 12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface-solid,var(--surface));min-width:0;overflow:hidden}\n" +
     ".inss-kpi::before{content:\"\";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--ia-dourado)}\n" +
@@ -34,12 +36,12 @@
     ".inss-lista-simples li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--surface-2)}\n" +
     ".inss-filtros{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}\n" +
     ".inss-filtro{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}\n" +
-    ".inss-filtro[aria-pressed=\"true\"]{color:var(--ia-bordo);border-color:var(--ia-dourado);background:color-mix(in srgb,var(--ia-dourado) 14%,transparent)}\n" +
+    ".inss-filtro[aria-pressed=\"true\"]{color:var(--ia-bordo);border-color:var(--ia-dourado);background:var(--ia-ouro-soft)}\n" +
     ".inss-barra-busca{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}\n" +
     ".inss-barra-busca .ry-inp{min-width:260px;flex:1 1 280px;max-width:420px}\n" +
     ".inss-rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}\n" +
     ".inss-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:11px 12px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--text);text-align:left;font:inherit;cursor:pointer}\n" +
-    ".inss-row:hover{background:color-mix(in srgb,var(--ia-dourado) 8%,transparent);border-color:var(--border)}\n" +
+    ".inss-row:hover{background:var(--ia-ouro-soft);border-color:var(--border)}\n" +
     ".inss-row:focus-visible,.inss-filtro:focus-visible,.inss-link:focus-visible{outline:2px solid var(--ia-dourado);outline-offset:2px}\n" +
     ".inss-row-txt{min-width:0}\n" +
     ".inss-row-txt b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n" +

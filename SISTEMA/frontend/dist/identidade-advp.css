@@ -7,7 +7,7 @@
    Vale com a camada visual-novo ligada (tokens --vv-*) e desligada (tokens antigos --bg, --surface, --id-*...).
    O seletor repete o atributo para ganhar de html[data-visual="novo"][data-visual].
    Contraste (texto corrido >= 4,5:1): escuro, texto #F2E8EA sobre #171114 ~ 15:1, acento #D2677F ~ 5,6:1;
-   claro, texto #2A1A1E sobre #F5F2F2 ~ 14:1, acento #7A1F35 ~ 11:1, dourado de texto #8A6414 ~ 4,9:1. */
+   claro, texto #2A1A1E sobre #F5F2F2 ~ 14:1, acento #7A1F35 ~ 11:1, dourado de texto #9A5B0C ~ 4,9:1. */
 
 html[data-identidade^="advp"] {
   --ry-ouro: #A67C1E;
@@ -24,36 +24,36 @@ html[data-identidade^="advp"] {
 /* ------------------------------------------------------------------ ESCURO */
 html[data-identidade="advp"][data-identidade][data-tema] {
   --vv-fundo: #171114;
-  --vv-fundo-2: #151013;
-  --vv-fundo-3: #120E10;                 /* barra lateral */
-  --vv-fundo-4: #0F0C0E;
-  --vv-sup-1: #1B1417;
-  --vv-sup-1b: #1E171A;
+  --vv-fundo-2: #171114;
+  --vv-fundo-3: #171114;                 /* barra lateral */
+  --vv-fundo-4: #171114;
+  --vv-sup-1: #171114;
+  --vv-sup-1b: #211A1D;
   --vv-sup-2: #211A1D;                   /* cartoes */
-  --vv-sup-3: #2B2226;                   /* chips, realce */
-  --vv-sup-5: #1E171A;
+  --vv-sup-3: #2A1A1E;                   /* chips, realce */
+  --vv-sup-5: #211A1D;
   --vv-ativo: #3A1F28;
-  --vv-cart-a: #211A1D;  --vv-cart-b: #1E171A;  --vv-cart-c: #211A1D;  --vv-cart-d: #211A1D;
-  --vv-borda: #4A3138;
+  --vv-cart-a: #211A1D;  --vv-cart-b: #211A1D;  --vv-cart-c: #211A1D;  --vv-cart-d: #211A1D;
+  --vv-borda: #3A2D32;
   --vv-txt: #F2E8EA;                     /* ~15:1 */
   --vv-txt-forte: #FFFFFF;
-  --vv-txt-2: #E8DCDF;
-  --vv-txt-3: #D9CCD0;
+  --vv-txt-2: #E3DADC;
+  --vv-txt-3: #E3DADC;
   --vv-txt-4: #B3A2A7;                   /* ~7,4:1 */
   --vv-txt-5: #B3A2A7;
-  --vv-txt-6: #8C7C81;                   /* so detalhes, nao texto corrido */
+  --vv-txt-6: #6F5E63;                   /* so detalhes, nao texto corrido */
   --vv-side-mud: #B3A2A7;
   --vv-azul: #D2677F;                    /* acento bordo claro ~5,6:1 */
   --vv-azul-2: #E08297;
   --vv-azul-3: #D9B45A;
-  --vv-azul-4: #C98A96;
+  --vv-azul-4: #E08297;
   --vv-petroleo: #D9B45A;
   --vv-ambar: #E3AE62;
   --vv-verde: #7CC49B;
   --vv-ameixa: #E08297;
   --vv-vermelho: #F08A90;
-  --vv-erro-txt: #F4A7AC;
-  --vv-brilho: #ffffff;
+  --vv-erro-txt: #F08A90;
+  --vv-brilho: #FFFFFF;
   --vv-sombra: #000000;
 
   /* tokens antigos (quando a camada visual-novo esta desligada) */
@@ -107,47 +107,47 @@ html[data-identidade="advp"][data-identidade][data-tema] {
 /* ------------------------------------------------------------------ CLARO */
 html[data-identidade="advp-claro"][data-identidade][data-tema] {
   --vv-fundo: #F5F2F2;
-  --vv-fundo-2: #F0ECEC;
-  --vv-fundo-3: #ECE6E7;                 /* barra lateral */
-  --vv-fundo-4: #E6DEE0;
-  --vv-sup-1: #FAF8F8;
-  --vv-sup-1b: #F7F4F4;
+  --vv-fundo-2: #F2E8EA;
+  --vv-fundo-3: #F1E3E7;                 /* barra lateral */
+  --vv-fundo-4: #E3DADC;
+  --vv-sup-1: #F5F2F2;
+  --vv-sup-1b: #F5F2F2;
   --vv-sup-2: #FFFFFF;
   --vv-sup-3: #F1E3E7;
-  --vv-sup-5: #FBF9F9;
-  --vv-ativo: #EBD9DE;
-  --vv-cart-a: #FFFFFF;  --vv-cart-b: #FBF9F9;  --vv-cart-c: #FFFFFF;  --vv-cart-d: #FBF9F9;
-  --vv-borda: #D9CCD0;
+  --vv-sup-5: #FFFFFF;
+  --vv-ativo: #E3DADC;
+  --vv-cart-a: #FFFFFF;  --vv-cart-b: #FFFFFF;  --vv-cart-c: #FFFFFF;  --vv-cart-d: #FFFFFF;
+  --vv-borda: #E3DADC;
   --vv-txt: #2A1A1E;                     /* ~14:1 */
-  --vv-txt-forte: #1A0F13;
-  --vv-txt-2: #3A2A2F;
-  --vv-txt-3: #4A3A3F;
+  --vv-txt-forte: #171114;
+  --vv-txt-2: #3A2D32;
+  --vv-txt-3: #3A2D32;
   --vv-txt-4: #6F5E63;                   /* ~6,3:1 */
   --vv-txt-5: #6F5E63;
-  --vv-txt-6: #8A7A7F;                   /* so detalhes */
-  --vv-side-mud: #5E4E53;
+  --vv-txt-6: #6F5E63;                   /* so detalhes */
+  --vv-side-mud: #6F5E63;
   --vv-azul: #7A1F35;                    /* acento bordo ~11:1 */
   --vv-azul-2: #9A2E48;
   --vv-azul-3: #A67C1E;
-  --vv-azul-4: #8A6414;                  /* dourado de texto ~4,9:1 */
-  --vv-petroleo: #7A5414;
+  --vv-azul-4: #9A5B0C;                  /* dourado de texto ~4,9:1 */
+  --vv-petroleo: #9A5B0C;
   --vv-ambar: #9A5B0C;
   --vv-verde: #2F6B4A;
   --vv-ameixa: #86263E;
   --vv-vermelho: #A3262F;
-  --vv-erro-txt: #8A1F27;
-  --vv-brilho: #ffffff;
+  --vv-erro-txt: #7A1F35;
+  --vv-brilho: #FFFFFF;
   --vv-sombra: #7A1F35;
 
   --bg: var(--vv-fundo);  --bg-soft: var(--vv-sup-1);
-  --surface: #ffffff;  --surface-solid: #ffffff;
+  --surface: #FFFFFF;  --surface-solid: #FFFFFF;
   --surface-2: var(--vv-sup-5);  --surface-3: var(--vv-sup-3);
   --border: rgba(122, 31, 53, .18);
   --border-soft: rgba(122, 31, 53, .09);
   --text: var(--vv-txt);  --muted: var(--vv-txt-4);
   --gold: #7A1F35;  --gold-2: #9A2E48;  --gold-soft: #A67C1E;
   --navy-900: var(--vv-fundo-2);  --navy-800: var(--vv-sup-3);
-  --navy-700: #E3D6DA;  --navy-600: var(--vv-fundo-4);  --navy-400: var(--vv-azul-4);
+  --navy-700: #E3DADC;  --navy-600: var(--vv-fundo-4);  --navy-400: var(--vv-azul-4);
   --danger: var(--vv-vermelho);  --success: var(--vv-verde);
   --shadow: 0 1px 2px rgba(122, 31, 53, .07), 0 6px 18px rgba(122, 31, 53, .09);
   --shadow-lg: 0 12px 36px rgba(122, 31, 53, .16);
@@ -156,10 +156,10 @@ html[data-identidade="advp-claro"][data-identidade][data-tema] {
   --bubble-them: #FFFFFF;  --bubble-us: #F1E3E7;
   --nota-bg: rgba(166, 124, 30, .12);
   --nota-border: rgba(166, 124, 30, .45);
-  --nota-text: #6E4A12;
+  --nota-text: #9A5B0C;
 
   --esc-azul: var(--vv-azul);  --esc-azul-bg: #F1E3E7;
-  --esc-ciano: var(--vv-petroleo);  --esc-ciano-bg: rgba(122, 84, 20, .10);
+  --esc-ciano: var(--vv-petroleo);  --esc-ciano-bg: rgba(154, 91, 12, .10);
   --esc-ambar: var(--vv-ambar);  --esc-ambar-bg: rgba(154, 91, 12, .10);
   --esc-roxo: var(--vv-ameixa);  --esc-roxo-bg: rgba(134, 38, 62, .10);
   --esc-verde: var(--vv-verde);  --esc-verde-bg: rgba(47, 107, 74, .10);
@@ -167,13 +167,13 @@ html[data-identidade="advp-claro"][data-identidade][data-tema] {
   --esc-cinza: var(--vv-txt-4);  --esc-cinza-bg: rgba(122, 31, 53, .07);
   --esc-azul-forte: #7A1F35;  --esc-verde-forte: var(--vv-verde);  --esc-rotulo: #7A1F35;
   --esc-titulo: linear-gradient(180deg, #7A1F35 0%, #9A2E48 60%, #A67C1E 100%);
-  --esc-campo: #ffffff;
+  --esc-campo: #FFFFFF;
   --esc-chip: #F1E3E7;  --esc-chip-txt: #7A1F35;
   --esc-chip-borda: rgba(166, 124, 30, .4);
 
   --id-page: var(--vv-fundo);
   --id-sidebar: var(--vv-fundo-3);  --id-sidebar-img: none;
-  --id-side-ink: #5A1528;  --id-side-muted: var(--vv-side-mud);
+  --id-side-ink: #4A0E20;  --id-side-muted: var(--vv-side-mud);
   --id-side-rule: rgba(122, 31, 53, .16);
   --id-band: linear-gradient(100deg, rgba(235, 203, 122, .25) 0%, transparent 70%);
   --id-logo-filtro: none;
@@ -194,7 +194,7 @@ html[data-identidade^="advp"].esc-id:not([data-visual="novo"]) .nav-item.active 
 /* claro: balao enviado era azul cravado na camada vivo; aqui vira cobre claro */
 html[data-identidade="advp-claro"][data-identidade][data-tema] div[style*="var(--bubble-us)"],
 html[data-identidade="advp-claro"][data-identidade][data-tema] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--ry-ouro-claro) 28%, #ffffff) 0%, color-mix(in srgb, var(--ry-ouro-claro) 48%, #ffffff) 100%) !important;
+  background: linear-gradient(160deg, var(--ry-ouro-claro) !important;
   color: var(--ry-marrom) !important;
 }
 /* escuro: balao enviado com texto claro sobre o marrom-cobre */
@@ -203,11 +203,25 @@ html[data-identidade^="advp"] ::selection { background: color-mix(in srgb, var(-
 /* item ativo do menu (camada vivo): tinta do fundo sobre o realce colorido. Escuro: #171114 sobre #EBCB7A (9:1);
    claro: marfim sobre o cobre escurecido (5:1). */
 html[data-identidade^="advp"][data-identidade][data-visual="novo"] .sidebar .nav-item.active { color: var(--vv-fundo) !important; }
-/* Gerar Peça: a barra de abas do bundle tem fundo claro cravado (#eef2fa) e aba ativa branca; aqui viram tokens */
-html[data-identidade^="advp"] .content div[style*="background: rgb(238, 242, 250)"] { background: var(--surface-solid) !important; box-shadow: inset 0 0 0 1px var(--border); }
-html[data-identidade^="advp"] .content div[style*="background: rgb(238, 242, 250)"] > button[style*="background: rgb(255, 255, 255)"] { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
+/* Gerar Peça: a barra de abas do bundle tem fundo claro cravado (#F5F2F2) e aba ativa branca; aqui viram tokens */
+html[data-identidade^="advp"] .content div[style*="background: rgb(245, 242, 242)"] { background: var(--surface-solid) !important; box-shadow: inset 0 0 0 1px var(--border); }
+html[data-identidade^="advp"] .content div[style*="background: rgb(245, 242, 242)"] > button[style*="background: rgb(255, 255, 255)"] { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 
 /* Alertas do topo (#esc-topo): o script esconde o botao com [hidden] enquanto o numero nao chega (ou quando
    a rota falha), mas a regra base .pt-al { display: grid } vence o [hidden] do navegador e sobrava um selo
    vazio (quadrado/bolinha sem numero) em todos os layouts. */
 #esc-topo .pt-al[hidden] { display: none !important; }
+/* ------------------------------------------------------------ TOPO e LOGIN (marca Faya)
+   Gradiente bordo e filete dourado da paleta da Dra. Faya (PALETA_FAYA). */
+html[data-identidade^="advp"] .topbar {
+  background: var(--faya-topo) !important;
+  box-shadow: inset 0 -3px 0 #C9A23A !important;
+  border-bottom: 0 !important;
+  color: #FBF1E4 !important;
+}
+html[data-identidade^="advp"] .topbar h1,
+html[data-identidade^="advp"] .topbar .tb-title { color: #EBCB7A !important; }
+html[data-identidade^="advp"] .topbar .tb-sub { color: #F6DD9B !important; }
+html[data-identidade^="advp"] body:has(.login-wrap) {
+  background: var(--faya-topo) !important;
+}

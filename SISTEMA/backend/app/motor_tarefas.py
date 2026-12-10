@@ -418,7 +418,7 @@ def _compromisso(intimacao):
 
 def etapas_do_roteiro(evento, dia_evento, hoje, uf='', n0=1, subtipo=None):
     """Roteiro da audiencia ou da sustentacao oral (Dra. Faya, 05/10/2026): ao tratar a
-    publicacao, a automacao gera o roteiro, entrega para a Dra. Faya estudar com os
+    publicacao, o operacional monta o roteiro, entrega para a Dra. Faya estudar com os
     pontos de atencao, e a tarefa dela nasce no sistema e na agenda juntas."""
     dia_evento = _data(dia_evento)
     piso = FER.proximo_dia_util(hoje, uf)
@@ -436,11 +436,11 @@ def etapas_do_roteiro(evento, dia_evento, hoje, uf='', n0=1, subtipo=None):
         rot = 'ROTEIRO DA AUDIENCIA'
     return [
         _etapa(n0, 'ROTEIRO', 'João', hoje,
-               'A automacao gera o %s, a partir dos autos, sobe em ATOS INTERNOS e entrega na tarefa da Dra. Faya, apontando '
-               'os pontos em que ela deve ter atencao.' % oque,
+               'Montar o %s a partir dos autos, subir em ATOS INTERNOS e deixar o link nesta tarefa, apontando os pontos '
+               'em que a Dra. Faya deve ter atencao.' % oque,
                prazo_fatal=fatal, rotulo=rot, evento=evento),
         _etapa(n0 + 1, 'ESTUDAR ROTEIRO', 'Dra. Faya', estudo,
-               'Estudar o %s que a automacao gerou (o link e os pontos de atencao entram aqui embaixo) e ajustar o que '
+               'Estudar o %s que o Joao Vitor montou (o link e os pontos de atencao entram aqui embaixo) e ajustar o que '
                'for preciso antes do dia. Esta tarefa tambem esta na agenda.' % rot.lower(),
                prazo_fatal=fatal, rotulo='ESTUDAR O ' + rot),
     ]
@@ -462,10 +462,9 @@ def etapas_da_sustentacao(comp, hoje, uf=''):
 
 
 def etapas_da_audiencia(cliente, conf, comp, hoje, uf=''):
-    """POP 18 (Dra. Faya, 05/10/2026): quem comunica o cliente e a AUTOMACAO; a Dra. Faya
-    ganha um acompanhamento para fiscalizar se foi feito, se foi feito certo e se
-    o cliente deu as devolutivas; um vigia leva para a tarefa dela o que o cliente
-    e as testemunhas responderem. Clientes empresa com cobranca por audiencia (juridico/clientes_empresa.json): tarefa do financeiro."""
+    """Audiencia (instrucao, una ou conciliacao, em regra no JEF e na Justica Federal): quem comunica a cliente e a
+    operacional (WhatsApp do escritorio); a Dra. Faya fiscaliza a comunicacao e as devolutivas; o roteiro sai para
+    o estudo dela. Testemunhas: a cliente repassa o rol e a operacional registra o que cada uma prova."""
     conf, comp = conf or {}, comp or {}
     sub = conf.get('subtipo') or _norm(comp.get('especie')).lower() or None
     mod = conf.get('modalidade') or comp.get('modalidade') or None
@@ -473,34 +472,21 @@ def etapas_da_audiencia(cliente, conf, comp, hoje, uf=''):
     quando = ('%s%s' % (_br(dia_aud), (' as ' + str(comp.get('hora'))) if comp.get('hora') else '')) if dia_aud \
         else 'data a conferir na Agenda'
     tem_testemunha = sub in ('una', 'instrucao')
-    partes = 'a PARTE 1 (instrucoes)'
-    if tem_testemunha:
-        partes += ', a PARTE 2 (convite para o cliente repassar as testemunhas) e o PASSO 3 (os 3 prints por testemunha)'
     fatal = dia_aud.isoformat() if dia_aud else None
     etapas = [
-        _etapa(1, 'COMUNICAR CLIENTE AUDIENCIA', 'João', hoje,
-               'POP 18 pela automacao: envia ao cliente, pelo WhatsApp do escritorio, %s da audiencia%s de %s%s, com o '
-               'texto do POP, e registra no Chat ao Vivo. Os quatro lembretes (7 dias uteis, 3 dias uteis, vespera e o '
-               'dia) seguem pela rotina das 7h. Cliente de parceiro nao recebe direto: vai pelo parceiro.'
-               % (partes, (' ' + sub) if sub else '', quando, (', ' + mod) if mod else ''),
-               prazo_fatal=fatal, rotulo='POP 18: COMUNICAR O CLIENTE'),
+        _etapa(1, 'COMUNICAR CLIENTE AUDIENCIA', _OPERACIONAL['nome'], hoje,
+               'Comunicar a cliente, pelo WhatsApp do escritorio, a audiencia%s de %s%s: local ou link, orientacoes e, '
+               'se for o caso, pedido do rol de testemunhas (nome e o que cada uma prova). Registrar a comunicacao no '
+               'caso. Cliente de parceiro nao recebe direto: vai pelo parceiro.'
+               % ((' ' + sub) if sub else '', quando, (', ' + mod) if mod else ''),
+               prazo_fatal=fatal, rotulo='COMUNICAR A CLIENTE SOBRE A AUDIENCIA'),
         _etapa(2, TT.ACOMPANHAMENTO, 'Dra. Faya', FER.proximo_dia_util(hoje, uf),
-               'Fiscalizar a automacao no POP 18 da audiencia de %s: conferir no Chat ao Vivo se a comunicacao saiu, se '
-               'saiu certa (data, hora, modalidade, link ou endereco) e se o cliente deu as devolutivas%s. O vigia das '
-               'respostas escreve aqui embaixo o que o cliente e as testemunhas responderem. Concluir quando as '
-               'devolutivas estiverem completas.'
-               % (quando, ': confirmou presenca, mandou o rol dizendo o que cada testemunha prova e os 3 prints de cada uma'
-                  if tem_testemunha else ': confirmou que recebeu e que vai comparecer'),
-               prazo_fatal=fatal, rotulo='FISCALIZAR O POP 18 E AS DEVOLUTIVAS'),
+               'Conferir se a comunicacao saiu certa (data, hora, modalidade, link ou endereco) e se a cliente confirmou '
+               'presenca%s. Concluir quando as devolutivas estiverem completas.'
+               % (' e mandou o rol de testemunhas' if tem_testemunha else ''),
+               prazo_fatal=fatal, rotulo='FISCALIZAR A COMUNICACAO DA AUDIENCIA DE %s' % quando),
     ]
     etapas.extend(etapas_do_roteiro('audiencia', dia_aud, hoje, uf, 3, sub))
-    nome, valor = cobranca_da_audiencia(cliente)
-    if nome:
-        reais = ('%.2f' % valor).replace('.', ',')
-        etapas.append(_etapa(5, 'EMITIR BOLETO', 'Dra. Faya', hoje,
-                             'Cobranca da audiencia (%s): emitir e enviar ao cliente R$ %s, com vencimento em %s, a data '
-                             'da audiencia.' % (nome, reais, _br(dia_aud) if dia_aud else 'data da audiencia (conferir na Agenda)'),
-                             prazo_fatal=fatal, rotulo='COBRANCA DA AUDIENCIA R$ %s' % reais, valor=valor))
     return etapas
 
 
@@ -534,13 +520,38 @@ def alvara_nos_autos(itens, desde=None):
     return out
 
 
-def cadeia_para(motor, intimacao, hoje=None, uf=''):
-    """Monta as etapas que o fechamento cadastra para UMA intimacao.
+# O que o INSS e o juizo decidem -> o ato da cadeia. Sentenca vira recurso inominado (JEF / Turma Recursal) ou apelacao
+# (vara federal); acordao vira pedido de uniformizacao (TNU) ou recurso especial (STJ), conforme a origem.
+_JEF = re.compile(r'JUIZADO|\bJEF\b|TURMA RECURSAL|TURMAS RECURSAIS')
+_PERICIA_DESIGNADA = re.compile(r'(DESIGN|MARCA|AGEND)\w*\s.{0,60}PERICIA|PERICIA.{0,60}(DESIGNAD|MARCAD|AGENDAD)')
+_LAUDO_NA_PUBLICACAO = re.compile(r'(MANIFESTA\w*|IMPUGNA\w*|VISTA)\s.{0,30}LAUDO')
+_QUESITOS_NA_PUBLICACAO = re.compile(r'QUESITOS?')
 
-    motor: a ficha do motor como o router grava no cache (ato, trilha,
-           titularidade, vencimento, prazo_fatal_interno, prazos, responsavel,
-           conferencia{providencia, quem, tarefas_sugeridas, vigiar_em,
-           transito_em}, parceiro, cliente, parte_adversa, sigiloso...).
+
+def ato_da_decisao(ato, falado, tem_prazo):
+    """Ato efetivo da cadeia: a decisao que chegou vira o recurso ou a peca que cabe."""
+    a = _norm(ato)
+    if re.fullmatch(r'(SENTENCA|SENTENCA DE MERITO|SENTENCA HOMOLOGATORIA)', a):
+        return 'RECURSO INOMINADO' if _JEF.search(falado) else 'APELACAO'
+    if a.startswith('ACORDAO'):
+        return 'PEDIDO DE UNIFORMIZACAO (TNU)' if _JEF.search(falado) else 'RECURSO ESPECIAL (STJ)'
+    if 'EXIGENCIA' in a or (not a and 'EXIGENCIA' in falado):
+        return 'CUMPRIMENTO DE EXIGENCIA'
+    if 'INDEFERIMENTO' in a or (not a and 'INDEFERIMENTO' in falado):
+        return 'RECURSO AO CRPS'
+    if 'LAUDO' in a or (tem_prazo and _LAUDO_NA_PUBLICACAO.search(falado)):
+        return 'IMPUGNACAO DE LAUDO'
+    if 'QUESITO' in a:
+        return 'QUESITOS'
+    return ato
+
+
+def cadeia_para(motor, intimacao, hoje=None, uf=''):
+    """Monta as etapas que o fechamento cadastra para UMA intimacao (previdenciario).
+
+    motor: a ficha do motor como o router grava no cache (ato, trilha, titularidade, vencimento,
+           prazo_fatal_interno, prazos, responsavel, conferencia{providencia, quem, tarefas_sugeridas,
+           vigiar_em, transito_em}, parceiro, cliente, parte_adversa, sigiloso...).
     Devolve {'etapas': [...], 'pf': {...}|None, 'pf_paralelo': {...}|None,
              'motivo_sem_cadeia': str|None, 'familia': str}.
     """
@@ -553,9 +564,10 @@ def cadeia_para(motor, intimacao, hoje=None, uf=''):
     venc = _data(m.get('vencimento'))
     interno = _data(m.get('prazo_fatal_interno')) or (FER.prazo_interno(venc, 2) if venc else None)
     processo = intimacao.get('processo') or ''
-    produtor = quem(m.get('responsavel')) or quem('Dra. Faya')
-    if produtor['id'] == AUTOMACAO_ID:      # a ficha diz automacao: peca de meio vai para a revisora
-        produtor = quem('Dra. Faya')
+    produtor = quem(m.get('responsavel')) or _OPERACIONAL
+    # quem redige e a operacional; a revisora so revisa e assina
+    if produtor['id'] in (REVISORA_ID, AUTOMACAO_ID):
+        produtor = _OPERACIONAL
     parceiro = m.get('parceiro') or {}
     etapas = []
 
@@ -565,9 +577,7 @@ def cadeia_para(motor, intimacao, hoje=None, uf=''):
                 'processo': processo, 'marcador': 'intim:%d%s' % (int(intimacao['id']), sufixo)}
 
     def saida(familia, pf=None, sem=None, pf_paralelo=None):
-        # despacho composto (a equipe, 06/10/2026): a audiencia designada junto com outro prazo entra
-        # DEPOIS das etapas do prazo, renumerada (POP 18 pela automacao, fiscalizacao, roteiro, cobranca).
-        # A agenda e a preparacao D-7 da Dra. Faya seguem com o vigia de audiencias, que tambem le esta ficha.
+        # audiencia designada junto com outro prazo: as etapas da audiencia entram DEPOIS das do prazo, renumeradas
         aud = m.get('audiencia') or {}
         if aud.get('data') and 'AUDIENCIA' not in ato and familia not in ('sigilo', 'duplicada'):
             try:
@@ -583,19 +593,18 @@ def cadeia_para(motor, intimacao, hoje=None, uf=''):
                 familia, sem = 'audiencia', None
         return {'etapas': etapas, 'pf': pf, 'pf_paralelo': pf_paralelo, 'familia': familia, 'motivo_sem_cadeia': sem}
 
+    falado = _norm(' '.join(str(x or '') for x in (m.get('ato'), conf.get('providencia'), intimacao.get('resumo'),
+                                                    intimacao.get('texto'))))
+
     if m.get('sigiloso'):
         return saida('sigilo', sem='Processo sigiloso: o teor nao vem pelo DJEN. Conferir nos autos e cadastrar a mao.')
 
-    # 1) Tudo que for de parceiro, da carteira da advogada parceira ou de qualquer outro parceiro, e so comunicar:
-    #    uma tarefa so, da controladoria, pelo botao da intimacao, para qualquer publicacao (peca ou meio); nenhuma
-    #    cadeia nossa e nenhum envio automatico. A parceria conjunta (a peca e nossa) segue abaixo.
+    # 1) Processo de parceiro (carteira da parceira, ou encaminhado): so comunicar, uma tarefa, sem cadeia nossa.
     if m.get('carteira') == 'parceira':
         etapas.append(_etapa(1, COMUNICAR_PARCEIRA, QUEM_COMUNICA_PARCEIRA, FER.proximo_dia_util(hoje, uf, incluir_hoje=True),
-                             'Comunicar a advogada parceira da publicacao (%s) no processo %s, pelo botao "Comunicar a '
-                             'parceira" da intimacao: a mensagem leva o teor, o prazo fatal (preenchido no envio) e o interno, '
-                             'pede que ela confirme o recebimento e diz que a responsabilidade pelo prazo fatal e dela. '
-                             'Concluir so com a confirmacao dela (a resposta pelo WhatsApp do escritorio conclui sozinha; por '
-                             'outro meio, o botao "Parceira confirmou").%s'
+                             'Comunicar o parceiro da publicacao (%s) no processo %s, pelo botao "Comunicar a parceira" da '
+                             'intimacao: a mensagem leva o teor, o prazo fatal (preenchido no envio) e o interno, e pede a '
+                             'confirmacao do recebimento. Concluir so com a confirmacao dele.%s'
                              % (ato.title(), processo, (' Fatal interno %s.' % _br(interno)) if interno else ''),
                              prazo_fatal=venc.isoformat() if venc else None,
                              rotulo='COMUNICAR A PARCEIRA: ' + ato.title()))
@@ -611,17 +620,17 @@ def cadeia_para(motor, intimacao, hoje=None, uf=''):
                              prazo_fatal=venc.isoformat() if venc else None, rotulo='INFORMAR O PARCEIRO: ' + nome_p))
         return saida('parceiro', pf=pf_de(interno) if (venc and interno) else None)
 
-    # D9: decidimos nao recorrer. Fica a ciencia e a verificacao, no dia util seguinte ao fim do prazo, de que a
-    # parte contraria nao recorreu (se recorreu, nascem as contrarrazoes).
+    # 2) Decidimos nao recorrer: ciencia e verificacao, no dia util seguinte ao fim do prazo, de que a parte
+    #    contraria nao recorreu (se recorreu, nascem as contrarrazoes).
     if _norm(m.get('decisao_recurso')) == 'NAO_RECORRER':
         dia = uteis_depois(venc, 1, uf) if venc else FER.proximo_dia_util(hoje, uf)
         etapas.append(_etapa(1, VERIFICAR_RECURSO, 'Dra. Faya', max(dia, hoje),
                              'Decidimos nao recorrer de %s. Conferir nos autos se a parte contraria recorreu: recorreu, abrir as '
-                             'contrarrazoes; nao recorreu, registrar o transito e avisar o cliente.' % (ato.title() or 'a decisao'),
+                             'contrarrazoes; nao recorreu, registrar o transito e avisar a cliente.' % (ato.title() or 'a decisao'),
                              rotulo='VERIFICAR SE A PARTE CONTRARIA RECORREU'))
         return saida('nao_recorrer')
 
-    # 2) prazo da outra parte com vigia do transito: ACOMPANHAMENTO na data do vigia
+    # 3) Prazo da outra parte com vigia do transito: ACOMPANHAMENTO na data do vigia
     if conf.get('vigiar_em') or conf.get('transito_em'):
         for i, t in enumerate(conf.get('tarefas_sugeridas') or [], 1):
             dia = _data(t.get('vencimento_interno') or t.get('vencimento')) or hoje
@@ -632,47 +641,35 @@ def cadeia_para(motor, intimacao, hoje=None, uf=''):
             dia = _data(conf.get('vigiar_em') or conf.get('transito_em')) or hoje
             etapas.append(_etapa(1, TT.ACOMPANHAMENTO, 'Dra. Faya', max(dia, hoje),
                                  'Conferir nos autos se a parte contraria peticionou; nao havendo, o transito se consolida.'))
-        # a liquidacao que vem depois do transito pode pedir contador: a tarefa ja nasce, condicional
-        if any(precisa_contador(e.get('tipo')) for e in etapas):
-            dia = _data(conf.get('transito_em') or conf.get('vigiar_em')) or hoje
-            etapas.append(_etapa(len(etapas) + 1, TT.ENVIAR_AO_CONTADOR, 'Dra. Faya', max(dia, hoje),
-                                 'Se transitar e os direitos pedirem calculo mais apurado, mandar ao contador a decisao, os '
-                                 'holerites e o ponto, combinar a data de retorno e avisar o financeiro dos honorarios. '
-                                 'Calculo simples: concluir dizendo que nao precisou.',
-                                 condicional=True, rotulo='ENVIAR AO CONTADOR (se o calculo pedir)'))
         return saida('vigia')
 
-    falado = _norm(' '.join(str(x or '') for x in (m.get('ato'), conf.get('providencia'), intimacao.get('resumo'),
-                                                    intimacao.get('texto'))))
-
-    # 2a) audiencia e sessao de julgamento vem ANTES da ciencia: a publicacao nao tem prazo
-    #     de peca, mas tem providencia. Audiencia (POP 18): a automacao comunica o cliente, a
-    #     Dra. Faya fiscaliza, a automacao gera o roteiro para a Dra. Faya estudar, e os clientes empresa com cobranca
-    #     ganham a cobranca da Dra. Faya. Sessao em pauta: inscricao, roteiro da sustentacao e estudo.
-    #     A agenda e a preparacao D-7 da Dra. Faya seguem com o vigia de audiencias.
+    # 4) Audiencia e pericia vem antes da ciencia: a publicacao nao tem prazo de peca, mas tem providencia.
     if 'AUDIENCIA' in ato:
         etapas.extend(etapas_da_audiencia(m.get('cliente') or intimacao.get('cliente'), conf, _compromisso(intimacao), hoje, uf))
         return saida('audiencia')
-    if ('PAUTA' in ato or 'JULGAMENTO' in ato or 'SUSTENTACAO' in ato or _PAUTA.search(falado)) and not m.get('copia_de_adverso') \
-            and not venc:
+    if 'PERICIA' in ato or (not venc and _PERICIA_DESIGNADA.search(falado)):
+        comp = _compromisso(intimacao)
+        if comp and comp.get('data') or 'PERICIA' in ato:
+            etapas.extend(etapas_da_pericia(comp, hoje, uf))
+            return saida('pericia', pf=pf_de(_data(comp.get('data')) or hoje) if _data(comp.get('data')) else None)
+        return saida('pericia', sem='Pericia sem data no texto: cadastrar a data na Agenda e a cadeia pela conferencia.')
+    if (('PAUTA' in ato or 'JULGAMENTO' in ato or 'SUSTENTACAO' in ato or _PAUTA.search(falado))
+            and not m.get('copia_de_adverso') and not venc):
         etapas.extend(etapas_da_sustentacao(_compromisso(intimacao), hoje, uf))
         return saida('sustentacao')
-    if 'PERICIA' in ato:
-        return saida('audiencia', sem='Pericia: cadastrar pela Agenda (os lembretes do cliente saem pela rotina das 7h).')
 
-    # 2b) alvara expedido ou valor liberado, sem prazo nosso: calculo previo dos
-    #     honorarios (automacao) e receita (Dra. Faya). A pessoa confirma no fechamento.
+    # 5) RPV expedida, precatorio ou pagamento liberado, sem prazo nosso: acompanhar o pagamento e lancar a receita.
     if _ALVARA.search(falado) and not venc and tit != 'CONTRARIA' and not m.get('copia_de_adverso'):
         etapas.extend(etapas_do_alvara(hoje, 'publicacao de %s' % (_br(intimacao.get('data')) or 'hoje'), uf,
                                        valores=m.get('valores_citados')))
-        return saida('alvara')
+        return saida('rpv')
 
-    # 3) nada a fazer: ciencia, copia da contraria, prazo so deles
+    # 6) Nada a fazer: ciencia, copia da contraria, prazo so deles
     if tit == 'CONTRARIA' or trilha == 'CIENCIA' or (not venc and trilha not in ('PECA', 'MEIO')):
         sug = m.get('sugestao_conclusao') or {}
         return saida('ciencia', sem=sug.get('texto') or 'Sem prazo nosso: concluir a intimacao (ciencia).')
 
-    # 5) conferencia ja trouxe as tarefas (pagamento em execucao e afins)
+    # 7) A conferencia ja trouxe as tarefas (pagamento em execucao e afins)
     if conf.get('tarefas_sugeridas'):
         for i, t in enumerate(conf['tarefas_sugeridas'], 1):
             dia = _data(t.get('vencimento_interno') or t.get('vencimento')) or (interno or hoje)
@@ -680,62 +677,61 @@ def cadeia_para(motor, intimacao, hoje=None, uf=''):
                                  max(dia, hoje), t.get('texto') or '', prazo_fatal=(venc.isoformat() if venc else None)))
         return saida('sugeridas', pf=pf_de(interno) if (venc and interno) else None)
 
-    # 6) sem data mas e nosso (teor fora do DJEN, decisao sem teor): conferir nos autos
+    # 8) Sem data mas e nosso (teor fora do DJEN, decisao sem teor): conferir nos autos
     if not venc or not interno:
         etapas.append(_etapa(1, TT.DILIGENCIA, 'Dra. Faya', hoje,
                              'Conferir o teor nos autos e cadastrar o prazo, se houver. %s' % (conf.get('providencia') or '')))
         return saida('conferir')
 
-    # 6a) R1: decisao monocratica de relator abre analise com prazo de cautela
+    # 9) Decisao monocratica de relator abre analise com prazo de cautela
     if ato == 'ANALISE DE DECISAO MONOCRATICA':
-        etapas.append(_etapa(1, TT.ANALISE, 'João', hoje,
-                             'O João analisa a decisao monocratica: cabe agravo interno, embargos de declaracao ou nada? '
-                             'Prazo de cautela com fatal interno %s. Entrega a analise na tarefa seguinte.' % _br(interno),
-                             prazo_fatal=venc.isoformat(), rotulo='ANALISE DA DECISAO MONOCRATICA',
-                             skill_analise='embargos-declaracao + ro-recurso-ordinario'))
+        etapas.append(_etapa(1, TT.ANALISE, 'Dra. Faya', hoje,
+                             'Decidir sobre a decisao monocratica: cabe agravo interno, embargos de declaracao ou nada? '
+                             'Prazo de cautela com fatal interno %s. Registre a decisao nesta tarefa.' % _br(interno),
+                             prazo_fatal=venc.isoformat(), rotulo='ANALISE DA DECISAO MONOCRATICA'))
         etapas.append(_etapa(2, VALIDAR_ANALISE, 'Dra. Faya', interno,
-                             'Validar a analise da monocratica e decidir: agravo interno, embargos ou ciencia. Cabendo peca, '
+                             'Validar a decisao sobre a monocratica: agravo interno, embargos ou ciencia. Cabendo peca, '
                              'abrir pela intimacao (Gerar peca).', prazo_fatal=venc.isoformat(),
                              rotulo='DECIDIR SOBRE A DECISAO MONOCRATICA'))
         return saida('monocratica', pf=pf_de(interno))
 
-    # 7) MEIO com prazo. D7: a advogada (ou quem a equipe indicar) escreve a peticao, a revisora revisa e a controladoria
-    #    protocola. Guia e custas seguem direto para o protocolo. Escritorio solo: a etapa de revisao pode ser tirada
-    #    no fechamento quando quem escreveu e a propria revisora.
+    # 10) MEIO com prazo: a operacional escreve a peticao de meio, a revisora revisa e a operacional protocola.
+    #     Guia e custas (preparo, deposito) seguem direto para o protocolo.
     if trilha == 'MEIO' or _MEIO_FLAVIA.search(ato):
-        tipo1 = TT.EMITIR_GUIA if re.search(r'CUSTAS|GUIA|DEPOSITO', ato) else TT.PETICAO_DE_MEIO
+        tipo1 = TT.EMITIR_GUIA if re.search(r'CUSTAS|GUIA|DEPOSITO|PREPARO', ato) else TT.PETICAO_DE_MEIO
         if tipo1 == TT.PETICAO_DE_MEIO:
             d1, d_rev_meio, d_prot_meio = FER.ajustar_cadeia_ferias(
                 [uteis_antes(interno, 2, uf), uteis_antes(interno, 1, uf), interno], venc, piso=hoje)
-            etapas.append(_etapa(1, tipo1, 'Dra. Faya', d1, conf.get('providencia') or ato.title(), prazo_fatal=venc.isoformat()))
+            etapas.append(_etapa(1, tipo1, _OPERACIONAL['nome'], d1, conf.get('providencia') or ato.title(), prazo_fatal=venc.isoformat()))
             etapas.append(_etapa(2, TT.REVISAO, 'Dra. Faya', d_rev_meio,
-                                 'Revisar a peticao de meio (link na tarefa anterior). Se foi a propria revisora quem '
-                                 'escreveu, tire esta etapa no fechamento.', prazo_fatal=venc.isoformat(),
+                                 'Revisar a peticao de meio (link na tarefa anterior) e assinar.', prazo_fatal=venc.isoformat(),
                                  rotulo='REVISAO DA PETICAO DE MEIO'))
-            etapas.append(_etapa(3, TT.PROTOCOLO, 'Dra. Faya', d_prot_meio,
+            etapas.append(_etapa(3, TT.PROTOCOLO, _OPERACIONAL['nome'], d_prot_meio,
                                  'Protocolo no fatal interno %s.' % _br(interno), prazo_fatal=venc.isoformat()))
             return saida('meio', pf=pf_de(interno))
         d1, d_prot_meio = FER.ajustar_cadeia_ferias([uteis_antes(interno, 1, uf), interno], venc, piso=hoje)
-        etapas.append(_etapa(1, tipo1, 'Dra. Faya', d1, conf.get('providencia') or ato.title(), prazo_fatal=venc.isoformat()))
-        etapas.append(_etapa(2, TT.PROTOCOLO, 'Dra. Faya', d_prot_meio,
+        etapas.append(_etapa(1, tipo1, _OPERACIONAL['nome'], d1, conf.get('providencia') or ato.title(), prazo_fatal=venc.isoformat()))
+        etapas.append(_etapa(2, TT.PROTOCOLO, _OPERACIONAL['nome'], d_prot_meio,
                              'Protocolo no fatal interno %s.' % _br(interno), prazo_fatal=venc.isoformat()))
         return saida('meio', pf=pf_de(interno))
 
-    # 8) PECA com prazo nosso: o criterio unico. Nos recursos, a cadeia e datada
-    #    pelo prazo mais curto (ED em paralelo), que e o que nao perdoa.
-    quem_produz = produtor['nome'].split()[0] if produtor['id'] > 0 else 'parceiro'
+    # 11) PECA com prazo nosso: o criterio unico. Nos recursos, a cadeia e datada pelo prazo mais curto
+    #     (embargos de declaracao em paralelo), que e o que nao perdoa.
+    ato_eff = ato_da_decisao(ato, falado, True)
+    quem_produz = produtor['nome']
     venc_c, interno_c, nota, pf_par = venc, interno, '', None
-    if precisa_estrategia(ato):
+    if precisa_estrategia(ato_eff):
         for p in (m.get('prazos') or []):
             v, i = _data(p.get('vencimento')), _data(p.get('prazo_fatal_interno'))
             if p.get('paralelo') and v and v < venc_c:
                 venc_c, interno_c = v, i or FER.prazo_interno(v, 2)
         if venc_c != venc:
-            nota = ('Datas pelo prazo mais curto (embargos de declaracao, fatal interno %s); se a estrategia for o '
-                    'recurso direto, o fatal interno e %s.' % (_br(interno_c), _br(interno)))
+            nota = ('Datas pelo prazo mais curto (embargos de declaracao, fatal interno %s); se o recurso for direto, o '
+                    'fatal interno e %s.' % (_br(interno_c), _br(interno)))
             pf_par = pf_de(interno_c, 'EMBARGOS DE DECLARACAO', venc_c, ':ed')
-    etapas.extend(etapas_da_peca(ato, quem_produz, venc_c, interno_c, hoje, uf, conf.get('providencia') or '', nota=nota,
-                                 polo=_norm(m.get('nosso_polo')).lower() or None))
+    etapas.extend(etapas_da_peca(ato_eff, quem_produz, venc_c, interno_c, hoje, uf, conf.get('providencia') or '',
+                                 nota=nota, polo=_norm(m.get('nosso_polo')).lower() or None,
+                                 tipo_peca=tipo_da_peca(ato_eff)))
     return saida('peca', pf=pf_de(interno), pf_paralelo=pf_par)
 
 
@@ -957,7 +953,7 @@ def cadastrar(c, intimacao, motor, etapas, por, criar_pf=True, agenda=None, uf='
                       "VALUES (?,?,?,?,?,?,'roteiro')", (tid, iid, processo or None,
                                                          'roteiro-%s' % (e.get('evento') or 'audiencia'), 'aguardando', agora))
             na_fila = 'roteiro'
-        elif tipo == TT.PECA and e.get('skill_producao') and not tem_estrategia:
+        elif e.get('skill_producao') and not tem_estrategia:
             c.execute("INSERT INTO producao_fila (tarefa_id, intimacao_id, processo_numero, skill, status, criado_em, modo) "
                       "VALUES (?,?,?,?,?,?,'v1')", (tid, iid, processo or None, e['skill_producao'], 'aguardando', agora))
             na_fila = 'v1'
@@ -1072,81 +1068,28 @@ def ao_concluir(c, tarefa_id, por, agenda=None):
                   % (t['etapa'], t['tipo'], por, prox['etapa'], prox['tipo'], nomes), por)
         feito['proxima'] = {'id': prox['id'], 'tipo': prox['tipo'], 'etapa': prox['etapa'], 'responsaveis': nomes}
 
-    # A Dra. Faya concluiu a revisao da estrategia e da peca (recursos). Tres caminhos:
-    #   REFAZER: <orientacao>  -> o João refaz; a tarefa da Dra. Faya volta a ficar aberta, nada segue adiante
-    #   PECA: NAO RECORRER      -> nada e redigido nem revisado; a decisao vai para a Dra. Faya
-    #   (nenhum dos dois)       -> segue para a revisao final da controladoria
-    refazer = nao_recorrer = False
-    veio_de_analise = tipo_c == TT.PECA and c.execute(
-        "SELECT 1 FROM tarefas WHERE cadeia=? AND tipo=?", (t['cadeia'], TT.ANALISE)).fetchone()
-    if veio_de_analise:
-        desc = str(t.get('descricao') or '')
-        mref = re.search(r'^\s*REFAZER\b\s*[:\-]?\s*(.*)$', desc, flags=re.M | re.I)
-        escolha = _peca_escolhida(desc)
-        if mref:
-            refazer = True
-            orientacao = mref.group(1).strip()[:1500] or 'refazer conforme a orientacao da tarefa'
-            ms = re.search(r'Skill da primeira versao: ([\w-]+)', ' '.join(
-                r[0] or '' for r in c.execute("SELECT descricao FROM tarefas WHERE cadeia=? AND tipo=?", (t['cadeia'], TT.ANALISE))))
-            skill = skill_de_producao(escolha) or (ms.group(1) if ms else None)
-            c.execute("INSERT INTO producao_fila (tarefa_id, intimacao_id, processo_numero, skill, status, resultado, criado_em, modo) "
-                      "VALUES (?,?,?,?,?,?,?,'v1')", (t['id'], int(iid) if (de_intim and iid.isdigit()) else None,
-                                                    t.get('processo_numero'), skill or 'sem-skill', 'aguardando',
-                                                    json.dumps({'refazer': orientacao, 'pedido_por': por}, ensure_ascii=False), agora))
-            # a etapa nao terminou: a tarefa volta a ficar aberta, esperando a nova versao
-            c.execute("UPDATE tarefas SET status='aberta', concluida_em=NULL, atualizado_em=?, descricao=? WHERE id=?",
-                      (agora, re.sub(r'^\s*REFAZER\b.*$', 'REFAZER PEDIDO por %s em %s: %s (aguardando a nova versao do João)'
-                                     % (por, dt.datetime.now().strftime('%d/%m %H:%M'), orientacao), desc, count=1, flags=re.M | re.I),
-                       t['id']))
-            c.execute('UPDATE tarefa_responsaveis SET concluido_em=NULL WHERE tarefa_id=? AND usuario_id != ?', (t['id'], AUTOMACAO_ID))
-            if prox:
-                c.execute("UPDATE tarefas SET prioridade='normal' WHERE id=?", (prox['id'],))
-            historico(c, 'tarefa', t['id'], 'refazer', '%s pediu para refazer: %s' % (por, orientacao), por)
-            feito['refazer'] = orientacao
-            feito['proxima'] = None
-            feito['producao_fila'] = {'tarefa': t['id'], 'skill': skill, 'status': 'aguardando', 'refazer': orientacao}
-        elif escolha and 'NAO RECORRER' in escolha:
-            nao_recorrer = True
-            if not c.execute("SELECT 1 FROM tarefas WHERE origem='motor' AND origem_ref=? AND tipo='DECISAO DA ESTRATEGIA'",
-                             (ref,)).fetchone():
-                cur = c.execute(
-                    "INSERT INTO tarefas (tipo, titulo, descricao, processo_numero, cliente, parte_adversa, data, prazo_fatal, "
-                    "prazo_interno, trilha, prioridade, status, origem, origem_ref, criado_por, criado_em, atualizado_em, cadeia, etapa) "
-                    "VALUES ('DECISAO DA ESTRATEGIA', ?, ?, ?, ?, ?, ?, ?, ?, 'PECA', 'urgente', 'aberta', 'motor', ?, ?, ?, ?, ?, ?)",
-                    ('DECISAO: nao recorrer - ' + (t.get('titulo') or '').split(' - ', 1)[-1],
-                     'A estrategia ficou em NAO RECORRER (revisada por %s). Confirmar a decisao; confirmada, cancelar as etapas '
-                     'seguintes da cadeia %s. Nada foi cancelado nem enfileirado.\n\n%s' % (por, t['cadeia'], desc[:3000]),
-                     t.get('processo_numero'), t.get('cliente'), t.get('parte_adversa'), dt.date.today().isoformat(),
-                     t.get('prazo_fatal'), dt.date.today().isoformat(), ref, por, agora, agora, t['cadeia'],
-                     int(t['etapa'] or 0)))
-                pam = quem('Dra. Faya')
-                c.execute('INSERT OR REPLACE INTO tarefa_responsaveis (tarefa_id, usuario_id, nome, importante, urgente) '
-                          'VALUES (?,?,?,1,1)', (cur.lastrowid, pam['id'], pam['nome']))
-                feito['decisao_advogada'] = cur.lastrowid
+    # A decisao do recurso (ANALISE da revisora): "PECA: NAO RECORRER" para a cadeia. As etapas seguintes saem da
+    # fila (cancelada) e a decisao fica registrada na linha do tempo. Qualquer outra linha PECA: segue a cadeia.
+    nao_recorrer = False
+    if tipo_c == TT.ANALISE and re.search(r'^\s*PECA\s*:\s*NAO RECORRER', str(t.get('descricao') or ''), flags=re.M | re.I):
+        nao_recorrer = True
+        seguintes = [r[0] for r in c.execute("SELECT id FROM tarefas WHERE cadeia=? AND etapa>? AND status='aberta'",
+                                             (t['cadeia'], int(t['etapa'] or 0)))]
+        for sid in seguintes:
+            c.execute("UPDATE tarefas SET status='cancelada', atualizado_em=? WHERE id=?", (agora, sid))
+        historico(c, 'cadeia', t['cadeia'], 'nao-recorrer', 'decisao da revisora por NAO RECORRER (%s); etapas canceladas: %s'
+                  % (por, seguintes), por)
+        feito['nao_recorrer'] = seguintes
+        feito['proxima'] = None
 
     # a Dra. Faya validou o que a audiencia gerou: cada providencia que ficou vira tarefa
     if tipo_c == 'VALIDAR PROVIDENCIAS DA AUDIENCIA':
         feito['providencias'] = _abrir_providencias_validadas(c, t, por)
 
-    # o calculo voltou do contador (ou a pessoa disse que nao precisou): a redacao entra na fila
-    if tipo_c == TT.ENVIAR_AO_CONTADOR and prox and _norm(prox['tipo']) == TT.PECA:
-        links = [u for u in _LINK.findall(t.get('descricao') or '') if 'sistema.escritorio.adv.br' not in u]
-        if links:
-            c.execute("UPDATE tarefas SET descricao=COALESCE(descricao,'') || ? WHERE id=?",
-                      ('\n\nCalculo do contador: ' + '\n'.join(links), prox['id']))
-        ms = re.search(r'Skill da primeira versao: ([\w-]+)', prox.get('descricao') or '')
-        skill = ms.group(1) if ms else None
-        if skill and not _na_fila(c, prox['id'], 'v1'):
-            c.execute("INSERT INTO producao_fila (tarefa_id, intimacao_id, processo_numero, skill, status, criado_em, modo) "
-                      "VALUES (?,?,?,?,?,?,'v1')", (prox['id'], int(iid) if (de_intim and iid.isdigit()) else None,
-                                                    t.get('processo_numero'), skill, 'aguardando', agora))
-        feito['producao_fila'] = {'tarefa': prox['id'], 'skill': skill, 'calculo_do_contador': links,
-                                  'status': 'aguardando' if skill else 'sem-skill: a pessoa produz'}
-
     # a pessoa terminou a revisao da v1: a revisao final da controladoria entra na fila.
     # Vale pelo que vem DEPOIS (a etapa REVISAO), nao pelo tipo da tarefa concluida:
     # nas razoes finais a etapa 1 e a propria tarefa cadastrada (tipo RAZOES FINAIS).
-    if prox and _norm(prox['tipo']) == TT.REVISAO and tipo_c not in (TT.ANALISE,) + _PORTAS and not refazer and not nao_recorrer:
+    if prox and _norm(prox['tipo']) == TT.REVISAO and tipo_c != TT.ANALISE and not nao_recorrer:
         todos = _LINK.findall(t.get('descricao') or '')
         links = [u for u in todos if 'sistema.escritorio.adv.br' not in u]
         if links:
@@ -1219,11 +1162,11 @@ def varrer_tarefas_para_producao(c, agenda=None, hoje=None, uf=''):
             'SELECT nome FROM tarefa_responsaveis WHERE tarefa_id=? AND usuario_id != ?', (t['id'], AUTOMACAO_ID))]
         dono = quem(resp[0]) if resp else None
         if not dono or dono['id'] == AUTOMACAO_ID:
-            dono = quem('Dra. Faya')
+            dono = _OPERACIONAL
             c.execute('INSERT OR REPLACE INTO tarefa_responsaveis (tarefa_id, usuario_id, nome, importante, urgente) '
                       'VALUES (?,?,?,1,0)', (t['id'], dono['id'], dono['nome']))
-        quem_produz = dono['nome'].split()[0] if dono['id'] > 0 else 'parceiro'
-        etapas = etapas_da_peca(tipo, quem_produz, venc, interno, hoje, uf, com_estrategia=False)
+        quem_produz = dono['nome'] if dono['id'] > 0 else 'parceiro'
+        etapas = etapas_da_peca(tipo, quem_produz, venc, interno, hoje, uf, com_estrategia=False, tipo_peca=tipo)
         e1 = etapas[0]
         skill = e1.get('skill_producao')        # sem skill de redacao (quesitos, laudo): a pessoa produz a etapa 1
         c.execute("UPDATE tarefas SET cadeia=?, etapa=1, descricao=COALESCE(descricao,'') || ?, atualizado_em=? WHERE id=?",
@@ -1331,7 +1274,7 @@ def entregar_analise(c, tarefa_analise_id, estrategia, peca_sugerida, links=None
     seg = c.execute("SELECT * FROM tarefas WHERE cadeia=? AND etapa>? ORDER BY etapa LIMIT 1",
                     (t['cadeia'], int(t['etapa'] or 0))).fetchone()
     topo = ('PECA: %s\n(troque a linha acima se preferir outra peca; para o João refazer, escreva uma linha REFAZER: e a '
-            'orientacao)\n\nESTRATEGIA ADOTADA PELA CLAUDIA E POR QUE:\n%s\n\n%s\n\n'
+            'orientacao)\n\nESTRATEGIA ADOTADA E POR QUE:\n%s\n\n%s\n\n'
             % (_norm(peca_sugerida) or 'A DEFINIR', (estrategia or '').strip(),
                ('PRIMEIRA VERSAO E ANALISE:\n' + _bloco_links(links)) if links else 'Sem peca anexada.'))
     nova = None
@@ -1409,7 +1352,7 @@ def entregar_calculo_honorarios(c, tarefa_calculo_id, calculo, links=None, por=A
 
 
 def entregar_pop18(c, tarefa_id, relato, por=AUTOMACAO):
-    """A automacao comunicou o cliente pelo POP 18: o relato (o que foi, para quem e
+    """A automacao comunicou a cliente: o relato (o que foi, para quem e
     quando) entra na tarefa de fiscalizacao da Dra. Faya e a automacao fecha a propria."""
     garantir(c)
     agora = time.time()
@@ -1420,10 +1363,10 @@ def entregar_pop18(c, tarefa_id, relato, por=AUTOMACAO):
                       (t['cadeia'], TT.ACOMPANHAMENTO)).fetchone()
     if acomp:
         c.execute("UPDATE tarefas SET descricao=COALESCE(descricao,'') || ?, atualizado_em=? WHERE id=?",
-                  ('\n\nO QUE A AUTOMACAO ENVIOU (POP 18):\n' + (relato or '').strip(), agora, acomp['id']))
+                  ('\n\nO QUE A AUTOMACAO ENVIOU :\n' + (relato or '').strip(), agora, acomp['id']))
     c.execute("UPDATE producao_fila SET status='entregue', terminado_em=?, resultado=? WHERE tarefa_id=? AND modo='pop18'",
               (agora, json.dumps({'relato': relato}, ensure_ascii=False), tarefa_id))
-    passagem = _fechar_a_propria(c, tarefa_id, por, 'POP 18 comunicado ao cliente')
+    passagem = _fechar_a_propria(c, tarefa_id, por, 'comunicacao ao cliente feita')
     return {'fiscalizacao_em': acomp['id'] if acomp else None, 'passagem': passagem, 'fechou_a_propria': passagem is not None}
 
 
@@ -1581,7 +1524,7 @@ def entregar_revisao(c, tarefa_revisao_id, links, status_revisao, por=AUTOMACAO,
 
 def abrir_atualizacao_do_cliente(c, cadeia, ref, motivo, processo, cliente, adversa, etapa, por='motor das tarefas',
                                  hoje=None, uf=''):
-    """Atualizacao do cliente (POP 16) no modelo novo: quem atualiza e a AUTOMACAO,
+    """Atualizacao da cliente: quem atualiza e a AUTOMACAO,
     pelo WhatsApp do escritorio e com o texto aprovado; a Dra. Faya ganha um
     acompanhamento para fiscalizar. O cliente ve o movimento inteiro no Portal;
     a mensagem avisa e manda para la. Uma vez por cadeia."""
@@ -1595,18 +1538,18 @@ def abrir_atualizacao_do_cliente(c, cadeia, ref, motivo, processo, cliente, adve
     sufixo = ' - '.join(x for x in (partes, processo) if x)
     linhas = (
         (TT.ATUALIZAR_CLIENTE, 'ATUALIZAR O CLIENTE (automacao)', 'João', dia, etapa,
-         'Atualizacao do cliente pela automacao sobre %s (POP 16): mensagem pelo WhatsApp do escritorio, com o texto '
+         'Atualizacao da cliente pela automacao sobre %s: mensagem pelo WhatsApp do escritorio, com o texto '
          'aprovado, sem travessao e sem promessa de resultado, avisando que ha novidade e pedindo que ele abra o Portal '
          'do Cliente, onde esta o movimento inteiro. Cliente de parceiro nao recebe direto. O que foi enviado entra na '
          'tarefa de fiscalizacao da Dra. Faya.' % motivo),
         (TT.ACOMPANHAMENTO, 'FISCALIZAR A ATUALIZACAO DO CLIENTE', 'Dra. Faya', FER.proximo_dia_util(dia, uf), etapa + 1,
-         'Fiscalizar a automacao: conferir no Chat ao Vivo se a atualizacao sobre %s saiu, se saiu certa e para a pessoa '
+         'Fiscalizar a automacao: conferir se a atualizacao sobre %s saiu, se saiu certa e para a pessoa '
          'certa, e se o cliente respondeu. O que a automacao enviou entra aqui embaixo.' % motivo),
     )
     ids = {}
     for tipo, rotulo, para, quando, n, texto in linhas:
         if c.execute("SELECT 1 FROM tarefas WHERE origem='motor' AND origem_ref=? AND tipo=?", (ref, tipo)).fetchone():
-            continue                      # a cadeia ja tem tarefa desse tipo (ex.: acompanhamento do POP 18)
+            continue                      # a cadeia ja tem tarefa desse tipo
         cur = c.execute(
             "INSERT INTO tarefas (tipo, titulo, descricao, processo_numero, cliente, parte_adversa, data, prazo_interno, "
             "prioridade, status, origem, origem_ref, criado_por, criado_em, atualizado_em, cadeia, etapa) "
@@ -1777,9 +1720,8 @@ def entregar_consultoria(c, tarefa_relatorio_id, titulo, relatorio, links=None, 
 _EXTENSO_DIAS = {'CINCO': 5, 'OITO': 8, 'DEZ': 10, 'QUINZE': 15, 'VINTE': 20, 'TRINTA': 30, 'TRES': 3, 'DOIS': 2,
                  'QUARENTA E OITO HORAS': 2}
 _ATA = [
-    ('RAZOES FINAIS', re.compile(r'RAZOES FINAIS|MEMORIAIS|ALEGACOES FINAIS')),
     ('REPLICA', re.compile(r'\bREPLICA\b|MANIFESTA\w+ SOBRE (A )?(DEFESA|CONTESTACAO)|IMPUGNA\w+ (A|DA) (DEFESA|CONTESTACAO)|'
-                           r'VISTA (A|AO) (PARTE )?(RECLAMANTE|AUTORA?) DA (DEFESA|CONTESTACAO)')),
+                           r'VISTA (A|AO) (PARTE )?(RECLAMANTE|AUTORA?|SEGURAD[OA]) DA (DEFESA|CONTESTACAO)')),
     ('MANIFESTACAO SOBRE LAUDO', re.compile(r'(MANIFESTA\w+|IMPUGNA\w+) (SOBRE|AO|DO|ACERCA DO) (O )?LAUDO|VISTA (AS PARTES )?DO LAUDO')),
     ('QUESITOS', re.compile(r'QUESITOS')),
     ('PERICIA', re.compile(r'(DESIGN|DETERMIN|NOMEI|DEFIR)\w* .{0,80}(PERICIA|PERITO)|(PERICIA|PERITO).{0,60}(DESIGNAD|NOMEAD|DETERMINAD)')),
@@ -1791,7 +1733,6 @@ _ATA = [
 ]
 # providencia validada -> (tipo da tarefa, quem, e peca?)
 _PROVIDENCIA_TAREFA = [
-    (re.compile(r'RAZOES FINAIS|MEMORIAIS'), 'RAZOES FINAIS', 'Dra. Faya', True),
     (re.compile(r'REPLICA|DEFESA|CONTESTACAO'), 'REPLICA', 'Dra. Faya', True),
     (re.compile(r'LAUDO'), 'MANIFESTACAO SOBRE LAUDO', 'Dra. Faya', True),
     (re.compile(r'QUESITO'), 'QUESITOS', 'Dra. Faya', True),
@@ -1803,7 +1744,7 @@ _PROVIDENCIA_TAREFA = [
 ]
 _OQUE = {
     'PERICIA DESIGNADA': 'Pericia designada na audiencia: cadastrar na Agenda (data, local, perito), conferir assistente tecnico e avisar o cliente.',
-    'AUDIENCIA': 'Nova audiencia marcada na ata: cadastrar na Agenda; o POP 18 e o roteiro saem pela automacao.',
+    'AUDIENCIA': 'Nova audiencia marcada na ata: cadastrar na Agenda e montar o roteiro.',
     TT.PETICAO_DE_MEIO: 'Juntada de documentos determinada na audiencia: reunir e peticionar no prazo.',
     'ACOMPANHAR IMPLANTACAO DECISAO': 'Acordo homologado em audiencia: controlar as parcelas e preparar o parecer terminativo.',
     TT.ACOMPANHAMENTO: 'Processo concluso para sentenca: acompanhar a publicacao.',
@@ -2414,7 +2355,7 @@ if __name__ == '__main__':
     assert [x['tipo'] for x in ab['tarefas']] == ['CALCULO DE HONORARIOS', 'LANCAMENTO DE RECEITA'] and ab['cadeia'] == 'alvara:0007:2026-10-01'
     assert abrir_tarefas_de_alvara(b, '0007', ev[0], 'MARIA', 'LOG', hoje=hoje) is None, 'alvara duplicou'
 
-    # 3d) audiencia (POP 18): automacao comunica, Dra. Faya fiscaliza, roteiro para a Dra. Faya, clientes empresa pagam
+    # 3d) audiencia : automacao comunica, Dra. Faya fiscaliza, roteiro para a Dra. Faya, clientes empresa pagam
     mau = {'ato': 'AUDIENCIA DESIGNADA', 'trilha': 'CIENCIA', 'titularidade': 'NOSSO', 'cliente': 'JOSE DA SILVA',
            'conferencia': {'subtipo': 'una', 'modalidade': 'virtual'}}
     iau = {'id': 800, 'processo': '0008', 'compromisso': {'tem': True, 'data': '2026-11-26', 'hora': '14:30', 'especie': 'UNA'}}

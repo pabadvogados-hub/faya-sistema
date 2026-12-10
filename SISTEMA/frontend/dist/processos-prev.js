@@ -25,67 +25,84 @@
     } catch (e) { return null; }
   })();
 
-  var CSS = ".ppr-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}\n" +
-    ".ppr-tela .ry-num,.ppr-mono{font-family:\"JetBrains Mono\",ui-monospace,SFMono-Regular,Consolas,\"Liberation Mono\",monospace;font-variant-numeric:tabular-nums}\n" +
+  /* Cores: so os codigos da paleta da Dra. Faya (PALETA_FAYA.md), claro e escuro, pelo [data-tema] do sistema. */
+  var CSS = ".ppr-tela{--ppr-fg:#F2E8EA;--ppr-muted:#B3A2A7;--ppr-line:#3A2D32;--ppr-panel:#211A1D;--ppr-bordo:#D2677F;--ppr-bordo-2:#E08297;--ppr-bordo-soft:#3A1F28;--ppr-ouro:#D9B45A;--ppr-ouro-soft:#3A3120;--ppr-ok:#7CC49B;--ppr-ok-soft:#1E3327;--ppr-warn:#E3AE62;--ppr-warn-soft:#3B2D17;--ppr-bad:#F08A90;--ppr-bad-soft:#3D1D22;--ppr-on-bordo:#FBF1E4;flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--ppr-fg)}\n" +
+    "[data-tema=\"claro\"] .ppr-tela{--ppr-fg:#2A1A1E;--ppr-muted:#6F5E63;--ppr-line:#E3DADC;--ppr-panel:#FFFFFF;--ppr-bordo:#7A1F35;--ppr-bordo-2:#9A2E48;--ppr-bordo-soft:#F1E3E7;--ppr-ouro:#A67C1E;--ppr-ouro-soft:#F4EAD2;--ppr-ok:#2F6B4A;--ppr-ok-soft:#DDEEE4;--ppr-warn:#9A5B0C;--ppr-warn-soft:#F8E9CF;--ppr-bad:#A3262F;--ppr-bad-soft:#F7E0E1;--ppr-on-bordo:#FBF1E4}\n" +
+    ".ppr-tela .ppr-mono{font-family:\"JetBrains Mono\",ui-monospace,SFMono-Regular,Consolas,\"Liberation Mono\",monospace;font-variant-numeric:tabular-nums}\n" +
     ".ppr-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px;margin-bottom:6px}\n" +
-    ".ppr-cab h1{font-family:Merriweather,Georgia,serif;font-size:24px;line-height:1.2;margin:0;letter-spacing:.005em}\n" +
-    ".ppr-cab p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:72ch}\n" +
+    ".ppr-cab h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:24px;line-height:1.2;margin:0;color:var(--ppr-fg)}\n" +
+    ".ppr-cab p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--ppr-muted);max-width:72ch}\n" +
     ".ppr-abas{margin:16px 0 4px}\n" +
     ".ppr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px}\n" +
     ".ppr-busca{flex:1 1 240px;max-width:380px;min-width:0}\n" +
     ".ppr-sel{flex:0 1 210px;min-width:0}\n" +
     ".ppr-fim{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}\n" +
-    ".ppr-contagem{font-size:12.5px;color:var(--muted);margin:4px 0 10px}\n" +
+    ".ppr-contagem{font-size:12.5px;color:var(--ppr-muted);margin:4px 0 10px}\n" +
     ".ppr-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 4px}\n" +
-    ".ppr-kpi{position:relative;display:grid;gap:4px;align-content:start;padding:12px 14px 12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface-solid,var(--surface));min-width:0;overflow:hidden}\n" +
-    ".ppr-kpi::before{content:\"\";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--gold)}\n" +
-    ".ppr-kpi.ppr-kpi-alerta::before{background:var(--esc-vermelho,#c33)}\n" +
-    ".ppr-kpi .ry-rot{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--esc-rotulo,var(--muted))}\n" +
-    ".ppr-kpi-v{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:20px;font-weight:700;line-height:1.15;color:var(--text);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n" +
-    ".ppr-kpi small{font-size:12px;color:var(--muted);line-height:1.4}\n" +
+    ".ppr-kpi{position:relative;display:grid;gap:4px;align-content:start;padding:12px 14px 12px 16px;border-radius:14px;border:1px solid var(--ppr-line);background:var(--ppr-panel);min-width:0;overflow:hidden}\n" +
+    ".ppr-kpi::before{content:\"\";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--ppr-ouro)}\n" +
+    ".ppr-kpi.ppr-kpi-alerta{background:var(--ppr-bad-soft)}\n" +
+    ".ppr-kpi.ppr-kpi-alerta::before{background:var(--ppr-bad)}\n" +
+    ".ppr-kpi .ry-rot{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ppr-muted)}\n" +
+    ".ppr-kpi-v{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:20px;font-weight:700;line-height:1.15;color:var(--ppr-fg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n" +
+    ".ppr-kpi small{font-size:12px;color:var(--ppr-muted);line-height:1.4}\n" +
     ".ppr-chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}\n" +
-    ".ppr-chip{appearance:none;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}\n" +
-    ".ppr-chip:hover{border-color:var(--gold);color:var(--text)}\n" +
-    ".ppr-chip[aria-pressed=\"true\"]{color:var(--text);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 13%,transparent)}\n" +
-    ".ppr-chip:focus-visible,.ppr-tab-ok:focus-visible{outline:2px solid var(--gold);outline-offset:2px}\n" +
-    ".ppr-tab-wrap{margin-top:10px;border:1px solid var(--border);border-radius:14px;background:var(--surface-solid,var(--surface));overflow:hidden}\n" +
-    ".ppr-tab-wrap .ry-tabela th{white-space:nowrap}\n" +
-    ".ppr-cli{font-weight:700;color:var(--text)}\n" +
-    ".ppr-sub{display:block;margin-top:2px;font-size:12px;color:var(--muted)}\n" +
-    ".ppr-conf td{background:color-mix(in srgb,var(--esc-vermelho,#c33) 10%,transparent)}\n" +
-    ".ppr-conf td:first-child{box-shadow:inset 4px 0 0 var(--esc-vermelho,#c33)}\n" +
-    ".ppr-tag-conf{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:var(--esc-vermelho,#c33)}\n" +
+    ".ppr-chip{appearance:none;border:1px solid var(--ppr-line);background:transparent;color:var(--ppr-muted);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}\n" +
+    ".ppr-chip:hover{border-color:var(--ppr-ouro);color:var(--ppr-fg)}\n" +
+    ".ppr-chip[aria-pressed=\"true\"]{color:var(--ppr-fg);border-color:var(--ppr-ouro);background:var(--ppr-ouro-soft)}\n" +
+    ".ppr-chip:focus-visible,.ppr-tela .ry-btn:focus-visible,.ppr-tela .ry-aba:focus-visible{outline:2px solid var(--ppr-ouro);outline-offset:2px}\n" +
+    ".ppr-tab-wrap{margin-top:10px;border:1px solid var(--ppr-line);border-radius:14px;background:var(--ppr-panel);overflow:hidden}\n" +
+    ".ppr-tab-wrap .ry-tabela th{white-space:nowrap;color:var(--ppr-muted)}\n" +
+    ".ppr-tela .ry-tabela td{color:var(--ppr-fg)}\n" +
+    ".ppr-cli{font-weight:700;color:var(--ppr-fg)}\n" +
+    ".ppr-sub{display:block;margin-top:2px;font-size:12px;color:var(--ppr-muted)}\n" +
+    ".ppr-conf td{background:var(--ppr-bad-soft)}\n" +
+    ".ppr-conf td:first-child{box-shadow:inset 4px 0 0 var(--ppr-bad)}\n" +
+    ".ppr-tag-conf{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:var(--ppr-bad)}\n" +
+    ".ppr-tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent}\n" +
+    ".ppr-tag-ouro{background:var(--ppr-ouro-soft);color:var(--ppr-ouro)}\n" +
+    ".ppr-tag-bordo{background:var(--ppr-bordo-soft);color:var(--ppr-bordo)}\n" +
+    ".ppr-tag-ok{background:var(--ppr-ok-soft);color:var(--ppr-ok)}\n" +
+    ".ppr-tag-warn{background:var(--ppr-warn-soft);color:var(--ppr-warn)}\n" +
+    ".ppr-tag-bad{background:var(--ppr-bad-soft);color:var(--ppr-bad)}\n" +
+    ".ppr-tag-muted{background:transparent;color:var(--ppr-muted);border-color:var(--ppr-line)}\n" +
     ".ppr-acoes{white-space:nowrap;text-align:right}\n" +
     ".ppr-acoes .ry-btn{margin-left:6px}\n" +
-    ".ppr-pago td{color:var(--muted)}\n" +
-    ".ppr-msg{min-height:18px;margin:0;font-size:12.5px;color:var(--muted)}\n" +
-    ".ppr-msg.erro{color:var(--esc-vermelho,#c33)}\n" +
-    ".ppr-msg.ok{color:var(--esc-verde,#2b7)}\n" +
+    ".ppr-pri{background:var(--ppr-bordo);color:var(--ppr-on-bordo);border-color:transparent}\n" +
+    ".ppr-pri:hover:not(:disabled){background:var(--ppr-bordo-2);color:var(--ppr-on-bordo);border-color:transparent}\n" +
+    ".ppr-perigo{color:var(--ppr-bad);border-color:var(--ppr-bad)}\n" +
+    ".ppr-perigo:hover:not(:disabled){background:var(--ppr-bad-soft);border-color:var(--ppr-bad)}\n" +
+    ".ppr-verde{color:var(--ppr-ok);border-color:var(--ppr-ok)}\n" +
+    ".ppr-verde:hover:not(:disabled){background:var(--ppr-ok-soft);border-color:var(--ppr-ok)}\n" +
+    ".ppr-alerta{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--ppr-ouro);background:var(--ppr-ouro-soft);color:var(--ppr-fg);font-size:13px;line-height:1.5}\n" +
+    ".ppr-alerta-bad{border-color:var(--ppr-bad);background:var(--ppr-bad-soft)}\n" +
+    ".ppr-msg{min-height:18px;margin:0;font-size:12.5px;color:var(--ppr-muted)}\n" +
+    ".ppr-msg.erro{color:var(--ppr-bad)}\n" +
+    ".ppr-msg.ok{color:var(--ppr-ok)}\n" +
     ".ppr-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}\n" +
     ".ppr-form .ry-cheio{grid-column:1/-1}\n" +
-    ".ppr-check{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--text);cursor:pointer}\n" +
-    ".ppr-check input{width:18px;height:18px;accent-color:var(--gold)}\n" +
+    ".ppr-check{display:flex;gap:9px;align-items:center;font-size:13.5px;color:var(--ppr-fg);cursor:pointer}\n" +
+    ".ppr-check input{width:18px;height:18px;accent-color:var(--ppr-ouro)}\n" +
     ".ppr-foot{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin-top:16px}\n" +
     ".ppr-foot .ppr-msg{margin-right:auto}\n" +
     ".ppr-dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:13px}\n" +
-    ".ppr-dl dt{font-weight:700;color:var(--esc-rotulo,var(--muted));font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;align-self:center}\n" +
-    ".ppr-dl dd{margin:0;overflow-wrap:anywhere}\n" +
+    ".ppr-dl dt{font-weight:700;color:var(--ppr-muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;align-self:center}\n" +
+    ".ppr-dl dd{margin:0;overflow-wrap:anywhere;color:var(--ppr-fg)}\n" +
     ".ppr-bloco{display:grid;gap:12px}\n" +
-    ".ppr-bloco > p{margin:0;font-size:13.5px;line-height:1.55;color:var(--text)}\n" +
-    ".ppr-previsao{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px 14px;align-items:center;font-size:13.5px}\n" +
-    ".ppr-erros{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5}\n" +
+    ".ppr-bloco > p{margin:0;font-size:13.5px;line-height:1.55;color:var(--ppr-fg)}\n" +
+    ".ppr-previsao{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px 14px;align-items:center;font-size:13.5px;color:var(--ppr-fg)}\n" +
+    ".ppr-erros{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--ppr-fg)}\n" +
     ".ppr-resumo{display:flex;gap:8px;flex-wrap:wrap}\n" +
-    ".ppr-resumo .ry-chip{font-size:12px}\n" +
-    ".ppr-arquivo{font-size:12.5px;color:var(--muted)}\n" +
+    ".ppr-arquivo{font-size:12.5px;color:var(--ppr-muted)}\n" +
     ".ppr-texto{min-height:150px;font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:12.5px}\n" +
+    ".ppr-vazio{display:grid;justify-items:center;gap:8px;padding:28px 12px;text-align:center;color:var(--ppr-muted);font-size:14px}\n" +
     "@media (max-width:1000px){.ppr-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}\n" +
     "@media (max-width:900px){.ppr-tela{padding:18px 16px 40px}.ppr-busca,.ppr-sel{flex:1 1 100%;max-width:none}.ppr-fim{margin-left:0}}\n" +
-    "@media (max-width:700px){.ppr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ppr-form{grid-template-columns:minmax(0,1fr)}.ppr-cab h1{font-size:21px}}\n" +
-    "@media (prefers-reduced-motion:reduce){.ppr-chip{transition:none}}\n";
+    "@media (max-width:700px){.ppr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ppr-form{grid-template-columns:minmax(0,1fr)}.ppr-cab h1{font-size:21px}}\n";
 
   var BRL = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   var ABAS = [["processos", "Processos", "lista"], ["rpvs", "RPVs e precatórios", "balanca"]];
-  var TIPO_TOM = { g1: "ry-chip k-ouro", g2: "ry-chip k-ciano", g3: "ry-chip k-ambar", g4: "ry-chip k-cinza", pago: "ry-chip k-verde" };
+  var TIPO_TOM = { g1: "ppr-tag ppr-tag-ouro", g2: "ppr-tag ppr-tag-bordo", g3: "ppr-tag ppr-tag-warn", g4: "ppr-tag ppr-tag-muted", pago: "ppr-tag ppr-tag-ok" };
   var ORIGENS_INSS = { inss_adm: "INSS administrativo" };
 
   var est = {
@@ -146,7 +163,7 @@
     document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
   }
-  function tag(txt, classe) { return el("span", { class: classe || "ry-chip k-ouro", text: txt }); }
+  function tag(txt, classe) { return el("span", { class: classe || "ppr-tag ppr-tag-ouro", text: txt }); }
   function kpi(rot, valor, sub, alerta) {
     return el("div", { class: "ppr-kpi" + (alerta ? " ppr-kpi-alerta" : "") }, [
       el("span", { class: "ry-rot", text: rot }),
@@ -324,7 +341,7 @@
       busca, selTrib, selParc,
       el("div", { class: "ppr-fim" }, [
         R.botao("Importar CSV", "doc", "ry-peq", function () { importar("processos"); }),
-        R.botao("Novo processo", "mais", "ry-pri", function () { formProcesso(null, null); })
+        R.botao("Novo processo", "mais", "ppr-pri", function () { formProcesso(null, null); })
       ])
     ]));
     est.corpo.appendChild(est.proc.contagem);
@@ -364,7 +381,7 @@
       if (seq !== P.seq) return;
       P.tabela.textContent = "";
       P.faixa.textContent = "";
-      P.faixa.appendChild(el("div", { class: "ry-alerta erro", text: msgErro(e) }));
+      P.faixa.appendChild(el("div", { class: "ppr-alerta ppr-alerta-bad", text: msgErro(e) }));
     });
   }
   function renderTabelaProcessos(j) {
@@ -390,7 +407,7 @@
         el("td", { class: "ppr-acoes" }, [
           p.link_autos ? el("a", { class: "ry-btn ry-peq", href: p.link_autos, target: "_blank", rel: "noopener", text: "Autos" }) : null,
           el("button", { type: "button", class: "ry-btn ry-peq", text: "Editar", on: { click: function () { formProcesso(p, null); } } }),
-          el("button", { type: "button", class: "ry-btn ry-peq ry-perigo", text: "Excluir", on: { click: function () { excluirProcesso(p); } } })
+          el("button", { type: "button", class: "ry-btn ry-peq ppr-perigo", text: "Excluir", on: { click: function () { excluirProcesso(p); } } })
         ])
       ]));
     });
@@ -432,11 +449,11 @@
         dica.textContent = "Tribunal pelo número: " + t;
         if (!c.tribunal.value.trim()) c.tribunal.value = t;
       } else if (!/^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/.test(c.numero.value)) {
-        dica.className = "ry-ajuda"; dica.style.color = "var(--esc-ambar,#b80)";
+        dica.className = "ry-ajuda"; dica.style.color = "var(--ppr-warn)";
         dica.textContent = "Fora do padrão CNJ. Confira o número (processos de conselho ou número próprio são aceitos).";
       }
     });
-    var salvar = R.botao(ed ? "Salvar alterações" : "Salvar processo", "check", "ry-pri", function () { gravar(); });
+    var salvar = R.botao(ed ? "Salvar alterações" : "Salvar processo", "check", "ppr-pri", function () { gravar(); });
     function gravar() {
       var body = {
         cliente: c.cliente.value.trim(), numero: c.numero.value.trim(), tribunal: c.tribunal.value.trim(),
@@ -459,7 +476,7 @@
     }
     var corpoForm = el("div", { class: "ppr-bloco" });
     if (pr && (pr.origem || pr.nb || pr.protocolo || pr.indeferimento || pr.recurso_prazo)) {
-      corpoForm.appendChild(el("div", { class: "ry-alerta", html: ico("doc", 16) }));
+      corpoForm.appendChild(el("div", { class: "ppr-alerta", html: ico("doc", 16) }));
       corpoForm.lastChild.appendChild(el("div", {}, [
         el("b", { text: "Veio do " + (ORIGENS_INSS[pr.origem] || pr.origem || "outra tela") + ". " }),
         el("span", { text: "Confira os dados abaixo e complete o número do processo judicial, que não vem do INSS." }),
@@ -508,7 +525,7 @@
       el("div", { class: "ppr-fim" }, [
         R.botao("Previsão de pagamento", "calendario", "ry-peq", abrirPrevisao),
         R.botao("Importar CSV", "doc", "ry-peq", function () { importar("rpvs"); }),
-        R.botao("Novo caso", "mais", "ry-pri", function () { formRpv(null); })
+        R.botao("Novo caso", "mais", "ppr-pri", function () { formRpv(null); })
       ])
     ]));
     est.corpo.appendChild(V.chips);
@@ -551,7 +568,7 @@
       if (seq !== V.seq) return;
       V.tabela.textContent = "";
       V.faixa.textContent = "";
-      V.faixa.appendChild(el("div", { class: "ry-alerta erro", text: msgErro(e) }));
+      V.faixa.appendChild(el("div", { class: "ppr-alerta ppr-alerta-bad", text: msgErro(e) }));
     });
   }
   function renderKpis(k) {
@@ -580,9 +597,9 @@
       var previsao = pago ? "Pago em " + (R.dataBR(x.pago_em) || "–") : (x.previsao ? R.dataBR(x.previsao) : "–");
       var previsaoSub = pago ? "" : (x.previsao ? (x.previsao_automatica ? "automática" : "manual") : "informe a data-base");
       var acoes = [];
-      if (!pago) acoes.push(el("button", { type: "button", class: "ry-btn ry-peq ry-ok", text: "Marcar pago", on: { click: function () { marcarPago(x); } } }));
+      if (!pago) acoes.push(el("button", { type: "button", class: "ry-btn ry-peq ppr-verde", text: "Marcar pago", on: { click: function () { marcarPago(x); } } }));
       acoes.push(el("button", { type: "button", class: "ry-btn ry-peq", text: "Editar", on: { click: function () { formRpv(x); } } }));
-      acoes.push(el("button", { type: "button", class: "ry-btn ry-peq ry-perigo", text: "Excluir", on: { click: function () { excluirRpv(x); } } }));
+      acoes.push(el("button", { type: "button", class: "ry-btn ry-peq ppr-perigo", text: "Excluir", on: { click: function () { excluirRpv(x); } } }));
       corpo.appendChild(el("tr", { class: (x.conferir ? "ppr-conf " : "") + (pago ? "ppr-pago" : "") }, [
         el("td", {}, [
           el("span", { class: "ppr-cli", text: x.cliente }),
@@ -591,7 +608,7 @@
         ]),
         el("td", { class: "ry-num ppr-mono", text: x.numero || "–" }),
         el("td", { text: x.tipo }),
-        el("td", {}, [tag(x.etapa_nome, TIPO_TOM[x.etapa] || "ry-chip k-cinza")]),
+        el("td", {}, [tag(x.etapa_nome, TIPO_TOM[x.etapa] || "ppr-tag ppr-tag-muted")]),
         el("td", { class: "ry-num", text: brl(x.valor) }),
         el("td", {}, [el("span", { text: x.situacao || "–" }), el("span", { class: "ppr-sub", text: x.proximo || "" })]),
         el("td", { class: "ry-num", text: R.dataBR(x.data_doc) || "–" }),
@@ -647,7 +664,7 @@
     preencherSelect(c.etapa, O.etapas.map(function (e) { return [e.id, e.nome]; }), base.etapa || "g3");
     preencherSelect(c.pasta, O.pastas.map(function (p) { return [p, p]; }), base.pasta || "Em andamento");
     var msg = el("p", { class: "ppr-msg", role: "status" });
-    var salvar = R.botao(ed ? "Salvar alterações" : "Salvar caso", "check", "ry-pri", function () { gravar(); });
+    var salvar = R.botao(ed ? "Salvar alterações" : "Salvar caso", "check", "ppr-pri", function () { gravar(); });
     function gravar() {
       var valor = parseValor(c.valor.value);
       if (Number.isNaN(valor)) { msg.className = "ppr-msg erro"; msg.textContent = "Valor inválido. Use o formato 12.345,67 ou deixe em branco."; return; }
@@ -705,7 +722,7 @@
       campos[t] = el("input", { class: "ry-inp", type: "number", min: "0", max: "3650", step: "1", value: String(O.previsao_dias[t] != null ? O.previsao_dias[t] : O.previsao_padrao[t] || 60) });
       return el("div", { class: "ppr-lin" }, [el("span", { text: t }), campos[t]]);
     });
-    var salvar = R.botao("Salvar prazos", "check", "ry-pri", function () {
+    var salvar = R.botao("Salvar prazos", "check", "ppr-pri", function () {
       var dias = {};
       for (var k in campos) {
         var n = Number(campos[k].value);
@@ -739,7 +756,7 @@
     var arquivo = el("input", { type: "file", accept: ".csv,text/csv", "aria-label": "Escolher arquivo CSV" });
     var previa = el("div", { class: "ppr-bloco" });
     var msg = el("p", { class: "ppr-msg", role: "status" });
-    var btnPrevia = R.botao("Conferir prévia", "lupa", "ry-pri", function () { rodar(false); });
+    var btnPrevia = R.botao("Conferir prévia", "lupa", "ppr-pri", function () { rodar(false); });
     var btnGravar = null;
     arquivo.addEventListener("change", function () {
       var f = arquivo.files && arquivo.files[0];
@@ -767,10 +784,10 @@
     function mostrarPrevia(r) {
       previa.textContent = "";
       previa.appendChild(el("div", { class: "ppr-resumo" }, [
-        tag("Lidas: " + r.lidas, "ry-chip k-cinza"),
-        tag("Novas: " + r.novas, "ry-chip k-verde"),
-        r.ja_cadastradas.length ? tag("Já cadastradas: " + r.ja_cadastradas.length, "ry-chip k-ambar") : null,
-        r.erros.length ? tag("Com erro: " + r.erros.length, "ry-chip k-vermelho") : null
+        tag("Lidas: " + r.lidas, "ppr-tag ppr-tag-muted"),
+        tag("Novas: " + r.novas, "ppr-tag ppr-tag-ok"),
+        r.ja_cadastradas.length ? tag("Já cadastradas: " + r.ja_cadastradas.length, "ppr-tag ppr-tag-warn") : null,
+        r.erros.length ? tag("Com erro: " + r.erros.length, "ppr-tag ppr-tag-bad") : null
       ]));
       if (r.erros.length) {
         previa.appendChild(el("p", { class: "ry-ajuda", text: "Linhas com erro não entram. Corrija a planilha e confira de novo:" }));
@@ -785,7 +802,7 @@
         })));
       }
       if (r.novas > 0) {
-        btnGravar = R.botao("Gravar " + r.novas + (r.novas === 1 ? " linha" : " linhas"), "check", "ry-pri", function () { rodar(true); });
+        btnGravar = R.botao("Gravar " + r.novas + (r.novas === 1 ? " linha" : " linhas"), "check", "ppr-pri", function () { rodar(true); });
         previa.appendChild(el("div", { class: "ppr-foot" }, [btnGravar]));
       } else {
         previa.appendChild(el("p", { class: "ppr-msg", text: "Nenhuma linha nova para gravar." }));

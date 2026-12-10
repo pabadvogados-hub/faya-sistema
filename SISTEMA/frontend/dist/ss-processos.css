@@ -48,6 +48,6 @@ html[data-visual-tema="comando"] input[placeholder^="Buscar cliente"]:focus {
 
 /* Tema claro: papel creme, texto petroleo */
 html[data-visual-tema="comando"][data-tema="claro"] .sli-item.sli-ativa {
-  background: linear-gradient(135deg, rgba(156, 106, 53, .14), rgba(154, 46, 72, .06)) !important;
-  border-color: rgba(156, 106, 53, .5) !important;
+  background: linear-gradient(135deg, rgba(166, 124, 30, .14), rgba(154, 46, 72, .06)) !important;
+  border-color: rgba(166, 124, 30, .5) !important;
 }

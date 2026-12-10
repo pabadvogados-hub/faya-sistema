@@ -5,7 +5,7 @@
 
 /* Cabecalho do painel de conversas: titulo forte, selo "AO VIVO" com ponto verde */
 .panel:has(.live-dot) .live-dot {
-  box-shadow: 0 0 0 3px rgba(74, 190, 128, .16), 0 0 8px rgba(74, 190, 128, .55);
+  box-shadow: 0 0 0 3px rgba(124, 196, 155, .16), 0 0 8px rgba(124, 196, 155, .55);
 }
 
 /* Estado vazio da lista e do painel de conversa: texto discreto, centralizado */
@@ -24,11 +24,11 @@ html[data-tema="claro"] .panel:has(.live-dot) ~ .panel .muted {
   background-color: #F1E3E7;
 }
 html[data-tema="claro"] .panel:has(.live-dot) ~ .panel {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
 }
 
 /* Foco cobre nos campos de busca do painel de conversas */
 .panel:has(.live-dot) input:focus-visible {
-  outline: 2px solid rgba(138, 100, 20, .55);
+  outline: 2px solid rgba(154, 91, 12, .55);
   outline-offset: 2px;
 }

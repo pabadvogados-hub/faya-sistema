@@ -368,7 +368,7 @@
   var CSS_CENTRAL = [
     'html[data-visual-tema="comando"] #cm-central{position:relative}',
     'html[data-visual-tema="comando"] #cm-central [hidden]{display:none !important}',
-    'html[data-visual-tema="comando"] #cm-central .ss-frase{display:flex;align-items:flex-start;gap:10px;margin:-4px 0 16px;max-width:880px;font:500 15px/1.55 var(--cm-sans,Public Sans,sans-serif);color:var(--cm-ink-2,#E9DCE0)}',
+    'html[data-visual-tema="comando"] #cm-central .ss-frase{display:flex;align-items:flex-start;gap:10px;margin:-4px 0 16px;max-width:880px;font:500 15px/1.55 var(--cm-sans,Public Sans,sans-serif);color:var(--cm-ink-2,#F2E8EA)}',
     'html[data-visual-tema="comando"] #cm-central .ss-frase i{flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--cm-ouro,#D9B45A);box-shadow:0 0 0 3px rgba(217, 180, 90,.18),0 0 12px var(--cm-ouro,#D9B45A);animation:ss-vivo 2.4s ease-in-out infinite}',
     'html[data-visual-tema="comando"] #cm-central .ss-frase span{min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
     'html[data-visual-tema="comando"] #cm-central .cm-bento{grid-template-columns:repeat(12,minmax(0,1fr))}',
@@ -398,7 +398,7 @@
     'html[data-visual-tema="comando"] #cm-central .ss-fa svg{width:13px;height:13px}',
     'html[data-visual-tema="comando"] #cm-central .ss-fa:hover{background:rgba(217, 180, 90,.12)}',
     'html[data-visual-tema="comando"] #cm-central .ss-fa:focus-visible,html[data-visual-tema="comando"] #cm-central .ss-prev-linha:focus-visible,html[data-visual-tema="comando"] #cm-central button:focus-visible{outline:2px solid var(--cm-ouro,#D9B45A);outline-offset:2px}',
-    'html[data-visual-tema="comando"] #cm-central .ss-vazio{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:12px;border:1px dashed var(--cm-borda-on,rgba(217, 180, 90,.35));font:500 13px/1.5 var(--cm-sans,Public Sans,sans-serif);color:var(--cm-ink-2,#E9DCE0)}',
+    'html[data-visual-tema="comando"] #cm-central .ss-vazio{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:12px;border:1px dashed var(--cm-borda-on,rgba(217, 180, 90,.35));font:500 13px/1.5 var(--cm-sans,Public Sans,sans-serif);color:var(--cm-ink-2,#F2E8EA)}',
     'html[data-visual-tema="comando"] #cm-central .ss-vazio svg{flex:none;width:22px;height:22px;padding:6px;border-radius:50%;color:var(--cm-ok,#7CC49B);background:rgba(124, 196, 155,.1)}',
     'html[data-visual-tema="comando"] #cm-central .ss-vazio .ss-fa{margin-left:auto;flex:none}',
     'html[data-visual-tema="comando"] #cm-central .ss-vazio-p{margin:0;padding:14px 4px;font:500 12.5px/1.5 var(--cm-sans,Public Sans,sans-serif);color:var(--cm-ink-3,#B3A2A7)}',

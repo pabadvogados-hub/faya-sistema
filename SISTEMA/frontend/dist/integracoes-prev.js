@@ -15,23 +15,23 @@
 
   var CSS = ".ip-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}" +
     ".ip-tela h1{font-family:Newsreader,Spectral,Georgia,serif;font-size:26px;color:#7A1F35;margin:0 0 4px}" +
-    ".ip-tela .ip-sub{color:var(--muted,#6b5a5f);margin:0 0 20px;font-size:14px}" +
+    ".ip-tela .ip-sub{color:var(--muted,#6F5E63);margin:0 0 20px;font-size:14px}" +
     ".ip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:22px}" +
-    ".ip-card{background:var(--surface,#fff);border:1px solid #e3d5da;border-radius:10px;padding:16px 18px}" +
+    ".ip-card{background:var(--surface,#FFFFFF);border:1px solid #E3DADC;border-radius:10px;padding:16px 18px}" +
     ".ip-card h3{font-family:Newsreader,Spectral,Georgia,serif;margin:0 0 8px;font-size:17px;color:#2A1A1E}" +
     ".ip-chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin-right:6px;background:#F1E3E7;color:#7A1F35}" +
-    ".ip-chip.v{background:#E4F2E6;color:#1f5a2a}.ip-chip.a{background:#FBF1DA;color:#7a5a10}" +
-    ".ip-btn{background:#7A1F35;color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;font-size:13px;margin-top:8px}" +
-    ".ip-btn:hover{background:#9A2E48}.ip-btn.s{background:#fff;color:#7A1F35;border:1px solid #7A1F35}" +
+    ".ip-chip.v{background:#DDEEE4;color:#2F6B4A}.ip-chip.a{background:#F8E9CF;color:#9A5B0C}" +
+    ".ip-btn{background:#7A1F35;color:#FFFFFF;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;font-size:13px;margin-top:8px}" +
+    ".ip-btn:hover{background:#9A2E48}.ip-btn.s{background:#FFFFFF;color:#7A1F35;border:1px solid #7A1F35}" +
     ".ip-btn:disabled{opacity:.5;cursor:default}" +
-    ".ip-lin{margin:4px 0;font-size:13px}.ip-nota{font-size:12px;color:#6b5a5f;margin-top:8px}" +
+    ".ip-lin{margin:4px 0;font-size:13px}.ip-nota{font-size:12px;color:#6F5E63;margin-top:8px}" +
     ".ip-campo{display:flex;justify-content:space-between;gap:10px;margin:5px 0;font-size:13px}" +
-    ".ip-campo input{width:190px;padding:4px 6px;border:1px solid #d7c4cb;border-radius:5px}" +
+    ".ip-campo input{width:190px;padding:4px 6px;border:1px solid #E3DADC;border-radius:5px}" +
     ".ip-tab{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}" +
-    ".ip-tab th,.ip-tab td{text-align:left;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top}" +
-    ".ip-tab th{color:#7A1F35;font-weight:600}.ip-teor{max-width:460px;font-size:12px;color:#4a3a3f}" +
+    ".ip-tab th,.ip-tab td{text-align:left;padding:6px 8px;border-bottom:1px solid #E3DADC;vertical-align:top}" +
+    ".ip-tab th{color:#7A1F35;font-weight:600}.ip-teor{max-width:460px;font-size:12px;color:#6F5E63}" +
     ".ip-msg{padding:8px 12px;border-radius:7px;margin:8px 0;font-size:13px;background:#F1E3E7;color:#2A1A1E}" +
-    ".ip-msg.erro{background:#F8DADA;color:#6b1111}";
+    ".ip-msg.erro{background:#F7E0E1;color:#A3262F}";
 
   function injetarCss() {
     if (document.getElementById("ss-ip-estilos")) return;

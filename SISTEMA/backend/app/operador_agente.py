@@ -1,9 +1,9 @@
-"""OPERADOR TECNICO DOS AGENTES (02/10/2026). Pedido do Titular: "quero que o Assistente e o Assistente TENHAM
+"""OPERADOR TECNICO DOS AGENTES (02/10/2026). Pedido da titular: "quero que os assistentes TENHAM
 PERMISSAO TOTAL AO BACKEND para realizar tudo que realizamos aqui" (aqui = o Claude Code dele).
 
 O agente so registra o pedido aqui; quem executa e o vigia SYNC/operador_agente.py (cron de 1 em 1
 minuto), que roda o Claude Code da ASSINATURA na VPS (sem credito de API) com Bash, Python, o banco,
-o Drive, o ADVBOX e as integracoes. Ele roda como o usuario do sistema (www-data): mexe nos DADOS como
+o Drive e as integracoes do escritorio. Ele roda como o usuario do sistema (www-data): mexe nos DADOS como
 o sistema mexe, mas nao reinstala servidor, nao mexe nos robos agendados e nao troca codigo do root.
 Antes de cada operacao o banco ganha uma copia (/var/backups/esc_operador). O resultado volta na
 conversa do agente.

@@ -39,7 +39,7 @@ def _titular():
 
 def persona():
     """Abertura do prompt das IAs da conferência, com o escritório e a titular da configuração."""
-    return 'Você é a IVA, advogada sênior do %s, ao lado de %s. ' % (_escritorio(), _titular())
+    return 'Você é a assistente de conferência jurídica do %s, ao lado de %s. ' % (_escritorio(), _titular())
 
 TRATAMENTOS = (
     'CIENCIA', 'ACOMPANHAMENTO', 'ATUALIZAR CLIENTE', 'AUDIENCIA', 'ANALISE', 'EMBARGOS DE DECLARACAO',
@@ -52,19 +52,19 @@ TRATAMENTOS = (
 PARA_QUEM = ('nosso', 'contraria', 'ambos', 'ciencia')
 
 REGRAS_APROVADAS = """REGRAS DA CONFERÊNCIA (padrão do sistema; as lições aprovadas pela advogada valem acima delas):
-R1. Decisão monocrática de relator: sempre ANALISE com prazo de cautela (15 dias úteis no cível, 8 no trabalhista), salvo quando o próprio texto já aponta o agravo interno.
+R1. Decisão monocrática de relator: sempre ANALISE com prazo de cautela (15 dias úteis, pelo CPC; no JEF, o prazo do rito), salvo quando o próprio texto já aponta o agravo interno.
 R2. Cópia endereçada à parte contrária com decisão contra nós: abre a nossa providência, salvo se a intimação dirigida a nós já gerou a tarefa (veja as publicações irmãs no pacote).
-Contraminuta: somos o agravado (cabeçalho "Agravado: nosso cliente" ou "cumpra-se o art. 1.019, II") = CONTRAMINUTA, nunca interpor agravo. 8 dias no trabalhista, 15 no cível.
-D1. Impugnação à sentença de liquidação: 5 dias. Contestar cálculos (art. 879, 2o, CLT): 8 dias.
+Contraminuta: somos o agravado (cabeçalho "Agravado: nosso cliente" ou "cumpra-se o art. 1.019, II") = CONTRAMINUTA, nunca interpor agravo. 10 dias no JEF e 15 dias úteis no CPC (confira o rito de cada processo).
+D1. Impugnação ao cumprimento de sentença: 15 dias úteis (CPC, art. 525). Impugnação aos cálculos da contraparte: confira o prazo do rito.
 D3. Manifestação sobre embargos de declaração: 5 dias quando o despacho não fixa outro.
 D5. Recurso adesivo fica dentro das contrarrazões.
-D6. RO da reclamada (somos a reclamada e perdemos): a primeira etapa é a decisão do cliente, recorrer ou liquidar.
+D6. Sentença ou acórdão contra o segurado (somos o autor e perdemos): a primeira etapa é a decisão do cliente, recorrer ou cumprir.
 D7. Petição de meio: a advogada (ou quem a equipe indicar) escreve; a controladoria protocola.
-D8. Agravo de petição só quando o texto pede de forma explícita ou quando é decisão em embargos à execução ou em impugnação.
+D8. Agravo de instrumento só quando o texto pede de forma explícita ou quando é decisão interlocutória que cabe no rito.
 D9. Decisão contra nós: RO ou RR nosso. A parte contrária recorreu: contrarrazões. Decisão a nosso favor: ciência e acompanhar se a outra parte recorre.
 D10. Audiência: diga a espécie (inicial, una, instrução, conciliação) e a data.
 D11. Determinação de acordo: atualizar o cliente, proposta do cliente, tentativa pela advogada, parcelamento por último.
-D13. Determinação de pagamento: atendendo o reclamante, é receita a prever (alvará e expedição do MLE); atendendo a reclamada, é fila de acordo.
+D13. Determinação de pagamento: atendendo o segurado, é receita a prever (alvará e expedição de RPV ou precatório); atendendo a parte contrária, é fila de acordo.
 Ordem para a parte contrária, perito ou secretaria não abre prazo nosso: é ciência, e o prazo da contrária só se acompanha em pagamento, depósito e obrigação com multa.
 Prazo contado a partir de outro ato (por exemplo, testemunhas até 5 dias antes da audiência) não conta da publicação."""
 

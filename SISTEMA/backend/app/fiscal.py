@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """O FISCAL: olha a operação inteira e aponta o que vai dar problema, antes de dar.
 
-07/11/2026: "sempre coloque um revisor para avaliar que está tudo fluindo bem, inclua um
-agente fiscal do trabalho para antecipar e mitigar os problemas".
+Pedido de 07/11/2026: um revisor para avaliar que a operação flui bem, e um fiscal para
+antecipar e mitigar os problemas.
 
 Não é um painel de números: é uma lista de coisas ERRADAS, cada uma com o que fazer. Toda
 verificação aqui nasceu de um problema que aconteceu de verdade, não de hipótese:
@@ -12,8 +12,8 @@ verificação aqui nasceu de um problema que aconteceu de verdade, não de hipó
 | card duplicado | 07/11: 185 números com dois cards, 5 com cliente fechado (nomes omitidos) |
 | fechado sem nome | 07/11: o cliente que a Advogada não achou no sistema |
 | telefone invisível | 07/11: 2.113 cards que a busca não encontrava |
-| produto divergente | 06/11: um cliente de campanha de GR fechando trabalhista |
-| parado esperando documento | a régua do GR: 4 dias sem CNH e o caso congela |
+| produto divergente | 06/11: um card de campanha fechado com produto diferente do quadro |
+| parado esperando documento | a régua de cobrança: 4 dias sem CNH e o caso congela |
 | tarefa velha | 07/11: tarefa de ligar aberta desde 03/11 sem ninguém ver |
 | esteira parada | se o cron morre, ninguém percebe até o cliente reclamar |
 
@@ -179,7 +179,7 @@ def produto_divergente(con):
 def parado_esperando_documento(con, dias=4, ate=90):
     """Fechou, a esteira pediu documento, e o cliente não mandou nada há `dias`.
 
-    A régua do GR já liga para ele no 4º dia útil. O fiscal existe para o caso de a régua
+    A régua de cobrança já liga para ele no 4º dia útil. O fiscal existe para o caso de a régua
     não ter rodado, ou de o caso ter escapado dela.
     """
     fora = []
@@ -300,7 +300,7 @@ def esteira_parada(logs=None, minutos=90, so_quando_age=None, folga=360):
                                log=caminho))
             continue
         parado = int((agora - os.path.getmtime(caminho)) / 60)
-        # ESTEIRA QUE SO FALA QUANDO AGE (achado em 07/11/2026): o quadro do GR roda a cada
+        # ESTEIRA QUE SO FALA QUANDO AGE (achado em 07/11/2026): a esteira de automação roda a cada
         # minuto, mas so escreve no log quando move um card. Num sabado a tarde fica horas
         # calado, e isso e normal. Para essas vale a `folga`, bem maior, que ainda pega o
         # caso de ela estar morta de verdade.

@@ -29,7 +29,7 @@
     + ".parc-tbl th,.parc-tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);white-space:nowrap}"
     + ".parc-tbl td.parc-caso{white-space:normal;min-width:180px}"
     + ".parc-tbl th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}"
-    + ".parc-linha{cursor:pointer}.parc-linha:hover{background:color-mix(in srgb,var(--gold) 7%,transparent)}"
+    + ".parc-linha{cursor:pointer}.parc-linha:hover{background:var(--surface-2)}"
     + ".parc-link{word-break:break-all;font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:12.5px}"
     + ".parc-aviso{padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:13px;color:var(--muted);margin:10px 0}"
     + ".parc-sit{font-size:12.5px;font-weight:600}"

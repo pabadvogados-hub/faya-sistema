@@ -336,19 +336,6 @@ def _processo(c, termo):
             "adversa": " / ".join(x["nome"] for x in partes if str(x["papel"] or "").upper().startswith("PARTE CONTR"))}
 
 
-def _advbox():
-    """O modulo do ADVBOX le a chave do ambiente e da sys.exit sem ela: carrega o .env antes."""
-    import sys as _sys
-    from dotenv import load_dotenv
-    from .config import ENV_CENTRAL
-    load_dotenv(str(ENV_CENTRAL))
-    if "/opt/escritorio/INTEGRACOES" not in _sys.path:
-        _sys.path.insert(0, "/opt/escritorio/INTEGRACOES")
-    import advbox_integration as ab
-    import tarefas_esc as tp
-    return ab, tp
-
-
 def _cnj_do_pedido(c, numero):
     """O CNJ que a producao vai usar: pedido pelo nome da parte tem de chegar la como numero."""
     from . import lua_autos as LA
@@ -387,84 +374,6 @@ def escrever_peca(c, ctx, tipo_peca, instrucoes, tarefa_id=None, processo=None, 
 def minhas_pecas(c, ctx):
     from . import pecas_agente as PA
     return {"pecas": PA.listar(ctx["uid"])}
-
-
-def advbox_criar_tarefa(c, ctx, processo, tipo, responsaveis, comentario, data=None, prazo_fatal=None, urgente=False):
-    pr = _processo(c, processo)
-    if not pr:
-        return {"erro": "não achei o processo %s no cadastro" % processo}
-    if pr.get("ambiguo"):
-        return {"erro": "achei mais de um processo: %s. Diga o número." % ", ".join(pr["ambiguo"])}
-    if not pr.get("lawsuit_id"):
-        return {"erro": "esse processo não está ligado ao ADVBOX (sem id do ADVBOX no cadastro)"}
-    try:
-        ab, tp = _advbox()
-        task_id = ab.buscar_tipo_tarefa(str(tipo))
-    except BaseException as e:
-        return {"erro": "ADVBOX indisponível agora: %s" % str(e)[:120]}
-    if not task_id:
-        return {"erro": "não existe tipo de tarefa \"%s\" no ADVBOX" % tipo}
-    inverso = {v: k for k, v in tp.USUARIOS.items()}
-    todos = c.execute("SELECT id, nome FROM usuarios WHERE ativo=1").fetchall()
-    guests, nomes, falta = [], [], []
-    for n in (responsaveis or []):
-        alvo = str(n).strip().lower()
-        u = next((x for x in todos if (x["nome"] or "").lower().split()[0] == alvo.split()[0]), None) if alvo else None
-        if u and inverso.get(u["id"]):
-            guests.append(inverso[u["id"]])
-            nomes.append(u["nome"].split()[0])
-        else:
-            falta.append(str(n))
-    if falta or not guests:
-        return {"erro": "não achei no ADVBOX: %s" % (", ".join(falta) or "responsável")}
-    texto = str(comentario or "").strip() + "\n\n(Criada por %s a pedido de %s, pelo Sistema Faya Barreiros.)" % (ctx["agente"], ctx["primeiro"])
-    args = {"lawsuit_id": pr["lawsuit_id"], "task_id": task_id, "guests": guests, "comentario": texto,
-            "data": data or None, "prazo_fatal": prazo_fatal or None, "urgente": bool(urgente),
-            "resumo": "%s no ADVBOX para %s, processo %s" % (str(tipo).upper(), ", ".join(nomes), pr["numero"])}
-    return pedir_confirmacao(c, ctx, "advbox_criar_tarefa", args,
-                             "Criar tarefa NO ADVBOX (depois não dá para apagar): %s, processo %s (%s), para %s%s%s%s.\n"
-                             "Texto: \"%s\"" % (str(tipo).upper(), pr["numero"],
-                                                " / ".join(x["nome"] for x in pr["clientes"][:2]) or "-", ", ".join(nomes),
-                                                ", data " + data if data else "", ", prazo fatal " + prazo_fatal if prazo_fatal else "",
-                                                ", urgente" if urgente else "", str(comentario or "").strip()[:500]))
-
-
-def _advbox_criar_tarefa(c, ctx, lawsuit_id, task_id, guests, comentario, data=None, prazo_fatal=None, urgente=False, resumo=""):
-    ab, _ = _advbox()
-    try:
-        r = ab.criar_publicacao(lawsuit_id, task_id, guests, comentario, None, prazo_fatal, urgente, data)
-    except BaseException as e:
-        return {"erro": "o ADVBOX recusou: %s" % str(e)[:160]}
-    if not r:
-        return {"erro": "o ADVBOX não confirmou a criação"}
-    ctx["registrar"]("advbox_criar_tarefa", lawsuit_id, "Criei tarefa " + resumo, {"resposta": str(r)[:300]})
-    return {"ok": True, "feito": "Criei tarefa " + resumo + "."}
-
-
-def advbox_andamento(c, ctx, processo, texto, data=None):
-    pr = _processo(c, processo)
-    if not pr or pr.get("ambiguo") or not pr.get("lawsuit_id"):
-        return {"erro": "processo não encontrado ou sem ligação com o ADVBOX"}
-    texto = str(texto or "").strip()
-    if len(texto) < 10:
-        return {"erro": "o andamento precisa de pelo menos 10 caracteres"}
-    dia = dt.date.fromisoformat(data).strftime("%d/%m/%Y") if data else dt.date.today().strftime("%d/%m/%Y")
-    return pedir_confirmacao(c, ctx, "advbox_andamento",
-                             {"lawsuit_id": pr["lawsuit_id"], "data": dia, "texto": texto, "numero": pr["numero"]},
-                             "Lançar andamento NO ADVBOX (depois não dá para apagar) no processo %s, data %s:\n\"%s\""
-                             % (pr["numero"], dia, texto[:600]))
-
-
-def _advbox_andamento(c, ctx, lawsuit_id, data, texto, numero=""):
-    ab, _ = _advbox()
-    try:
-        r = ab.criar_movimentacao(lawsuit_id, data, texto)
-    except BaseException as e:
-        return {"erro": "o ADVBOX recusou: %s" % str(e)[:160]}
-    if not r:
-        return {"erro": "o ADVBOX não confirmou o andamento"}
-    ctx["registrar"]("advbox_andamento", lawsuit_id, "Lancei andamento no ADVBOX (processo %s)" % numero, {"texto": texto})
-    return {"ok": True, "feito": "Lancei o andamento no ADVBOX, processo %s." % numero}
 
 
 def mensagem_cliente(c, ctx, texto, cliente=None, processo=None, telefone=None):
@@ -1283,19 +1192,6 @@ FERRAMENTAS = {
              "required": ["tipo_peca", "instrucoes"]}},
         {"name": "minhas_pecas", "description": "As peças pedidas para a produção e a situação de cada uma.",
          "input_schema": {"type": "object", "properties": {}}},
-        {"name": "advbox_criar_tarefa",
-         "description": "Cria tarefa NO ADVBOX num processo (não dá para apagar depois). Sempre volta com prévia para "
-                        "confirmar. Responsáveis pelo primeiro nome.",
-         "input_schema": {"type": "object", "properties": {
-             "processo": {"type": "string", "description": "número CNJ ou nome do cliente"}, "tipo": _S,
-             "responsaveis": {"type": "array", "items": _S}, "comentario": _S,
-             "data": {"type": "string", "description": "AAAA-MM-DD"}, "prazo_fatal": {"type": "string", "description": "AAAA-MM-DD"},
-             "urgente": {"type": "boolean"}}, "required": ["processo", "tipo", "responsaveis", "comentario"]}},
-        {"name": "advbox_andamento", "description": "Lança um andamento (movimentação manual) no processo NO ADVBOX. "
-                                                    "Sempre volta com prévia para confirmar.",
-         "input_schema": {"type": "object", "properties": {"processo": _S, "texto": _S,
-                                                           "data": {"type": "string", "description": "AAAA-MM-DD"}},
-                          "required": ["processo", "texto"]}},
         {"name": "mensagem_cliente",
          "description": "Manda mensagem no WhatsApp do escritório para um CLIENTE (acha o telefone pelo processo ou pelo "
                         "nome no cadastro). Sempre volta com prévia para confirmar. Linguagem simples, sem prometer resultado.",
