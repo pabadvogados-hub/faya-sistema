@@ -494,7 +494,7 @@ def run_intake(pdf_path, docs_extras=None, modo_teste=False, dados_crm=None, qua
 
 if __name__ == '__main__':  # teste offline, sem IA, sem Drive, sem banco. Dados fictícios (exemplo).
     exemplo = {'nome': 'SEGURADO EXEMPLO DA SILVA', 'cpf': '000.000.000-00', 'rg': '00.000.000-0 SSP/BA',
-               'nacionalidade': 'brasileiro', 'estado_civil': 'casado', 'profissao': 'motorista (exemplo)',
+               'nacionalidade': 'brasileiro', 'estado_civil': 'casado', 'profissao': 'aposentado (exemplo)',
                'endereco': 'Rua Exemplo, 100', 'bairro': 'Centro', 'cidade': 'Salvador', 'estado': 'BA',
                'cep': '40000-000', 'beneficio_pretendido': 'Auxílio por incapacidade (auxílio-doença)',
                'ja_pediu_inss': 'Sim, foi negado', 'nb': '000.000.000-0', 'der': '01/01/2026',

@@ -1,4 +1,4 @@
-"""Prazo processual por TRIBUNAL (TJSP, TRT2, TRF3; tambem TJMG, TRT3, TRF6) para a rotina diaria do DJEN.
+"""Prazo processual por TRIBUNAL (padrao do escritorio, BA: TJBA, TRF1, TRT5; tambem TJSP, TRF3, TRT2, TJMG, TRT3, TRF6, STJ) para a rotina diaria do DJEN.
 
 Contrato do escritorio, item d: o termo final e calculado em dias uteis e o vencimento INTERNO
 fica 2 (dois) dias antes do termo final, recuando para o dia util anterior se cair em fim de
@@ -405,7 +405,7 @@ def _cidade_escritorio() -> str:
 def dia_de_expediente(d, tribunal: str = '', comarca: str = '') -> bool:
     """Dia em que o escritorio e o tribunal trabalham: seg-sex, sem feriado nacional, do tribunal, da comarca
     e da cidade do escritorio (feriado municipal cadastrado na comarca da cidade em QUALQUER tribunal de
-    TRIBUNAIS: Sao Paulo -> TJSP/TRT2). A suspensao de prazos nao conta aqui."""
+    TRIBUNAIS: comarca Sao Paulo -> TJSP/TRT2; UF BA -> TJBA/TRT5/TRF1). A suspensao de prazos nao conta aqui."""
     d = _como_data(d)
     if d is None or d.weekday() >= 5 or _nacional(d):
         return False

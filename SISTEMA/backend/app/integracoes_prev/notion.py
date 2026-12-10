@@ -151,7 +151,7 @@ def valor_propriedade(prop: dict | None) -> str:
 
 
 def _data_br(iso: str | None) -> str:
-    """'2026-12-10' ou '2026-12-10T09:00:00.000-03:00' -> '10/12/2026' (padrao PAB)."""
+    """'2026-12-10' ou '2026-12-10T09:00:00.000-03:00' -> '10/12/2026' (formato brasileiro)."""
     if not iso:
         return ''
     m = re.match(r'(\d{4})-(\d{2})-(\d{2})', iso)

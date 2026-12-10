@@ -31,7 +31,7 @@ import re
 import unicodedata
 
 CONFIANCA_MINIMA = 0.6
-# "16.11.2026" (TRT24) e "16/11/2026": os dois jeitos de escrever a data.
+# "16.11.2026" (formato de alguns tribunais) e "16/11/2026": os dois jeitos de escrever a data.
 _RE_DATA = re.compile(r'\b\d{1,2}[./]\d{1,2}[./]\d{2,4}\b')
 
 

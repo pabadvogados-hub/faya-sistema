@@ -86,7 +86,7 @@ def _iso(dt: datetime | None) -> str | None:
 
 
 def _br(s) -> str:
-    """AAAA-MM-DD (ou datetime ISO) -> DD/MM/AAAA, como manda o padrao PAB."""
+    """AAAA-MM-DD (ou datetime ISO) -> DD/MM/AAAA (formato brasileiro)."""
     if not s or not isinstance(s, str):
         return s or '-'
     m = re.match(r'^(\d{4})-(\d{2})-(\d{2})', s)

@@ -395,7 +395,7 @@ def etapas_da_pericia(comp, hoje, uf=''):
 
 
 
-# Sem cobranca de audiencia no previdenciario (a cobranca por audiencia era de clientes empresa do PAB).
+# Sem cobranca de audiencia no previdenciario (a cobranca por audiencia era de outra carteira de clientes).
 # Funcao mantida para a assinatura: sempre (None, None).
 COBRANCA_AUDIENCIA = {}
 
@@ -1596,7 +1596,7 @@ def entregar_atualizacao(c, tarefa_id, relato, por=AUTOMACAO):
 
 
 # ---------------------------------------------------------------------------
-# Consultoria pelo canal central (legado do PAB; no previdenciario nao ha skill por cliente)
+# Consultoria pelo canal central (legado da base; no previdenciario nao ha skill por cliente)
 #
 # O cliente empresa manda a duvida pelo WhatsApp do escritorio; um agente que
 # so conhece a empresa dele colhe o problema, acalma, entende a urgencia e troca a
