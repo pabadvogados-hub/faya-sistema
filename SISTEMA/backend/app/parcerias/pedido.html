@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pedido de cálculo - Faya Barreiros Advocacia</title>
+<style>
+  :root { --bordo:#7A1F35; --bordo2:#9A2E48; --suave:#F1E3E7; --dourado:#A67C1E; --fundo:#F5F2F2; --texto:#2A1A1E; --cinza:#6b5a5f; --linha:#e2d6d9; --erro:#9b1c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:15px/1.5 "Public Sans", Inter, system-ui, sans-serif; }
+  header { background:var(--bordo); color:#fff; padding:26px 16px; border-bottom:3px solid var(--dourado); }
+  header h1 { margin:0; font:600 21px Newsreader, Spectral, Georgia, serif; }
+  header p { margin:4px 0 0; opacity:.85; font-size:13px; }
+  main { max-width:680px; margin:-12px auto 40px; padding:0 16px; }
+  form, .ok { background:#fff; border:1px solid var(--linha); border-radius:10px; padding:22px; display:grid; gap:14px; }
+  label { display:grid; gap:5px; font-size:13px; font-weight:600; color:var(--cinza); }
+  input, select, textarea { font:inherit; color:var(--texto); background:#fff; border:1px solid var(--linha); border-radius:6px; padding:9px 10px; width:100%; }
+  textarea { min-height:80px; resize:vertical; }
+  .ajuda { font-weight:400; font-size:12px; }
+  button { background:var(--bordo); color:#fff; border:0; border-radius:6px; padding:12px 18px; font-weight:600; font-size:15px; cursor:pointer; }
+  button:hover { background:var(--bordo2); }
+  button:disabled { opacity:.6; cursor:wait; }
+  .erro { color:var(--erro); font-size:13px; min-height:1em; }
+  .ok h2 { margin:0; font:600 19px Newsreader, Spectral, Georgia, serif; color:var(--bordo); }
+  .prot { font-family:"JetBrains Mono", Consolas, monospace; font-size:18px; font-weight:700; color:var(--bordo); }
+  .oculto { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pedido de cálculo</h1>
+  <p id="sub">Faya Barreiros Advocacia. Preencha os dados e anexe os documentos.</p>
+</header>
+<main>
+  <form id="f" novalidate>
+    <div class="erro" id="msg-inicial" role="alert"></div>
+    <label>Tipo de cálculo
+      <select name="tipo" id="tipo" required></select>
+    </label>
+    <label>Caso (descrição curta, sem nome completo do segurado)
+      <input name="caso" id="caso" maxlength="300" required>
+    </label>
+    <label>Número do processo <span class="ajuda">(opcional)</span>
+      <input name="processo" maxlength="60">
+    </label>
+    <label>Prazo do seu processo (fatal) <span class="ajuda">AAAA-MM-DD. Sem prazo, combinamos antes de começar.</span>
+      <input name="prazo_parceiro" type="date">
+    </label>
+    <label>Observações <span class="ajuda">(opcional)</span>
+      <textarea name="observacoes" maxlength="2000"></textarea>
+    </label>
+    <label>Documentos <span class="ajuda" id="ajuda-arq"></span>
+      <input name="arquivos" id="arquivos" type="file" multiple>
+    </label>
+    <input name="site" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="erro" id="erro" role="alert"></div>
+    <button type="submit" id="enviar">Enviar pedido</button>
+  </form>
+  <section class="ok oculto" id="ok" role="status">
+    <h2>Pedido recebido</h2>
+    <p>Protocolo: <span class="prot" id="prot"></span></p>
+    <p id="ok-prazo"></p>
+    <p class="ajuda">Guarde o protocolo. O escritório confirma o recebimento por e-mail ou WhatsApp.</p>
+  </section>
+</main>
+<script>
+(function () {
+  var token = location.pathname.split('/').filter(Boolean).pop();
+  var base = '/api/parcerias/publico/' + encodeURIComponent(token);
+  var f = document.getElementById('f'), erro = document.getElementById('erro');
+  var tipo = document.getElementById('tipo');
+  function mostrarErro(t) { erro.textContent = t || ''; }
+  fetch(base + '/info').then(function (r) {
+    if (!r.ok) return r.json().then(function (j) { throw new Error(j.detail || 'Link inválido.'); });
+    return r.json();
+  }).then(function (j) {
+    document.getElementById('sub').textContent = 'Parceiro: ' + j.parceiro + '. Preencha os dados e anexe os documentos.';
+    document.getElementById('ajuda-arq').textContent = 'Até ' + j.limite_arquivos + ' arquivos, ' + j.limite_mb + ' MB cada. PDF, imagem, Word, Excel, CSV, TXT ou ZIP.';
+    j.tipos.forEach(function (t) { var o = document.createElement('option'); o.value = t; o.textContent = t; tipo.appendChild(o); });
+  }).catch(function (e) {
+    document.getElementById('msg-inicial').textContent = e.message || 'Link inválido. Peça o link atualizado ao escritório.';
+    f.querySelectorAll('input,select,textarea,button').forEach(function (c) { c.disabled = true; });
+  });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    mostrarErro('');
+    var fd = new FormData(f);
+    var btn = document.getElementById('enviar');
+    btn.disabled = true;
+    fetch(base + '/pedido', { method: 'POST', body: fd }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.detail || 'Não foi possível enviar. Tente de novo.');
+        return j;
+      });
+    }).then(function (j) {
+      f.classList.add('oculto');
+      document.getElementById('prot').textContent = j.protocolo || 'recebido';
+      document.getElementById('ok-prazo').textContent = j.prazo_parceiro ? 'Prazo informado: ' + j.prazo_parceiro + '.' : 'Sem prazo informado: combinaremos antes de começar.';
+      document.getElementById('ok').classList.remove('oculto');
+    }).catch(function (e) {
+      mostrarErro(e.message);
+    }).finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

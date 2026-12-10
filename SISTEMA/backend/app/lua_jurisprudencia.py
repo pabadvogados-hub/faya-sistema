@@ -39,7 +39,7 @@ def _tribunais(pedidos):
         nome = re.sub(r"^(trt|trf)0+(?=\d)", r"\1", re.sub(r"[\s\-_.]", "", str(pedido).lower())) if pedido else ""
         if nome and nome not in unicos:
             unicos.append(nome)
-    return unicos or ["trf4"]   # Faya Barreiros: tributario -> TRF4 (e STJ nas consultas de tese)
+    return unicos or ["trf1"]   # Faya Barreiros: previdenciario -> TRF1 (Bahia); TNU e STJ nas consultas de tese
 
 
 def _perguntar_a_api(tribunal, termo):

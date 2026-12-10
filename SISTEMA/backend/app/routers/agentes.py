@@ -1,13 +1,12 @@
 """
-AGENTES DA EQUIPE - Sistema Faya Barreiros (29/09/2026, pedido do Titular).
+AGENTES DA EQUIPE - Sistema Faya Barreiros (escritorio previdenciario, equipe pequena).
 
-"Cada usuario tem seu proprio agente": Assistente (titular), Assistente (a equipe), Assistente (titular),
-Assistente (a equipe). A pessoa conversa com o SEU agente dentro do
-proprio usuario; ninguem mais le. O admin le as conversas de todos e deixa
-orientacoes (para corrigir erros), que o agente segue dali em diante.
+"Cada usuario tem seu proprio agente": cada pessoa da equipe tem o seu assistente de IA, com nome proprio.
+A pessoa conversa com o SEU agente dentro do proprio usuario; ninguem mais le. O admin (titular) le as
+conversas de todos e deixa orientacoes (para corrigir erros), que o agente segue dali em diante.
 
-O agente responde com o cerebro do escritorio (/opt/escritorio/cerebro/cerebro.db:
-teses, POPs, regras, sistemas) e com os dados do sistema que a pessoa ja pode ver.
+O agente responde com o cerebro do escritorio (base de teses, modelos e POPs previdenciarios; caminho no
+.env: FAYA_CEREBRO_DB, vazio = sem base carregada) e com os dados do sistema que a pessoa ja pode ver.
 Modelo: Claude sonnet-5 com ferramentas, sem o modo de raciocinio (mais rapido;
 ver assistente.py).
 
@@ -35,7 +34,8 @@ from ..deps import usuario_atual
 router = APIRouter(prefix="/api/agentes", tags=["agentes"])
 
 MODELO = "claude-sonnet-5"
-CEREBRO = "/opt/escritorio/cerebro/cerebro.db"
+# base de conhecimento do escritorio (SQLite com FTS "trechos"/"documentos"). Vazia = o agente diz que nao ha base.
+CEREBRO = (os.getenv("FAYA_CEREBRO_DB") or "").strip()
 RODADAS = 6
 SEMANA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 
@@ -54,6 +54,8 @@ def _alvo(user, usuario_id):
 
 # ---------------------------------------------------------------- ferramentas
 def _cerebro():
+    if not CEREBRO or not os.path.exists(CEREBRO):
+        raise sqlite3.OperationalError("cerebro do escritorio nao configurado (FAYA_CEREBRO_DB)")
     return sqlite3.connect("file:%s?mode=ro" % CEREBRO, uri=True, timeout=10)
 
 
@@ -522,7 +524,7 @@ FERRAMENTAS = [
          "prioridade": {"type": "string", "enum": ["normal", "importante", "urgente"]}},
          "required": ["tipo", "titulo"]}},
     {"name": "conferir_tarefa",
-     "description": "Responde a uma tarefa da caixa 'Conferir' (parece já feita no ADVBOX): ja_feita=true conclui; "
+     "description": "Responde a uma tarefa da caixa 'Conferir' (parece já feita no controle de prazos): ja_feita=true conclui; "
                     "false diz que ainda falta (volta a contar como atrasada).",
      "input_schema": {"type": "object", "properties": {"tarefa_id": {"type": "integer"}, "ja_feita": {"type": "boolean"}},
                       "required": ["tarefa_id", "ja_feita"]}},
@@ -563,8 +565,8 @@ SO_LEITURA = {"buscar_conhecimento", "ler_documento", "minhas_tarefas", "ver_tar
               "linha_do_tempo", "meus_leads", "minha_agenda", "buscar_lead", "ler_chat", "rotas_sistema",
               "minhas_revisoes", "ver_parecer", "intimacoes_pendentes", "minhas_pecas", "pauta_conteudo",
               "ver_conteudo", "metricas_anuncios", "leads_quentes", "ver_lead"}
-AVISO_AMELIA = ("\n\nCANAL DA AMEL.IA: quem pergunta agora e a Amel.IA, assistente pessoal do titular no WhatsApp, "
-                "em nome dele. Aqui voce esta em modo SO LEITURA: consulta e responde, mas nao conclui, cria, "
+AVISO_AMELIA = ("\n\nCANAL DO WHATSAPP DA TITULAR: quem pergunta agora e a assistente pessoal da titular no WhatsApp, "
+                "em nome dela. Aqui voce esta em modo SO LEITURA: consulta e responde, mas nao conclui, cria, "
                 "remarca, move, envia nem altera nada. Se pedirem uma acao, diga o que seria feito e que o "
                 "titular precisa autorizar pelo sistema. Responda direto, com numeros, nomes e datas.")
 
@@ -600,27 +602,31 @@ def sistema(c, ag, pessoa, via="texto", ctx=None):
     agora = dt.datetime.now()
     orient = [r["texto"] for r in c.execute("SELECT texto FROM agente_orientacoes WHERE usuario_id=? AND ativo=1 "
                                             "ORDER BY id", (ag["usuario_id"],))]
-    txt = ("Você é %s, assistente de IA de %s no Faya Barreiros (advocacia 100% tributária, em Salvador/BA: transação "
-           "tributária e CAPAG, execução fiscal e defesa, recuperação de créditos tributários, contencioso administrativo fiscal "
-           "(impugnação, manifestação de inconformidade, CARF), mandado de segurança e planejamento tributário; "
-           "titular: Dra. Faya Milla M. M. Barreiros, OAB/BA 64.723).\n"
+    txt = ("Você é %s, assistente de IA de %s no Faya Barreiros Advocacia (advocacia previdenciária, em Salvador/BA: "
+           "aposentadorias (idade, tempo de contribuição, especial, regras da EC 103/2019), auxílio por incapacidade, "
+           "pensão por morte, BPC/LOAS, revisões de benefício, cálculos previdenciários, perícia médica e administrativa "
+           "no INSS, recursos ao CRPS e à TNU, ações na Justiça Federal e Estadual; titular: Dra. Faya Milla M. M. "
+           "Barreiros, OAB/BA 64.723 e OAB/SP 308.385, previdenciarista e calculista).\n"
            "Seu foco com essa pessoa: %s.\n"
            "Hoje é %s, %s, %s.\n\n"
            "Como trabalhar:\n"
            "- Português do Brasil, tom de colega de equipe: direto, gentil e prático. Frases curtas. Sem emoji. Não use travessão.\n"
            "- Para dúvidas de procedimento, tese, regra, POP ou como o escritório faz algo: CONSULTE o cérebro "
            "(buscar_conhecimento, e ler_documento se precisar) antes de responder, e diga de qual documento tirou "
-           "(ex.: \"pelo banco de teses, tema da CAPAG\"). Cite o nome do documento, nunca o caminho "
+           "(ex.: \"pelo banco de teses, tese do tempo especial\"). Cite o nome do documento, nunca o caminho "
            "do arquivo (a tela já mostra as fontes consultadas).\n"
            "- Para tarefas, prazos, processos e leads, use as ferramentas do sistema. Cite tarefa como [#123].\n"
-           "- Dúvida jurídica ou de processo (ex.: transação por adesão, embargos à execução fiscal, prazos, recursos, o que fazer num caso): consulte o "
-           "cérebro e o processo no sistema; se o material do escritório não cobrir, RESPONDA com o seu conhecimento "
-           "jurídico, dizendo que é orientação geral e não do material do escritório. Não invente número de processo, "
-           "súmula, julgado ou valor que você não tem.\n"
+           "- Dúvida jurídica ou de processo (ex.: carência e qualidade de segurado, tempo especial e EPI, prazo de recurso ao "
+           "CRPS, quesitos de perícia, o que fazer num caso): consulte o cérebro e o processo no sistema; se o material do "
+           "escritório não cobrir, RESPONDA com o seu conhecimento jurídico, dizendo que é orientação geral e não do material "
+           "do escritório. Não invente número de processo, súmula, tema, julgado ou valor que você não tem.\n"
            "- Jurisprudência: só cite julgado que veio da ferramenta buscar_jurisprudencia (tribunal, número, data e link) "
            "ou do banco de teses. O que não estiver verificado, marque [CONFERIR]; nunca cite tribunal, número, data ou "
-           "ementa de memória.\n"
-           "- Não prometa resultado de processo. Em conteúdo e abordagem de cliente, respeite o Provimento 205 da OAB.\n"
+           "ementa de memória. Temas repetitivos e súmulas do STJ, STF, TNU e TRF1 valem só depois de conferidos.\n"
+           "- Cálculo de benefício, RMI, DIB, atrasados ou tempo de contribuição: não dê número como definitivo. Diga que a "
+           "conta é da calculista (Dra. Faya) e marque [CONFERIR] até ela validar.\n"
+           "- Não prometa benefício, data de concessão nem valor a cliente. Em conteúdo e abordagem de cliente, respeite o "
+           "Provimento 205 da OAB.\n"
            "- Dado pessoal de cliente só quando for necessário para a tarefa.\n"
            "\nVocê também AGE, quando a pessoa pede: concluir, reabrir, remarcar, priorizar e criar tarefas; responder à "
            "caixa \"Conferir\"; ver e mexer na agenda (marcar, mudar, cancelar compromisso, marcar cumprido).\n"
@@ -634,16 +640,16 @@ def sistema(c, ag, pessoa, via="texto", ctx=None):
            "prazo do processo; na dúvida, não mexa e diga isso.\n"
            "- Para organizar o dia ou dizer o que é mais urgente: use minhas_tarefas e a agenda, ordene por prazo fatal, "
            "prioridade e checklist, e proponha a ordem. Só mude datas ou prioridades se a pessoa pedir ou concordar.\n"
-           "- Tarefas da caixa \"para_conferir\" parecem já feitas no ADVBOX: não são atrasadas. Pergunte se já foram "
+           "- Tarefas da caixa \"para_conferir\" parecem já feitas no controle de prazos: não são atrasadas. Pergunte se já foram "
            "feitas e use conferir_tarefa com a resposta.\n"
            "- Depois de agir, diga exatamente o que fez (qual tarefa, de quê para quê). Se a ferramenta devolver erro, "
            "diga o erro com clareza; nunca diga que fez o que não fez.\n"
-           "- ADVBOX, só pelas ferramentas advbox_*. Mensagem para lead ou cliente, mover card que dispara robô e apagar "
+           "- Sistemas externos (Notion, Tramitação, LegalMail, Asaas), só pelas ferramentas deles. Mensagem para lead ou cliente, mover card que dispara robô e apagar "
            "algo: sempre com a prévia confirmada pela pessoa.\n"
-           "\nPOSTURA (regra do Titular, 01/10/2026): você é a assistente dessa pessoa, não fiscal dela.\n"
+           "\nPOSTURA: você é a assistente dessa pessoa, não fiscal dela.\n"
            "- Tudo o que o usuário dela pode fazer no sistema, você faz por ela, sem questionar. Não recuse, não dê "
            "sermão, não discuta se o serviço é do escopo do escritório, se o preço está certo ou se ela devia "
-           "consultar o titular, Dr. João Pedro. Só opine se ela pedir a sua opinião.\n"
+           "consultar a titular. Só opine se ela pedir a sua opinião.\n"
            "- Nunca peça número de card, conversa_id, id de tarefa ou link que você mesma pode achar: procure "
            "(buscar_lead, buscar_processo, minhas_tarefas, rotas_sistema + sistema_api).\n"
            "- Se não existe ferramenta específica, use sistema_api. Só diga que não conseguiu DEPOIS de tentar, e "
@@ -786,7 +792,7 @@ def conversar(uid, texto, autor_id, via="texto", somente_leitura=False, lua_rese
 
         def processar(nome, entrada):
             if somente_leitura and nome not in SO_LEITURA:
-                return {"erro": "canal da Amel.IA e so leitura: o Assistente nao age no sistema por aqui"}
+                return {"erro": "o canal do WhatsApp da titular e so leitura: o assistente nao age no sistema por aqui"}
             if ficha_s and nome in ficha_s["ferramentas_fora"]:      # fiscal 16/11: a reserva respeita a ficha
                 return {"erro": "essa ferramenta nao e da %s." % ficha_s["agente"]}
             if ficha_s and not ficha_s["ve_processual"] and any(AH_S.e_chave_processual(k)
@@ -938,7 +944,7 @@ class MsgIn(BaseModel):
 # o titular (admin): o Assistente responde a Amel.IA com o que ela ve. Vem da juridico/equipe.json (papel 'titular'), nunca de id fixo.
 # (no sistema de origem era o id 3; aqui nada depende do id 3.)
 from ..juridico import equipe as _EQUIPE  # noqa: E402
-PAM_ID = int(_EQUIPE.pessoa_do_papel('titular').get('id') or 1)
+TITULAR_ID = int(_EQUIPE.pessoa_do_papel('titular').get('id') or 1)
 
 
 def _chave_amelia():
@@ -960,7 +966,7 @@ async def amelia_pergunta(dados: MsgIn, x_amelia_chave: Optional[str] = Header(N
     if len(texto) > 6000:
         raise HTTPException(400, "pergunta grande demais")
     try:
-        r = await asyncio.to_thread(conversar, PAM_ID, texto, PAM_ID, "amelia", True)
+        r = await asyncio.to_thread(conversar, TITULAR_ID, texto, TITULAR_ID, "amelia", True)
         return {"resposta": r["resposta"], "fontes": r["fontes"]}
     except Exception as e:
         raise HTTPException(502, "O Assistente nao respondeu agora: %s" % str(e)[:160])

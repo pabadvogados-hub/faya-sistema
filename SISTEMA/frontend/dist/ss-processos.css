@@ -3,7 +3,7 @@
 /* KPIs do topo: numeros em mono, rotulo discreto, uma linha de cor so por funcao */
 html[data-visual-tema="comando"] .panel:has(> .muted) {
   position: relative;
-  box-shadow: inset 0 1px 0 rgba(244, 239, 230, .04), 0 18px 36px -26px rgba(0, 0, 0, .8);
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, .04), 0 18px 36px -26px rgba(0, 0, 0, .8);
 }
 html[data-visual-tema="comando"] .panel:has(> .muted) > :nth-child(2) {
   font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace !important;
@@ -13,7 +13,7 @@ html[data-visual-tema="comando"] .panel:has(> .muted) > :nth-child(2) {
   line-height: 1.1;
 }
 html[data-visual-tema="comando"][data-tema="claro"] .panel:has(> .muted) > :nth-child(2) {
-  color: #4e151c !important;
+  color: #7A1F35 !important;
 }
 
 /* Atalhos Quadro / Lista / Clientes: segmento unico, sem mudar posicao */
@@ -22,16 +22,16 @@ html[data-visual-tema="comando"] .sli-item {
   border-radius: 10px !important;
 }
 html[data-visual-tema="comando"] .sli-item:hover {
-  border-color: rgba(220, 172, 132, .40) !important;
-  background-color: rgba(220, 172, 132, .07) !important;
+  border-color: rgba(217, 180, 90, .40) !important;
+  background-color: rgba(217, 180, 90, .07) !important;
 }
 html[data-visual-tema="comando"] .sli-item.sli-ativa {
-  border-color: rgba(220, 172, 132, .55) !important;
-  background: linear-gradient(135deg, rgba(220, 172, 132, .18), rgba(47, 143, 138, .08)) !important;
-  box-shadow: inset 0 0 0 1px rgba(220, 172, 132, .25);
+  border-color: rgba(217, 180, 90, .55) !important;
+  background: linear-gradient(135deg, rgba(217, 180, 90, .18), rgba(154, 46, 72, .08)) !important;
+  box-shadow: inset 0 0 0 1px rgba(217, 180, 90, .25);
 }
 html[data-visual-tema="comando"] .sli-item:focus-visible {
-  outline: 2px solid #dcac84 !important;
+  outline: 2px solid #D9B45A !important;
   outline-offset: 2px;
 }
 
@@ -42,12 +42,12 @@ html[data-visual-tema="comando"] input[placeholder^="Buscar cliente"] {
 }
 html[data-visual-tema="comando"] select:focus,
 html[data-visual-tema="comando"] input[placeholder^="Buscar cliente"]:focus {
-  outline: 2px solid rgba(220, 172, 132, .6);
+  outline: 2px solid rgba(217, 180, 90, .6);
   outline-offset: 1px;
 }
 
 /* Tema claro: papel creme, texto petroleo */
 html[data-visual-tema="comando"][data-tema="claro"] .sli-item.sli-ativa {
-  background: linear-gradient(135deg, rgba(156, 106, 53, .14), rgba(47, 143, 138, .06)) !important;
+  background: linear-gradient(135deg, rgba(156, 106, 53, .14), rgba(154, 46, 72, .06)) !important;
   border-color: rgba(156, 106, 53, .5) !important;
 }

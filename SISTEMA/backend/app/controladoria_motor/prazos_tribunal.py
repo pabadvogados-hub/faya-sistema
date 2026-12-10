@@ -221,15 +221,19 @@ _JUIZADO = re.compile(r'juizado|\bjef\b|\bjec\b|turma recursal|procedimento do j
 
 
 def ramo(tribunal: str, orgao: str = '', classe: str = '') -> str:
-    """trabalhista | jef | jec | federal | civel."""
+    """trabalhista | jef | jec | federal | civel | administrativo (CRPS/INSS: processo administrativo)."""
     s = sigla_tribunal(tribunal)
     alvo = _norm('%s %s' % (classe, orgao))
     eh_juizado = bool(_JUIZADO.search(_norm(classe))) or (
         'turma recursal' in alvo) or (bool(re.search(r'juizado especial', _norm(orgao))) and 'adjunto' not in _norm(orgao))
+    if s in ('CRPS', 'INSS'):
+        return 'administrativo'
     if s.startswith('TRT') or s.startswith('TST'):
         return 'trabalhista'
     if s.startswith('TRF'):
         return 'jef' if eh_juizado else 'federal'
+    if s == 'TNU':
+        return 'jef'
     return 'jec' if eh_juizado else 'civel'
 
 
@@ -239,6 +243,8 @@ FUNDAMENTO = {
     'federal': 'CPC art. 219 (dias uteis) e art. 224; suspensao 20/12-20/01 pelo art. 220',
     'jec': 'Lei 9.099/1995 art. 12-A (dias uteis); CPC art. 224 e art. 220 subsidiarios',
     'jef': 'Lei 10.259/2001 art. 1o c/c Lei 9.099/1995 art. 12-A (dias uteis); CPC art. 224 e art. 220 subsidiarios',
+    'administrativo': 'Lei 9.784/1999 art. 66 (dias corridos, contagem continua, exclui o dia do comeco, prorroga o '
+                      'vencimento para o 1o dia util seguinte; sem suspensao de 20/12 a 20/01)',
 }
 
 
@@ -249,6 +255,8 @@ def calcular(disponibilizacao, dias: int | None, tribunal: str, orgao: str = '',
     disp = _como_data(disponibilizacao)
     avisos: list[str] = []
     sig = sigla_tribunal(tribunal)
+    if sig in ('CRPS', 'INSS'):
+        return calcular_administrativo(disp, dias, orgao=orgao, hoje=hoje)
     r = ramo(sig, orgao, classe)
     if comarca is None:
         comarca = MP.comarca_do_orgao(orgao, sig)
@@ -293,9 +301,13 @@ def calcular(disponibilizacao, dias: int | None, tribunal: str, orgao: str = '',
     for ano in sorted(anos):
         cfg = _tribunais().get(sig) or {}
         tem_lei = bool(cfg.get('lei_fixos') or cfg.get('lei_pascoa') or cfg.get('lei_faixas'))
+        bloco_ano = _bloco_ano(cfg, ano) or {}
+        if bloco_ano.get('pendente'):
+            avisos.append('PENDENTE: calendario de %s %d nao conferido em fonte oficial (ver feriados_locais.json, '
+                          'fonte do ano). Conferir o prazo antes de protocolar.' % (sig, ano))
         if sig in _tribunais() and not calendario_carregado(sig, ano):
             if tem_lei:
-                avisos.append('%s %d: aplicados so os feriados da Lei 5.010/66 (art. 62); a portaria anual do tribunal '
+                avisos.append('PENDENTE - %s %d: aplicados so os feriados fixos de lei cadastrados; a portaria anual do tribunal '
                               'nao foi conferida. Conferir pontos facultativos e feriados da subsecao.' % (sig, ano))
             else:
                 avisos.append('%s %d: calendario anual do tribunal NAO cadastrado (so nacional + suspensao). '
@@ -337,6 +349,48 @@ def calcular(disponibilizacao, dias: int | None, tribunal: str, orgao: str = '',
     elif interno < h:
         avisos.append('Vencimento interno (%s) ja passou: tratar HOJE; termo final em %s.'
                       % (interno.strftime('%d/%m/%Y'), termo.strftime('%d/%m/%Y')))
+    return out
+
+
+# ---------------------------------------------------------------- processo administrativo (CRPS/INSS)
+def dia_util_administrativo(d) -> bool:
+    """Dia com expediente para o processo administrativo: seg-sex, sem feriado nacional. Sem suspensao de 20/12 a 20/01
+    (Lei 9.784/1999, art. 67 e art. 66, par. 1o). Feriado do calendario do CRPS NAO foi cadastrado (PENDENTE)."""
+    d = _como_data(d)
+    return d is not None and d.weekday() < 5 and not _nacional(d)
+
+
+def calcular_administrativo(ciencia, dias: int | None, orgao: str = '', hoje=None) -> dict:
+    """Prazo do processo administrativo (CRPS/INSS). Lei 9.784/1999, art. 66: exclui o dia da ciencia, inclui o do
+    vencimento, conta em dias corridos de modo continuo (par. 2o); se o vencimento cair em dia sem expediente, prorroga
+    para o 1o dia util seguinte (par. 1o). Regimento Interno do CRPS (Portaria MTP 4.061/2022) NAO foi conferido."""
+    c = _como_data(ciencia)
+    out = {'tribunal': 'CRPS', 'orgao': orgao, 'comarca': None, 'ramo': 'administrativo',
+           'fundamento': FUNDAMENTO['administrativo'], 'contagem': 'corridos_administrativo',
+           'disponibilizacao': c.isoformat() if c else None, 'publicacao': c.isoformat() if c else None,
+           'avisos': ['CRPS: regra da Lei 9.784/1999 aplicada; Regimento Interno do CRPS nao conferido (PENDENTE). '
+                      'Feriados do calendario do CRPS nao cadastrados: so feriado nacional.']}
+    if c is None:
+        out['erro'] = 'data de ciencia invalida'
+        return out
+    inicio = c + timedelta(days=1)
+    out['inicio_contagem'] = inicio.isoformat()
+    if dias is None:
+        out.update(dias=None, termo_final=None, vencimento_interno=None, pendente_dias=True)
+        out['avisos'].append('Prazo em dias nao identificado no texto: abrir a intimacao e definir o prazo.')
+        return out
+    dias = int(dias)
+    termo = inicio + timedelta(days=dias - 1)
+    if not dia_util_administrativo(termo):
+        termo = termo + timedelta(days=1)
+        while not dia_util_administrativo(termo):
+            termo += timedelta(days=1)
+        out['avisos'].append('Vencimento em dia sem expediente: prorrogado para o 1o dia util seguinte (Lei 9.784/1999, art. 66, par. 1o).')
+    interno = vencimento_interno(termo, 'CRPS', '')
+    out.update(dias=dias, termo_final=termo.isoformat(), vencimento_interno=interno.isoformat(), dias_nao_uteis=[])
+    h = _como_data(hoje) or date.today()
+    if termo < h:
+        out['avisos'].append('TERMO FINAL JA PASSOU (%s): conferir imediatamente.' % termo.strftime('%d/%m/%Y'))
     return out
 
 

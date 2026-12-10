@@ -1,520 +1,670 @@
 {
- "_doc": "AGENTES TRIBUTARIOS DA FAYA BARREIROS - lista FECHADA de peças por area (5 areas, 5 peças cada). Para trocar a composicao (o contrato permite ajustar no briefing mantendo a quantidade): edite só este arquivo, mantendo 5 peças por area. 'id' da peça e da variante não deve mudar depois que houver peça gerada (vira o nome do job). 'modelos' = arquivos .docx da equipe em jurídico/modelos/peças/ usados como PONTO DE PARTIDA (nunca como texto a copiar); 'palavras' ajudam o sistema a escolher o modelo certo quando há mais de um. 'estrutura' = modelo de outra peça usado só pela estrutura, quando ainda não há modelo próprio. 'checklist' aponta para checklists_documentos.json. Depois de editar: python -m app.jurídico.agentes --conferir (valida) e --documentar (atualiza docs/prompts).",
- "versao": "2.0 - 07/12/2026 (Faya Barreiros: nucleo tributário; areas de transação/CAPAG, execução fiscal, recuperação de créditos, contencioso administrativo e mandado de seguranca/planejamento)",
- "padrao_contratual": "Papel timbrado FAYA_BARREIROS (jurídico/modelos/TIMBRADO.docx; logo no cabecalho, rodape com a sede de Salvador/BA), fonte Arial 11, entrelinha 1,5, justificado, paragrafos numerados nas razoes, titulos em algarismo romano e caixa alta com travessao (I - DOS FATOS RELEVANTES), pedidos em alineas a), b), c), fecho \"Termos em que, pede deferimento.\" + \"Salvador, data do protocolo eletrônico.\" e assinatura centralizada com nome e OAB/RS (padrao da peça real da Faya Barreiros; ver DNA_ESCRITORIO.md)",
- "pecas_por_area": 5,
+ "_doc": "AGENTES PREVIDENCIARIOS DA FAYA BARREIROS - lista FECHADA de pecas por area. Para trocar a composicao, edite so este arquivo. 'id' da peca e da variante nao deve mudar depois que houver peca gerada (vira o nome do job). 'modelos' = arquivos .md de previdenciario/pecas (copiados para juridico/modelos/pecas/) usados como PONTO DE PARTIDA (nunca como texto a copiar); 'palavras' ajudam a escolher o modelo certo quando ha mais de um. 'uso': 'estrutura' = modelo de outra peca usado so pela organizacao dos topicos. 'checklist' aponta para um tipo de checklists_documentos.json da area. Depois de editar: python -m app.juridico.agentes --conferir (valida) e --documentar (atualiza docs/prompts).",
+ "versao": "3.0 - 10/12/2026 (Faya Barreiros: nucleo previdenciario; concessao de beneficios, revisoes, outras acoes, recursos/processo e analise/calculo/planejamento)",
+ "padrao_contratual": "Timbrado da Faya Barreiros (juridico/modelos/TIMBRADO.docx, bordo #4E151C nos titulos), Times New Roman 12, entrelinha 1,5, justificado, recuo de 1,25 cm na primeira linha dos paragrafos do corpo, titulos principais em caixa alta e negrito, pedidos em alineas a), b), c). Fecho: 'Termos em que, pede deferimento.' + local e data + assinatura da Dra. Faya Milla M. M. Barreiros, OAB/BA 64.723 e OAB/SP 308.385 (DNA_ESCRITORIO.md).",
+
  "areas": {
-  "transacao_capag": {
-   "nome": "Transação Tributária e CAPAG",
-   "agente": "Agente de Transação Tributária e CAPAG",
-   "prompt": "agentes/transacao_capag.md",
-   "tribunais_jurisprudencia": [
-    "stj",
-    "trf4"
-   ],
+  "concessao": {
+   "nome": "Concessão de benefícios (ação judicial)",
+   "agente": "Agente de Concessão de Benefícios",
+   "prompt": "agentes/concessao.md",
+   "tribunais_jurisprudencia": ["trf1", "trf3", "tnu", "stj"],
    "pecas": [
     {
-     "id": "TRANS_REQUERIMENTO",
-     "nome": "Pedido de transação (por adesão ou individual)",
+     "id": "INIC_APOSENTADORIA",
+     "nome": "Petição inicial - aposentadoria",
      "variantes": [
       {
-       "id": "adesao_edital",
-       "nome": "Adesão a edital de transação (PGFN)",
-       "checklist": "transacao",
+       "id": "especial_ruido",
+       "nome": "Aposentadoria especial (ruído)",
+       "checklist": "aposentadoria",
+       "modelos": [{"arquivo": "aposentadoria-especial-ruido.md", "palavras": ["ruido", "especial", "db", "ppp", "ltcat"]}],
        "instrucoes": [
-        "Antes de redigir, confirmar no Regularize o edital vigente no dia: prazo de adesão, entrada, desconto, teto de parcelas e a faixa de CAPAG do cliente. Nunca usar percentuais de memória ou de edital antigo [CONFERIR no dia].",
-        "Faixas A e B não tem desconto, só entrada facilitada; o desconto e o prazo alongado estao nas faixas C e D. Se o cliente esta em A ou B, a peça deve tratar da revisão da CAPAG (TRANS_CAPAG) antes da adesao, e não prometer desconto.",
-        "Verificar a vedacao de 2 anos por rescisao de transação anterior (art. 4º, § 4º, da Lei 13.988/2020; art. 18 da Portaria PGFN 6.757/2022). Se houver rescisao nos ultimos 24 meses, a peça não pede adesao por edital: a via passa a ser outra (NJP ou transação individual, conforme o caso)."
+        "Tempo especial só com PPP ou LTCAT que indique o agente, a intensidade e a habitualidade. Sem o documento: [PREENCHER: PPP/LTCAT] e não afirmar o período como especial.",
+        "Ruído: a intensidade e o limite de tolerância da época do trabalho (antes e depois de 05/03/1997) [CONFERIR]. O modelo tem apontamento sobre o agente: usar RUÍDO, salvo caso com outro agente.",
+        "Fator de conversão de 25 anos e 1,4 para homem e 1,2 para mulher (art. 57 da Lei 8.213/1991, § 5º, para tempo até 13/11/2019) [CONFERIR].",
+        "Tempo, carência e DER vêm do cálculo (CALCULO_RMI), não da estimativa. Sem ele: [CONFERIR: cálculo]."
        ]
       },
       {
-       "id": "individual_simplificada",
-       "nome": "Transação individual simplificada (R$ 1 a 10 milhões)",
-       "checklist": "transacao",
+       "id": "tempo_conversao",
+       "nome": "Aposentadoria por tempo de contribuição com conversão de tempo especial em comum",
+       "checklist": "aposentadoria",
+       "modelos": [{"arquivo": "aposentadoria-por-tempo-com-conversao.md", "palavras": ["conversao", "converter", "especial", "fator", "comum"]}],
        "instrucoes": [
-        "Para dívida entre R$ 1 e 10 milhoes sem edital aberto ou acima do teto do edital (arts. 64, § 1º, e 66, § 1º, da Portaria PGFN 6.757/2022) [CONFERIR faixa e elementos I a V do art. 64 na versao vigente].",
-        "Proposta única com entrada, prazo, desconto e garantias. Sem resposta da PGFN em 10 dias, o pedido e encerrado: o cronograma de acompanhamento do POP e regra do escritorio, não da PGFN.",
-        "Não citar precedente sobre transação individual: a base de teses não tem julgado conferido para esse ponto."
+        "Conversão de tempo especial em comum só até 13/11/2019 (EC 103/2019, art. 25, § 2º). Depois dessa data, não há conversão: a peça deve dizer isso com a data de cada período.",
+        "Regra de transição da EC 103/2019 escolhida pela DER (pontos, idade progressiva, pedágio) [CONFERIR com o cálculo]."
+       ]
+      },
+      {
+       "id": "pontos_direito_adquirido",
+       "nome": "Aposentadoria por tempo de contribuição pela regra de pontos (direito adquirido pré-reforma)",
+       "checklist": "aposentadoria",
+       "modelos": [{"arquivo": "aposentadoria-por-pontos-direito-adquirido.md", "palavras": ["pontos", "direito adquirido", "pre-reforma", "anterior"]}],
+       "instrucoes": [
+        "Direito adquirido: o segurado precisa ter cumprido os requisitos antes de 13/11/2019 (EC 103/2019). Data de implemento de cada requisito com fonte no CNIS.",
+        "Pontos e idade calculados pelo POP-PREV-02; a peça não estima pontos."
+       ]
+      },
+      {
+       "id": "pcd_monocular",
+       "nome": "Aposentadoria da pessoa com deficiência (visão monocular), com reconhecimento de tempo especial",
+       "checklist": "aposentadoria",
+       "modelos": [{"arquivo": "aposentadoria-pessoa-com-deficiencia-monocular.md", "palavras": ["deficiencia", "monocular", "visao", "pcd", "lc 142"]}],
+       "instrucoes": [
+        "Laudo de avaliação da deficiência (LC 142/2013) e a data de início da deficiência: sem eles, [PREENCHER: laudo].",
+        "Fator de conversão do tempo de deficiência conforme o sexo e o grau (art. 70-F, § 1º, do Decreto 3.048/1999) [CONFERIR]. O modelo traz 1,32 para homem com deficiência leve: não reaproveitar sem conferir.",
+        "A IN 77/2015 foi substituída pela IN PRES/INSS 128/2022: conferir a norma vigente na DER [CONFERIR]."
        ]
       }
      ],
      "instrucoes": [
-      "Endereçamento e fecho: transação se pede no Regularize/PGFN, não em juízo. A peça e o requerimento de adesao ou a proposta, com a qualificacao do devedor, do CNPJ e do representante, a relacao das inscrições por tipo de dívida e a modalidade escolhida.",
-      "Não tratar pedido de transação como suspensão automatica de execução fiscal: a peça deve dizer que a suspensão depende do que a PGFN e o juízo decidirem [CONFERIR]."
+      "Antes de redigir: ler a carta de concessão ou o indeferimento (motivo e DER) e o CNIS. Sem prévio requerimento administrativo, a peça não sai.",
+      "Juízo: Juizado Especial Federal até 60 salários mínimos, ou Vara Federal. Valor da causa com a conta, e termo de renúncia ao excedente no JEF."
      ]
     },
     {
-     "id": "TRANS_CAPAG",
-     "nome": "Pedido de revisão da CAPAG (capacidade de pagamento)",
+     "id": "INIC_INCAPACIDADE",
+     "nome": "Petição inicial - benefício por incapacidade",
      "variantes": [
       {
-       "id": "via_vetor",
-       "nome": "Via 1: ataque a vetor errado da CAPAG presumida",
-       "checklist": "capag",
+       "id": "auxilio_doenca",
+       "nome": "Auxílio por incapacidade temporária (auxílio-doença)",
+       "checklist": "incapacidade",
+       "modelos": [{"arquivo": "auxilio-doenca.md", "palavras": ["auxilio-doenca", "auxilio doenca", "temporaria", "incapacidade temporaria"]}],
        "instrucoes": [
-        "Vetores contestaveis: receita bruta (não mede capacidade, ignora margem); DARF pago (pune quem paga em dia); notas fiscais de saida (sao custo e duplicam o dado contabil); endividamento bancario e despesas operacionais (entram pelo art. 30, III e V); patrimonio (e da PJ ou do socio? e bem usado na operação, art. 30, parágrafo único).",
-        "Rodar antes o agente de CAPAG (avaliador-capag). So redigir com veredito favoravel: se a capacidade recalculada for igual ou maior que a presumida, a revisão piora o caso e não se pede.",
-        "Protocolo só pelo Regularize; a peça não suspende a cobrança. Os numeros da peça tem de bater com o laudo e os demonstrativos."
+        "Qualidade de segurado e carência na DII (arts. 15 e 25, I, da Lei 8.213/1991; período de graça). A DII decide os atrasados: quesito de perícia com DID e DII.",
+        "Laudos, atestados e exames com CID e data. Sem laudo recente, [PREENCHER: laudo médico]. Não inventar CID nem diagnóstico."
        ]
       },
       {
-       "id": "via_efetiva",
-       "nome": "Via 2: CAPAG efetiva com laudo, balanco, DRE e DFC",
-       "checklist": "capag",
+       "id": "auxilio_doenca_fibromialgia",
+       "nome": "Auxílio por incapacidade temporária - fibromialgia",
+       "checklist": "incapacidade",
+       "modelos": [{"arquivo": "auxilio-doenca-fibromialgia.md", "palavras": ["fibromialgia", "reumatologista", "reumatologia"]}],
        "instrucoes": [
-        "Laudo tecnico de viabilidade econômico-financeira com metodologia explicita e profissional habilitado; balanco, DRE e DFC dos 2 ultimos exercicios e do exercicio em curso; DFC pelo metodo direto (o indireto costuma gerar despacho de exigência). Art. 30 da Portaria PGFN 6.757/2022.",
-        "Sem os documentos, a PGFN da 10 dias para sanar (art. 31, § 1º); sem eles o pedido não e conhecido (art. 31, § 1º). Via 2 leva de 60 a 90 dias e depende do contador: avisar o cliente no inicio.",
-        "Revisão só com ganho de faixa: julgado o pedido, um novo só cabe com fato superveniente ou mudanca substancial da presumida (art. 34-B, incl. Portaria PGFN 1.241/2023) [CONFERIR redacao vigente]."
+        "Fibromialgia: prova médica especializada (reumatologia ou psiquiatria, conforme o caso) e o histórico de tratamento. Os precedentes do modelo são de outros tribunais: [CONFERIR: enunciado e vigência] antes de citar.",
+        "Não afirmar que a incapacidade é total ou permanente sem laudo que diga isso."
+       ]
+      },
+      {
+       "id": "aposentadoria_incapacidade_permanente",
+       "nome": "Aposentadoria por incapacidade permanente, com auxílio por incapacidade temporária",
+       "checklist": "incapacidade",
+       "modelos": [{"arquivo": "aposentadoria-por-incapacidade-permanente.md", "palavras": ["invalidez", "permanente", "aposentadoria por incapacidade"]}],
+       "instrucoes": [
+        "Incapacidade permanente exige laudo que a afirme. Havendo tutela de urgência, pedir o restabelecimento do auxílio enquanto tramita (art. 300 do CPC).",
+        "Juízo: Justiça Estadual nas hipóteses de acidente de trabalho ou competência delegada; senão, JEF ou Vara Federal [CONFERIR competência]."
+       ]
+      },
+      {
+       "id": "incapacidade_adicional_25",
+       "nome": "Conversão em aposentadoria por incapacidade permanente com acréscimo de 25%",
+       "checklist": "incapacidade",
+       "modelos": [{"arquivo": "aposentadoria-por-incapacidade-com-adicional-25.md", "palavras": ["25%", "adicional", "acompanhante", "grande invalidez", "acrescimo"]}],
+       "instrucoes": [
+        "O acréscimo de 25% (art. 45 da Lei 8.213/1991) exige a necessidade de assistência permanente de outra pessoa, comprovada no laudo. Sem ela, [PREENCHER: laudo sobre assistência de terceiros].",
+        "Os precedentes do modelo precisam de [CONFERIR: enunciado e vigência]."
        ]
       }
      ],
      "instrucoes": [
-      "Cronograma: pedido em até 30 dias da ciência da CAPAG no Regularize ou no e-CAC (art. 29); 15 dias para informacao adicional, prorrogaveis (art. 31, § 2º); 10 dias para recorrer, só pelo Regularize (art. 34-A).",
-      "Nunca calcular a faixa A/B/C/D na peça: a formula da PGFN não e publica. A faixa e a que aparece no Regularize, com a data em que apareceu.",
-      "Grupo econômico (art. 21, § 2º): se houver coobrigados, a capacidade pode ser somada, e isso pode piorar o resultado. Apontar antes de peticionar."
+      "Ler o indeferimento e a data da perícia médica federal antes de redigir. A DII definida pelo INSS é o marco dos atrasos."
      ]
     },
     {
-     "id": "TRANS_ENTRADA_INDEVIDA",
-     "nome": "Requerimento de correção de entrada indevida (art. 14-A da Lei 10.522/2002)",
-     "checklist": "transacao",
+     "id": "INIC_ASSISTENCIAL",
+     "nome": "Petição inicial - BPC/LOAS",
+     "variantes": [
+      {
+       "id": "bpc_deficiente",
+       "nome": "BPC/LOAS à pessoa com deficiência (restabelecimento ou concessão)",
+       "checklist": "assistencial",
+       "modelos": [{"arquivo": "bpc-deficiente.md", "palavras": ["bpc", "loas", "deficiencia", "deficiente", "restabelecimento", "cessado"]}],
+       "instrucoes": [
+        "Requisitos do art. 20 da Lei 8.742/1993: deficiência (impedimento de longo prazo) e renda familiar per capita inferior a 1/4 do salário mínimo. A renda e a composição familiar vêm do cadastro e de documentos, não de estimativa.",
+        "Estudo social e perícia médica: a peça pede a realização de ambos, com quesitos. Tese e precedentes do STF sobre o critério de renda [CONFERIR: tema e vigência].",
+        "Juizado Especial Federal ou Vara Federal; tutela de urgência em caráter antecedente quando cabível."
+       ]
+      },
+      {
+       "id": "bpc_idoso",
+       "nome": "BPC/LOAS ao idoso (65 anos ou mais)",
+       "checklist": "assistencial",
+       "estrutura": "bpc-deficiente.md",
+       "uso": "estrutura",
+       "instrucoes": [
+        "Sem modelo próprio: usar a organização do modelo de BPC à pessoa com deficiência, trocando o requisito da deficiência pelo da idade (65 anos ou mais, art. 20 da Lei 8.742/1993).",
+        "Mesmo critério de renda per capita (1/4 do salário mínimo) [CONFERIR tema e vigência]."
+       ]
+      }
+     ],
      "instrucoes": [
-      "A entrada de 10% ou 20% do art. 14-A só vale para reparcelamento de dívida que já esteve em parcelamento (art. 14-A, caput e § 2º, da Lei 10.522/2002; art. 17, §§ 2º e 3º, da Portaria PGFN 448/2019). Transação rescindida não conta como parcelamento anterior para esse fim [CONFERIR precedente do TRF4 contrario: não citar sem inteiro teor].",
-      "Se o pedido misturar inscrições de 20% com inscrições de 10% ou sem entrada, pedir a separacao por faixa (art. 3º, § 1º, art. 7º e art. 17, § 1º, II, da Portaria 448/2019). Portal pode não aceitar: a unidade cadastra [CONFERIR no portal].",
-      "Dívida do Simples não segue a Portaria 448/2019: base no art. 21, § 18, da LC 123/2006 e no CGSN, com modalidade própria [CONFERIR Resolucao CGSN 140/2018 antes de citar]."
+      "Verificar o indeferimento do INSS e o motivo (renda, deficiência ou idade) antes de montar a peça. Não prometer resultado."
      ]
     },
     {
-     "id": "TRANS_NJP",
-     "nome": "Negociação por Programa de Parcelamento (NJP) para cliente impedido",
-     "checklist": "njp",
+     "id": "INIC_PENSAO",
+     "nome": "Petição inicial - pensão por morte",
+     "variantes": [
+      {
+       "id": "uniao_estavel",
+       "nome": "Pensão por morte (companheira, união estável)",
+       "checklist": "pensao",
+       "modelos": [{"arquivo": "pensao-por-morte-uniao-estavel.md", "palavras": ["uniao estavel", "companheira", "companheiro", "convivencia"]}],
+       "instrucoes": [
+        "Dependência econômica presumida para cônjuge e companheiro (art. 16, § 4º, da Lei 8.213/1991). União estável: prova documental (declaração, comprovante de residência comum, conta conjunta) [PREENCHER: provas].",
+        "Qualidade de segurado do instituidor na data do óbito (art. 15 da Lei 8.213/1991, com período de graça). Data do óbito e certidão de óbito nos documentos."
+       ]
+      },
+      {
+       "id": "filho_maior_invalido",
+       "nome": "Pensão por morte (filho maior inválido)",
+       "checklist": "pensao",
+       "modelos": [{"arquivo": "pensao-por-morte-filho-maior-invalido.md", "palavras": ["filho", "invalido", "invalidez", "maior"]}],
+       "instrucoes": [
+        "Filho maior de 21 anos só é dependente se inválido ou com deficiência grave, com a data do início da incapacidade anterior à maioridade ou à emancipação (art. 16, I, da Lei 8.213/1991) [CONFERIR regra vigente e prova].",
+        "Perícia médica judicial: quesitos com a data de início da incapacidade."
+       ]
+      }
+     ],
      "instrucoes": [
-      "Aplicavel quando a transação esta vedada (rescisao nos ultimos 2 anos) e o cliente não tem caixa para parcelamento de 60 meses. Base: Portaria PGFN 742/2018, com base no art. 190 do CPC; calendario de até 120 meses [CONFERIR limites e condições no edital e na portaria vigente].",
-      "Antes de pedir, separar a parte que ainda e transacionavel da parte impedida (rescisao no SISPAR, aba Ocorrencias). Os PERT e RELP dependem de caso a caso [CONFERIR]."
+      "Requerimento administrativo prévio (NB, DER e o motivo do indeferimento). Dependentes e a data do óbito são o núcleo da peça: sem certidão de óbito, [PREENCHER]."
      ]
     },
     {
-     "id": "TRANS_RECURSO_CAPAG",
-     "nome": "Recurso contra a decisão de revisão da CAPAG",
-     "checklist": "capag",
+     "id": "INIC_OUTROS_BENEFICIOS",
+     "nome": "Petição inicial - auxílio-acidente e salário-maternidade",
+     "variantes": [
+      {
+       "id": "auxilio_acidente",
+       "nome": "Auxílio-acidente",
+       "checklist": "outros",
+       "modelos": [{"arquivo": "auxilio-acidente.md", "palavras": ["auxilio-acidente", "auxilio acidente", "sequela", "acidente"]}],
+       "instrucoes": [
+        "Auxílio-acidente (art. 86 da Lei 8.213/1991): sequela que reduza a capacidade para o trabalho habitual, após a consolidação das lesões. A CAT e o laudo com a sequela são essenciais; sem eles, [PREENCHER].",
+        "Competência: acidente de trabalho pode ir à Justiça Estadual [CONFERIR]. O modelo de origem tem [CONFERIR] sobre o juízo."
+       ]
+      },
+      {
+       "id": "salario_maternidade",
+       "nome": "Salário-maternidade",
+       "checklist": "outros",
+       "estrutura": "auxilio-acidente.md",
+       "uso": "estrutura",
+       "instrucoes": [
+        "Salário-maternidade (arts. 71 a 73 da Lei 8.213/1991): a segurada empregada, avulsa, doméstica, contribuinte individual ou facultativa, com qualidade de segurado. A qualidade de segurado e a carência do período (art. 25, III) são o ponto central.",
+        "Data do parto ou da adoção e certidão de nascimento. Sem essas datas, [PREENCHER]."
+       ]
+      }
+     ],
      "instrucoes": [
-      "Prazo de 10 dias da ciência da decisão, e só pelo Regularize (art. 34-A da Portaria PGFN 6.757/2022) [CONFERIR prazo e canal vigentes].",
-      "O recurso deve atacar o fundamento da decisão (vetor, documento faltante ou metodologia), com a prova que ficou de fora do pedido. Sem prova nova, não há o que recorrer: avaliar antes de protocolar."
+      "Ler o motivo do indeferimento e o CNIS antes de montar a peça."
      ]
     }
    ]
   },
-  "execucao_fiscal_defesa": {
-   "nome": "Execução Fiscal e Defesa",
-   "agente": "Agente de Execução Fiscal e Defesa",
-   "prompt": "agentes/execucao_fiscal_defesa.md",
-   "tribunais_jurisprudencia": [
-    "stj",
-    "trf4"
-   ],
+  "revisoes": {
+   "nome": "Revisões de benefício",
+   "agente": "Agente de Revisões de Benefício",
+   "prompt": "agentes/revisoes.md",
+   "tribunais_jurisprudencia": ["trf1", "trf3", "tnu", "stj"],
    "pecas": [
     {
-     "id": "EF_EMBARGOS",
-     "nome": "Embargos à execução fiscal",
-     "checklist": "execucao",
+     "id": "REV_TEMPO_ESPECIAL",
+     "nome": "Revisão de aposentadoria por tempo de contribuição (conversão e regra)",
+     "variantes": [
+      {
+       "id": "conversao_para_especial",
+       "nome": "Conversão de aposentadoria por tempo de contribuição em aposentadoria especial",
+       "checklist": "revisao",
+       "modelos": [{"arquivo": "revisao-conversao-aposentadoria-tempo-em-especial.md", "palavras": ["conversao", "especial", "ruido", "ppp"]}],
+       "instrucoes": [
+        "Decadência primeiro (art. 103 da Lei 8.213/1991, dez anos do primeiro dia do mês seguinte ao primeiro pagamento). Passou do prazo: SEM TESE, a não ser que haja erro material ou fato novo [ATENÇÃO SÓCIO].",
+        "Tempo especial só com PPP/LTCAT. A conversão do período vale até 13/11/2019 (EC 103/2019, art. 25, § 2º)."
+       ]
+      },
+      {
+       "id": "pos_reforma_para_pre_reforma",
+       "nome": "Revisão de aposentadoria pós-reforma para a regra pré-reforma",
+       "checklist": "revisao",
+       "modelos": [{"arquivo": "revisao-conversao-aposentadoria-tempo-pos-reforma-para-pre-reforma.md", "palavras": ["pos-reforma", "pre-reforma", "regra", "direito adquirido", "pontos"]}],
+       "instrucoes": [
+        "Aplicável quando o segurado cumpriu os requisitos da regra anterior à EC 103/2019 antes de 13/11/2019 (direito adquirido). Datas de implemento de cada requisito, com fonte no CNIS.",
+        "A RMI pela regra antiga e pela atual é apurada no POP-PREV-02; o valor da vantagem sai do cálculo, nunca de estimativa."
+       ]
+      }
+     ],
      "instrucoes": [
-      "Embargos exigem garantia integral do juízo (Lei 6.830/1980, art. 16, § 1º; CTN, art. 151, II, para o deposito) [CONFERIR regra vigente e a Súmula 393/STJ antes de citar]. Sem garantia, a via e a exceção de pré-executividade, só para materia de ordem publica com prova pré-constituída.",
-      "Prazo de 30 dias da intimacao da penhora ou da garantia (Lei 6.830/1980, art. 16) [CONFERIR]. Calcular a partir da data de juntada do mandado ou do aviso, nunca de memoria.",
-      "Endereçamento: Excelentíssimo Senhor Doutor Juiz Federal da [___] Vara Federal de [CIDADE]/RS, com o numero do processo da execução (CNJ) e a qualificacao da embargante."
+      "Revisão não é ação de cobrança sem cálculo: a peça precisa da RMI atual (carta de concessão) e da RMI revisada."
      ]
     },
     {
-     "id": "EF_EXCECAO",
-     "nome": "Exceção de pré-executividade",
+     "id": "REV_INCAPACIDADE",
+     "nome": "Revisão de aposentadoria por incapacidade",
      "variantes": [
       {
-       "id": "prescricao_decadencia",
-       "nome": "Prescrição ou decadência do crédito",
+       "id": "pos_reforma_calculo_pre_reforma",
+       "nome": "Aposentadoria por incapacidade pós-reforma com cálculo pré-reforma",
+       "checklist": "revisao",
+       "modelos": [{"arquivo": "revisao-aposentadoria-incapacidade-pos-reforma-calculo-pre-reforma.md", "palavras": ["incapacidade", "pos-reforma", "calculo", "pre-reforma"]}],
+       "instrucoes": [
+        "Verificar a regra de cálculo do benefício por incapacidade pela EC 103/2019 (art. 26) e a de antes da reforma. Decadência primeiro.",
+        "Juízo: Juizado Especial Federal ou Vara Federal, conforme o valor da causa."
+       ]
+      },
+      {
+       "id": "regra_pre_reforma",
+       "nome": "Aposentadoria por incapacidade permanente pela regra pré-reforma",
+       "checklist": "revisao",
+       "modelos": [{"arquivo": "revisao-aposentadoria-incapacidade-regra-pre-reforma.md", "palavras": ["incapacidade permanente", "regra pre-reforma", "invalidez", "revisao"]}],
+       "instrucoes": [
+        "Comparar a RMI atual com a que resultaria da regra anterior, com a tabela de salários de contribuição do CNIS. Divergências com a carta de concessão em destaque.",
+        "Decadência e prescrição das parcelas (cinco anos anteriores ao ajuizamento, art. 103, parágrafo único, da Lei 8.213/1991) [CONFERIR]."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Antes de redigir: conferir a carta de concessão e a data do primeiro pagamento para a decadência."
+     ]
+    },
+    {
+     "id": "REV_RMI",
+     "nome": "Revisão da renda mensal inicial (período, atividade ou DIB)",
+     "variantes": [
+      {
+       "id": "atividade_concomitante",
+       "nome": "Revisão por atividades concomitantes",
+       "checklist": "revisao",
+       "modelos": [{"arquivo": "revisao-atividade-concomitante.md", "palavras": ["concomitante", "concomitantes", "duas atividades", "simultanea"]}],
+       "instrucoes": [
+        "Atividades concomitantes: os salários de contribuição de cada vínculo são somados até o teto, no período comum (art. 32 da Lei 8.213/1991, com as alterações da EC 103/2019) [CONFERIR regra vigente].",
+        "Recolhimentos acima do teto devem ser conferidos com o CNIS e as guias."
+       ]
+      },
+      {
+       "id": "inclusao_periodo_rt",
+       "nome": "Revisão com inclusão de período reconhecido em reclamação trabalhista",
+       "checklist": "revisao",
+       "modelos": [{"arquivo": "revisao-inclusao-periodo-rt.md", "palavras": ["reclamacao trabalhista", "reconhecido", "sentenca trabalhista", "vinculo", "rt"]}],
+       "instrucoes": [
+        "Período reconhecido em sentença trabalhista só entra no CNIS se houver sentença transitada e o INSS tiver sido intimado a averbar (art. 55, § 3º, da Lei 8.213/1991,) [CONFERIR súmula e vigência].",
+        "Anexar a sentença, a certidão de trânsito e os recolhimentos da execução, se houver."
+       ]
+      },
+      {
+       "id": "retroacao_dib",
+       "nome": "Revisão com retroação da data de início do benefício (DIB)",
+       "checklist": "revisao",
+       "modelos": [{"arquivo": "revisao-retroacao-dib.md", "palavras": ["retroacao", "dib", "data de inicio", "dii", "retroagir"]}],
+       "instrucoes": [
+        "A DIB é a data do requerimento (art. 49 da Lei 8.213/1991) ou a data da incapacidade quando a lei assim determina. Mostrar a DER, o requerimento e a data do fato que justifica a retroação.",
+        "Atrasados desde a DIB corrigida, com a prescrição quinquenal das parcelas [CONFERIR]."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Revisão de RMI: sempre com a carta de concessão, o CNIS e o cálculo do POP-PREV-02. Números sem fonte ficam [CONFERIR]."
+     ]
+    },
+    {
+     "id": "REV_ACRESCIMO_25",
+     "nome": "Revisão para inclusão do acréscimo de 25% (auxílio acompanhante)",
+     "checklist": "revisao",
+     "modelos": [{"arquivo": "revisao-acrescimo-adicional-25.md", "palavras": ["25%", "acrescimo", "adicional", "acompanhante", "assistencia"]}],
+     "instrucoes": [
+      "O acréscimo de 25% (art. 45 da Lei 8.213/1991) depende de laudo que comprove a necessidade de assistência permanente de outra pessoa. Sem ele, a peça não sai.",
+      "Os precedentes do modelo estão marcados [CONFERIR: enunciado e vigência]."
+     ]
+    }
+   ]
+  },
+  "outras_acoes": {
+   "nome": "Descontos, restituição e outras ações previdenciárias",
+   "agente": "Agente de Outras Ações Previdenciárias",
+   "prompt": "agentes/outras_acoes.md",
+   "tribunais_jurisprudencia": ["trf1", "tnu", "stj"],
+   "pecas": [
+    {
+     "id": "AC_DESCONTOS",
+     "nome": "Descontos indevidos no benefício",
+     "variantes": [
+      {
+       "id": "rmc",
+       "nome": "Reserva de margem consignável (RMC, cartão consignado) no benefício",
+       "checklist": "descontos",
+       "modelos": [{"arquivo": "devolucao-rmc.md", "palavras": ["rmc", "cartao", "consignado", "reserva de margem", "cartao benefico"]}],
+       "instrucoes": [
+        "Contrato do cartão, faturas e extrato do benefício (INSS) com cada desconto. Sem o contrato, [PREENCHER: contrato] e a peça não afirma a contratação.",
+        "Repetição do indébito em dobro só com má-fé comprovada [CONFERIR: tese e vigência]. Danos morais: pedido com a prova do dano.",
+        "Juizado Especial Cível na Justiça Estadual, ou Juizado Especial Federal quando a parte ré for o INSS [CONFERIR competência]."
+       ]
+      },
+      {
+       "id": "descontos_beneficio",
+       "nome": "Suspensão de descontos indevidos em benefício previdenciário",
+       "checklist": "descontos",
+       "modelos": [{"arquivo": "suspensao-descontos-indevidos.md", "palavras": ["suspensao", "descontos", "indevido", "emprestimo", "consignado"]}],
+       "instrucoes": [
+        "Pedido de tutela de urgência com a prova do desconto (extrato do benefício, data e valor). Sem prova, a peça não pede a suspensão.",
+        "Identificar a entidade ou o banco que desconta e o número do contrato, com a data da contratação."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Antes de redigir: o extrato de consignações (Meu INSS) e o contrato. Não afirmar fraude sem prova."
+     ]
+    },
+    {
+     "id": "AC_RESTITUICAO",
+     "nome": "Restituição de contribuições pagas acima do teto (recolhimentos concomitantes)",
+     "checklist": "restituicao",
+     "modelos": [{"arquivo": "devolucao-de-inss-acima-do-teto.md", "palavras": ["teto", "acima do teto", "restituicao", "contribuicoes", "concomitante"]}],
+     "instrucoes": [
+      "Competências com recolhimentos concomitantes cuja soma superou o teto do RGPS, no período não prescrito. Guias (GPS) e CNIS de cada competência.",
+      "Correção pela Selic desde cada recolhimento [CONFERIR índice e marco]. O cálculo vem do modelo de apuração (relatório contribuicoes-acima-do-teto)."
+     ]
+    },
+    {
+     "id": "AC_ISENCAO_IR",
+     "nome": "Isenção de imposto de renda sobre benefício (moléstia grave) com repetição",
+     "checklist": "ir",
+     "modelos": [{"arquivo": "isencao-de-ir.md", "palavras": ["isencao", "imposto de renda", "ir", "moléstia grave", "molestia grave", "cancer"]}],
+     "instrucoes": [
+      "Isenção por moléstia grave (art. 6º, XIV, da Lei 7.713/1988) exige laudo oficial com a doença listada e a data do diagnóstico [CONFERIR lista e vigência].",
+      "Repetição dos valores retidos indevidamente: a retenção e os informes de rendimentos de cada ano."
+     ]
+    },
+    {
+     "id": "AC_ATUALIZACAO_CNIS",
+     "nome": "Atualização do CNIS e averbação de vínculo ou remuneração",
+     "checklist": "cnis",
+     "modelos": [{"arquivo": "atualizacao-de-cnis.md", "palavras": ["cnis", "vinculo", "remuneracao", "averbacao", "reclamacao trabalhista", "atualizacao"]}],
+     "instrucoes": [
+      "Vínculo ou remuneração a averbar: CTPS, holerites, sentença trabalhista ou declaração do empregador, com o período exato. Sem documento, [PREENCHER: prova do vínculo].",
+      "Pedido administrativo de correção do CNIS antes da ação, quando couber (sem prévio requerimento a ação pode ser extinta) [CONFERIR]."
+     ]
+    },
+    {
+     "id": "AC_COBRANCA",
+     "nome": "Ação de cobrança",
+     "variantes": [
+      {
+       "id": "honorarios",
+       "nome": "Cobrança de honorários contratuais",
+       "checklist": "cobranca",
+       "modelos": [{"arquivo": "cobranca-de-honorarios.md", "palavras": ["honorarios", "contrato", "exito", "cobranca"]}],
+       "instrucoes": [
+        "Contrato de honorários assinado, com a cláusula de êxito e o valor de cada parcela. Sem o contrato, a peça não sai.",
+        "Juizado Especial Cível ou Vara Cível, conforme o valor (quarenta salários mínimos no Juizado Estadual) [CONFERIR]."
+       ]
+      },
+      {
+       "id": "licenca_premio",
+       "nome": "Cobrança de licenças-prêmio não gozadas (conversão em pecúnia)",
+       "checklist": "cobranca",
+       "modelos": [{"arquivo": "cobranca-licenca-premio.md", "palavras": ["licenca-premio", "licenca premio", "servidor", "conversao em pecunia"]}],
+       "instrucoes": [
+        "Direito à conversão em pecúnia depende de lei do ente público e do tempo de serviço. Ler a lei local antes de afirmar o direito [CONFERIR].",
+        "Vara da Fazenda Pública da comarca, com a certidão de tempo de serviço e a negativa de gozo."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Antes de redigir: documento que prova a dívida ou o direito. Não estimar valor sem a conta."
+     ]
+    }
+   ]
+  },
+  "recursos_processo": {
+   "nome": "Recursos, réplica, perícia e execução",
+   "agente": "Agente de Recursos e Processo Previdenciário",
+   "prompt": "agentes/recursos_processo.md",
+   "tribunais_jurisprudencia": ["tnu", "stj", "trf1"],
+   "pecas": [
+    {
+     "id": "REC_CRPS",
+     "nome": "Recurso ordinário ao Conselho de Recursos da Previdência Social (CRPS)",
+     "checklist": "crps",
+     "instrucoes": [
+      "Prazo de 30 dias da ciência da decisão do INSS (Decreto 3.048/1999, arts. 305 e seguintes) [CONFERIR prazo e canal vigentes]. Protocolo pelo Meu INSS ou pelo canal do CRPS.",
+      "O recurso ataca o fundamento do indeferimento, com a prova que não estava no requerimento. Sem prova nova, avaliar com a Dra. Faya se o recurso ou a ação é a via.",
+      "Pedido de reconhecimento de vínculo, tempo ou remuneração: juntar CTPS, CNIS e a prova material (art. 55, § 3º, da Lei 8.213/1991)."
+     ]
+    },
+    {
+     "id": "REPLICA",
+     "nome": "Réplica à contestação do INSS",
+     "checklist": "replica",
+     "instrucoes": [
+      "Réplica (art. 351 do CPC): rebate cada preliminar e cada tese da contestação, na ordem dela, com o documento da inicial que responde ao ponto.",
+      "Não citar precedente que não esteja nos modelos ou na jurisprudência verificada do prompt: [CONFERIR PRECEDENTE].",
+      "Se a contestação trouxe laudo ou cálculo do INSS, impugnar com o CNIS e o cálculo do POP-PREV-02, sem aceitar número da contestação."
+     ]
+    },
+    {
+     "id": "PERICIA_IMPUGNACAO",
+     "nome": "Impugnação de laudo pericial (médico ou socioeconômico)",
+     "checklist": "pericia",
+     "instrucoes": [
+      "Impugnar o laudo ponto a ponto: DII fixada, CID, atividades avaliadas, exames citados e conclusão. Cada falha com a folha do laudo.",
+      "Pedido de nova perícia, esclarecimentos ou complementação, com a fundamentação do art. 480 do CPC [CONFERIR]. A parte não produz laudo pelo perito: pede a produção de prova.",
+      "Não afirmar diagnóstico que não esteja no laudo ou nos atestados juntados."
+     ]
+    },
+    {
+     "id": "PERICIA_QUESITOS",
+     "nome": "Quesitos para a perícia judicial",
+     "checklist": "pericia",
+     "instrucoes": [
+      "Quesitos com DID e DII (data do início da doença e da incapacidade), grau da incapacidade, se é total ou parcial, se é temporária ou permanente, atividades que o segurado ainda pode exercer e data de reavaliação.",
+      "Para BPC: quesitos sobre impedimento de longo prazo e o grau de dependência (Lei 8.742/1993, art. 20, § 2º) [CONFERIR].",
+      "Os quesitos são numerados e curtos. Não usar quesito que induza resposta."
+     ]
+    },
+    {
+     "id": "EXEC_LIQUIDACAO",
+     "nome": "Liquidação e cumprimento de sentença previdenciária",
+     "variantes": [
+      {
+       "id": "liquidacao_sentenca",
+       "nome": "Liquidação de sentença (cálculo de atrasados)",
+       "checklist": "execucao",
+       "modelos": [{"arquivo": "parecer-liquidacao.md", "palavras": ["liquidacao", "sentenca", "atrasados", "calculo", "conta"]}],
+       "instrucoes": [
+        "Critérios de correção monetária e juros são os do título judicial (acórdão ou sentença, com o trânsito). Conferir antes de qualquer número.",
+        "Atrasados desde a DIB ou DIP, com prescrição quinquenal e a data da citação [CONFERIR]. Abatimentos (benefício recebido, trabalho no período) com a fonte.",
+        "Honorários conforme o título e a jurisprudência verificada do escritório [CONFERIR]. JEF: RPV até 60 salários mínimos, precatório acima (art. 100 da CF)."
+       ]
+      },
+      {
+       "id": "cumprimento_sentenca",
+       "nome": "Cumprimento de sentença (obrigação de fazer, implantação do benefício)",
        "checklist": "execucao",
        "instrucoes": [
-        "Prescrição: 5 anos a partir da constituição definitiva (CTN, art. 174, caput e parágrafo único); interrupções pelo parágrafo único (I a IV). Aderir a parcelamento ou transação em geral renuncia a prescrição: conferir antes.",
-        "Decadência: CTN, art. 150, § 4º (havendo pagamento ou declaração) ou art. 173, I (omissao total ou fraude). Se o tributo e por homologacao, a escolha depende da prova (pagamento, declaração, dolo). Tema 163/STJ [CONFERIR teor].",
-        "Prescrição intercorrente na execução (Lei 6.830/1980, art. 40; Tema 566/STJ): corre automaticamente após 1 ano de suspensão sem bens localizados, sem despacho [CONFERIR]. Não citar como exceção de pré-executividade sem ler a tese."
-       ]
-      },
-      {
-       "id": "nulidade_cda",
-       "nome": "Nulidade da CDA (requisitos formais)",
-       "checklist": "execucao",
-       "instrucoes": [
-        "CDA sem os requisitos do art. 202 do CTN e do art. 2º, § 5º, da Lei 6.830/1980 e nula. Conferir nome, domicilio, valor, juros, multa, fundamento legal e data.",
-        "A LEF permite substituir ou emendar a CDA até a sentenca de primeiro grau [CONFERIR art. 2º, § 8º]. Se a nulidade for sanavel, dizer isso na peça e pedir o prazo.",
-        "Multa, encargo do DL 1.025/1969 e juros: conferir o alcance dos temas do STF 214, 408 e 810 na CDA. A base lista os temas, sem o teor: ler a tese antes de citar o alcance."
-       ]
-      },
-      {
-       "id": "pagamento_parcelamento",
-       "nome": "Pagamento, parcelamento ou quitação da inscrição",
-       "checklist": "execucao",
-       "instrucoes": [
-        "Provar o pagamento ou o parcelamento com o comprovante e o extrato do sistema da Receita/PGFN, por inscrição. Inscricao paga ou parcelada não pode seguir na execução: pedir a extincao parcial ou a suspensão, conforme o caso.",
-        "Se houver rescisao de parcelamento ou de transação, verificar a data da rescisao e a notificação antes de afirmar a situação."
+        "Obrigação de fazer (implantação ou revisão): prazo de implantação do título e multa por descumprimento (art. 536 do CPC) [CONFERIR].",
+        "Com o INSS como executado, a peça pede a implantação e o pagamento dos atrasados em conta separada, com a memória de cálculo."
        ]
       }
      ],
      "instrucoes": [
-      "Para materia de ordem publica sem garantia, a prova tem de estar pré-constituída (documento já nos autos). Materia que exige dilação probatoria vai para embargos, com garantia [CONFERIR Súmula 393/STJ e art. 16, § 1º da LEF]."
-     ]
-    },
-    {
-     "id": "EF_IMPENHORABILIDADE",
-     "nome": "Alegação de impenhorabilidade e desbloqueio de valores (SISBAJUD)",
-     "checklist": "execucao",
-     "instrucoes": [
-      "Valores bloqueados de natureza salarial, alimentar ou de pequeno valor sao impenhoraveis (CPC, art. 833, IV e X, aplicados subsidiariamente a execução fiscal, Lei 6.830/1980, art. 1º). Juntar o extrato da conta, a origem dos valores (folha, pro labore, aluguel, poupanca) e a prova de cada crédito.",
-      "Se o cliente também regularizou o parcelamento, pedir prazo para comprovar o pagamento da primeira parcela e a intimacao da PGFN sobre a situação atual, como alternativa subsidiária.",
-      "Pedido de diligencia de apuração da origem dos valores. O bloqueio e de pedido urgente: data e hora do bloqueio na peça."
-     ]
-    },
-    {
-     "id": "EF_REDIRECIONAMENTO",
-     "nome": "Defesa do sócio no redirecionamento da execução",
-     "checklist": "execucao",
-     "instrucoes": [
-      "Mero inadimplemento não autoriza o redirecionamento ao socio (Súmula 430/STJ). Dissolucao irregular autoriza (Súmula 435/STJ). Ato com excesso de poder ou infracao a lei (CTN, art. 135, III) exige prova [CONFERIR Súmulas 430, 435 e 392/STJ e o Tema 962/STJ].",
-      "Verificar a situação cadastral da empresa na consulta publica (CNPJ) antes de afirmar que ela esta ativa ou dissolvida.",
-      "Se o socio não era gerente ou administrador na data do fato gerador, a tese e a ilegitimidade passiva, com a ficha da Junta Comercial."
-     ]
-    },
-    {
-     "id": "EF_RECURSO",
-     "nome": "Recurso na execução fiscal",
-     "variantes": [
-      {
-       "id": "apelacao",
-       "nome": "Apelação (Tribunal Regional Federal da 4ª Região)",
-       "checklist": "recurso_ef",
-       "instrucoes": [
-        "Interposição no juízo de origem, com razoes dirigidas ao EGRÉGIO TRIBUNAL REGIONAL FEDERAL DA 4ª REGIÃO. Prazo de 15 dias úteis (CPC, art. 1.003, § 5º) [CONFERIR o prazo aplicavel a execução fiscal, com a intimacao da sentenca].",
-        "Preparo conforme a tabela vigente da Justiça Federal [CONFERIR]."
-       ]
-      },
-      {
-       "id": "agravo",
-       "nome": "Agravo de instrumento (art. 1.015 do CPC)",
-       "checklist": "recurso_ef",
-       "instrucoes": [
-        "So nas hipoteses do art. 1.015 do CPC (tutela provisoria, bloqueio ou penhora, por exemplo) [CONFERIR o rol e a jurisprudencia do TRF4 sobre execução fiscal]. Dirigido ao TRF4, com as peças obrigatorias do art. 1.017.",
-        "Prazo de 15 dias úteis da intimacao da decisão (CPC, art. 1.003, § 5º) [CONFERIR]."
-       ]
-      }
-     ],
-     "instrucoes": [
-      "Antes de recorrer, verificar se a materia já foi resolvida em embargos ou exceção. Peça de recurso sem o fundamento da decisão recorrida não se sustenta."
+      "Sem título transitado, não há execução. Conferir o trânsito em julgado antes de redigir."
      ]
     }
    ]
   },
-  "recuperacao_creditos": {
-   "nome": "Recuperação de Créditos Tributários",
-   "agente": "Agente de Recuperação de Créditos Tributários",
-   "prompt": "agentes/recuperacao_creditos.md",
-   "tribunais_jurisprudencia": [
-    "stj",
-    "trf4"
-   ],
+  "analise_planejamento": {
+   "nome": "Análise de caso, cálculo e planejamento",
+   "agente": "Agente de Análise, Cálculo e Planejamento Previdenciário",
+   "prompt": "agentes/analise_planejamento.md",
+   "tribunais_jurisprudencia": ["tnu", "stj", "trf1"],
    "pecas": [
     {
-     "id": "REC_REPETICAO",
-     "nome": "Repetição de indébito tributário",
+     "id": "ANALISE_CASO",
+     "nome": "Análise previdenciária do caso",
      "variantes": [
       {
-       "id": "judicial",
-       "nome": "Ação de repetição de indébito (Justiça Federal)",
-       "checklist": "credito",
+       "id": "vida_contributiva",
+       "nome": "Análise da vida contributiva (vínculos, indicadores do CNIS e direito na DER)",
+       "checklist": "analise",
+       "modelos": [{"arquivo": "analise-previdenciaria.md", "palavras": ["analise", "vida contributiva", "cnis", "vinculos", "indicadores"]}],
        "instrucoes": [
-        "Prazo de restituição: 5 anos (CTN, art. 168) [CONFERIR regra vigente e marco inicial; a base de teses cita o art. 165 do CTN]. Demonstrar a data de cada pagamento indevido.",
-        "Endereçamento: Excelentíssimo Senhor Doutor Juiz Federal da [___] Vara Federal de [CIDADE]/RS. Pedir a repeticao com juros pela Selic e a cumulacao com a compensação, se for o caso."
+        "Quadro de vínculos com fonte (CNIS, CTPS, carta). Divergência CNIS x CTPS sempre aparece, mesmo que não mude o resultado.",
+        "Datas de implemento por regra da EC 103/2019, com a vantagem financeira apurada no POP-PREV-02 ou marcada [CONFERIR: cálculo]."
        ]
       },
       {
-       "id": "administrativa",
-       "nome": "Pedido administrativo de restituição",
-       "checklist": "credito",
+       "id": "viabilidade_acao",
+       "nome": "Parecer de viabilidade de ação judicial (benefício por incapacidade ou assistencial)",
+       "checklist": "analise",
+       "modelos": [{"arquivo": "parecer-viabilidade.md", "palavras": ["viabilidade", "parecer", "risco", "incapacidade", "indeferimento"]}],
        "instrucoes": [
-        "Pedido pelo sistema da Receita Federal, com o DARF de cada pagamento e a demonstracao do calculo do indebito. Prazo de 5 anos do pagamento [CONFERIR].",
-        "Não usar a via administrativa se houver tese que dependa de decisão judicial vinculante: avaliar antes qual via e mais rapida e com menos risco de glosa."
+        "Cronologia, requisitos, prova médica, riscos e estratégia. Classificação VIÁVEL, PENDENTE DE DOCUMENTO ou SEM TESE é sugestão; quem decide é a Dra. Faya.",
+        "Não prometer resultado ao cliente. O parecer é interno e traz as pendências com o documento que as resolve."
        ]
       }
      ],
      "instrucoes": [
-      "Todo valor da peça precisa de memoria de calculo com a fonte (DARF, DCTF, extrato). Não estimar crédito sem os documentos: marcar [CONFERIR: documento faltante]."
+      "Ler a carta do INSS antes de opinar. A qualidade de segurado na DII ou no óbito vem antes de qualquer outra tese."
      ]
     },
     {
-     "id": "REC_COMPENSACAO",
-     "nome": "Compensação tributária",
+     "id": "CALCULO_RMI",
+     "nome": "Conferência e cálculo de RMI e de atrasados",
      "variantes": [
       {
-       "id": "administrativa_per_dcomp",
-       "nome": "Compensação administrativa (PER/DCOMP)",
-       "checklist": "credito",
+       "id": "conferencia_rmi",
+       "nome": "Conferência de RMI (auxílio por incapacidade ou aposentadoria)",
+       "checklist": "calculo",
+       "modelos": [{"arquivo": "conferencia-rmi-auxilio.md", "palavras": ["conferencia", "rmi", "auxilio", "apurada pelo inss"]}],
        "instrucoes": [
-        "Compensação pela declaração eletrônica (PER/DCOMP) com a base legal do art. 74 da Lei 9.430/1996 [CONFERIR redacao vigente]. A DCOMP pode ser glosada e vira debito: conferir a liquidez do crédito antes de compensar.",
-        "Antes de compensar, verificar se o debito a compensar esta com exigibilidade suspensa ou em execução: a compensação não pode ser feita contra dívida que não pode ser compensada."
+        "Recalcular a RMI a partir do CNIS, com salários de contribuição, período básico de cálculo e divisor, e comparar com a apurada pelo INSS. Divergências apontadas com a causa provável.",
+        "Número sem fonte (CNIS, carta, título) vira PROVISÓRIO e a lacuna em destaque."
        ]
       },
       {
-       "id": "judicial_170a",
-       "nome": "Compensação judicial (vedação do art. 170-A do CTN)",
-       "checklist": "credito",
+       "id": "recalculo_rmi",
+       "nome": "Recálculo de RMI com período contributivo omitido",
+       "checklist": "calculo",
+       "modelos": [{"arquivo": "parecer-recalculo-de-rmi.md", "palavras": ["recalculo", "omissao", "contribuinte individual", "periodo", "descarte"]}],
        "instrucoes": [
-        "Art. 170-A do CTN: e vedada a compensação de tributo objeto de contestação judicial antes do transito em julgado da sentenca. Se o crédito depende de decisão transitada, a peça deve pedir a compensação ao final ou a declaração do direito, não a compensação imediata [CONFERIR precedentes; não citar sem inteiro teor].",
-        "Pedido de compensação com tutela só quando a base permitir: a peça deve dizer a prova da liquidez e certeza do crédito."
+        "Demonstrar a omissão no CNIS ou na carta (período, competências e documento) antes de recalcular.",
+        "Tempo, carência, descartes, divisor e RMI com comparativo carta x recálculo. Divergência com a calculadora de apoio: apontar a causa para a Dra. Faya decidir."
+       ]
+      },
+      {
+       "id": "recalculo_verba_trabalhista",
+       "nome": "Recálculo de RMI com verbas de reclamação trabalhista",
+       "checklist": "calculo",
+       "modelos": [{"arquivo": "recalculo-rmi-verba-trabalhista.md", "palavras": ["verba", "trabalhista", "reclamacao", "salario de contribuicao", "rmi", "rma"]}],
+       "instrucoes": [
+        "Integrar aos salários de contribuição só as verbas de natureza salarial reconhecidas na sentença, com a competência de cada uma e a incidência de contribuição [CONFERIR].",
+        "Vantagem na RMI e na RMA e valor da causa, com e sem as parcelas vincendas."
+       ]
+      },
+      {
+       "id": "apuracao_teto_restituicao",
+       "nome": "Apuração de valores pagos acima do teto (recolhimentos concomitantes)",
+       "checklist": "calculo",
+       "modelos": [{"arquivo": "contribuicoes-acima-do-teto.md", "palavras": ["teto", "acima do teto", "concomitante", "restituicao", "selic"]}],
+       "instrucoes": [
+        "Competências com soma acima do teto do RGPS no período não prescrito, com a correção pela Selic [CONFERIR índice e marco]."
        ]
       }
      ],
      "instrucoes": [
-      "Conferir a prescrição do crédito e do debito antes de compensar: não compensar crédito prescrito."
+      "Cálculo não se estima. Número de tempo, carência, RMI e valor da causa vem do POP-PREV-02 (com a Dra. Faya), senão fica [CONFERIR: cálculo]."
      ]
     },
     {
-     "id": "REC_EXCLUSAO_BASE",
-     "nome": "Exclusão de tributo da base de cálculo (PIS e COFINS)",
-     "checklist": "credito",
-     "instrucoes": [
-      "Exclusão do ICMS destacado da base de calculo do PIS e da COFINS: tema do STF (Tema 69, RE 574.706) [CONFERIR teor, modulacao e data de inicio dos efeitos antes de citar; não esta na base de teses do escritorio].",
-      "Demonstrar com as notas fiscais de saida e os valores destacados do ICMS, por periodo. O crédito apurado e de 5 anos, com a restituição ou compensação na forma escolhida.",
-      "Sem a memoria de calculo por competencia, a peça não sai. Marcar [CONFERIR: periodo ou nota faltante]."
-     ]
-    },
-    {
-     "id": "REC_PARECER",
-     "nome": "Parecer de viabilidade de créditos e memória de cálculo",
+     "id": "PARECER_REVISAO",
+     "nome": "Parecer de análise de revisão de benefício já concedido",
      "variantes": [
       {
-       "id": "viabilidade",
-       "nome": "Parecer de viabilidade de recuperação",
-       "checklist": "parecer_credito",
+       "id": "analise_revisao",
+       "nome": "Análise de revisão (direito adquirido pré-reforma) com conclusão sobre vantagem",
+       "checklist": "parecer_revisao",
+       "modelos": [{"arquivo": "parecer-analise-de-revisao.md", "palavras": ["analise de revisao", "direito adquirido", "vantagem", "coeficiente", "fator"]}],
        "instrucoes": [
-        "Documento para o cliente: diagnóstico do crédito, a tese (com a prova que existe hoje), o prazo, o risco de glosa e a recomendacao. Concluir com a via recomendada e as perguntas em aberto."
+        "Conferir tempo, carência, RMI, coeficiente e fator previdenciário da aposentadoria concedida. Concluir se há ou não vantagem em pedir revisão, com o valor do ganho.",
+        "Decadência primeiro (art. 103 da Lei 8.213/1991)."
        ]
       },
       {
-       "id": "memoria_calculo",
-       "nome": "Memória de cálculo do crédito (com correção pela Selic)",
-       "checklist": "parecer_credito",
+       "id": "revisao_tempo_especial",
+       "nome": "Análise de revisão por diferença de tempo, descartes e coeficiente",
+       "checklist": "parecer_revisao",
+       "modelos": [{"arquivo": "parecer-revisao-tempo-especial.md", "palavras": ["diferenca de tempo", "descartes", "coeficiente", "idade", "art. 18"]}],
        "instrucoes": [
-        "Mostrar, por competencia: valor pago, base, tributo devido, diferenca, correcao pela taxa Selic (desde cada pagamento) e total. Indicar o indice e a data-base usados [CONFERIR indice vigente]."
+        "Recontar o tempo de aposentadoria já concedida, refazer descartes e coeficiente e apurar os reflexos financeiros. Concluir pela viabilidade ou baixa viabilidade da revisão.",
+        "Revisão de tempo especial só com PPP/LTCAT dos períodos."
+       ]
+      },
+      {
+       "id": "revisao_pcd",
+       "nome": "Análise de transformação em aposentadoria da pessoa com deficiência (LC 142/2013)",
+       "checklist": "parecer_revisao",
+       "modelos": [{"arquivo": "parecer-revisao-pcd.md", "palavras": ["pessoa com deficiencia", "lc 142", "laudo", "pcd", "deficiencia"]}],
+       "instrucoes": [
+        "Cronologia dos laudos de avaliação da deficiência, a data de início da deficiência e a conversão do tempo com o fator vigente [CONFERIR].",
+        "Nova RMI, atrasados e valor da causa; o parecer conclui com as pendências."
        ]
       }
      ],
      "instrucoes": [
-      "Valores e alicotas sempre com a fonte. Não prometer resultado nem percentual de recuperação ao cliente."
+      "Parecer para a Dra. Faya revisar. A conclusão é de viabilidade, nunca garantia."
      ]
     },
     {
-     "id": "REC_RETIFICACAO",
-     "nome": "Retificação de declaração para recuperar pagamento a maior",
-     "checklist": "credito",
-     "instrucoes": [
-      "Retificar a declaração (DCTF, EFD ou DIPJ, conforme o tributo) antes de pedir a restituição ou a compensação: a declaração retificada e a prova do indebito, e a retificação depois de notificação ou de malha pode não ser aceita [CONFERIR a regra vigente].",
-      "Indicar os periodos, o campo retificado e o motivo, com os documentos de apoio."
-     ]
-    }
-   ]
-  },
-  "contencioso_administrativo": {
-   "nome": "Contencioso Administrativo Fiscal",
-   "agente": "Agente de Contencioso Administrativo Fiscal",
-   "prompt": "agentes/contencioso_administrativo.md",
-   "tribunais_jurisprudencia": [
-    "stj",
-    "trf4"
-   ],
-   "pecas": [
-    {
-     "id": "ADM_IMPUGNACAO",
-     "nome": "Impugnação de auto de infração ou lançamento",
+     "id": "PLANEJAMENTO",
+     "nome": "Planejamento previdenciário",
      "variantes": [
       {
-       "id": "lancamento_oficio",
-       "nome": "Impugnação de lançamento de ofício (auto de infração)",
-       "checklist": "defesa_adm",
-       "instrucoes": [
-        "Prazo de 30 dias da ciência do auto de infracao (Decreto 70.235/1972, art. 15) [CONFERIR o prazo na data da ciência]. Contar a partir da data do AR ou da ciência eletrônica, nunca de memoria.",
-        "Endereçamento: ILUSTRÍSSIMO SENHOR PRESIDENTE DA DELEGACIA DA RECEITA FEDERAL DE JULGAMENTO [CONFERIR a DRJ competente]. A impugnação suspende a exigibilidade do crédito (art. 151, III, do CTN) [CONFERIR]."
-       ]
-      },
-      {
-       "id": "nao_homologacao_compensacao",
-       "nome": "Impugnação de não homologação de compensação (DCOMP)",
-       "checklist": "defesa_adm",
-       "instrucoes": [
-        "Prazo de 30 dias da ciência do despacho decisório (Decreto 70.235/1972, art. 15) [CONFERIR]. Demonstrar, por crédito, a certeza e a liquidez, com o DARF e a DCOMP originais.",
-        "Se a compensação foi feita com crédito prescrito ou sem prova, a peça deve dizer isso e pedir a homologacao parcial, não a total."
-       ]
-      }
-     ],
-     "instrucoes": [
-      "Tese por tese, com a prova de cada uma. Tese que o autuado não levantou na impugnação não pode ser inovada depois no recurso (preclusao) [CONFERIR]."
-     ]
-    },
-    {
-     "id": "ADM_MANIFESTACAO",
-     "nome": "Manifestação de inconformidade (decisão da Receita)",
-     "checklist": "defesa_adm",
-     "instrucoes": [
-      "Prazo da manifestação de inconformidade contra a decisão de não homologacao e a regra vigente na Receita Federal [CONFERIR: normas da RFB e o prazo de 30 dias da ciência].",
-      "Estrutura: tempestividade, resumo da decisão, razoes ponto a ponto com documento de cada fato, pedido de reforma e pedido de diligencia se cabível.",
-      "Sem pedido judicial: não cabe valor da causa, gratuidade nem honorarios na peça administrativa."
-     ]
-    },
-    {
-     "id": "ADM_RECURSO_VOLUNTARIO",
-     "nome": "Recurso ao CARF (recurso voluntário e embargos)",
-     "variantes": [
-      {
-       "id": "recurso_voluntario",
-       "nome": "Recurso voluntário ao CARF",
-       "checklist": "recurso_adm",
-       "instrucoes": [
-        "Prazo de 30 dias da ciência da decisão da DRJ (Decreto 70.235/1972, art. 33) [CONFERIR na data da ciência]. Garantia de instancia: conferir a exigência vigente para o recurso [CONFERIR].",
-        "Endereçamento: ILUSTRÍSSIMO SENHOR PRESIDENTE DA [___] CÂMARA [___] DA [___] SEÇÃO DO CONSELHO ADMINISTRATIVO DE RECURSOS FISCAIS [CONFERIR]. Razoes ponto a ponto, com a decisão recorrida transcrita."
-       ]
-      },
-      {
-       "id": "embargos",
-       "nome": "Embargos de declaração no CARF",
-       "checklist": "recurso_adm",
-       "instrucoes": [
-        "Embargos só para omissao, contradicao ou obscuridade da decisão. Prazo e requisitos do regimento interno [CONFERIR]. Não usar embargos para rediscutir o merito."
-       ]
-      }
-     ],
-     "instrucoes": [
-      "Jurisprudencia administrativa do CARF não esta no banco de teses do escritorio: qualquer acórdão citado vai com [CONFERIR: numero, câmara e data no inteiro teor]."
-     ]
-    },
-    {
-     "id": "ADM_RECURSO_ESPECIAL",
-     "nome": "Recurso especial à Câmara Superior (CSRF)",
-     "checklist": "recurso_adm",
-     "instrucoes": [
-      "Demonstrar a divergencia com paradigma (acórdão de outra câmara ou turma) com a identificacao completa, o trecho e a diferenca de fundamentos [CONFERIR prazo e regra do regimento interno, geralmente 15 dias].",
-      "Sem paradigma identificado, o recurso não e admitido: a peça só sai com o acórdão paradigma no inteiro teor."
-     ]
-    },
-    {
-     "id": "ADM_RETIFICACAO",
-     "nome": "Pedido de retificação e cancelamento de inscrição em dívida ativa (administrativo)",
-     "checklist": "defesa_adm",
-     "instrucoes": [
-      "Pedido administrativo para corrigir ou cancelar a inscrição quando houver erro de valor, de periodo, de sujeito passivo ou pagamento não considerado. Documentos: DARF, extrato do e-CAC e a CDA.",
-      "Antes de pedir, conferir se a inscrição já esta em execução: nesse caso o caminho e a exceção de pré-executividade, não o pedido administrativo [CONFERIR]."
-     ]
-    }
-   ]
-  },
-  "mandado_seguranca_planejamento": {
-   "nome": "Mandado de Segurança e Planejamento Tributário",
-   "agente": "Agente de Mandado de Segurança e Planejamento Tributário",
-   "prompt": "agentes/mandado_seguranca_planejamento.md",
-   "tribunais_jurisprudencia": [
-    "stj",
-    "trf4",
-    "stf"
-   ],
-   "pecas": [
-    {
-     "id": "MS_REMESSA_DAU",
-     "nome": "Mandado de segurança (remessa de débitos à PGFN e outros pedidos contra omissão da Receita)",
-     "variantes": [
-      {
-       "id": "remessa_dau",
-       "nome": "Remessa de débitos da Receita à PGFN (inscrição em DAU) após 90 dias",
-       "checklist": "mandado",
-       "instrucoes": [
-        "Debito declarado e vencido há mais de 90 dias, ainda na Receita, sem parcelamento ativo nem exigibilidade suspensa: direito a remessa para inscrição em dívida ativa da Uniao (Decreto-Lei 147/1967, art. 22; Portaria MF 447/2018, art. 2º; Lei 13.988/2020, art. 2º, I; Lei 12.016/2009, art. 7º, II) [CONFERIR a tese no banco de teses, marcada como verificada].",
-        "Precedentes de referencia do banco (TRF4, TRF3 e TRF1 sobre remessa): só citar com o numero conferido no inteiro teor; no texto, ficam marcados como [CONFERIR]."
-       ]
-      },
-      {
-       "id": "enquadramento_simples",
-       "nome": "Enquadramento extemporâneo no Simples Nacional",
-       "checklist": "mandado",
-       "instrucoes": [
-        "Tese condicionada (LC 123/2006, art. 16, pela janela de reingresso, via POP): usar como pedido subsidiário. Conferir a data do prazo, porque a peça pode trazer ano diferente no pedido e no relatório [CONFERIR] antes de protocolar.",
-        "A Receita tende a recusar: a peça deve justificar com a razoabilidade, a preservacao da empresa e a omissao ilegal, com prova da omissao."
-       ]
-      },
-      {
-       "id": "data_corte",
-       "nome": "Afastamento da data de corte do edital (inscrição recente em DAU)",
-       "checklist": "mandado",
-       "instrucoes": [
-        "Portaria PGFN 6.757/2022, art. 41, § 1º, II, a (incl. Portaria 1.457/2024): edital não pode excluir crédito inscrito há menos de 90 dias [CONFERIR a redacao vigente]. Demonstrar a data de inscrição e o prazo de adesao que corre.",
-        "Foro: o MS pode ser impetrado no DF (art. 109, § 2º, da CF) por opcao do impetrante, mas o foro do domicilio e o caminho sem risco de incompetencia [CONFERIR com a tese T02 do banco]. Precedente de primeiro grau no modelo não e conferido: não citar."
-       ]
-      }
-     ],
-     "instrucoes": [
-      "Mandado de seguranca: prazo decadencial de 120 dias da ciência do ato (Lei 12.016/2009, art. 23) [CONFERIR na data da ciência]. Anexar prova pré-constituída (extratos, DARFs, notificacoes, print do e-CAC).",
-      "Autoridade coatora: a autoridade federal competente (Lei 12.016/2009, art. 6º e art. 2º). A peça e o MS, não o pedido de tutela isolado."
-     ]
-    },
-    {
-     "id": "MS_GERAL",
-     "nome": "Mandado de segurança contra ato ilegal ou abusivo da Receita ou da PGFN",
-     "checklist": "mandado",
-     "instrucoes": [
-      "Base: CF, art. 5º, LXIX; Lei 12.016/2009. Pedido liminar com a demonstracao do fumus boni iuris e do periculum in mora (art. 7º, III, da Lei 12.016/2009) [CONFERIR].",
-      "Prazo de 120 dias (Lei 12.016/2009, art. 23) [CONFERIR na data da ciência]. Ato omissivo continua sendo impugnavel enquanto a omissao durar, conforme a jurisprudencia verificada [CONFERIR].",
-      "Pedidos: a ordem de fazer ou não fazer (ex.: a Receita deve analisar ou remeter o debito), com a intimacao da autoridade e da pessoa juridica interessada."
-     ]
-    },
-    {
-     "id": "PLAN_PARECER",
-     "nome": "Parecer de planejamento tributário",
-     "variantes": [
-      {
-       "id": "parecer_planejamento",
-       "nome": "Parecer de planejamento tributário (regime, operação ou estrutura)",
+       "id": "geral",
+       "nome": "Planejamento no RGPS (pré e pós-reforma)",
        "checklist": "planejamento",
+       "modelos": [{"arquivo": "planejamento-previdenciario.md", "palavras": ["planejamento", "rgps", "regras", "cenarios"]}],
        "instrucoes": [
-        "Documento para o cliente: diagnóstico do regime atual, alternativas licitas com a economia estimada e o custo de implantacao, riscos (fiscalização, glosa, desconsideracao da operação) e recomendacao.",
-        "Não prometer economia sem a planilha e os dados do exercicio. Aliquotas e limites sempre [CONFERIR vigência]."
+        "Análise pré e pós-reforma com os indicadores do CNIS e a data e a RMI de implemento de cada regra. Planejamento fala em cenários, nunca em garantia.",
+        "Seção de RPPS estadual só quando o segurado for servidor estadual (Bahia) [CONFERIR regra estadual]."
        ]
       },
       {
-       "id": "reorganizacao_societaria",
-       "nome": "Parecer de reorganização societária (cisão, incorporação, holding)",
+       "id": "com_conversoes",
+       "nome": "Planejamento com conversões de tempo especial",
        "checklist": "planejamento",
+       "modelos": [{"arquivo": "planejamento-com-conversoes.md", "palavras": ["conversao", "especial", "fator", "13/11/2019"]}],
        "instrucoes": [
-        "Tributos envolvidos na operação (IRPJ, CSLL, ITBI, ICMS, ITCMD conforme o caso) com a base legal e o [CONFERIR] de cada alíquota e beneficio. Riscos de planejamento abusivo e os requisitos de propositos negociais.",
-        "Concluir com a via recomendada, o cronograma e o que depende do contador e do cliente."
+        "Tempo exclusivamente especial e tempo comum com conversão (fator) dos períodos especiais até 13/11/2019, com o PPP de cada período.",
+        "Aposentadoria especial programada: datas e RMI de cada aposentadoria, com os cenários."
+       ]
+      },
+      {
+       "id": "professor",
+       "nome": "Planejamento para professor(a) da educação básica",
+       "checklist": "planejamento",
+       "modelos": [{"arquivo": "planejamento-professor.md", "palavras": ["professor", "professora", "magisterio", "educacao basica"]}],
+       "instrucoes": [
+        "Regras de transição do professor (arts. 15, 16, 19 e 20 da EC 103/2019) comparadas com as demais espécies; indicar a de maior RMI, com o cenário.",
+        "Tempo de magistério com a comprovação (declaração da escola, contrato, CNIS) [PREENCHER]."
        ]
       }
      ],
      "instrucoes": [
-      "Parecer não e peça de juízo: não tem endereçamento judicial, valor da causa nem pedido. Abre com o objeto, o contexto e a pergunta respondida."
+      "Planejamento é cenário, não promessa. Datas e valores vêm do cálculo do POP-PREV-02."
      ]
     },
     {
-     "id": "PLAN_CONSULTA",
-     "nome": "Consulta à Receita Federal sobre interpretação da legislação",
-     "checklist": "planejamento",
+     "id": "PRESTACAO_CONTAS",
+     "nome": "Prestação de contas e recibo de honorários ao cliente",
+     "checklist": "prestacao_contas",
+     "modelos": [{"arquivo": "prestacao-de-contas-e-recibo.md", "palavras": ["prestacao", "contas", "recibo", "encerramento", "honorarios"]}],
      "instrucoes": [
-      "Consulta formulada em nome da empresa, com a pergunta objetiva, os fatos concretos e a norma em duvida (Lei 9.430/1996, art. 48) [CONFERIR prazo para formular e a resposta vinculante].",
-      "Uma consulta não suspende fiscalização nem prazo: a peça não deve dizer que sim. Quando houver risco de autuacao nos proximos meses, avaliar antes a via judicial."
-     ]
-    },
-    {
-     "id": "PLAN_REORGANIZACAO_RISCO",
-     "nome": "Análise de risco de planejamento (já realizado ou em curso)",
-     "checklist": "planejamento",
-     "instrucoes": [
-      "Mapear a operação, o propósito negocial, a substância econômica e a prova de cada passo, para avaliar se o planejamento e licito ou se corre risco de desconsideracao [CONFERIR jurisprudencia do CARF e do STF com inteiro teor].",
-      "Recomendar as medidas de ajuste (documentação, regularizacao, retificação) em vez de defender o planejamento sem prova."
+      "Protocolo, carta de concessão, honorários contratados e forma de pagamento. Encerramento do contrato só depois da concessão ou do fim da ação.",
+      "Recibo com o valor efetivamente recebido, nunca estimado."
      ]
     }
    ]
   }
- },
- "fase_processual_por_peca": "Para peças de processo em curso (embargos, exceções, recursos e contrarrazoes), o checklist e o do tipo indicado na variante ou na peça; a parte processual do caso e conferida na triagem da execução fiscal."
+ }
 }

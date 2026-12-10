@@ -1,39 +1,37 @@
 {
- "_doc": "Quem é quem no motor das tarefas. 'id' é o id da tabela usuarios do sistema (Usuários > lista). Faya Barreiros: o Dra. Faya Milla M. M. Barreiros (id 1) é o titular, admin, revisor e dono das tarefas; o id 2 é o usuário de automação; o Colaboradora (a definir) (id 3) é o outro sócio, assina e revisa. Para mudar quem faz o que, aponte o papel para outra pessoa aqui, sem mexer em código. Variáveis ESC_USUARIO_<CHAVE>_ID no .env sobrescrevem o id.",
- "pessoas": {
-  "titular": {
-   "id": 1,
-   "nome": "Dra. Faya Milla M. M. Barreiros",
-   "oab": "OAB/BA 64.723"
+  "_doc": "Quem é quem no motor das tarefas. 'id' é o id da tabela usuarios do sistema (Usuários > lista). Faya Barreiros: a Dra. Faya Milla M. M. Barreiros (id 1) é o titular, admin, revisor e dono das tarefas; o id 2 é o usuário de automação; o o id 3 é o sócio/colaborador indicado no cadastro (a definir), assina e revisa. Para mudar quem faz o que, aponte o papel para outra pessoa aqui, sem mexer em código. Variáveis ESC_USUARIO_<CHAVE>_ID no .env sobrescrevem o id.",
+  "pessoas": {
+    "titular": {
+      "id": 1,
+      "nome": "Dra. Faya Milla M. M. Barreiros",
+      "oab": "OAB/BA 64.723"
+    },
+    "automacao": {
+      "id": 2,
+      "nome": "Assistente IA (automação)"
+    },
+    "socio": {
+      "id": 3,
+      "nome": "Sócio/colaborador (a definir)",
+      "oab": "OAB/SP 308.385"
+    }
   },
-  "automacao": {
-   "id": 2,
-   "nome": "Assistente IA (automação)"
+  "papeis": {
+    "titular": "titular",
+    "financeiro": "titular",
+    "revisora": "titular",
+    "producao": "titular",
+    "controladoria_humana": "titular",
+    "protocolo": "titular",
+    "dona_das_tarefas": "titular",
+    "automacao": "automacao",
+    "socio": "socio"
   },
-  "socio": {
-   "id": 3,
-   "nome": "Colaboradora (a definir)",
-   "oab": "OAB/SP 308.385"
+  "apelidos": {
+    "dr": "titular",
+    "assistente": "automacao",
+    "ia": "automacao",
+    "controladoria": "automacao",
+    "faya": "titular"
   }
- },
- "papeis": {
-  "titular": "titular",
-  "financeiro": "titular",
-  "revisora": "titular",
-  "producao": "titular",
-  "controladoria_humana": "titular",
-  "protocolo": "titular",
-  "dona_das_tarefas": "titular",
-  "automacao": "automacao",
-  "socio": "socio"
- },
- "apelidos": {
-  "dr": "titular",
-  "joao_pedro": "titular",
-  "soares": "titular",
-  "santos": "socio",
-  "assistente": "automacao",
-  "ia": "automacao",
-  "controladoria": "automacao"
- }
 }

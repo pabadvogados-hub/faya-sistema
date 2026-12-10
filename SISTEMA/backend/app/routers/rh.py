@@ -828,3 +828,14 @@ def cancelar_ausencia(aid: int, user=Depends(usuario_atual)):
         return {"ok": True}
     finally:
         c.close()
+
+
+@router.get("/recursos")
+def recursos(user=Depends(usuario_atual)):
+    """Quais blocos do RH estao ligados neste escritorio, para a tela esconder o que nao se aplica.
+    A moeda de metas (SLCOIN) vem desligada por padrao (RH_MOEDAS_ATIVO=1 liga)."""
+    return {
+        "moedas": (os.getenv("RH_MOEDAS_ATIVO") or "").strip().lower() in ("1", "true", "sim"),
+        "sugestoes": True,
+        "pagamentos": True,
+    }

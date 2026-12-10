@@ -17,7 +17,7 @@ TRILHAS = {
         'cor': 'azul',
         'passos': [
             ('distribuida', 'Ação distribuída', 'Sua ação foi entregue na Justiça e sorteada para uma vara.'),
-            ('contestacao', 'Defesa da empresa', 'A outra parte foi chamada e apresenta a defesa dela.'),
+            ('contestacao', 'Defesa da outra parte', 'A outra parte foi chamada e apresenta a defesa dela.'),
             ('replica', 'Nossa resposta', 'Respondemos ponto a ponto o que a outra parte alegou.'),
             ('provas', 'Provas', 'É o momento de indicar testemunhas, documentos e perícia.'),
             ('audiencia', 'Audiência', 'Audiência para ouvir as partes e as testemunhas. Nem todo processo tem.'),

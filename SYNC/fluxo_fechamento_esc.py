@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-FLUXO DE FECHAMENTO POS-REUNIAO - quadro Reclamantes (pipeline 10)
+FLUXO DE FECHAMENTO POS-REUNIAO - Funil comercial previdenciario (quadro 10, coluna Proposta)
 
 Regua de 12 contatos para o lead que saiu da reuniao de fechamento sem assinar
 (a maior parte fecha entre o 8o e o 12o contato).
@@ -49,8 +49,8 @@ import wa_dapi  # saida unica de WhatsApp: D-API
 DB = os.getenv("ESC_DB", "/opt/escritorio/SISTEMA/backend/sistema_esc.db")
 FILA = os.path.join(HERE, "fechamento_fila.json")
 PIPELINE = 10
-ETAPA = "Pós-Reunião de Fechamento"
-ETAPAS_GANHO = ("Fechou! Contrato enviado", "Contrato assinado")
+ETAPA = "Proposta"   # coluna do funil onde fica o lead depois da reuniao de fechamento (funis.py)
+ETAPAS_GANHO = ("Fechou! Contrato enviado", "Implantado")   # colunas reais: SISTEMA/backend/app/whatsapp/funis.py
 CADENCIA = (0, 1, 2, 4, 6, 8, 10, 12, 14, 17, 20, 25)
 JANELA = (8, 20)
 TEL_TIME = os.getenv("FECHAMENTO_AVISO_TEL") or os.getenv("TEL_ALERTA_EQUIPE", "")
@@ -61,50 +61,50 @@ MARCA_QUALIFICADO = "QUALIFICADO"
 
 # Pasta de depoimentos enviada no toque 3 (compartilhada como 'qualquer pessoa com o link').
 DEPO_LINK = os.getenv("DEPOIMENTOS_LINK", "")
-ADVOGADA = os.getenv("SDR_ADVOGADA_RESPONSAVEL", "Dra. Advogada")
+ADVOGADA = os.getenv("SDR_ADVOGADA_RESPONSAVEL", "Dra. Faya Barreiros")
 SITE = os.getenv("SITE_URL", "")
 
 # 12 toques: tocar na dor com respeito, explicar o caminho de forma didatica, prazo,
 # seguranca da decisao. Sem travessao e SEM promessa de resultado (Provimento OAB 205/2021).
+# Area: previdenciario (aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao, pensao).
 # {nome} = primeiro nome.
 MENSAGENS = (
     "Olá, {nome}. Aqui é do Faya Barreiros. Foi muito bom conversar com você na "
     "reunião. Ficou alguma dúvida sobre o que conversamos? Pode me perguntar aqui, sem "
     "compromisso.",
 
-    "{nome}, o que você contou tem nome e tem valor na Justiça do Trabalho: hora extra que não "
-    "foi paga, intervalo cortado, verbas que ficaram para trás. Você não precisa aceitar isso "
-    "calado.",
+    "{nome}, o que você contou merece uma análise cuidadosa do seu benefício e do seu tempo de "
+    "contribuição. Não precisa decidir sozinho(a): a análise é feita pela advogada do escritório.",
 
     "{nome}, você não precisa acreditar só na gente. Veja quem já passou por isso:\n"
-    "{depoimentos}\nSão trabalhadores como você, que decidiram buscar os seus direitos.",
+    "{depoimentos}\nSão segurados como você, que decidiram buscar os seus direitos no INSS.",
 
     "{nome}, explicando o caminho: você assina o contrato e a procuração pelo celular, envia os "
-    "documentos, a advogada prepara a ação e o escritório acompanha tudo até o fim. Você não "
-    "fica sozinho em nenhuma etapa.",
+    "documentos (CNIS, carta do INSS, laudos), a advogada analisa o caso e o escritório acompanha "
+    "o pedido até o fim. Você não fica sozinho em nenhuma etapa.",
 
-    "Preciso ser transparente, {nome}: os direitos trabalhistas têm prazo. A ação precisa ser "
-    "proposta em até 2 anos depois da saída da empresa. Cada mês que passa pode significar "
-    "perder parte do que é seu.",
+    "Preciso ser transparente, {nome}: o INSS tem prazos e regras próprias, e algumas parcelas "
+    "atrasadas podem prescrever com o tempo. Quanto antes o caso for analisado, mais fácil é "
+    "proteger o que já é seu.",
 
-    "{nome}, se ainda está na empresa e a situação está difícil (salário atrasado, FGTS sem "
-    "depósito, assédio, função acumulada), existe a rescisão indireta. A advogada avalia o seu "
-    "caso antes de qualquer decisão. Me chama aqui que eu explico.",
+    "{nome}, se o seu benefício foi negado, cessado ou calculado de forma diferente do esperado, "
+    "existe caminho administrativo e judicial. A advogada avalia o seu caso antes de qualquer "
+    "decisão. Me chama aqui que eu explico.",
 
-    "{nome}, pense no que essa causa pode representar para você e para a sua família. "
-    "Buscar o que é seu por direito não é aventura. É justiça.",
+    "{nome}, pense no que um benefício representa para você e para a sua família. "
+    "Buscar o que é seu por direito não é aventura. É segurança.",
 
     "{nome}, a análise do seu caso está pronta. A equipe da " + ADVOGADA + " olhou com cuidado "
     "o que você contou. A parte difícil você já fez. Agora falta só uma resposta sua.",
 
-    "{nome}, começar é simples: documento com foto, carteira de trabalho e comprovante de "
-    "residência, tudo pelo WhatsApp. A assinatura é digital, no celular, sem cartório. O resto "
+    "{nome}, começar é simples: documento com foto, CPF e extrato do CNIS (ou a carta do INSS, "
+    "se tiver), tudo pelo WhatsApp. A assinatura é digital, no celular, sem cartório. O resto "
     "fica com a gente.",
 
-    "{nome}, quem cuida do seu caso é a " + ADVOGADA + ", advogada trabalhista do escritório"
+    "{nome}, quem cuida do seu caso é a " + ADVOGADA + ", previdenciarista do escritório"
     + (". Conheça o nosso trabalho: " + SITE if SITE else "") + ".",
 
-    "{nome}, já vimos muita gente deixar para depois e perder o prazo. Não queremos que isso "
+    "{nome}, já vimos muita gente deixar para depois e perder prazo. Não queremos que isso "
     "aconteça com você. A sua análise continua pronta aqui. Uma resposta sua e a gente começa.",
 
     "{nome}, esta é a minha última mensagem. Se quiser seguir com o seu caso, é só responder "
@@ -112,7 +112,7 @@ MENSAGENS = (
 )
 
 MSG3_SEM_LINK = (
-    "{nome}, muitos trabalhadores que atendemos decidiram buscar os seus direitos e hoje "
+    "{nome}, muitos segurados que atendemos decidiram buscar os seus direitos e hoje "
     "contam essa história com tranquilidade. Se quiser ouvir esses depoimentos, me manda um "
     "oi que eu te envio."
 )

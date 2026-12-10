@@ -11,17 +11,17 @@
 /* Estado vazio da lista e do painel de conversa: texto discreto, centralizado */
 .panel:has(.live-dot) .muted,
 .panel:has(.live-dot) ~ .panel .muted {
-  color: #aaa096;
+  color: #6F5E63;
   letter-spacing: .01em;
 }
 html[data-tema="claro"] .panel:has(.live-dot) .muted,
 html[data-tema="claro"] .panel:has(.live-dot) ~ .panel .muted {
-  color: #56696b;
+  color: #6F5E63;
 }
 
 /* Area de conversa: mesmo degrau de superficie dos cartoes, sem perder a borda em degradê */
 .panel:has(.live-dot) ~ .panel {
-  background-color: #3a0d12;
+  background-color: #F1E3E7;
 }
 html[data-tema="claro"] .panel:has(.live-dot) ~ .panel {
   background-color: #ffffff;
@@ -29,6 +29,6 @@ html[data-tema="claro"] .panel:has(.live-dot) ~ .panel {
 
 /* Foco cobre nos campos de busca do painel de conversas */
 .panel:has(.live-dot) input:focus-visible {
-  outline: 2px solid rgba(220, 172, 132, .55);
+  outline: 2px solid rgba(138, 100, 20, .55);
   outline-offset: 2px;
 }

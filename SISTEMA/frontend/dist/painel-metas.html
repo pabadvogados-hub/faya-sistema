@@ -72,21 +72,21 @@
 
 <main>
   <section class="cartao">
-    <div class="rot">Protocolos no mês</div>
-    <div class="grande" id="prot">0<small> / 30</small></div>
+    <div class="rot">Requerimentos e protocolos no mês</div>
+    <div class="grande" id="prot">0</div>
     <div class="sub" id="protSub">&nbsp;</div>
     <div class="barra" id="protBarra"><i></i></div>
   </section>
   <section class="cartao">
-    <div class="rot">Casos novos (contratos assinados)</div>
-    <div class="grande" id="casos">0<small> / 100</small></div>
+    <div class="rot">Contratos assinados no mês</div>
+    <div class="grande" id="casos">0</div>
     <div class="sub" id="casosSub">&nbsp;</div>
     <div class="barra" id="casosBarra"><i></i></div>
   </section>
   <section class="cartao ranking">
-    <div class="rot">Ranking da equipe</div>
-    <ol class="lista" id="ranking"></ol>
-    <div class="sub" id="bonus" style="margin-top:auto">&nbsp;</div>
+    <div class="rot">Leads por benefício</div>
+    <ol class="lista" id="beneficios"></ol>
+    <div class="sub" id="benefSub" style="margin-top:auto">&nbsp;</div>
   </section>
   <section class="cartao">
     <div class="rot">Leads novos e conversão</div>
@@ -101,7 +101,7 @@
 
 <footer>
   <span><span class="ponto" id="ponto"></span><span id="status">Somente leitura · atualiza a cada 60 s</span></span>
-  <span>Faya Barreiros · São Paulo/SP</span>
+  <span>Faya Barreiros Advocacia · Salvador/BA</span>
 </footer>
 
 <div class="aviso" id="aviso"><div><b>Painel de metas</b><span id="avisoTxt"></span></div></div>
@@ -142,11 +142,13 @@
 
   function meta(idValor, idBarra, idSub, feito, alvo, unidade) {
     alvo = Number(alvo || 0);
-    $(idValor).innerHTML = fmtN(feito) + "<small> / " + fmtN(alvo) + "</small>";
+    // sem meta no .env (0): mostra so o numero, sem inventar objetivo
+    $(idValor).innerHTML = fmtN(feito) + (alvo ? "<small> / " + fmtN(alvo) + "</small>" : "");
     var pct = alvo ? Math.min(100, Math.round(100 * feito / alvo)) : 0;
     var barra = $(idBarra);
     barra.querySelector("i").style.width = pct + "%";
     barra.classList.toggle("batida", alvo > 0 && feito >= alvo);
+    if (!alvo) { $(idSub).innerHTML = "<b>" + fmtN(feito) + "</b> " + unidade + " no mês · meta não definida"; return; }
     var falta = Math.max(0, alvo - feito), du = diasUteisRestantes();
     $(idSub).innerHTML = alvo && feito >= alvo
       ? "<b>Meta batida!</b> " + pct + "% do objetivo"
@@ -157,8 +159,8 @@
   function desenhar(d) {
     $("mes").textContent = nomeMes(d.mes);
     var metas = d.metas || {};
-    meta("prot", "protBarra", "protSub", d.protocolos || 0, metas.protocolos, "protocolos");
-    meta("casos", "casosBarra", "casosSub", d.casos_novos || 0, metas.casos_novos, "casos");
+    meta("prot", "protBarra", "protSub", d.protocolos || 0, metas.protocolos, "requerimentos e protocolos");
+    meta("casos", "casosBarra", "casosSub", d.contratos || 0, metas.contratos, "contratos");
     $("leads").textContent = fmtN(d.leads);
     $("conv").innerHTML = "Conversão lead → contrato: <b>" + String(d.conversao_pct || 0).replace(".", ",") + "%</b> · " +
       fmtN(d.contratos) + " contrato(s)";
@@ -170,16 +172,12 @@
         '</b><span class="trilho"><i style="width:' + w + '%"></i></span></div>';
     }).join("") : '<div class="vazio">Nenhum lead novo neste mês ainda.</div>';
 
-    var rk = d.ranking || [];
-    $("ranking").innerHTML = rk.length ? rk.map(function (r, i) {
-      var extra = [];
-      if (r.moedas) extra.push(fmtN(r.moedas) + " Coins");
-      if (r.bonus) extra.push(fmtR(r.bonus));
-      return '<li><span class="pos">' + (i + 1) + '</span><span class="nome">' + esc(r.nome) +
-        '</span><span class="val">' + fmtN(r.contratos) + " contrato" + (r.contratos === 1 ? "" : "s") +
-        (extra.length ? "<small>" + esc(extra.join(" · ")) + "</small>" : "") + "</span></li>";
-    }).join("") : '<li class="vazio" style="display:block">O ranking aparece no primeiro contrato do mês.</li>';
-    $("bonus").innerHTML = d.bonificacao_total ? "Bonificação acumulada no mês: <b>" + fmtR(d.bonificacao_total) + "</b>" : "&nbsp;";
+    var bf = d.leads_por_beneficio || [];
+    $("beneficios").innerHTML = bf.length ? bf.map(function (b, i) {
+      return '<li><span class="pos">' + (i + 1) + '</span><span class="nome">' + esc(b.beneficio) +
+        '</span><span class="val">' + fmtN(b.leads) + " lead" + (b.leads === 1 ? "" : "s") + "</span></li>";
+    }).join("") : '<li class="vazio" style="display:block">Os leads por benefício aparecem assim que entrar o primeiro do mês.</li>';
+    $("benefSub").innerHTML = bf.length ? "Benefício que o cliente pediu no primeiro contato" : "&nbsp;";
 
     var hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
     $("atualizado").textContent = "atualizado às " + hora;

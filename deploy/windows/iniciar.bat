@@ -1,6 +1,6 @@
 @echo off
 REM ==========================================================================
-REM  Sistema ADV Partners - rodar LOCAL no Windows
+REM  Sistema Faya Barreiros - rodar LOCAL no Windows
 REM  Duplo clique. Na primeira vez cria o ambiente Python e instala tudo.
 REM  A tela abre em http://localhost:8000 (o backend serve a tela neste modo).
 REM  Rotinas automaticas NAO rodam aqui: elas ficam na VPS.

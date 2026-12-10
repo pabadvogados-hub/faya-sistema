@@ -1,53 +1,46 @@
 # Faya Barreiros Advocacia: Sistema e Automações
 
-Sistema web do **Faya Barreiros Advocacia**, escritório de advocacia **tributária para empresas**, de atuação
-nacional. Sede em Salvador/BA (Av. Sen. Tarso Dutra, 565, sala 1405, 14º andar, Petrópolis, CEP 90690-140).
+Sistema web do **Faya Barreiros Advocacia**, escritório **previdenciário** de Salvador/BA, com foco em
+cálculos (EC 103/2019), análise e planejamento previdenciário.
 
-> Mote do escritório: "Ajudamos sua empresa a economizar impostos em até 90%".
-> Nunca prometer porcentagem de desconto ao lead. "Até 70%" só como teto legal, nunca como garantia.
+- Sede: Av. Tancredo Neves, 1283, Edif. Empresarial Ômega, Sala 1001, Caminho das Árvores, Salvador/BA, CEP 41830-021.
+- CNPJ: 67.928.823/0001-52.
+- Titular: Dra. Faya Milla M. M. Barreiros (OAB/BA 64.723 e OAB/SP 308.385).
+- Equipe que responde pelos prazos: Faya Barreiros e João Vitor.
+
+> Não prometer resultado ao cliente. Não informar valor de honorário pelo robô (o valor do parecer e das
+> demandas externas ainda não está definido e fica fora do código).
 
 ## O que o sistema faz
 
-- **Comercial (CRM)**: funil tributário único, do lead ao contrato e à execução (ver abaixo), com painel comercial.
-- **Atendimento por WhatsApp**: linha própria do escritório, robô de triagem (IA) e fila de aprovação dos sócios.
-  Nada de conteúdo jurídico ou valor sai sem aprovação. O robô nunca cita preço.
-- **Contratação**: boas-vindas, lista de documentos, procuração eletrônica no e-CAC, contrato e assinatura (ZapSign).
-- **Portal do cliente** e **sincronização** de documentos assinados para a pasta da empresa no Drive.
-- **Financeiro** (Asaas) e **rotinas automáticas** (robôs em `SYNC/`).
-
-## Funil comercial (quadro 10, entrada única)
-
-| # | Coluna | Significado |
+| Módulo | Para que serve | Router (`SISTEMA/backend/app/routers/`) |
 | --- | --- | --- |
-| 1 | Caixa de Entrada | lead novo, ainda sem triagem |
-| 2 | Em qualificação | robô ou SDR conversando |
-| 3 | Qualificado | os 7 campos preenchidos, pronto para a R1 |
-| 4 | Falta agendar R1 | falta marcar o diagnóstico gratuito |
-| 5 | R1 agendada | diagnóstico marcado (confirmações na véspera e no dia) |
-| 6 | R1 feita | diagnóstico realizado |
-| 7 | Parecer vendido | empresa comprou o parecer de viabilidade |
-| 8 | Parecer em elaboração | parecer sendo feito pela equipe técnica |
-| 9 | R2 agendada | reunião de proposta depois do parecer |
-| 10 | Proposta | proposta enviada (fixo parcelado + êxito) |
-| 11 | Fechou! Contrato enviado | contrato enviado para assinatura |
-| 12 | Contrato assinado | contrato assinado (passa à esteira pós-venda) |
-| 13 | Em execução | pedido à PGFN, revisão da CAPAG ou adesão em andamento |
-| 14 | Follow-up 48h | retorno com data marcada |
-| 15 | Perdidos | não respondeu, não quis, não pagou o parecer; o motivo fica na nota |
-| 16 | Desqualificado | fora do perfil (sem CNPJ, dívida baixa, já tem advogado tributário) |
+| Previdenciário | Cálculo de tempo e renda pela EC 103/2019 (com testes), análise do caso e planejamento previdenciário | `previdenciario.py` |
+| Modelos e leis | Biblioteca de modelos de peça com campos preenchíveis e base de leis previdenciárias | `modelos_prev.py` |
+| Agenda do escritório | Prazos, perícias e intimações (LegalMail, varredura diária às 9h) | `agenda_prev.py` |
+| Processos e RPVs | Carteira de processos, requisitórios (RPV/precatório) e cumprimento de sentença | `processos_prev.py` |
+| Parcerias | Demandas externas de cálculo recebidas de outros advogados: prazo, entrega e cobrança | `parcerias.py` |
+| Financeiro do escritório | Entradas, despesas e caixa do escritório (reserva de 12% do caixa) | `fin_faya.py` |
+| INSS administrativo | Requerimentos, exigências e perícias no INSS | `inss_adm.py` |
+| Materiais e POPs | Procedimentos operacionais padrão e materiais do escritório (tela `dist/materiais`) | `dist/materiais` |
+| Integrações prévias | Importação de dados do Notion, Tramitação Inteligente e LegalMail | `integracoes_prev.py` |
 
-Ids e nomes em `SISTEMA/backend/app/whatsapp/funis.py`. Os ids dos quadros (10, 11, 18, 20) são fixos.
+Módulos de atendimento e CRM (WhatsApp, funil de captação, contratação, portal do cliente) continuam no
+sistema, adaptados ao atendimento previdenciário. Ver `docs/ATENDIMENTO_WHATSAPP.md` e `docs/POP_COMERCIAL_FAYA_BARREIROS.md`.
+
+Os módulos ficam registrados em `SISTEMA/backend/app/main_vps.py` (lista `MODULOS`). Um módulo só sobe se o
+arquivo existir; a lista do que carregou aparece em `GET /api/sistema/modulos` (admin).
 
 ## Estrutura
 
 ```
-SISTEMA/backend/      API (FastAPI): atendimento, CRM, financeiro, portal, comercial
-SISTEMA/frontend/     telas (React)
-SYNC/                 robôs e rotinas (contratação, boas-vindas, cobrança, produção de documentos, relatórios)
-INTEGRACOES/          integrações: Google, ZapSign, Asaas, WhatsApp (D-API), Infinitum (opcional)
+SISTEMA/backend/      API (FastAPI): atendimento, CRM, financeiro, previdenciário, processos, parcerias
+SISTEMA/frontend/     telas (React no bundle dist/, telas novas em dist/<modulo>.js)
+SYNC/                 robôs e rotinas (contratação, cobrança, relatórios, controladoria)
+INTEGRACOES/          integrações: Google (Drive, Agenda, Gmail), ZapSign, Asaas, D-API (WhatsApp)
 config/.env.example   modelo de configuração (copiar para config/.env; NUNCA versionar o .env)
 deploy/               crontab, systemd, nginx e scripts de instalação na VPS
-docs/                 implantação, POP comercial, onboarding, ajustes pendentes
+docs/                 implantação, POPs, módulos, variáveis de ambiente
 voz_ia/               agente de voz (ElevenLabs), opcional
 ```
 
@@ -58,28 +51,28 @@ Local (desenvolvimento):
 ```
 cp config/.env.example config/.env        # preencher os valores (ver docs/IMPLANTACAO_FAYA_BARREIROS.md)
 pip install -r SISTEMA/backend/requirements.txt
-cd SISTEMA/backend && uvicorn app.main:app --reload
+cd SISTEMA/backend && uvicorn app.main_vps:app --reload
 ```
 
-VPS (produção): `deploy/instalar_vps.sh` e o serviço `deploy/systemd/esc-sistema.service`.
+VPS (produção): `bash deploy/instalar_vps.sh <domínio> <e-mail>` e o serviço `deploy/systemd/esc-sistema.service`.
 Rotinas automáticas: `deploy/crontab.txt` (a maior parte vem comentada; ligar uma a uma, depois de testar).
-O passo a passo completo está em `docs/IMPLANTACAO_FAYA_BARREIROS.md`.
 
 ## Documentos de referência
 
 - `docs/IMPLANTACAO_FAYA_BARREIROS.md`: o que falta para colocar no ar e quem decide cada item.
-- `docs/POP_COMERCIAL_FAYA_BARREIROS.md`: processo comercial (lead até contrato), com as etapas do funil.
-- `docs/ONBOARDING.md`: o que o cliente recebe e envia depois da contratação (e-CAC, documentos).
+- `docs/MODULOS_PREVIDENCIARIO.md`: o que cada módulo faz e como importar os dados dos artefatos.
+- `docs/COMECE_AQUI.md`: primeiros passos para os sócios e a equipe.
+- `docs/MAPA_DO_SISTEMA.md`, `docs/ONBOARDING.md`, `docs/POP_COMERCIAL_FAYA_BARREIROS.md`.
 - `docs/AJUSTES_CRM_PENDENTES.md`: o que ainda precisa ser ajustado no código e nos robôs.
-- `docs/ENV_COMERCIAL.md`, `docs/ATENDIMENTO_WHATSAPP.md`, `docs/PASSO_A_PASSO_VPS_E_DOMINIO.md`.
+- `docs/ENV_*.md`: variáveis de ambiente por grupo.
 
-## Módulo tributário separado
+## Pacote de cálculos e peças
 
-O cálculo de dívida, a remessa à PGFN, a revisão da CAPAG e a integração com o e-CAC (Integra Contador, SERPRO)
-ficam no projeto **tributario-faya-barreiros** (github.com/pabadvogados-hub/tributario-faya-barreiros). Este sistema
-não substitui esse módulo: ele cuida do comercial, do atendimento e da contratação.
+O pacote previdenciário (calculadora EC 103 com testes, modelos de peça anonimizados, base de leis, POPs
+PREV-01 a PREV-07 e painel de demandas externas) fica no projeto `FAYA_BARREIROS_PREV`, fora deste repositório.
+Os módulos acima reaproveitam esse código. Nenhum dado de cliente pode ser versionado aqui.
 
 ## Pendências antes de ir ao ar
 
-Ver `docs/IMPLANTACAO_FAYA_BARREIROS.md`, seção "Pendências". Resumo: domínio e VPS, número de WhatsApp do escritório,
-tokens (Asaas, ZapSign, IA, WhatsApp), valor do parecer (a definir), razão social no cartão CNPJ e quem é a SDR.
+Ver `docs/IMPLANTACAO_FAYA_BARREIROS.md`. Resumo: domínio e VPS, número de WhatsApp, tokens (Asaas, ZapSign, IA,
+LegalMail, Tramitação Inteligente, Notion), estado civil da titular, OABs a confirmar, preço das demandas externas.

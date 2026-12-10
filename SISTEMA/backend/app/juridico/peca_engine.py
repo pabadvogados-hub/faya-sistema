@@ -42,7 +42,7 @@ MARGENS_CM = {k: float(os.getenv('ESC_MARGEM_%s_CM' % k.upper()) or v)
               for k, v in (('sup', '4.0'), ('inf', '2.75'), ('esq', '1.27'), ('dir', '1.27'))}
 CABECALHO_CM = float(os.getenv('ESC_CABECALHO_CM') or '1.0')
 ADVOGADA = os.getenv('ESC_ADVOGADA_NOME', 'JOÃO PEDRO SILVEIRA SOARES')
-OAB = os.getenv('ESC_ADVOGADA_OAB', 'OAB/RS Nº 64.723')
+OAB = os.getenv('ESC_ADVOGADA_OAB', 'OAB/BA Nº 64.723')
 AZUL_DOC = '0070C0'
 AVISO_SEM_TIMBRADO = ('[ATENÇÃO: papel timbrado não encontrado (%s; configure ESC_TIMBRADO_DOCX ou copie o '
                       'TIMBRADO.docx na instalação). Este arquivo saiu SEM o timbrado e não deve ser protocolado assim.]')
@@ -415,7 +415,7 @@ def formatar_no_timbrado(texto, out_path, modelo=None):
             par(s, negrito=True, recuo=False, alin=WD_ALIGN_PARAGRAPH.CENTER, depois=0, manter=True)
             assinou = True
         elif _OAB_LINHA.match(s):
-            # peças: "OAB/RS Nº 64.723" centralizado e em negrito, logo abaixo do nome
+            # peças: "OAB/BA Nº 64.723" centralizado e em negrito, logo abaixo do nome
             par(s, negrito=True, recuo=False, alin=WD_ALIGN_PARAGRAPH.CENTER, depois=12)
         elif _DATA_PROTOCOLO.match(s) or _DATA_LOCAL.match(s):
             # "Salvador, data do protocolo eletrônico." centralizado (petição)
@@ -493,16 +493,16 @@ def _bordas(tabela):
         e.set(qn('w:color'), '7F7F7F')
 
 
-EXEMPLO = """EXCELENTÍSSIMO SENHOR DOUTOR JUIZ FEDERAL DA [___]ª VARA FEDERAL DE [CIDADE]/RS
+EXEMPLO = """EXCELENTÍSSIMO SENHOR DOUTOR JUIZ FEDERAL DA [___]ª VARA FEDERAL DE [CIDADE]/BA
 
 Processo nº [PREENCHER: número CNJ da execução]
 
-EMPRESA EXEMPLO LTDA, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº [PREENCHER: CNPJ], com sede na [PREENCHER: endereço], neste ato representada por seu sócio administrador, vem, por intermédio de seus advogados, devidamente constituídos, com escritório profissional na Trend Nova Carlos Gomes, Av. Sen. Tarso Dutra, nº 565, sala 1405, Petrópolis, Salvador/BA, onde recebe notificações e intimações, perante Vossa Excelência, apresentar:
+SEGURADO EXEMPLO (dado fictício), [PREENCHER: qualificação], portador do CPF nº [PREENCHER: CPF], com endereço na [PREENCHER: endereço], vem, por intermédio de seus advogados, devidamente constituídos, com escritório profissional na Av. Tancredo Neves, nº 1283, Edif. Empresarial Ômega, sala 1001, Caminho das Árvores, Salvador/BA, onde recebe notificações e intimações, perante Vossa Excelência, apresentar:
 
 EMBARGOS À EXECUÇÃO FISCAL
 
 I. DOS FATOS RELEVANTES
-1. A embargante foi executada pela Fazenda Nacional com base na CDA nº [PREENCHER: número da CDA] (DOC01).
+1. A embargante foi indeferida pelo INSS no requerimento de NB [PREENCHER: NB] (DOC01).
 2. [PREENCHER: fatos com datas, valores e documentos].
 
 II. DA PRESCRIÇÃO DO CRÉDITO
@@ -520,7 +520,7 @@ Pede deferimento.
 Salvador, data do protocolo eletrônico.
 
 JOÃO PEDRO SILVEIRA SOARES
-OAB/RS Nº 64.723"""
+OAB/BA Nº 64.723"""
 
 
 if __name__ == '__main__':  # teste offline: so formatacao, sem IA

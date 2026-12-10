@@ -3,34 +3,34 @@
 /* ---------------------------------------------------------- AGENDA: grade do mes
    Dias sao botoes sem classe, identificados pela altura minima do bundle (108px). */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] button[style*="min-height: 108px"] {
-  background: linear-gradient(180deg, rgba(14, 46, 48, .55), rgba(6, 25, 26, .45)) !important;
-  border-color: rgba(220, 172, 132, .12) !important;
+  background: linear-gradient(180deg, rgba(14, 46, 48, .55), rgba(23, 17, 20, .45)) !important;
+  border-color: rgba(217, 180, 90, .12) !important;
   transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] button[style*="min-height: 108px"]:hover {
-  border-color: rgba(220, 172, 132, .38) !important;
+  border-color: rgba(217, 180, 90, .38) !important;
   background: rgba(19, 58, 61, .55) !important;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] button[style*="min-height: 108px"]:focus-visible {
-  outline: 2px solid rgba(220, 172, 132, .7) !important; outline-offset: 2px !important;
+  outline: 2px solid rgba(217, 180, 90, .7) !important; outline-offset: 2px !important;
 }
 
 /* ---------------------------------------------------------- AGENDA: contadores e cabecalho de secao */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] h2[style*="font-size: 22px"] {
-  font-family: "Merriweather", Georgia, serif !important; letter-spacing: -.01em;
+  font-family: "Newsreader", Georgia, serif !important; letter-spacing: -.01em;
 }
 
 /* ---------------------------------------------------------- AGENDA E RH: tabelas limpas */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] table th {
-  font-family: "Montserrat", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
+  font-family: "Public Sans", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .12em;
   text-transform: uppercase; color: var(--cm-ink-3);
   border-bottom: 1px solid var(--cm-borda) !important;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] table td {
-  border-bottom: 1px solid rgba(220, 172, 132, .07);
+  border-bottom: 1px solid rgba(217, 180, 90, .07);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] table tbody tr:hover td {
-  background: rgba(220, 172, 132, .045);
+  background: rgba(217, 180, 90, .045);
 }
 
 /* ---------------------------------------------------------- PILULAS (abas de filtro) */

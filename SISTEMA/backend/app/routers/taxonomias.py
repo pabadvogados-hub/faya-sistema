@@ -241,14 +241,39 @@ def excluir(item_id: int, force: bool = Query(False), user=Depends(requer_admin)
         c.close()
 
 
+# Vocabulario padrao do escritorio previdenciario. Area (grupo de acao), assuntos (tipo de acao),
+# classificacao do caso, fase (etapa na administracao/judicial) e etapa (andamento do caso).
+PADRAO_PREV = {
+    "grupo_acao": ["PREVIDENCIARIO", "CALCULOS"],
+    "tipo_acao": [
+        "APOSENTADORIA POR IDADE", "APOSENTADORIA POR TEMPO DE CONTRIBUICAO", "APOSENTADORIA ESPECIAL",
+        "APOSENTADORIA POR INCAPACIDADE PERMANENTE", "AUXILIO POR INCAPACIDADE TEMPORARIA",
+        "BPC/LOAS IDOSO", "BPC/LOAS DEFICIENTE", "PENSAO POR MORTE", "SALARIO-MATERNIDADE",
+        "AUXILIO-ACIDENTE", "REVISAO DE BENEFICIO", "REVISAO DA VIDA TODA", "AVERBACAO DE TEMPO",
+        "PLANEJAMENTO PREVIDENCIARIO", "CALCULO PREVIDENCIARIO", "DEMANDA EXTERNA DE CALCULO",
+    ],
+    "classificacao": ["CONTENCIOSO", "ADMINISTRATIVO", "CONSULTORIA", "PARECER", "PLANEJAMENTO",
+                      "DEMANDA DE PARCEIRO", "LEAD"],
+    "fase": ["ADMINISTRATIVA", "JUDICIAL 1º GRAU", "RECURSAL", "CUMPRIMENTO DE SENTENCA",
+             "RPV/PRECATORIO", "IMPLANTADO", "ENCERRADO"],
+    "etapa": ["TRIAGEM", "CNIS E CALCULO", "EM ELABORACAO", "EM REVISAO", "AGUARDANDO INSS",
+              "AGUARDANDO PERICIA", "AGUARDANDO PERITO", "AGUARDANDO SENTENCA", "AGUARDANDO PAGAMENTO"],
+}
+
+
 @router.post("/semear")
-def semear(user=Depends(requer_admin)):
+def semear(incluir_legado: bool = Query(False), user=Depends(requer_admin)):
     """
-    Primeira carga: puxa o vocabulario que JA esta em uso nos 714 processos
-    importados e nos casos. Idempotente - so acrescenta o que falta, nunca
-    apaga nem renomeia nada.
+    Primeira carga do vocabulario previdenciario (PADRAO_PREV). Idempotente: so acrescenta o que falta,
+    nunca apaga nem renomeia nada.
+
+    `incluir_legado=true` tambem puxa o vocabulario que ja esta gravado nos processos e casos. Nao e o
+    padrao: um banco vindo de outro escritorio traz valores de outra area, e eles nao devem entrar aqui
+    sem uma decisao explicita.
     """
-    origem = {
+    origem = {}  # padrao: so PADRAO_PREV
+    if incluir_legado:
+        origem = {
         # lista           (tabela,          coluna)  -- atencao a inversao do import:
         "grupo_acao":    [("jur_processos", "area"), ("casos", "area")],
         "tipo_acao":     [("jur_processos", "tipo"), ("casos", "tipo_acao")],
@@ -258,16 +283,13 @@ def semear(user=Depends(requer_admin)):
         "etapa":         [("jur_processos", "fase"), ("casos", "etapa")],
         "classificacao": [("casos", "tipo")],
     }
-    padrao_classificacao = ["CONTENCIOSO", "CONSULTORIA", "REVISAO CONTRATUAL",
-                            "PARECER", "LEAD", "ACORDO EXTRAJUDICIAL", "ADMINISTRATIVO"]
-
     c = _con()
     try:
         agora = time.time()
         criados = {}
-        for lista, fontes in origem.items():
-            valores = []
-            for tabela, coluna in fontes:
+        for lista in list(PADRAO_PREV) + [k for k in origem if k not in PADRAO_PREV]:
+            valores = list(PADRAO_PREV.get(lista, []))
+            for tabela, coluna in origem.get(lista, []):
                 try:
                     valores += [r[0] for r in c.execute(
                         "SELECT " + coluna + " FROM " + tabela + " WHERE " + coluna +
@@ -275,8 +297,6 @@ def semear(user=Depends(requer_admin)):
                         "GROUP BY " + coluna + " ORDER BY COUNT(*) DESC")]
                 except sqlite3.Error:
                     pass
-            if lista == "classificacao":
-                valores += padrao_classificacao
 
             n = 0
             vistos = set()

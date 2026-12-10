@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Funil comercial do Faya Barreiros (tributário, empresas): fonte única de nomes, IDs e colunas.
+"""Funil comercial da Faya Barreiros (previdenciário): fonte única de nomes, IDs e colunas.
 
 Os IDs são FIXOS de propósito: o seed cria cada quadro com o id abaixo, e os robôs (SYNC/*)
 e as telas filtram por esses números. Os NOMES das colunas são os que aparecem no CRM.
@@ -7,10 +7,8 @@ e as telas filtram por esses números. Os NOMES das colunas são os que aparecem
 Operação:
 - Existe UM funil comercial: quadro TRIAGEM (id 10), entrada única do WhatsApp e do telefone.
   Todo lead nasce em "Caixa de Entrada" e avança pelas colunas COLUNAS[TRIAGEM].
-- Os quadros de área antigos (40 a 44 e 30) não são mais criados: o funil é o mesmo para
-  todas as frentes tributárias. Os símbolos ficam definidos porque routers e robôs herdados
-  ainda os importam; QUADRO_DA_AREA aponta todas as áreas para a TRIAGEM.
 - Contratou: Contratação (20) -> Produção (18) -> Clientes (11): esteira pós-venda comum.
+- Não há quadros por área: a área previdenciária (whatsapp/areas.py) é etiqueta do card, não quadro.
 
 Para mudar colunas: edite COLUNAS. Os robôs leem os nomes escritos à mão: se renomear uma
 coluna, rode a busca de nomes antigos (grep) em SYNC/ e em routers/ antes de publicar.
@@ -20,15 +18,15 @@ import unicodedata as _ud
 
 # ---------------- IDs ----------------
 TRIAGEM = 10            # FUNIL COMERCIAL (entrada única: WhatsApp, telefone, presencial)
-CLIENTES = 11           # cliente com dívida em negociação/execução (pós-venda)
+CLIENTES = 11           # cliente com benefício em andamento (pós-venda)
 PRODUCAO = 18           # esteira do pedido/requerimento: documentos -> produção -> revisão -> protocolo
-CONTRATACAO = 20        # contrato, boas-vindas, procuração no e-CAC e assinatura
-EMPRESAS = 30           # legado: quadro de empresa (defesa trabalhista). Não é mais criado.
+CONTRATACAO = 20        # contrato, boas-vindas, procuração e assinatura
+EMPRESAS = 30           # legado: não é mais criado.
 FAMILIA = 40            # legado: quadro de área, não criado. Ver QUADRO_DA_AREA.
 IMOBILIARIO = 41        # legado
 CIVEL = 42              # legado
 TRABALHISTA = 43        # legado
-PREVIDENCIARIO = 44     # legado
+PREVIDENCIARIO = 44     # legado (o escritório é todo previdenciário; não é mais quadro separado)
 
 # nomes antigos (código e robôs herdados da base ainda importam estes)
 RECLAMANTES = TRIAGEM
@@ -48,36 +46,44 @@ PIPE_CONTRATACAO = NOME[CONTRATACAO]
 PIPE_EMPRESAS = 'Empresas (legado)'
 PIPE_PALESTRA = 'Palestra'
 
-# área tributária (whatsapp/areas.py) -> quadro. Todas caem no funil comercial único.
-QUADRO_DA_AREA = {'divida_fiscal': TRIAGEM, 'recuperacao_creditos': TRIAGEM, 'planejamento_tributario': TRIAGEM,
-                  'contencioso_fiscal': TRIAGEM, 'sed': TRIAGEM, 'empresa': TRIAGEM}
-AREA_DO_QUADRO = {TRIAGEM: 'divida_fiscal'}
+# área previdenciária (whatsapp/areas.py) -> quadro. Todas caem no funil comercial único.
+QUADRO_DA_AREA = {'incapacidade': TRIAGEM, 'aposentadoria': TRIAGEM, 'planejamento': TRIAGEM, 'bpc': TRIAGEM,
+                  'pensao': TRIAGEM, 'revisao': TRIAGEM, 'descontos': TRIAGEM, 'outro': TRIAGEM}
+AREA_DO_QUADRO = {TRIAGEM: 'incapacidade'}
 QUADROS_AREA = ()       # nenhum quadro de área separado: um funil só
 
-# ---------------- Colunas do funil comercial ----------------
-# Funil definido pelo escritório (POP comercial e PRODUTO_E_COMERCIAL, tributário):
-#   Caixa de Entrada > Em qualificação > Qualificado > Falta agendar R1 > R1 agendada > R1 feita
-#   > Parecer vendido > Parecer em elaboração > R2 agendada > Proposta > Fechou! Contrato enviado
-#   > Contrato assinado > Em execução > Follow-up 48h > Perdidos > Desqualificado
-# Os símbolos antigos continuam definidos (apontam para a coluna equivalente do novo funil).
+# ---------------- Colunas do funil comercial (previdenciário) ----------------
+# Funil definido pela Dra. Faya (previdenciário; sem tributário):
+#   Caixa de Entrada (lead) > Em qualificação > Análise / planejamento vendido > Documentos > Proposta
+#   > Fechou! Contrato enviado > Protocolo administrativo (INSS) > Judicial > Perícia > Implantado
+#   > Perdidos > Desqualificado
+# Os nomes "Caixa de Entrada", "Em qualificação" e "Fechou! Contrato enviado" são genéricos de venda
+# e são lidos pelos robôs (SYNC/*) e por outras telas: não renomear sem grep antes.
+# Símbolos antigos (R1, parecer, consulta, follow-up) continuam definidos, apontando para a coluna
+# equivalente do novo funil: quem importa o nome antigo não quebra.
 # Conversa.etapa é String(60): nome curto, sem valor em reais (mudar o preço não renomeia coluna).
-CAIXA = 'Caixa de Entrada'
-EM_TRIAGEM = 'Em qualificação'
-AGUARDANDO_DRA = 'Qualificado'                       # símbolo legado: era "Aguardando a Dra."
-QUALIFICADO = AGUARDANDO_DRA
-AGENDAR_R1 = 'Falta agendar R1'
-CONSULTA = 'R1 agendada'                             # símbolo legado: era "Consulta Agendada"
-R1_FEITA = 'R1 feita'
-AGUARDANDO_PAGAMENTO = 'Parecer vendido'             # símbolo legado: era "Aguardando Pagamento"
-PARECER_EM_ELABORACAO = 'Parecer em elaboração'
-REUNIAO_ESPECIALISTA = PARECER_EM_ELABORACAO         # símbolo legado: era "Reunião com Especialista"
-R2_AGENDADA = 'R2 agendada'
-PROPOSTA = 'Proposta'
-CONTRATO = 'Fechou! Contrato enviado'                # símbolo legado: era "Contrato / Assinatura"
-CONTRATO_ASSINADO = 'Contrato assinado'
-GANHO = CONTRATO_ASSINADO                            # símbolo legado: era "Ganho"
-EM_EXECUCAO = 'Em execução'
-FOLLOW_UP = 'Follow-up 48h'
+CAIXA = 'Caixa de Entrada'                              # lead novo (WhatsApp, telefone, presencial, formulário)
+EM_TRIAGEM = 'Em qualificação'                          # qualificação: idade, tempo de contribuição, benefício, CNIS
+AGUARDANDO_DRA = EM_TRIAGEM                             # símbolo legado (era "Qualificado")
+QUALIFICADO = EM_TRIAGEM
+AGUARDANDO_PAGAMENTO = 'Análise / planejamento vendido'  # análise previdenciária ou planejamento, vendido (pago)
+PARECER_EM_ELABORACAO = AGUARDANDO_PAGAMENTO            # símbolo legado: análise em elaboração
+REUNIAO_ESPECIALISTA = AGUARDANDO_PAGAMENTO             # símbolo legado
+AGENDAR_R1 = AGUARDANDO_PAGAMENTO                       # símbolo legado (era "Falta agendar R1")
+CONSULTA = AGUARDANDO_PAGAMENTO                         # símbolo legado (era "R1 agendada")
+R1_FEITA = AGUARDANDO_PAGAMENTO                         # símbolo legado (era "R1 feita")
+DOCUMENTOS = 'Documentos'                               # CNIS, carta do INSS, laudos, CTPS, PPP
+PROPOSTA = 'Proposta'                                   # honorários apresentados, combinados por escrito
+R2_AGENDADA = PROPOSTA                                  # símbolo legado
+CONTRATO = 'Fechou! Contrato enviado'                   # contrato e procuração enviados para assinatura
+CONTRATO_ASSINADO = CONTRATO                            # símbolo legado
+PROTOCOLO_INSS = 'Protocolo administrativo (INSS)'      # requerimento ou recurso (CRPS) protocolado
+JUDICIAL = 'Judicial'                                   # ação previdenciária ou cumprimento de sentença
+EM_EXECUCAO = JUDICIAL                                  # símbolo legado
+PERICIA = 'Perícia'                                     # perícia médica ou avaliação social marcada/feita
+IMPLANTADO = 'Implantado'                               # benefício concedido e implantado (ganho final)
+GANHO = IMPLANTADO                                      # símbolo legado (era "Contrato assinado")
+FOLLOW_UP = CAIXA                                       # símbolo legado: follow-up de lead sem resposta
 DESQUALIFICADO = 'Desqualificado'
 PERDIDO = 'Perdidos'
 # Motivos de perda: a coluna é uma só ("Perdidos"); o motivo fica na nota do card.
@@ -85,9 +91,7 @@ PERDIDO_SEM_RESPOSTA = PERDIDO
 PERDIDO_NAO_AGENDOU = PERDIDO
 PERDIDO_NAO_PAGOU = PERDIDO
 PERDIDO_SEM_INTERESSE = PERDIDO
-# Símbolos de colunas que saíram do funil (mantidos para importação; não viram coluna):
-DOCUMENTOS = 'Documentos'
-QUENTE = QUALIFICADO
+QUENTE = AGUARDANDO_DRA
 
 # Origem do lead (campo Conversa.origem).
 ORIGEM_WHATSAPP = 'WhatsApp'
@@ -95,7 +99,7 @@ ORIGEM_TELEFONE = 'Telefone'
 ORIGEM_PRESENCIAL = 'Presencial'
 ORIGENS = (ORIGEM_WHATSAPP, ORIGEM_TELEFONE, ORIGEM_PRESENCIAL)
 
-# Valor da R1/parecer NÃO é fixado aqui: o escritório define (variável de ambiente, opcional).
+# Valor da análise/planejamento NÃO é fixado aqui: o escritório define (variável de ambiente, opcional).
 # Sem valor configurado, o robô nunca cita preço. Só referência: a cobrança é feita pela equipe.
 try:
     _v = (_os.getenv('CONSULTA_ESPECIALISTA_VALOR') or '').strip()
@@ -103,48 +107,48 @@ try:
 except ValueError:
     CONSULTA_ESPECIALISTA_VALOR = None
 
-# Campanhas (anúncio de clique para o WhatsApp): origem -> área tributária
-CAMPANHA_DIVIDA_PGFN = 'Campanha Dívida PGFN'
-CAMPANHA_EXECUCAO = 'Campanha Execução Fiscal'
-CAMPANHA_CND = 'Campanha CND e Certidão Travada'
-CAMPANHA_RECUPERACAO = 'Campanha Recuperação de Créditos'
-CAMPANHA_PLANEJAMENTO = 'Campanha Planejamento Tributário'
+# Campanhas (anúncio de clique para o WhatsApp): origem -> área previdenciária
+CAMPANHA_APOSENTADORIA = 'Campanha Aposentadoria'
+CAMPANHA_INCAPACIDADE = 'Campanha Auxílio por Incapacidade'
+CAMPANHA_BPC = 'Campanha BPC/LOAS'
+CAMPANHA_REVISAO = 'Campanha Revisão de Benefício'
+CAMPANHA_PENSAO = 'Campanha Pensão por Morte'
+CAMPANHA_DESCONTOS = 'Campanha Descontos no Benefício'
 CAMPANHA_GERAL = 'Campanha Geral'
 
 # Frase exclusiva de cada anúncio (mensagem pré-preenchida). Comparação sem acento e minúscula.
 FRASES_CAMPANHA = {
-    CAMPANHA_DIVIDA_PGFN: ('quero negociar minha divida com a pgfn', 'quero renegociar a divida da empresa'),
-    CAMPANHA_EXECUCAO: ('estou com execucao fiscal', 'quero sair da execucao fiscal'),
-    CAMPANHA_CND: ('minha cnd esta travada', 'quero regularizar minha certidao'),
-    CAMPANHA_RECUPERACAO: ('quero recuperar creditos de impostos', 'quero recuperar impostos pagos'),
-    CAMPANHA_PLANEJAMENTO: ('quero economizar impostos', 'quero planejamento tributario'),
+    CAMPANHA_APOSENTADORIA: ('quero me aposentar', 'quero saber quando me aposento'),
+    CAMPANHA_INCAPACIDADE: ('estou afastado do trabalho', 'quero o auxilio doenca'),
+    CAMPANHA_BPC: ('quero o bpc', 'quero o loas'),
+    CAMPANHA_REVISAO: ('quero revisar meu beneficio', 'meu beneficio saiu errado'),
+    CAMPANHA_PENSAO: ('faleceu e quero a pensao', 'quero a pensao por morte'),
+    CAMPANHA_DESCONTOS: ('descontos no meu beneficio', 'emprestimo no meu beneficio'),
     CAMPANHA_GERAL: ('vim pelo instagram', 'quero falar com o escritorio'),
 }
 AREA_DA_CAMPANHA = {
-    CAMPANHA_DIVIDA_PGFN: 'divida_fiscal', CAMPANHA_EXECUCAO: 'contencioso_fiscal',
-    CAMPANHA_CND: 'divida_fiscal', CAMPANHA_RECUPERACAO: 'recuperacao_creditos',
-    CAMPANHA_PLANEJAMENTO: 'planejamento_tributario',
+    CAMPANHA_APOSENTADORIA: 'aposentadoria', CAMPANHA_INCAPACIDADE: 'incapacidade',
+    CAMPANHA_BPC: 'bpc', CAMPANHA_REVISAO: 'revisao',
+    CAMPANHA_PENSAO: 'pensao', CAMPANHA_DESCONTOS: 'descontos',
 }
 
 # Ordem das colunas de cada quadro (a automação só avança; nunca volta sozinha).
 COLUNAS = {
-    TRIAGEM: [CAIXA, EM_TRIAGEM, AGUARDANDO_DRA, AGENDAR_R1, CONSULTA, R1_FEITA, AGUARDANDO_PAGAMENTO,
-              PARECER_EM_ELABORACAO, R2_AGENDADA, PROPOSTA, CONTRATO, CONTRATO_ASSINADO, EM_EXECUCAO,
-              FOLLOW_UP, PERDIDO, DESQUALIFICADO],
+    TRIAGEM: [CAIXA, EM_TRIAGEM, AGUARDANDO_PAGAMENTO, DOCUMENTOS, PROPOSTA, CONTRATO, PROTOCOLO_INSS,
+              JUDICIAL, PERICIA, IMPLANTADO, PERDIDO, DESQUALIFICADO],
     # Nomes lidos pelos robôs da contratação (SYNC/contratacao_watcher.py, kit_boasvindas_config.json >
     # etapa_gatilho, vigia_assinatura.py): mudar aqui = mudar lá.
     CONTRATACAO: ['Fechou! Boas-vindas e Documentos', 'Fase de Contratação', 'Contrato para Assinatura',
                   'Assinado', 'Ligação: lembrete de documentos', PERDIDO],
     PRODUCAO: ['Aguardando Documentos', 'Produção do Requerimento', 'Revisão', 'Protocolo', 'Protocolado'],
-    CLIENTES: ['Novo Cliente', 'Em Atendimento', 'Em execução', 'Aguardando Órgão (PGFN/RFB)', 'Resolvido'],
+    CLIENTES: ['Novo Cliente', 'Em Atendimento', 'Em execução', 'Aguardando INSS ou Judiciário', 'Resolvido'],
 }
 
 # Colunas em que o card ainda é lead comercial (métricas e travas de "só avança").
-COLUNAS_COMERCIAIS = (CAIXA, EM_TRIAGEM, AGUARDANDO_DRA, AGENDAR_R1, CONSULTA, R1_FEITA, AGUARDANDO_PAGAMENTO,
-                      PARECER_EM_ELABORACAO, R2_AGENDADA, PROPOSTA)
+COLUNAS_COMERCIAIS = (CAIXA, EM_TRIAGEM, AGUARDANDO_PAGAMENTO, DOCUMENTOS, PROPOSTA)
 # Coluna de perda -> motivo legível (painel comercial e relatório mensal).
 MOTIVO_PERDA = {
-    DESQUALIFICADO: 'Desqualificado (fora do perfil, sem CNPJ, dívida baixa ou já tem advogado tributário)',
+    DESQUALIFICADO: 'Desqualificado (fora do perfil, sem tempo de contribuição, sem CNIS ou já tem advogado)',
     PERDIDO: 'Perdido (motivo na nota do card)',
 }
 

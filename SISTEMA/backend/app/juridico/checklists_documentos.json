@@ -1,502 +1,1372 @@
 {
- "_doc": "CHECKLISTS DE DOCUMENTOS POR AREA TRIBUTARIA (Faya Barreiros). Usado pela Analise de Documentos (juridico/analise_documentos.py) para dizer o que chegou e o que falta em cada caso. Cada item: id (nao mudar), nome (como aparece no relatorio), obrigatorio (true = sem ele a peca nao sai), palavras (termos, sem acento e em minusculas, que identificam o documento pelo nome do arquivo ou pelo texto lido; a IA confirma depois), por_que (para a equipe explicar ao cliente). 'base' entra em todo caso; 'areas.<area>.comuns' entra em todo caso da area; 'areas.<area>.tipos.<tipo>' e o checklist proprio da peca/variante. Prazos e percentuais citados aqui devem ser conferidos no dia [CONFERIR].",
- "versao": "2.0 - 07/12/2026 (Faya Barreiros: nucleo tributario; checklists de transacao/CAPAG, execucao fiscal, recuperacao de creditos, contencioso administrativo e mandado de seguranca/planejamento)",
+ "_doc": "CHECKLISTS DE DOCUMENTOS POR AREA PREVIDENCIARIA (Faya Barreiros). Usado pela Analise de Documentos (juridico/analise_documentos.py) para dizer o que chegou e o que falta em cada caso. Cada item: id (nao mudar), nome (como aparece no relatorio), obrigatorio (true = sem ele a peca nao sai), palavras (termos, sem acento e em minusculas, que identificam o documento pelo nome do arquivo ou pelo texto lido; a IA confirma depois), por_que (para a equipe explicar ao cliente). 'base' entra em todo caso; 'areas.<area>.comuns' entra em todo caso da area; 'areas.<area>.tipos.<tipo>' e o checklist proprio da peca/variante. Prazos e regras citados aqui devem ser conferidos no caso [CONFERIR].",
+ "versao": "3.0 - 10/12/2026 (Faya Barreiros: nucleo previdenciario; checklists de concessao, revisoes, outras acoes, recursos/processo e analise/calculo/planejamento)",
  "base": [
   {
-   "id": "cnpj_contrato_social",
-   "nome": "Cartão CNPJ e contrato social (ou última alteração consolidada)",
+   "id": "documento_pessoal",
+   "nome": "Documento de identidade com CPF do cliente (RG ou CNH, e CPF)",
    "obrigatorio": true,
-   "palavras": ["cnpj", "contrato social", "alteracao contratual", "alteracao consolidada", "ficha cadastral", "junta comercial", "jucis"],
-   "por_que": "Qualificação da parte, poderes de quem assina e quadro societário (relevante para redirecionamento)."
+   "palavras": [
+    "rg",
+    "cpf",
+    "cnh",
+    "carteira de identidade",
+    "habilitacao",
+    "registro geral",
+    "identidade"
+   ],
+   "por_que": "Qualificação da parte na peça; sem ele não há como identificar o segurado ou dependente."
   },
   {
-   "id": "documento_representante",
-   "nome": "Documento de identidade com CPF do representante legal (RG ou CNH)",
+   "id": "procuracao_hipossuficiencia",
+   "nome": "Procuração e declaração de hipossuficiência assinadas",
    "obrigatorio": true,
-   "palavras": ["rg", "cpf", "cnh", "carteira de identidade", "habilitacao", "registro geral", "identidade"],
-   "por_que": "Qualificação do representante e prova de que ele pode outorgar poderes."
+   "palavras": [
+    "procuracao",
+    "outorgante",
+    "ad judicia",
+    "hipossuficiencia",
+    "declaracao de pobreza",
+    "justica gratuita"
+   ],
+   "por_que": "Representação no INSS e em juízo, e pedido de justiça gratuita."
   },
   {
-   "id": "procuracao",
-   "nome": "Procuração assinada (ad judicia ou para o e-CAC/Regularize)",
+   "id": "carta_inss_ou_indeferimento",
+   "nome": "Carta do INSS: indeferimento, cessação ou concessão (com o motivo)",
    "obrigatorio": true,
-   "palavras": ["procuracao", "outorgante", "ad judicia", "e-cac", "ecac", "outorga"],
-   "por_que": "Representação no processo judicial ou no atendimento digital da Receita Federal e da PGFN."
+   "palavras": [
+    "indeferimento",
+    "comunicado de decisao",
+    "carta de concessao",
+    "cessacao",
+    "inss",
+    "despacho",
+    "exigencia"
+   ],
+   "por_que": "O motivo escrito pelo INSS define o caminho (novo pedido, CRPS ou ação). Não se aplica a planejamento sem pedido."
   },
   {
-   "id": "situacao_fiscal_ecac",
-   "nome": "Print da situação fiscal no e-CAC (pendências e débitos), com data",
+   "id": "nb_der",
+   "nome": "Número do benefício (NB) ou protocolo e data do requerimento (DER)",
    "obrigatorio": true,
-   "palavras": ["e-cac", "ecac", "situacao fiscal", "pendencias", "relatorio de situacao", "print"],
-   "por_que": "Retrato da situação na data da análise: pendências, débitos e parcelamentos."
+   "palavras": [
+    "nb",
+    "numero do beneficio",
+    "der",
+    "data de entrada do requerimento",
+    "protocolo",
+    "requerimento",
+    "meu inss"
+   ],
+   "por_que": "Prova do prévio requerimento administrativo; sem ele a ação de concessão não sai."
+  },
+  {
+   "id": "cnis",
+   "nome": "CNIS atualizado (extrato previdenciário completo, com remunerações)",
+   "obrigatorio": true,
+   "palavras": [
+    "cnis",
+    "extrato previdenciario",
+    "cadastro nacional de informacoes sociais",
+    "relacoes previdenciarias",
+    "remuneracoes"
+   ],
+   "por_que": "Base de vínculos, carência, qualidade de segurado e cálculo (POP-PREV-02)."
+  },
+  {
+   "id": "ctps",
+   "nome": "CTPS (todas as páginas, inclusive as em branco após o último registro)",
+   "obrigatorio": false,
+   "palavras": [
+    "ctps",
+    "carteira de trabalho",
+    "carteira profissional",
+    "ctps digital",
+    "registro de empregado"
+   ],
+   "por_que": "Confere o CNIS (divergência sempre aparece) e prova vínculo que não está no CNIS. Indispensável em aposentadoria e revisão."
+  },
+  {
+   "id": "comprovante_residencia",
+   "nome": "Comprovante de residência atualizado",
+   "obrigatorio": true,
+   "palavras": [
+    "comprovante de residencia",
+    "conta de luz",
+    "conta de agua",
+    "endereco",
+    "fatura",
+    "coelba",
+    "embasa"
+   ],
+   "por_que": "Qualificação e competência (subseção judiciária ou comarca do domicílio)."
   },
   {
    "id": "contrato_honorarios",
    "nome": "Contrato de honorários assinado",
-   "obrigatorio": true,
-   "palavras": ["contrato de honorarios", "prestacao de servicos advocaticios", "honorarios advocaticios", "exito"],
-   "por_que": "Regularidade da contratação e destaque dos honorários."
+   "obrigatorio": false,
+   "palavras": [
+    "contrato de honorarios",
+    "prestacao de servicos advocaticios",
+    "honorarios advocaticios",
+    "exito"
+   ],
+   "por_que": "Regularidade da contratação e destaque dos honorários contratuais na RPV ou no precatório."
   }
  ],
  "areas": {
-  "transacao_capag": {
+  "concessao": {
    "comuns": [
     {
-     "id": "extrato_pgfn_cdas",
-     "nome": "Extrato da dívida ativa na PGFN (Regularize) com CDAs, números de inscrição, tipo e valor de cada inscrição",
-     "obrigatorio": true,
-     "palavras": ["pgfn", "cda", "certidao de divida ativa", "inscricao", "divida ativa", "regularize", "extrato de divida"],
-     "por_que": "Base da transação: saldo, natureza e valor de cada inscrição."
-    },
-    {
-     "id": "parcelamentos_rescisoes",
-     "nome": "Parcelamentos e transações anteriores, com datas de adesão e de rescisão (se houver)",
-     "obrigatorio": true,
-     "palavras": ["parcelamento", "rescindido", "rescisao", "transacao anterior", "sisparc", "reparcelamento"],
-     "por_que": "Rescisão nos últimos 2 anos veda nova transação (art. 4º, § 4º, da Lei 13.988/2020; art. 18 da Portaria PGFN 6.757/2022) [CONFERIR]."
-    },
-    {
-     "id": "darfs_pagamentos",
-     "nome": "DARFs e comprovantes de pagamento das últimas parcelas e de entrada",
+     "id": "processo_administrativo",
+     "nome": "Cópia integral do processo administrativo do INSS",
      "obrigatorio": false,
-     "palavras": ["darf", "comprovante de pagamento", "documento de arrecadacao", "arrecadacao", "guia paga"],
-     "por_que": "Prova de pagamento e de parcelas em dia ou em atraso."
+     "palavras": [
+      "processo administrativo",
+      "copia do processo",
+      "pa",
+      "requerimento administrativo",
+      "carta de exigencia"
+     ],
+     "por_que": "Mostra o que o INSS analisou e o que deixou de considerar."
+    },
+    {
+     "id": "calculo_valor_causa",
+     "nome": "Cálculo do escritório (POP-PREV-02): tempo, carência, RMI e valor da causa",
+     "obrigatorio": true,
+     "palavras": [
+      "calculo",
+      "valor da causa",
+      "rmi",
+      "simulacao",
+      "contagem de tempo",
+      "planilha"
+     ],
+     "por_que": "Número da peça vem do cálculo da Dra. Faya, nunca de estimativa; define JEF ou Vara Federal."
+    },
+    {
+     "id": "termo_renuncia_jef",
+     "nome": "Termo de renúncia ao excedente de 60 salários mínimos (JEF)",
+     "obrigatorio": false,
+     "palavras": [
+      "renuncia",
+      "excedente",
+      "60 salarios",
+      "sessenta salarios",
+      "termo de renuncia"
+     ],
+     "por_que": "Necessário quando o valor da causa passa de 60 salários mínimos e a estratégia é o JEF."
     }
    ],
    "tipos": {
-    "transacao": {
-     "nome": "Transação tributária (adesão a edital, individual ou entrada indevida)",
+    "aposentadoria": {
+     "nome": "Aposentadorias (especial, por tempo com conversão, pontos, pessoa com deficiência)",
      "itens": [
       {
-       "id": "edital_vigente",
-       "nome": "Print do edital vigente no dia (prazo de adesão, entrada, desconto e parcelas), conferido no Regularize",
-       "obrigatorio": true,
-       "palavras": ["edital", "transacao", "regularize", "prazo de adesao"],
-       "por_que": "Percentuais, entrada e prazos só valem do edital conferido no dia [CONFERIR]."
-      },
-      {
-       "id": "faixa_capag",
-       "nome": "Faixa de CAPAG informada pela PGFN no Regularize (A, B, C ou D)",
-       "obrigatorio": true,
-       "palavras": ["capag", "faixa", "capacidade de pagamento"],
-       "por_que": "Faixas A e B não têm desconto (só entrada facilitada); o desconto está nas faixas C e D [CONFERIR]."
-      },
-      {
-       "id": "relacao_inscricoes",
-       "nome": "Relação das inscrições por tipo de dívida (tributária, previdenciária ou não tributária) e modalidade pretendida",
+       "id": "ppp_ltcat",
+       "nome": "PPP de cada empresa com atividade especial (e LTCAT quando o PPP for omisso)",
        "obrigatorio": false,
-       "palavras": ["relacao de inscricoes", "tipo de divida", "nao tributaria", "previdenciaria"],
-       "por_que": "Define o que entra na proposta e as modalidades aplicáveis."
+       "palavras": [
+        "ppp",
+        "perfil profissiografico",
+        "ltcat",
+        "laudo tecnico",
+        "condicoes ambientais",
+        "ruido",
+        "agente nocivo"
+       ],
+       "por_que": "Tempo especial só se prova com PPP ou LTCAT (agente, intensidade, responsável técnico). Indispensável quando houver período especial."
+      },
+      {
+       "id": "carnes_guias",
+       "nome": "Carnês e guias de contribuinte individual ou facultativo",
+       "obrigatorio": false,
+       "palavras": [
+        "carne",
+        "gps",
+        "guia da previdencia",
+        "contribuinte individual",
+        "facultativo",
+        "recolhimento"
+       ],
+       "por_que": "Completa competências que faltam no CNIS."
+      },
+      {
+       "id": "ctc_rpps",
+       "nome": "Certidão de tempo de contribuição de regime próprio (CTC)",
+       "obrigatorio": false,
+       "palavras": [
+        "ctc",
+        "certidao de tempo de contribuicao",
+        "regime proprio",
+        "rpps",
+        "servico publico"
+       ],
+       "por_que": "Tempo no serviço público só entra no RGPS com a CTC."
+      },
+      {
+       "id": "laudo_deficiencia",
+       "nome": "Laudos e avaliação da deficiência (grau e data de início)",
+       "obrigatorio": false,
+       "palavras": [
+        "deficiencia",
+        "monocular",
+        "avaliacao biopsicossocial",
+        "lc 142",
+        "laudo",
+        "visao"
+       ],
+       "por_que": "Aposentadoria da pessoa com deficiência depende do grau e da data de início (LC 142/2013)."
+      },
+      {
+       "id": "sentenca_trabalhista_vinculo",
+       "nome": "Sentença trabalhista que reconheceu vínculo ou salário, com trânsito",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca trabalhista",
+        "reclamacao trabalhista",
+        "justica do trabalho",
+        "transito em julgado",
+        "acordo trabalhista"
+       ],
+       "por_que": "Período ou salário reconhecido na Justiça do Trabalho precisa ser averbado para contar."
       }
      ]
     },
-    "capag": {
-     "nome": "Revisão da CAPAG (capacidade de pagamento)",
+    "incapacidade": {
+     "nome": "Benefícios por incapacidade (auxílio, aposentadoria por incapacidade permanente, acréscimo de 25%)",
      "itens": [
       {
-       "id": "balanco_dre_dfc",
-       "nome": "Balanço patrimonial, DRE e DFC dos 2 últimos exercícios e do exercício em curso (DFC pelo método direto)",
-       "obrigatorio": false,
-       "palavras": ["balanco", "dre", "dfc", "demonstracao do resultado", "fluxo de caixa", "demonstracao dos fluxos"],
-       "por_que": "Obrigatório na via efetiva (art. 30 da Portaria PGFN 6.757/2022); sem ele o pedido não é conhecido após a diligência (art. 31, § 1º) [CONFERIR]."
+       "id": "laudos_medicos",
+       "nome": "Laudos, exames, receitas e atestados com CID e data",
+       "obrigatorio": true,
+       "palavras": [
+        "laudo",
+        "atestado",
+        "exame",
+        "cid",
+        "relatorio medico",
+        "receita",
+        "ressonancia",
+        "tomografia"
+       ],
+       "por_que": "Prova da incapacidade; sem laudo com data a DII não se ancora."
       },
       {
-       "id": "laudo_viabilidade",
-       "nome": "Laudo técnico de viabilidade econômico-financeira, com metodologia e profissional habilitado",
+       "id": "relatorio_medico_assistente",
+       "nome": "Relatório do médico assistente dizendo desde quando o segurado não pode trabalhar",
        "obrigatorio": false,
-       "palavras": ["laudo", "viabilidade", "contador", "crc", "metodologia"],
-       "por_que": "Sustenta a capacidade efetiva na via efetiva; sem metodologia explícita a PGFN costuma exigir complemento."
+       "palavras": [
+        "relatorio medico",
+        "medico assistente",
+        "incapaz",
+        "afastamento",
+        "desde"
+       ],
+       "por_que": "Ancora a DII, que decide os atrasados."
       },
       {
-       "id": "darfs_12_meses",
-       "nome": "DARFs pagos nos últimos 12 meses",
+       "id": "laudo_pericia_inss",
+       "nome": "Laudo ou resultado da perícia médica federal (com a DII fixada)",
        "obrigatorio": false,
-       "palavras": ["darf", "pagamentos", "arrecadacao"],
-       "por_que": "Vetor da CAPAG presumida: pune quem paga em dia; deve ser contestado se distorce a capacidade."
+       "palavras": [
+        "pericia medica",
+        "pericia do inss",
+        "sabi",
+        "laudo pericial",
+        "perito",
+        "dii"
+       ],
+       "por_que": "Mostra a DII e o fundamento usados pelo INSS."
       },
       {
-       "id": "notas_fiscais_saida",
-       "nome": "Notas fiscais de saída e de entrada (amostra dos últimos 12 meses)",
+       "id": "comprovante_atividade_habitual",
+       "nome": "Prova da atividade habitual (CTPS, declaração do empregador)",
        "obrigatorio": false,
-       "palavras": ["nota fiscal", "nfe", "nf-e", "nfs-e", "notas fiscais", "saida"],
-       "por_que": "Vetor contestável: as notas de saída são custo e duplicam o dado contábil."
+       "palavras": [
+        "atividade habitual",
+        "funcao",
+        "cargo",
+        "declaracao do empregador",
+        "profissao"
+       ],
+       "por_que": "A incapacidade se mede para a atividade habitual."
       },
       {
-       "id": "endividamento_bancario",
-       "nome": "Contratos de financiamento e extratos de dívidas bancárias e despesas operacionais",
+       "id": "laudo_assistencia_terceiro",
+       "nome": "Laudo sobre a necessidade de assistência permanente de outra pessoa",
        "obrigatorio": false,
-       "palavras": ["financiamento", "emprestimo", "extrato", "contrato bancario", "despesas operacionais"],
-       "por_que": "Endividamento e despesas operacionais entram na análise (art. 30, III e V, da Portaria PGFN 6.757/2022) [CONFERIR]."
-      },
-      {
-       "id": "bens_operacao",
-       "nome": "Relação de bens e direitos usados na operação, com matrículas ou notas de aquisição",
-       "obrigatorio": false,
-       "palavras": ["matricula", "bem", "imobilizado", "patrimonio", "veiculo", "crlv"],
-       "por_que": "Patrimônio é avaliado pela utilização na operação (art. 30, parágrafo único) [CONFERIR]."
-      },
-      {
-       "id": "decisao_capag",
-       "nome": "Decisão da PGFN sobre a CAPAG (para recurso), com data da ciência",
-       "obrigatorio": false,
-       "palavras": ["decisao", "capag", "indeferimento", "ciencia", "revisao"],
-       "por_que": "Prazo recursal conta da ciência [CONFERIR]; só se recorre se a decisão não reconheceu ganho de faixa."
+       "palavras": [
+        "assistencia permanente",
+        "acompanhante",
+        "cuidador",
+        "25%",
+        "grande invalidez",
+        "terceiro"
+       ],
+       "por_que": "Indispensável no acréscimo de 25% (art. 45 da Lei 8.213/1991)."
       }
      ]
     },
-    "njp": {
-     "nome": "Negociação por Programa de Parcelamento (NJP) para cliente impedido",
+    "assistencial": {
+     "nome": "BPC/LOAS (pessoa com deficiência ou idoso)",
      "itens": [
       {
-       "id": "motivo_impedimento",
-       "nome": "Documento que comprova o impedimento para a transação (rescisão anterior ou inscrição fora do edital)",
+       "id": "cadunico",
+       "nome": "Folha-resumo do CadÚnico atualizada",
        "obrigatorio": true,
-       "palavras": ["rescisao", "rescindido", "impedimento", "transacao anterior", "fora do edital"],
-       "por_que": "Define a via de negociação quando a transação não é possível."
+       "palavras": [
+        "cadunico",
+        "cadastro unico",
+        "folha resumo",
+        "nis",
+        "cras"
+       ],
+       "por_que": "É o que o INSS olha primeiro para renda e composição familiar; desatualizado, indefere."
       },
       {
-       "id": "parcelas_em_atraso",
-       "nome": "Parcelamentos vigentes e em atraso (PGFN e Receita Federal), com datas e valores das parcelas",
+       "id": "cnis_grupo_familiar",
+       "nome": "CNIS de todos os membros do grupo familiar",
        "obrigatorio": true,
-       "palavras": ["parcelamento", "parcela", "atraso", "vencida", "sisparc", "pgfn"],
-       "por_que": "Parcelas em atraso podem levar à rescisão; precisam ser conferidas antes de negociar."
+       "palavras": [
+        "cnis",
+        "grupo familiar",
+        "membros da familia",
+        "renda familiar"
+       ],
+       "por_que": "Renda per capita do grupo (art. 20 da Lei 8.742/1993)."
       },
       {
-       "id": "fluxo_caixa_12_meses",
-       "nome": "Fluxo de caixa dos últimos 12 meses e capacidade de pagamento mensal",
+       "id": "renda_grupo_familiar",
+       "nome": "Comprovantes de renda do grupo familiar (ou declaração de ausência de renda)",
+       "obrigatorio": true,
+       "palavras": [
+        "comprovante de renda",
+        "holerite",
+        "declaracao de renda",
+        "sem renda",
+        "extrato de beneficio"
+       ],
+       "por_que": "Prova da renda per capita."
+      },
+      {
+       "id": "laudos_deficiencia_bpc",
+       "nome": "Laudos e relatórios médicos com CID, data e duração do impedimento",
        "obrigatorio": false,
-       "palavras": ["fluxo de caixa", "fluxo", "caixa", "faturamento mensal"],
-       "por_que": "Dimensiona o valor da parcela proposta."
+       "palavras": [
+        "laudo",
+        "deficiencia",
+        "cid",
+        "impedimento",
+        "longo prazo",
+        "relatorio medico"
+       ],
+       "por_que": "Indispensável no BPC à pessoa com deficiência: impedimento de longo prazo."
+      },
+      {
+       "id": "despesas_saude",
+       "nome": "Comprovantes de despesas com saúde (medicamentos, tratamento)",
+       "obrigatorio": false,
+       "palavras": [
+        "despesa",
+        "medicamento",
+        "farmacia",
+        "tratamento",
+        "nota fiscal",
+        "recibo"
+       ],
+       "por_que": "Podem ser abatidas da renda no exame da miserabilidade."
+      }
+     ]
+    },
+    "pensao": {
+     "nome": "Pensão por morte",
+     "itens": [
+      {
+       "id": "certidao_obito",
+       "nome": "Certidão de óbito do instituidor",
+       "obrigatorio": true,
+       "palavras": [
+        "certidao de obito",
+        "obito",
+        "falecimento",
+        "falecido"
+       ],
+       "por_que": "Data do óbito: marco da qualidade de segurado e da DIB."
+      },
+      {
+       "id": "documentos_instituidor",
+       "nome": "Documentos do falecido (RG, CPF, CNIS, CTPS, carta de concessão se aposentado)",
+       "obrigatorio": true,
+       "palavras": [
+        "falecido",
+        "instituidor",
+        "cnis do falecido",
+        "ctps do falecido",
+        "aposentado"
+       ],
+       "por_que": "Qualidade de segurado do instituidor na data do óbito."
+      },
+      {
+       "id": "prova_dependencia",
+       "nome": "Certidão de casamento ou de nascimento (dependência)",
+       "obrigatorio": true,
+       "palavras": [
+        "certidao de casamento",
+        "certidao de nascimento",
+        "dependente",
+        "conjuge",
+        "filho"
+       ],
+       "por_que": "Prova da classe de dependente (art. 16 da Lei 8.213/1991)."
+      },
+      {
+       "id": "prova_uniao_estavel",
+       "nome": "Provas da união estável (no mínimo duas, de datas diferentes)",
+       "obrigatorio": false,
+       "palavras": [
+        "uniao estavel",
+        "companheira",
+        "companheiro",
+        "conta conjunta",
+        "mesmo endereco",
+        "declaracao de uniao"
+       ],
+       "por_que": "União estável exige início de prova material contemporânea."
+      },
+      {
+       "id": "laudos_filho_invalido",
+       "nome": "Laudos do filho inválido com a data de início da invalidez",
+       "obrigatorio": false,
+       "palavras": [
+        "invalido",
+        "invalidez",
+        "filho maior",
+        "curatela",
+        "laudo"
+       ],
+       "por_que": "A invalidez precisa ser anterior ao óbito."
+      },
+      {
+       "id": "testemunhas",
+       "nome": "Nome e contato de testemunhas",
+       "obrigatorio": false,
+       "palavras": [
+        "testemunha",
+        "testemunhas",
+        "rol"
+       ],
+       "por_que": "Prova oral complementar da união estável ou da dependência."
+      }
+     ]
+    },
+    "outros": {
+     "nome": "Auxílio-acidente e salário-maternidade",
+     "itens": [
+      {
+       "id": "cat_acidente",
+       "nome": "CAT ou boletim do acidente",
+       "obrigatorio": false,
+       "palavras": [
+        "cat",
+        "comunicacao de acidente",
+        "acidente de trabalho",
+        "boletim",
+        "acidente"
+       ],
+       "por_que": "Define a natureza do acidente e a competência (Federal ou Estadual)."
+      },
+      {
+       "id": "laudo_sequela",
+       "nome": "Laudo com a sequela consolidada e a redução da capacidade",
+       "obrigatorio": false,
+       "palavras": [
+        "sequela",
+        "consolidacao",
+        "reducao da capacidade",
+        "laudo",
+        "lesao"
+       ],
+       "por_que": "Requisito do auxílio-acidente (art. 86 da Lei 8.213/1991)."
+      },
+      {
+       "id": "comprovante_cessacao",
+       "nome": "Comprovante da cessação do auxílio anterior (DCB)",
+       "obrigatorio": false,
+       "palavras": [
+        "cessacao",
+        "dcb",
+        "alta",
+        "auxilio cessado"
+       ],
+       "por_que": "A DIB do auxílio-acidente é o dia seguinte à cessação."
+      },
+      {
+       "id": "certidao_nascimento_adocao",
+       "nome": "Certidão de nascimento do filho ou termo de adoção ou guarda",
+       "obrigatorio": false,
+       "palavras": [
+        "certidao de nascimento",
+        "nascimento",
+        "adocao",
+        "guarda",
+        "parto"
+       ],
+       "por_que": "Data do fato gerador do salário-maternidade."
       }
      ]
     }
    }
   },
-  "execucao_fiscal_defesa": {
+  "revisoes": {
    "comuns": [
     {
-     "id": "processo_execucao",
-     "nome": "Processo de execução fiscal com número (CNJ), vara federal e partes, e petição inicial",
+     "id": "carta_concessao_memoria",
+     "nome": "Carta de concessão com memória de cálculo",
      "obrigatorio": true,
-     "palavras": ["execucao fiscal", "execução fiscal", "cnj", "vara federal", "peticao inicial", "processo"],
-     "por_que": "Competência da Justiça Federal e identificação exata do feito."
+     "palavras": [
+      "carta de concessao",
+      "memoria de calculo",
+      "rmi",
+      "salario de beneficio",
+      "concessao"
+     ],
+     "por_que": "RMI atual e regra aplicada pelo INSS: base de toda revisão."
     },
     {
-     "id": "cda_execucao",
-     "nome": "CDA (certidão de dívida ativa) com número de inscrição, valores, datas e fundamento",
+     "id": "hiscre",
+     "nome": "Histórico de créditos (HISCRE) com a data do primeiro pagamento",
      "obrigatorio": true,
-     "palavras": ["cda", "certidao de divida ativa", "inscricao", "fundamento legal"],
-     "por_que": "Requisitos formais da CDA e origem do crédito; base das nulidades e da prescrição [CONFERIR]."
+     "palavras": [
+      "hiscre",
+      "historico de creditos",
+      "primeiro pagamento",
+      "extrato de pagamento",
+      "creditos"
+     ],
+     "por_que": "Decadência: dez anos do primeiro dia do mês seguinte ao primeiro pagamento (art. 103 da Lei 8.213/1991)."
     },
     {
-     "id": "citacao_penhora",
-     "nome": "Mandado ou AR de citação, auto de penhora, bloqueio (SISBAJUD) ou termo de constrição, com data de juntada",
+     "id": "processo_administrativo_concessao",
+     "nome": "Cópia integral do processo administrativo da concessão",
      "obrigatorio": false,
-     "palavras": ["citacao", "mandado", "aviso de recebimento", "ar", "penhora", "bloqueio", "sisbajud", "constricao"],
-     "por_que": "Marca o início de prazos e a legalidade da constrição [CONFERIR]."
+     "palavras": [
+      "processo administrativo",
+      "copia do processo",
+      "concessao",
+      "pa"
+     ],
+     "por_que": "Mostra o que o INSS contou e o que deixou de fora."
+    },
+    {
+     "id": "calculo_revisao",
+     "nome": "Cálculo do escritório (POP-PREV-02): RMI revisada, diferenças e valor da causa",
+     "obrigatorio": true,
+     "palavras": [
+      "calculo",
+      "rmi revisada",
+      "diferencas",
+      "valor da causa",
+      "planilha"
+     ],
+     "por_que": "Sem diferença calculada e relevante não há revisão."
     }
    ],
    "tipos": {
+    "revisao": {
+     "nome": "Revisão de benefício (tempo especial, regra pré-reforma, incapacidade, RMI, acréscimo de 25%)",
+     "itens": [
+      {
+       "id": "ppp_ltcat_revisao",
+       "nome": "PPP ou LTCAT dos períodos especiais",
+       "obrigatorio": false,
+       "palavras": [
+        "ppp",
+        "perfil profissiografico",
+        "ltcat",
+        "laudo tecnico",
+        "agente nocivo",
+        "ruido"
+       ],
+       "por_que": "Indispensável na revisão que envolve tempo especial."
+      },
+      {
+       "id": "sentenca_trabalhista_rt",
+       "nome": "Sentença trabalhista, certidão de trânsito e cálculos da execução trabalhista",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca trabalhista",
+        "reclamacao trabalhista",
+        "transito em julgado",
+        "calculos de liquidacao",
+        "justica do trabalho"
+       ],
+       "por_que": "Indispensável na inclusão de período ou verba reconhecidos na Justiça do Trabalho."
+      },
+      {
+       "id": "guias_concomitantes",
+       "nome": "Holerites ou guias de cada vínculo concomitante",
+       "obrigatorio": false,
+       "palavras": [
+        "concomitante",
+        "holerite",
+        "contracheque",
+        "gps",
+        "duas atividades"
+       ],
+       "por_que": "Soma dos salários de contribuição na atividade concomitante."
+      },
+      {
+       "id": "laudo_assistencia_terceiro_revisao",
+       "nome": "Laudo sobre a necessidade de assistência permanente de outra pessoa",
+       "obrigatorio": false,
+       "palavras": [
+        "assistencia permanente",
+        "acompanhante",
+        "cuidador",
+        "25%",
+        "terceiro"
+       ],
+       "por_que": "Indispensável no acréscimo de 25% (art. 45 da Lei 8.213/1991)."
+      },
+      {
+       "id": "pedido_revisao_administrativa",
+       "nome": "Pedido de revisão administrativa e resposta do INSS, se houve",
+       "obrigatorio": false,
+       "palavras": [
+        "pedido de revisao",
+        "revisao administrativa",
+        "recurso",
+        "requerimento de revisao"
+       ],
+       "por_que": "Pode influir na contagem e prova o prévio requerimento."
+      },
+      {
+       "id": "documento_fato_retroacao",
+       "nome": "Documento do fato que justifica a retroação da DIB (requerimento anterior, data do óbito ou da incapacidade)",
+       "obrigatorio": false,
+       "palavras": [
+        "retroacao",
+        "dib",
+        "requerimento anterior",
+        "data de inicio",
+        "obito"
+       ],
+       "por_que": "Indispensável na revisão para retroagir a DIB."
+      }
+     ]
+    }
+   }
+  },
+  "outras_acoes": {
+   "comuns": [],
+   "tipos": {
+    "descontos": {
+     "nome": "Descontos indevidos e RMC no benefício",
+     "itens": [
+      {
+       "id": "extrato_pagamento_beneficio",
+       "nome": "HISCRE ou extrato de pagamento do benefício com cada desconto",
+       "obrigatorio": true,
+       "palavras": [
+        "hiscre",
+        "extrato de pagamento",
+        "historico de creditos",
+        "desconto",
+        "rubrica",
+        "consignacao"
+       ],
+       "por_que": "Prova de cada desconto (data, rubrica e valor)."
+      },
+      {
+       "id": "extrato_consignados",
+       "nome": "Extrato de empréstimos consignados do Meu INSS",
+       "obrigatorio": true,
+       "palavras": [
+        "emprestimo consignado",
+        "extrato de emprestimos",
+        "consignados",
+        "rmc",
+        "reserva de margem",
+        "meu inss"
+       ],
+       "por_que": "Identifica o banco, o contrato e a data de inclusão."
+      },
+      {
+       "id": "contrato_banco",
+       "nome": "Contrato do cartão ou do empréstimo e faturas",
+       "obrigatorio": false,
+       "palavras": [
+        "contrato",
+        "cartao de credito consignado",
+        "fatura",
+        "banco",
+        "ccb"
+       ],
+       "por_que": "Sem o contrato a peça não afirma a contratação nem a sua ausência."
+      },
+      {
+       "id": "oficio_inss_desconto",
+       "nome": "Ofício ou decisão do INSS que originou o desconto",
+       "obrigatorio": false,
+       "palavras": [
+        "oficio",
+        "cobranca administrativa",
+        "devolucao",
+        "acumulacao",
+        "complemento negativo"
+       ],
+       "por_que": "Desconto feito pelo próprio INSS: origem e defesa administrativa."
+      }
+     ]
+    },
+    "restituicao": {
+     "nome": "Restituição de contribuições acima do teto",
+     "itens": [
+      {
+       "id": "cnis_remuneracoes_teto",
+       "nome": "CNIS com as remunerações de todos os vínculos",
+       "obrigatorio": true,
+       "palavras": [
+        "cnis",
+        "remuneracoes",
+        "concomitante",
+        "teto",
+        "salario de contribuicao"
+       ],
+       "por_que": "Mostra as competências com soma acima do teto do RGPS."
+      },
+      {
+       "id": "holerites_guias_teto",
+       "nome": "Holerites ou guias de cada competência",
+       "obrigatorio": true,
+       "palavras": [
+        "holerite",
+        "contracheque",
+        "gps",
+        "guia",
+        "desconto inss"
+       ],
+       "por_que": "Prova do valor efetivamente recolhido em cada vínculo."
+      },
+      {
+       "id": "apuracao_teto",
+       "nome": "Relatório de apuração dos valores acima do teto (cálculo do escritório)",
+       "obrigatorio": true,
+       "palavras": [
+        "apuracao",
+        "acima do teto",
+        "relatorio",
+        "calculo",
+        "selic"
+       ],
+       "por_que": "Valor a restituir vem do cálculo, nunca de estimativa."
+      }
+     ]
+    },
+    "ir": {
+     "nome": "Isenção de imposto de renda por moléstia grave",
+     "itens": [
+      {
+       "id": "laudo_molestia_grave",
+       "nome": "Laudo médico com a doença, o CID e a data do diagnóstico",
+       "obrigatorio": true,
+       "palavras": [
+        "laudo",
+        "molestia grave",
+        "cid",
+        "diagnostico",
+        "neoplasia",
+        "cancer",
+        "cardiopatia"
+       ],
+       "por_que": "Isenção depende de doença da lista legal (art. 6º, XIV, da Lei 7.713/1988) e da data do diagnóstico."
+      },
+      {
+       "id": "prova_natureza_rendimento",
+       "nome": "Carta de concessão ou extrato que prove que o rendimento é aposentadoria, pensão ou reforma",
+       "obrigatorio": true,
+       "palavras": [
+        "carta de concessao",
+        "aposentadoria",
+        "pensao",
+        "reforma",
+        "extrato de beneficio"
+       ],
+       "por_que": "A isenção alcança proventos de aposentadoria, pensão ou reforma."
+      },
+      {
+       "id": "informes_rendimentos",
+       "nome": "Informes de rendimentos e comprovantes de retenção dos últimos cinco anos",
+       "obrigatorio": true,
+       "palavras": [
+        "informe de rendimentos",
+        "comprovante de rendimentos",
+        "retencao",
+        "imposto de renda retido",
+        "irrf"
+       ],
+       "por_que": "Base da repetição dos valores retidos."
+      },
+      {
+       "id": "declaracoes_ir",
+       "nome": "Declarações de imposto de renda dos últimos cinco anos",
+       "obrigatorio": false,
+       "palavras": [
+        "declaracao de imposto de renda",
+        "dirpf",
+        "recibo de entrega",
+        "irpf"
+       ],
+       "por_que": "Confirma os valores retidos e restituídos em cada ano."
+      }
+     ]
+    },
+    "cnis": {
+     "nome": "Atualização do CNIS e averbação de vínculo ou remuneração",
+     "itens": [
+      {
+       "id": "prova_vinculo_remuneracao",
+       "nome": "Prova do vínculo ou da remuneração a averbar (CTPS, holerites, declaração do empregador)",
+       "obrigatorio": true,
+       "palavras": [
+        "ctps",
+        "holerite",
+        "declaracao do empregador",
+        "ficha de registro",
+        "rais",
+        "vinculo"
+       ],
+       "por_que": "Sem documento não há averbação."
+      },
+      {
+       "id": "sentenca_trabalhista_cnis",
+       "nome": "Sentença trabalhista com trânsito e cálculos, se o vínculo veio de reclamação",
+       "obrigatorio": false,
+       "palavras": [
+        "sentenca trabalhista",
+        "reclamacao trabalhista",
+        "transito em julgado",
+        "justica do trabalho"
+       ],
+       "por_que": "Vínculo ou salário reconhecido na Justiça do Trabalho."
+      },
+      {
+       "id": "pedido_acerto_cnis",
+       "nome": "Pedido administrativo de acerto do CNIS e resposta do INSS",
+       "obrigatorio": false,
+       "palavras": [
+        "acerto de cnis",
+        "atualizacao de cnis",
+        "requerimento",
+        "pedido administrativo",
+        "exigencia"
+       ],
+       "por_que": "Prévio requerimento antes da ação, quando couber."
+      }
+     ]
+    },
+    "cobranca": {
+     "nome": "Ações de cobrança (honorários contratuais e licença-prêmio)",
+     "itens": [
+      {
+       "id": "demonstrativo_debito",
+       "nome": "Demonstrativo do valor devido (parcelas, datas e atualização)",
+       "obrigatorio": true,
+       "palavras": [
+        "demonstrativo",
+        "planilha",
+        "debito",
+        "valor devido",
+        "atualizacao"
+       ],
+       "por_que": "Valor da causa vem da conta, nunca de estimativa."
+      },
+      {
+       "id": "prova_exito",
+       "nome": "Prova do êxito (carta de concessão, RPV ou alvará pagos)",
+       "obrigatorio": false,
+       "palavras": [
+        "carta de concessao",
+        "rpv",
+        "alvara",
+        "precatorio",
+        "levantamento",
+        "exito"
+       ],
+       "por_que": "Indispensável na cobrança de honorários de êxito."
+      },
+      {
+       "id": "lei_ente_licenca",
+       "nome": "Lei do ente público que prevê a licença-prêmio",
+       "obrigatorio": false,
+       "palavras": [
+        "lei municipal",
+        "lei estadual",
+        "estatuto do servidor",
+        "licenca-premio",
+        "licenca premio"
+       ],
+       "por_que": "O direito à conversão em pecúnia depende da lei local."
+      },
+      {
+       "id": "certidao_tempo_servico",
+       "nome": "Certidão de tempo de serviço e prova da negativa de gozo",
+       "obrigatorio": false,
+       "palavras": [
+        "certidao de tempo de servico",
+        "tempo de servico",
+        "negativa",
+        "indeferimento",
+        "servidor"
+       ],
+       "por_que": "Prova dos períodos aquisitivos e da licença não gozada."
+      }
+     ]
+    }
+   }
+  },
+  "recursos_processo": {
+   "comuns": [
+    {
+     "id": "data_ciencia",
+     "nome": "Comprovante da data de ciência ou de intimação da decisão",
+     "obrigatorio": true,
+     "palavras": [
+      "ciencia",
+      "intimacao",
+      "notificacao",
+      "publicacao",
+      "aviso de recebimento",
+      "data da ciencia"
+     ],
+     "por_que": "Todo prazo conta da ciência; sem ela não há como controlar a tempestividade."
+    }
+   ],
+   "tipos": {
+    "crps": {
+     "nome": "Recurso ao CRPS",
+     "itens": [
+      {
+       "id": "processo_administrativo_crps",
+       "nome": "Cópia do processo administrativo com a decisão recorrida",
+       "obrigatorio": true,
+       "palavras": [
+        "processo administrativo",
+        "decisao",
+        "indeferimento",
+        "despacho",
+        "copia do processo"
+       ],
+       "por_que": "O recurso ataca o fundamento escrito pelo INSS."
+      },
+      {
+       "id": "prova_nova_crps",
+       "nome": "Documento que o INSS não considerou (prova nova)",
+       "obrigatorio": false,
+       "palavras": [
+        "documento novo",
+        "prova nova",
+        "ppp",
+        "ctps",
+        "laudo",
+        "declaracao"
+       ],
+       "por_que": "Recorrer vale quando há documento que muda a decisão."
+      }
+     ]
+    },
+    "replica": {
+     "nome": "Réplica à contestação do INSS",
+     "itens": [
+      {
+       "id": "contestacao_inss",
+       "nome": "Contestação do INSS e documentos que a acompanham",
+       "obrigatorio": true,
+       "palavras": [
+        "contestacao",
+        "inss",
+        "preliminar",
+        "procuradoria federal"
+       ],
+       "por_que": "Cada preliminar e cada tese precisa ser enfrentada."
+      },
+      {
+       "id": "inicial_documentos",
+       "nome": "Petição inicial e documentos já juntados",
+       "obrigatorio": true,
+       "palavras": [
+        "peticao inicial",
+        "inicial",
+        "documentos",
+        "id"
+       ],
+       "por_que": "A réplica responde com o documento da inicial."
+      },
+      {
+       "id": "laudo_calculo_inss",
+       "nome": "Laudo ou cálculo trazido pelo INSS",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo",
+        "calculo do inss",
+        "parecer",
+        "contadoria"
+       ],
+       "por_que": "Impugnação com o CNIS e o cálculo do escritório."
+      }
+     ]
+    },
+    "pericia": {
+     "nome": "Perícia judicial (quesitos e impugnação de laudo)",
+     "itens": [
+      {
+       "id": "laudo_pericial_judicial",
+       "nome": "Laudo pericial judicial (médico ou socioeconômico)",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo pericial",
+        "perito",
+        "pericia judicial",
+        "laudo social",
+        "estudo social"
+       ],
+       "por_que": "Indispensável na impugnação de laudo; não existe ainda na fase de quesitos."
+      },
+      {
+       "id": "documentos_medicos_atualizados",
+       "nome": "Documentos médicos atualizados, com CID e data",
+       "obrigatorio": true,
+       "palavras": [
+        "laudo",
+        "atestado",
+        "exame",
+        "cid",
+        "relatorio medico"
+       ],
+       "por_que": "Base dos quesitos e da impugnação; ancoram DID e DII."
+      },
+      {
+       "id": "decisao_nomeacao_perito",
+       "nome": "Decisão que nomeou o perito e abriu prazo para quesitos",
+       "obrigatorio": false,
+       "palavras": [
+        "nomeacao",
+        "perito",
+        "quesitos",
+        "decisao",
+        "despacho"
+       ],
+       "por_que": "Prazo e especialidade do perito."
+      }
+     ]
+    },
     "execucao": {
-     "nome": "Embargos, exceção de pré-executividade e defesas na execução fiscal",
+     "nome": "Liquidação e cumprimento de sentença",
      "itens": [
       {
-       "id": "data_citacao",
-       "nome": "Data da citação ou intimação da penhora (início do prazo de embargos)",
+       "id": "titulo_judicial",
+       "nome": "Sentença e acórdão (título judicial)",
        "obrigatorio": true,
-       "palavras": ["citacao", "intimacao", "penhora", "mandado", "ar"],
-       "por_que": "Prazo dos embargos conta da citação ou da intimação da penhora [CONFERIR]."
+       "palavras": [
+        "sentenca",
+        "acordao",
+        "titulo judicial",
+        "dispositivo"
+       ],
+       "por_que": "Correção, juros, DIB e honorários vêm do título."
       },
       {
-       "id": "comprovante_pagamento_parcelamento",
-       "nome": "Comprovantes de pagamento, parcelamentos e transações vinculados à inscrição",
-       "obrigatorio": false,
-       "palavras": ["pagamento", "darf", "parcelamento", "transacao", "comprovante", "quitacao"],
-       "por_que": "Base da exceção de pagamento ou parcelamento."
-      },
-      {
-       "id": "datas_constituicao_prescricao",
-       "nome": "Datas de constituição do crédito (entrega da declaração ou lançamento) e de cada causa interruptiva",
-       "obrigatorio": false,
-       "palavras": ["dctf", "declaracao", "lancamento", "notificacao", "interrupcao", "prescricao", "decadencia"],
-       "por_que": "Cômputo de prescrição e decadência (Lei 6.830/1980 e CTN) [CONFERIR]."
-      },
-      {
-       "id": "contrato_social_socio",
-       "nome": "Contrato social e alterações da época dos fatos (para redirecionamento ao sócio)",
-       "obrigatorio": false,
-       "palavras": ["contrato social", "alteracao contratual", "retirada", "dissolucao", "encerramento"],
-       "por_que": "Prova de ausência de poder de gerência ou de dissolução irregular [CONFERIR]."
-      },
-      {
-       "id": "extratos_bloqueio",
-       "nome": "Extratos bancários e comprovantes do bloqueio ou da penhora (com natureza da conta)",
-       "obrigatorio": false,
-       "palavras": ["extrato", "conta", "bloqueio", "sisbajud", "salario", "poupanca"],
-       "por_que": "Prova de impenhorabilidade e de valores bloqueados indevidamente."
-      }
-     ]
-    },
-    "recurso_ef": {
-     "nome": "Recurso na execução fiscal (apelação ou agravo)",
-     "itens": [
-      {
-       "id": "decisao_recorrida",
-       "nome": "Sentença ou decisão recorrida, com data da intimação",
+       "id": "certidao_transito",
+       "nome": "Certidão de trânsito em julgado",
        "obrigatorio": true,
-       "palavras": ["sentenca", "decisao", "intimacao", "dispositivo", "acordao"],
-       "por_que": "Objeto do recurso e prazo recursal, que conta da intimação [CONFERIR]."
+       "palavras": [
+        "transito em julgado",
+        "certidao de transito",
+        "transitou"
+       ],
+       "por_que": "Sem trânsito não há execução definitiva."
       },
       {
-       "id": "comprovante_preparo",
-       "nome": "Comprovante de interposição e de preparo (se exigido)",
+       "id": "calculo_inss_contadoria",
+       "nome": "Cálculo do INSS ou da contadoria",
        "obrigatorio": false,
-       "palavras": ["preparo", "guia", "gru", "comprovante"],
-       "por_que": "Ausência de preparo pode tornar o recurso deserto [CONFERIR]."
-      }
-     ]
-    }
-   }
-  },
-  "recuperacao_creditos": {
-   "comuns": [
-    {
-     "id": "dctf_efd_periodos",
-     "nome": "DCTF e EFD-Contribuições (ou EFD-Reinf) dos períodos a recuperar",
-     "obrigatorio": true,
-     "palavras": ["dctf", "efd", "sped", "contribuicoes", "reinf", "declaracao"],
-     "por_que": "Base do crédito e da declaração do pagamento a maior ou indevido."
-    },
-    {
-     "id": "darfs_pagos_periodos",
-     "nome": "DARFs e comprovantes de pagamento dos períodos (com valor e data)",
-     "obrigatorio": true,
-     "palavras": ["darf", "comprovante de pagamento", "documento de arrecadacao", "arrecadacao"],
-     "por_que": "Prova do pagamento indevido ou a maior e da data de cada pagamento."
-    },
-    {
-     "id": "notas_fiscais_periodos",
-     "nome": "Notas fiscais de venda e de compra dos períodos",
-     "obrigatorio": false,
-     "palavras": ["nota fiscal", "nfe", "nf-e", "nfs-e", "notas fiscais"],
-     "por_que": "Comprovam a base de cálculo e a exclusão do tributo."
-    }
-   ],
-   "tipos": {
-    "credito": {
-     "nome": "Repetição de indébito e compensação tributária, exclusão de base e retificação",
-     "itens": [
-      {
-       "id": "data_pagamento_periodo",
-       "nome": "Data de cada pagamento indevido ou a maior (para o cômputo da prescrição)",
-       "obrigatorio": true,
-       "palavras": ["data do pagamento", "competencia", "periodo", "vencimento"],
-       "por_que": "Prazo de 5 anos para repetição e compensação (art. 168 do CTN; art. 74 da Lei 9.430/1996) [CONFERIR]."
+       "palavras": [
+        "calculo",
+        "contadoria",
+        "execucao invertida",
+        "planilha do inss",
+        "liquidacao"
+       ],
+       "por_que": "Sempre conferido contra o título e o cálculo do escritório."
       },
       {
-       "id": "faturamento_dre",
-       "nome": "Relatório de faturamento e DRE dos períodos",
+       "id": "comprovante_implantacao",
+       "nome": "Comprovante de implantação do benefício (DIB, DIP e RMI)",
        "obrigatorio": false,
-       "palavras": ["faturamento", "dre", "demonstracao do resultado", "receita"],
-       "por_que": "Demonstra a base de cálculo e a receita considerada (para exclusão de tributo da base)."
+       "palavras": [
+        "implantacao",
+        "dip",
+        "oficio de implantacao",
+        "carta de concessao",
+        "rmi"
+       ],
+       "por_que": "Confere se o benefício foi implantado conforme o título."
       },
       {
-       "id": "pedido_administrativo",
-       "nome": "Pedido de restituição ou de compensação já protocolado (PER/DCOMP) e decisão, se houver",
+       "id": "renuncia_rpv",
+       "nome": "Declaração do cliente de renúncia ao excedente da RPV, se decidida",
        "obrigatorio": false,
-       "palavras": ["per", "dcomp", "restituicao", "compensacao", "despacho decisorio", "pedido"],
-       "por_que": "Define se a via é administrativa ou judicial e o que já foi decidido."
-      },
-      {
-       "id": "decisao_judicial_tese",
-       "nome": "Decisões ou acórdãos que reconhecem a tese (com número e data), se houver",
-       "obrigatorio": false,
-       "palavras": ["acordao", "decisao", "stj", "stf", "trf4", "tema", "sumula"],
-       "por_que": "Sustenta a tese; toda citação deve ser conferida no banco de teses [CONFERIR]."
-      }
-     ]
-    },
-    "parecer_credito": {
-     "nome": "Parecer de viabilidade de créditos e memória de cálculo",
-     "itens": [
-      {
-       "id": "planilha_apuracao",
-       "nome": "Planilha de apuração do crédito (memória de cálculo) do cliente ou do contador",
-       "obrigatorio": true,
-       "palavras": ["planilha", "apuracao", "memoria de calculo", "calculo", "xlsx"],
-       "por_que": "Números do parecer e da memória de cálculo devem bater com a apuração."
-      },
-      {
-       "id": "balancete_encerramento",
-       "nome": "Balancete ou declaração do contador de encerramento dos períodos",
-       "obrigatorio": false,
-       "palavras": ["balancete", "declaracao do contador", "contador", "encerramento"],
-       "por_que": "Confirma os valores contábeis que suportam a apuração."
-      },
-      {
-       "id": "documentos_servico_compra",
-       "nome": "Documentos de suporte da base de cálculo (notas, contratos e relatórios de faturamento)",
-       "obrigatorio": false,
-       "palavras": ["nota fiscal", "contrato", "relatorio", "faturamento"],
-       "por_que": "Suporta a exclusão ou a inclusão de cada parcela na base."
+       "palavras": [
+        "renuncia",
+        "rpv",
+        "excedente",
+        "precatorio"
+       ],
+       "por_que": "Decisão do cliente, por escrito, separada do termo de renúncia do JEF."
       }
      ]
     }
    }
   },
-  "contencioso_administrativo": {
+  "analise_planejamento": {
    "comuns": [
     {
-     "id": "auto_ou_notificacao",
-     "nome": "Auto de infração, notificação de lançamento ou despacho decisório, com data da ciência",
-     "obrigatorio": true,
-     "palavras": ["auto de infracao", "notificacao de lancamento", "nld", "despacho decisorio", "ciencia", "dare"],
-     "por_que": "Ato impugnado e prazo, que corre da ciência [CONFERIR]."
-    },
-    {
-     "id": "demonstrativo_lancamento",
-     "nome": "Demonstrativo do lançamento (DCTF, PER/DCOMP, auditoria e termo de fiscalização)",
+     "id": "calculo_software",
+     "nome": "Cálculo oficial do software do escritório (POP-PREV-02)",
      "obrigatorio": false,
-     "palavras": ["dctf", "per", "dcomp", "termo de fiscalizacao", "demonstrativo", "auditoria"],
-     "por_que": "Mostra a origem da cobrança e os pontos que a Receita considerou."
-    },
-    {
-     "id": "documentos_operacao",
-     "nome": "Documentos que provam a operação (notas, contratos e livros fiscais)",
-     "obrigatorio": false,
-     "palavras": ["nota fiscal", "contrato", "livro", "razao", "escrituracao"],
-     "por_que": "Prova do fato gerador, da base de cálculo e do crédito contestado."
+     "palavras": [
+      "calculo",
+      "relatorio do software",
+      "contagem de tempo",
+      "simulacao",
+      "rmi"
+     ],
+     "por_que": "Número oficial do relatório; sem ele o relatório sai PROVISÓRIO."
     }
    ],
    "tipos": {
-    "defesa_adm": {
-     "nome": "Impugnação e manifestação de inconformidade (defesa administrativa)",
+    "analise": {
+     "nome": "Análise do caso e parecer de viabilidade",
      "itens": [
       {
-       "id": "prazo_impugnacao",
-       "nome": "Data da ciência e prazo para defesa (impugnação ou manifestação)",
-       "obrigatorio": true,
-       "palavras": ["ciencia", "prazo", "intimacao", "notificacao", "aviso de recebimento"],
-       "por_que": "Prazo de impugnação ou manifestação de inconformidade conta da ciência [CONFERIR]."
+       "id": "laudos_medicos_analise",
+       "nome": "Laudos e documentos médicos com CID e data (incapacidade ou BPC)",
+       "obrigatorio": false,
+       "palavras": [
+        "laudo",
+        "atestado",
+        "exame",
+        "cid",
+        "relatorio medico"
+       ],
+       "por_que": "Base da análise de viabilidade em incapacidade e BPC."
       },
       {
-       "id": "decisao_nao_homologacao",
-       "nome": "Despacho decisório que não homologou a compensação, com o motivo indicado",
+       "id": "ppp_ltcat_analise",
+       "nome": "PPP ou LTCAT dos períodos especiais",
        "obrigatorio": false,
-       "palavras": ["despacho decisorio", "nao homologada", "nao homologacao", "compensacao"],
-       "por_que": "Define o objeto da impugnação quando a compensação não foi homologada."
+       "palavras": [
+        "ppp",
+        "perfil profissiografico",
+        "ltcat",
+        "agente nocivo"
+       ],
+       "por_que": "Tempo especial só com PPP ou LTCAT."
+      },
+      {
+       "id": "carnes_guias_analise",
+       "nome": "Carnês e guias de contribuinte individual ou facultativo",
+       "obrigatorio": false,
+       "palavras": [
+        "carne",
+        "gps",
+        "contribuinte individual",
+        "facultativo"
+       ],
+       "por_que": "Completa competências e confere recolhimentos abaixo do mínimo."
       }
      ]
     },
-    "recurso_adm": {
-     "nome": "Recurso voluntário, embargos e recurso especial no contencioso administrativo (CARF)",
+    "calculo": {
+     "nome": "Conferência e cálculo de RMI e de atrasados",
      "itens": [
       {
-       "id": "acordao_drj",
-       "nome": "Acórdão da DRJ ou do CARF, com data da ciência",
+       "id": "carta_concessao_calculo",
+       "nome": "Carta de concessão com memória de cálculo",
        "obrigatorio": true,
-       "palavras": ["acordao", "drj", "carf", "ementa", "ciencia"],
-       "por_que": "Objeto do recurso; prazo de recurso conta da ciência [CONFERIR]."
+       "palavras": [
+        "carta de concessao",
+        "memoria de calculo",
+        "rmi",
+        "salario de beneficio"
+       ],
+       "por_que": "RMI apurada pelo INSS, ponto de partida da conferência."
       },
       {
-       "id": "comprovante_protocolo_anterior",
-       "nome": "Impugnação ou manifestação anterior e comprovante de protocolo",
+       "id": "holerites_salarios",
+       "nome": "Holerites ou guias das competências em discussão",
        "obrigatorio": false,
-       "palavras": ["impugnacao", "manifestacao", "protocolo", "comprovante"],
-       "por_que": "Mostra o que já foi alegado (vedação de inovação recursal) e a tempestividade."
+       "palavras": [
+        "holerite",
+        "contracheque",
+        "gps",
+        "salario de contribuicao"
+       ],
+       "por_que": "Prova dos salários de contribuição omitidos ou divergentes."
       },
       {
-       "id": "garantia_recursal",
-       "nome": "Comprovante de depósito recursal ou arrolamento de bens (se exigido)",
+       "id": "sentenca_trabalhista_calculo",
+       "nome": "Sentença trabalhista e cálculos (verbas salariais reconhecidas)",
        "obrigatorio": false,
-       "palavras": ["deposito recursal", "arrolamento", "garantia", "seguro garantia"],
-       "por_que": "Exigência para seguimento do recurso [CONFERIR]."
+       "palavras": [
+        "sentenca trabalhista",
+        "reclamacao trabalhista",
+        "verbas",
+        "calculos de liquidacao"
+       ],
+       "por_que": "Indispensável no recálculo com verba trabalhista."
       }
      ]
-    }
-   }
-  },
-  "mandado_seguranca_planejamento": {
-   "comuns": [
-    {
-     "id": "ato_coator",
-     "nome": "Ato coator (despacho, ofício, negativa no e-CAC ou mensagem do sistema), com print e data",
-     "obrigatorio": true,
-     "palavras": ["ato coator", "despacho", "oficio", "mensagem", "negativa", "print", "e-cac", "ecac"],
-     "por_que": "Objeto do mandado: a ilegalidade ou abuso do ato da autoridade."
     },
-    {
-     "id": "protocolo_pedido",
-     "nome": "Protocolo do pedido à Receita ou à PGFN e data do protocolo",
-     "obrigatorio": true,
-     "palavras": ["protocolo", "pedido", "numero do processo", "processo administrativo", "requerimento"],
-     "por_que": "Demonstra a omissão e o prazo decorrido (art. 49 da Lei 9.784/1999) [CONFERIR]."
-    },
-    {
-     "id": "prova_pre_constituida",
-     "nome": "Prova pré-constituída do direito líquido e certo (documentos que dispensam dilação probatória)",
-     "obrigatorio": true,
-     "palavras": ["prova", "documento", "comprovante", "extrato", "declaracao", "dau", "simples"],
-     "por_que": "O mandado de segurança exige prova pré-constituída; não cabe dilação probatória."
-    }
-   ],
-   "tipos": {
-    "mandado": {
-     "nome": "Mandado de segurança (remessa de débitos à PGFN, enquadramento, data de corte ou ato ilegal)",
+    "parecer_revisao": {
+     "nome": "Parecer de análise de revisão",
      "itens": [
       {
-       "id": "qualificacao_autoridade",
-       "nome": "Qualificação da autoridade coatora (cargo e unidade da Receita ou da PGFN)",
-       "obrigatorio": false,
-       "palavras": ["autoridade", "delegacia", "unidade", "procuradoria", "chefe"],
-       "por_que": "Endereçamento e legitimidade passiva do mandado."
+       "id": "carta_concessao_parecer",
+       "nome": "Carta de concessão com memória de cálculo",
+       "obrigatorio": true,
+       "palavras": [
+        "carta de concessao",
+        "memoria de calculo",
+        "coeficiente",
+        "fator previdenciario"
+       ],
+       "por_que": "Tempo, carência, coeficiente e fator usados pelo INSS."
       },
       {
-       "id": "extrato_simples_faturamento",
-       "nome": "Extrato do Simples Nacional (PGDAS), DAS e faturamento do período (enquadramento e data de corte)",
-       "obrigatorio": false,
-       "palavras": ["simples nacional", "pgdas", "das", "faturamento", "enquadramento", "receita bruta"],
-       "por_que": "Prova do enquadramento e da data de corte quando o pedido trata de remessa de débitos."
+       "id": "hiscre_parecer",
+       "nome": "HISCRE com a data do primeiro pagamento",
+       "obrigatorio": true,
+       "palavras": [
+        "hiscre",
+        "historico de creditos",
+        "primeiro pagamento"
+       ],
+       "por_que": "Decadência antes de qualquer diferença."
       },
       {
-       "id": "dossie_debitos_remessa",
-       "nome": "Relação dos débitos a serem remetidos à PGFN (DAU) e data de corte",
+       "id": "ppp_ltcat_parecer",
+       "nome": "PPP ou LTCAT dos períodos especiais",
        "obrigatorio": false,
-       "palavras": ["dau", "remessa", "divida ativa", "data de corte", "inscricao"],
-       "por_que": "Define o objeto do pedido de remessa e a data de corte pretendida."
+       "palavras": [
+        "ppp",
+        "ltcat",
+        "agente nocivo",
+        "perfil profissiografico"
+       ],
+       "por_que": "Revisão com tempo especial só com PPP ou LTCAT."
+      },
+      {
+       "id": "laudos_deficiencia_parecer",
+       "nome": "Laudos de avaliação da deficiência, com data de início e grau",
+       "obrigatorio": false,
+       "palavras": [
+        "deficiencia",
+        "lc 142",
+        "avaliacao biopsicossocial",
+        "laudo",
+        "grau"
+       ],
+       "por_que": "Indispensável na transformação em aposentadoria da pessoa com deficiência."
       }
      ]
     },
     "planejamento": {
-     "nome": "Parecer de planejamento tributário, reorganização societária e consulta à Receita",
+     "nome": "Planejamento previdenciário",
      "itens": [
       {
-       "id": "descricao_operacao",
-       "nome": "Descrição da operação planejada ou realizada, com cronograma e data de cada ato",
+       "id": "ppp_ltcat_planejamento",
+       "nome": "PPP ou LTCAT dos períodos especiais",
+       "obrigatorio": false,
+       "palavras": [
+        "ppp",
+        "ltcat",
+        "agente nocivo",
+        "perfil profissiografico",
+        "especial"
+       ],
+       "por_que": "Planejamento com conversões depende da prova de cada período especial."
+      },
+      {
+       "id": "ctc_planejamento",
+       "nome": "CTC de regime próprio, se trabalhou no serviço público",
+       "obrigatorio": false,
+       "palavras": [
+        "ctc",
+        "certidao de tempo de contribuicao",
+        "regime proprio",
+        "rpps",
+        "servidor"
+       ],
+       "por_que": "Contagem recíproca entre regimes."
+      },
+      {
+       "id": "declaracao_magisterio",
+       "nome": "Declaração da escola ou contrato que comprove o tempo de magistério na educação básica",
+       "obrigatorio": false,
+       "palavras": [
+        "magisterio",
+        "professor",
+        "professora",
+        "declaracao da escola",
+        "educacao basica"
+       ],
+       "por_que": "Regras próprias do professor exigem tempo exclusivo de magistério."
+      },
+      {
+       "id": "carnes_guias_planejamento",
+       "nome": "Carnês e guias de contribuinte individual ou facultativo",
+       "obrigatorio": false,
+       "palavras": [
+        "carne",
+        "gps",
+        "contribuinte individual",
+        "facultativo"
+       ],
+       "por_que": "Competências recolhidas fora do CNIS ou abaixo do mínimo."
+      }
+     ]
+    },
+    "prestacao_contas": {
+     "nome": "Prestação de contas e recibo de honorários",
+     "itens": [
+      {
+       "id": "carta_concessao_prestacao",
+       "nome": "Carta de concessão ou comprovante de implantação do benefício",
        "obrigatorio": true,
-       "palavras": ["operacao", "cronograma", "reorganizacao", "cisao", "incorporacao", "fusao", "planejamento"],
-       "por_que": "O parecer depende dos fatos concretos e das datas; sem eles não há análise de risco."
+       "palavras": [
+        "carta de concessao",
+        "implantacao",
+        "rmi",
+        "dib"
+       ],
+       "por_que": "Base dos honorários de implantação."
       },
       {
-       "id": "atos_societarios",
-       "nome": "Contrato social alterado e atos societários da operação (cisão, incorporação, fusão ou transformação)",
-       "obrigatorio": false,
-       "palavras": ["contrato social", "alteracao contratual", "ata", "cisao", "incorporacao", "fusao", "transformacao"],
-       "por_que": "Base da reorganização e da análise de propósito negocial [CONFERIR]."
-      },
-      {
-       "id": "simulacao_carga",
-       "nome": "Simulação comparativa da carga tributária (antes e depois da operação)",
-       "obrigatorio": false,
-       "palavras": ["simulacao", "comparativo", "carga tributaria", "impacto", "planilha"],
-       "por_que": "Mostra o ganho esperado e o custo do planejamento."
-      },
-      {
-       "id": "consulta_receita_anterior",
-       "nome": "Consultas, pareceres ou decisões anteriores sobre o mesmo tema (com número e data)",
-       "obrigatorio": false,
-       "palavras": ["consulta", "solucao de consulta", "parecer", "decisao", "cosit"],
-       "por_que": "Evita contradição e identifica a interpretação já adotada pela Receita [CONFERIR]."
+       "id": "comprovantes_pagamento",
+       "nome": "Comprovantes dos valores recebidos (RPV, precatório, alvará, atrasados)",
+       "obrigatorio": true,
+       "palavras": [
+        "rpv",
+        "precatorio",
+        "alvara",
+        "levantamento",
+        "comprovante de pagamento",
+        "deposito"
+       ],
+       "por_que": "Recibo com o valor efetivamente recebido, nunca estimado."
       }
      ]
     }

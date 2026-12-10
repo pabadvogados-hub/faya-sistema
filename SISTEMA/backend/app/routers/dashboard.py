@@ -124,115 +124,61 @@ def _colunas(c, nome):
 
 
 def _montar_painel(mes: str) -> dict:
+    """Metas do mes do escritorio previdenciario: contratos, requerimentos/protocolos, leads, beneficio e canal.
+    Metas vem do .env (0 = sem meta definida; a TV mostra so o numero)."""
     ini = mes + '-01'
     a, m = int(mes[:4]), int(mes[5:7])
     fim = '%04d-%02d-01' % (a + (m // 12), m % 12 + 1)
-    rx_prot = re.compile(os.getenv('PAINEL_ETAPA_PROTOCOLO', 'DISTRIBU|PROTOCOL'), re.I)
+    rx_prot = re.compile(os.getenv('PAINEL_ETAPA_PROTOCOLO', 'PROTOCOL|REQUERIMENTO|DISTRIBU'), re.I)
     rx_cont = re.compile(os.getenv('PAINEL_ETAPA_CONTRATO', 'ASSINAD|FECHOU|FECHADO|CONTRATO'), re.I)
-    meta_prot = _int_env('PAINEL_META_PROTOCOLOS', 30)
-    meta_casos = _int_env('PAINEL_META_CASOS_NOVOS', 100)
-    bonus_contrato = _float_env('PAINEL_BONUS_POR_CONTRATO', 0.0)
-    bonus_protocolo = _float_env('PAINEL_BONUS_POR_PROTOCOLO', 0.0)
-    pendente = []
     saida = {'mes': mes, 'gerado_em': datetime.utcnow().isoformat(timespec='seconds') + 'Z',
-             'metas': {'protocolos': meta_prot, 'casos_novos': meta_casos}}
+             'metas': {'protocolos': _int_env('PAINEL_META_PROTOCOLOS', 0),
+                       'contratos': _int_env('PAINEL_META_CONTRATOS', 0)}}
+    vazio = {'protocolos': 0, 'contratos': 0, 'leads': 0, 'conversao_pct': 0.0,
+             'leads_por_canal': [], 'leads_por_beneficio': []}
+    pendente = []
     path = _painel_db()
     if not Path(path).exists():
         pendente.append('banco')
-        saida.update({'protocolos': 0, 'contratos': 0, 'casos_novos': 0, 'leads': 0, 'conversao_pct': 0.0,
-                      'leads_por_canal': [], 'ranking': [], 'processos_cadastrados': 0,
-                      'bonificacao_total': 0.0, 'fonte_pendente': pendente})
+        saida.update(vazio)
+        saida['fonte_pendente'] = pendente
         return saida
     c = sqlite3.connect(path, timeout=15)
     c.row_factory = sqlite3.Row
     try:
-        nomes = {}
-        if _tem_tabela(c, 'usuarios'):
-            for r in c.execute('SELECT email, nome FROM usuarios'):
-                if r['email']:
-                    nomes[r['email'].lower()] = r['nome'] or r['email']
-
-        prot_ids, cont_por_conv = set(), {}
-        tem_quadro = _tem_tabela(c, 'wa_board_hist')
-        if tem_quadro:
-            for r in c.execute("SELECT conversa_id, para_etapa, quem FROM wa_board_hist "
+        prot_ids, cont_ids = set(), set()
+        if _tem_tabela(c, 'wa_board_hist'):
+            for r in c.execute("SELECT conversa_id, para_etapa FROM wa_board_hist "
                                "WHERE bloqueado=0 AND criado_em >= ? AND criado_em < ? ORDER BY id", (ini, fim)):
                 etapa = r['para_etapa'] or ''
                 if rx_prot.search(etapa):
                     prot_ids.add(r['conversa_id'])
-                elif rx_cont.search(etapa) and r['conversa_id'] not in cont_por_conv:
-                    q = (r['quem'] or '').lower()
-                    cont_por_conv[r['conversa_id']] = q if '@' in q and not q.startswith('auto:') else ''
+                elif rx_cont.search(etapa):
+                    cont_ids.add(r['conversa_id'])
         else:
             pendente.append('wa_board_hist')
 
-        leads, canais, dono_conv = 0, {}, {}
+        canais, beneficios = {}, {}
         if _tem_tabela(c, 'wa_conversas'):
-            cols = _colunas(c, 'wa_conversas')
-            for r in c.execute("SELECT origem, COUNT(*) n FROM wa_conversas WHERE criado_em >= ? AND criado_em < ? "
-                               "GROUP BY origem", (ini, fim)):
-                k = (r['origem'] or '').strip() or 'WhatsApp direto'
-                canais[k] = canais.get(k, 0) + r['n']
-                leads += r['n']
-            if cont_por_conv and 'atendente_email' in cols:
-                ids = list(cont_por_conv)
-                for i in range(0, len(ids), 500):
-                    lote = ids[i:i + 500]
-                    for r in c.execute('SELECT id, atendente_email FROM wa_conversas WHERE id IN (%s)'
-                                       % ','.join('?' * len(lote)), lote):
-                        dono_conv[r['id']] = (r['atendente_email'] or '').lower()
+            for r in c.execute("SELECT COALESCE(NULLIF(TRIM(origem),''),'Direto no WhatsApp') k, COUNT(*) n "
+                               "FROM wa_conversas WHERE criado_em >= ? AND criado_em < ? GROUP BY 1", (ini, fim)):
+                canais[r['k']] = r['n']
+            for r in c.execute("SELECT COALESCE(NULLIF(TRIM(produto),''),'Benefício não informado') b, COUNT(*) n "
+                               "FROM wa_conversas WHERE criado_em >= ? AND criado_em < ? GROUP BY 1", (ini, fim)):
+                beneficios[r['b']] = r['n']
         else:
             pendente.append('wa_conversas')
-
-        processos_mes = 0
-        if _tem_tabela(c, 'jur_processos'):
-            for r in c.execute('SELECT data_processo, criado_em FROM jur_processos'):
-                d = (r['data_processo'] or '').strip()
-                if re.fullmatch(r'\d{2}/\d{2}/\d{4}', d):
-                    d = d[6:10] + '-' + d[3:5] + '-' + d[0:2]
-                d = d or str(r['criado_em'] or '')[:10]
-                if ini <= d[:10] < fim:
-                    processos_mes += 1
-        else:
-            pendente.append('jur_processos')
-
-        # protocolo = card que andou para distribuicao/protocolo no quadro; sem quadro, processos do mes
-        protocolos = len(prot_ids) if tem_quadro else processos_mes
-        contratos = len(cont_por_conv)
-
-        rank = {}
-        for cid, quem in cont_por_conv.items():
-            k = quem or dono_conv.get(cid) or 'automacao'
-            rank.setdefault(k, {'contratos': 0, 'moedas': 0})
-            rank[k]['contratos'] += 1
-        if _tem_tabela(c, 'slcoin_extrato') and _tem_tabela(c, 'rh_colaboradores'):
-            for r in c.execute("SELECT lower(co.email) email, SUM(e.quantidade) q FROM slcoin_extrato e "
-                               "JOIN rh_colaboradores co ON co.id = e.colaborador_id "
-                               "WHERE e.tipo='ganho' AND e.data_credito >= ? AND e.data_credito < ? "
-                               "GROUP BY co.email", (ini, fim)):
-                if r['email']:
-                    rank.setdefault(r['email'], {'contratos': 0, 'moedas': 0})
-                    rank[r['email']]['moedas'] = int(r['q'] or 0)
-        else:
-            pendente.append('slcoin_extrato')
-        ranking = []
-        for email, v in rank.items():
-            nome = 'Automação' if email == 'automacao' else nomes.get(email, email.split('@')[0].title())
-            ranking.append({'nome': nome, 'contratos': v['contratos'], 'moedas': v['moedas'],
-                            'bonus': round(v['contratos'] * bonus_contrato, 2)})
-        ranking.sort(key=lambda x: (-x['contratos'], -x['moedas'], x['nome']))
+        leads = sum(canais.values())
+        contratos = len(cont_ids)
 
         saida.update({
-            'protocolos': protocolos,
+            'protocolos': len(prot_ids),
             'contratos': contratos,
-            'casos_novos': contratos,
             'leads': leads,
             'conversao_pct': round(100.0 * contratos / leads, 1) if leads else 0.0,
-            'leads_por_canal': sorted(({'canal': k, 'leads': v} for k, v in canais.items()),
-                                      key=lambda x: -x['leads']),
-            'ranking': ranking[:10],
-            'processos_cadastrados': processos_mes,
-            'bonificacao_total': round(contratos * bonus_contrato + protocolos * bonus_protocolo, 2),
+            'leads_por_canal': sorted(({'canal': k, 'leads': v} for k, v in canais.items()), key=lambda x: -x['leads']),
+            'leads_por_beneficio': sorted(({'beneficio': k, 'leads': v} for k, v in beneficios.items()),
+                                          key=lambda x: -x['leads'])[:10],
             'fonte_pendente': pendente,
         })
         return saida

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Agentes tributarios por area (transacao e CAPAG, execucao fiscal, recuperacao de creditos, contencioso administrativo, mandado de seguranca e planejamento) com lista FECHADA de pecas.
+"""Agentes previdenciarios por area (concessao, revisoes, outras acoes, recursos e processo, analise e planejamento) com lista FECHADA de pecas.
 
 Fonte da verdade (editavel sem mexer em codigo):
   juridico/agentes_pecas.json        areas -> pecas -> variantes/materias -> modelos de referencia
@@ -113,7 +113,7 @@ def _achar_peca(peca_id):
 
 def resolver(tipo_peca=None, area=None, peca=None, variante=None):
     """Resolve o pedido na lista fechada. Aceita: peca='EF_EXCECAO' + variante='nulidade_cda', ou
-    tipo_peca='TRANS_CAPAG:via_efetiva', ou o rotulo exibido ('Transação Tributária e CAPAG — Pedido de revisão da CAPAG — ...').
+    tipo_peca='INIC_APOSENTADORIA:especial_ruido', ou o rotulo exibido ('Concessão de benefícios — Petição inicial - aposentadoria — ...').
     Levanta ValueError com a explicacao quando a peca nao esta na lista do agente."""
     chave = (peca or '').strip()
     if not chave and tipo_peca:
@@ -174,7 +174,7 @@ def _primeira_peca(area_cfg):
 
 
 def rotulo(chave):
-    """'TRANS_CAPAG:via_efetiva' -> 'Transação Tributária e CAPAG — Pedido de revisão da CAPAG — ...'. Chave fora da lista volta igual."""
+    """'INIC_APOSENTADORIA:especial_ruido' -> 'Concessão de benefícios — Petição inicial - aposentadoria — ...'. Chave fora da lista volta igual."""
     pid, _, vid = (chave or '').partition(':')
     aid, a, p = _achar_peca(pid)
     if not p:
@@ -208,6 +208,15 @@ def texto_modelo(nome):
     chave = ('modelo', str(p), p.stat().st_mtime)
     if chave in _cache:
         return _cache[chave]
+    if p.suffix.lower() == '.md':
+        # modelos previdenciarios (Markdown com frontmatter): so o corpo, sem apontamentos
+        txt = p.read_text(encoding='utf-8')
+        if txt.startswith('---'):
+            partes = txt.split('---', 2)
+            txt = partes[2] if len(partes) == 3 else txt
+        res = ('', txt.strip())
+        _cache[chave] = res
+        return res
     from docx import Document
     from docx.oxml.ns import qn
     doc = Document(str(p))

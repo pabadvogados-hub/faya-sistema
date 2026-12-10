@@ -12,7 +12,15 @@ from pydantic import BaseModel
 
 from ..deps import usuario_atual
 
-router = APIRouter(prefix="/api/rh/slcoin", tags=["rh"])
+
+# Moeda de metas (SLCOIN): recurso de escritorio grande, DESLIGADO por padrao no Faya Barreiros.
+# O codigo fica intacto; para ligar, RH_MOEDAS_ATIVO=1 no .env. Desligado, todas as rotas respondem 404.
+def _moedas_ligadas():
+    if (os.getenv("RH_MOEDAS_ATIVO") or "").strip().lower() not in ("1", "true", "sim"):
+        raise HTTPException(404, "Recurso não disponível neste escritório")
+
+
+router = APIRouter(prefix="/api/rh/slcoin", tags=["rh"], dependencies=[Depends(_moedas_ligadas)])
 
 _DB = str(Path(__file__).resolve().parents[2] / "sistema_esc.db")
 

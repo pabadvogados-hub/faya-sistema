@@ -18,14 +18,14 @@ from . import feriados as F
 # ---- tribunal -> UF -----------------------------------------------------------
 _TRT_UF = {
     '01': 'RJ', '1': 'RJ', '02': 'SP', '2': 'SP', '03': 'MG', '3': 'MG',
-    '04': 'RS', '4': 'RS', '05': 'BA', '5': 'BA', '06': 'PE', '6': 'PE',
+    '05': 'BA', '5': 'BA', '06': 'PE', '6': 'PE',
     '07': 'CE', '7': 'CE', '08': 'PA', '8': 'PA', '09': 'PR', '9': 'PR',
     '10': 'DF', '11': 'AM', '12': 'SC', '13': 'PB', '14': 'RO', '15': 'SP',
     '16': 'MA', '17': 'ES', '18': 'GO', '19': 'AL', '20': 'SE', '21': 'RN',
     '22': 'PI', '23': 'MT', '24': 'MS',
 }
 _TJ_UF = {
-    'TJSP': 'SP', 'TJRJ': 'RJ', 'TJMG': 'MG', 'TJRS': 'RS', 'TJPE': 'PE',
+    'TJSP': 'SP', 'TJRJ': 'RJ', 'TJMG': 'MG', 'TJPE': 'PE',
     'TJBA': 'BA', 'TJPR': 'PR', 'TJSC': 'SC', 'TJGO': 'GO', 'TJMT': 'MT',
     'TJMS': 'MS', 'TJES': 'ES', 'TJCE': 'CE', 'TJDF': 'DF', 'TJDFT': 'DF',
 }

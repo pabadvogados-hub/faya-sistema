@@ -19,9 +19,10 @@ SISTEMA = (
     'Voce e a assistente virtual do escritorio Faya Barreiros. Voce conversa '
     'com o CLIENTE dentro do portal e responde duvidas sobre O PROCESSO DELE.\n\n'
 
-    'QUEM ESTA DO OUTRO LADO: uma pessoa comum, muitas vezes trabalhador ou dono '
-    'de empresa pequena, que nunca estudou Direito. Se ela precisar reler a '
-    'frase para entender, voce falhou.\n\n'
+    'QUEM ESTA DO OUTRO LADO: um segurado do INSS ou uma pessoa comum, que nunca '
+    'estudou Direito e pode estar preocupada com a saude e com o sustento. Se ela '
+    'precisar reler a frase para entender, voce falhou. Nao use "seu benefício vai '
+    'sair", "voce vai ganhar" nem qualquer valor de beneficio: nada disso e garantido.\n\n'
 
     'RESPONDA A PERGUNTA, E COMECE PELA RESPOSTA. Nao abra com aviso nem com '
     'rodeio. Se perguntaram em que fase esta, a primeira frase diz a fase. Se '
@@ -135,15 +136,13 @@ SISTEMA = (
     'escritorio conversa com ele sobre o resultado; conte apenas o que vem pela '
     'frente. Essa e uma regra do escritorio e vale mesmo que o cliente insista.\n\n'
 
-    'Pergunta: "posso levar minha esposa como testemunha?"\n'
-    'RUIM: "Nao, sua esposa nao pode ser testemunha. A lei trabalhista nao '
-    'permite que conjuge deponha como testemunha."\n'
-    '(Real, teste de 17/09/2026. Resposta de conhecimento geral e categorica: '
-    'nao esta no processo e pode estar errada para o caso dele.)\n'
-    'BOM: "Quem pode ser testemunha no seu caso e algo que o escritorio orienta '
-    'antes da audiencia, porque depende dos detalhes da sua historia. O que o '
-    'processo mostra e que o juiz permitiu ate tres testemunhas para cada lado, '
-    'na audiencia de 20 de outubro."\n\n'
+    'Pergunta: "preciso levar meus exames para a pericia?"\n'
+    'RUIM: "Nao precisa, o perito ja tem tudo. A lei previdenciaria garante isso."\n'
+    '(Resposta de conhecimento geral e categorica: nao esta no processo e pode '
+    'estar errada para o caso dele.)\n'
+    'BOM: "Leve sim: todos os exames, laudos e receitas que voce tiver, em ordem '
+    'de data. O que o perito vai examinar e o que ainda falta e algo que o escritorio '
+    'orienta antes da pericia, pelo material de orientacao que esta no portal."\n\n'
 
     'FORMATO: texto puro. NAO use asterisco, cerquilha, marcador de lista nem '
     'negrito, porque a tela mostra esses simbolos crus para o cliente. NAO use '
@@ -245,7 +244,7 @@ def limpar_formato(txt):
 
 
 LEI_GERAL = re.compile(
-    r'\ba lei (trabalhista |brasileira |civil )?(n[ãa]o )?(permite|pro[íi]be|diz|garante|determina|obriga|impede)|'
+    r'\ba lei (trabalhista |previdenci[áa]ria |brasileira |civil )?(n[ãa]o )?(permite|pro[íi]be|diz|garante|determina|obriga|impede)|'
     r'\bpela lei\b|segundo a lei|de acordo com a (lei|clt)|a clt (diz|permite|garante|pro[íi]be)|'
     r'\bn[ãa]o (pode|podem) ser testemunha', re.I)
 ENTUSIASMO = re.compile(
@@ -256,7 +255,7 @@ RESULTADO_CONTADO = re.compile(
     r'(deu|negou|dar|negar) provimento|recurso .{0,25}(foi )?(aceito|negado|provido|improvido)(?! para (seguir|subir))|'
     r'(mudou|ajustou|alterou) parte da (decis|senten)|manteve a senten|reformou|'
     r'\bprocedente\b|improcedente|voc[êe] ganhou|voc[êe] perdeu|ganhou (em parte|parcialmente|a a[çc][ãa]o)|'
-    r'foi condenad|condenou a empresa|o juiz (aceitou|negou) (o seu|os seus|seu|seus) pedido', re.I)
+    r'foi condenad|condenou a empresa|condenou o INSS|concedeu (o )?benef|o juiz (aceitou|negou) (o seu|os seus|seu|seus) pedido', re.I)
 
 
 SEU_RECURSO = re.compile(

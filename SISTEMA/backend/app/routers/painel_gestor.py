@@ -16,7 +16,7 @@ O painel não guarda lead, conversa nem cadastro: só lê o que o sistema já te
 import os
 import re
 import sqlite3
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, Query
@@ -149,53 +149,6 @@ def _card(cid, rotulo, valor, detalhe, link):
     return {'id': cid, 'rotulo': rotulo, 'valor': None if valor is None else int(valor), 'detalhe': detalhe, 'link': link}
 
 
-ABERTA = "COALESCE(t.status,'') NOT IN ('concluida','cancelada')"
-VENC = "substr(COALESCE(NULLIF(t.prazo_interno,''), NULLIF(t.prazo_fatal,''), t.data),1,10)"
-
-
-def _filtro_tarefas(u: Usuario):
-    if _gestor(u):
-        return '', []
-    return ' AND t.id IN (SELECT tarefa_id FROM tarefa_responsaveis WHERE usuario_id=?)', [u.id]
-
-
-def _reais(cent):
-    v = (cent or 0) / 100
-    return 'R$ ' + f'{v:,.2f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
-
-
-def _secao_juridico(con, u):
-    hoje = date.today().isoformat()
-    sem = (date.today() + timedelta(days=7)).isoformat()
-    f, a = _filtro_tarefas(u)
-    meu = '' if _gestor(u) else ' (suas)'
-    cards = [
-        _card('prazos_hoje', 'Prazos fatais hoje', _um(con, f"SELECT COUNT(*) FROM tarefas t WHERE {ABERTA} AND substr(t.prazo_fatal,1,10)=?{f}", [hoje] + a),
-              'tarefas abertas com prazo fatal hoje' + meu, '/controladoria'),
-        _card('prazos_7d', 'Prazos em 7 dias', _um(con, f"SELECT COUNT(*) FROM tarefas t WHERE {ABERTA} AND substr(t.prazo_fatal,1,10) BETWEEN ? AND ?{f}", [hoje, sem] + a),
-              'prazo fatal até ' + (date.today() + timedelta(days=7)).strftime('%d/%m') + meu, '/controladoria'),
-        _card('tarefas_abertas', 'Tarefas abertas', _um(con, f"SELECT COUNT(*) FROM tarefas t WHERE {ABERTA}{f}", a),
-              'em aberto' + meu, '/tarefas'),
-        _card('tarefas_atrasadas', 'Tarefas atrasadas', _um(con, f"SELECT COUNT(*) FROM tarefas t WHERE {ABERTA} AND {VENC} < ? AND {VENC} <> ''{f}", [hoje] + a),
-              'vencidas e ainda abertas' + meu, '/tarefas'),
-        _card('pecas_revisao', 'Peças em revisão', _um(con, f"SELECT COUNT(*) FROM tarefas t WHERE {ABERTA} AND t.tipo IN ('REVISAO','AJUSTES','DECISAO DA REVISAO'){f}", a),
-              'tarefas de revisão e ajuste abertas' + meu, '/tarefas'),
-        _card('pecas_producao', 'Peças em produção', _um(con, "SELECT COUNT(*) FROM jobs WHERE status IN ('pending','running')"),
-              'na fila do agente agora', '/operacional'),
-        _card('intimacoes', 'Intimações para decidir', _um(con, "SELECT COUNT(*) FROM intim_achados WHERE status='pendente'"),
-              'achados da controladoria aguardando decisão', '/intimacoes'),
-    ]
-    lista = []
-    rows = _todos(con, f"SELECT t.titulo, t.cliente, t.prazo_fatal FROM tarefas t WHERE {ABERTA} AND substr(t.prazo_fatal,1,10) BETWEEN ? AND ?{f} ORDER BY t.prazo_fatal LIMIT 8", [hoje, sem] + a) or []
-    for r in rows:
-        try:
-            quando = datetime.fromisoformat(str(r['prazo_fatal'])[:10]).strftime('%d/%m')
-        except Exception:
-            quando = str(r['prazo_fatal'] or '')[:10]
-        lista.append({'titulo': r['titulo'] or 'Tarefa', 'sub': ' · '.join(x for x in [r['cliente'] or '', 'prazo ' + quando] if x), 'link': '/tarefas'})
-    return {'titulo': 'Jurídico', 'cards': cards, 'lista': lista}
-
-
 def _secao_atendimento(con, u):
     cards = [
         _card('conversas_abertas', 'Conversas abertas', _um(con, "SELECT COUNT(*) FROM wa_conversas WHERE COALESCE(status,'aberto')='aberto'"),
@@ -209,6 +162,7 @@ def _secao_atendimento(con, u):
 
 
 def _secao_comercial(con, u):
+    """Leads e contratação. Benefício = wa_conversas.produto (o que a pessoa pediu)."""
     desde = (datetime.now() - timedelta(days=7)).strftime('%Y-%m-%d')
     cards = [
         _card('leads_7d', 'Leads novos em 7 dias', _um(con, "SELECT COUNT(*) FROM wa_conversas WHERE substr(criado_em,1,10) >= ?", [desde]),
@@ -219,43 +173,11 @@ def _secao_comercial(con, u):
               'trocas de etapa em 7 dias', '/crm'),
     ]
     lista = []
-    rows = _todos(con, "SELECT p.nome AS quadro, COALESCE(NULLIF(c.etapa,''),'sem etapa') AS etapa, COUNT(*) AS n "
-                       "FROM wa_conversas c LEFT JOIN wa_pipelines p ON p.id=c.pipeline_id "
-                       "GROUP BY c.pipeline_id, c.etapa ORDER BY n DESC LIMIT 12") or []
+    rows = _todos(con, "SELECT COALESCE(NULLIF(TRIM(produto),''),'Benefício não informado') AS beneficio, COUNT(*) AS n "
+                       "FROM wa_conversas GROUP BY 1 ORDER BY n DESC LIMIT 12") or []
     for r in rows:
-        lista.append({'titulo': f"{r['quadro'] or 'Sem quadro'} · {r['etapa']}", 'sub': f"{r['n']} card(s)", 'link': '/crm'})
-    return {'titulo': 'Comercial', 'cards': cards, 'lista': lista}
-
-
-def _secao_financeiro(con, u):
-    hoje = date.today()
-    ini = hoje.replace(day=1).isoformat()
-    fim = ((hoje.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).isoformat()
-    base = "FROM fin_lancamentos l WHERE COALESCE(l.excluido,0)=0 AND COALESCE(l.interno,0)=0"
-    rec = _um(con, f"SELECT COALESCE(SUM(valor_cent),0) {base} AND l.tipo='receita' AND l.vencimento BETWEEN ? AND ? AND (l.pagamento IS NULL OR l.pagamento='')", [ini, fim])
-    pago = _um(con, f"SELECT COALESCE(SUM(valor_cent),0) {base} AND l.tipo='receita' AND l.pagamento BETWEEN ? AND ?", [ini, fim])
-    venc_n = _um(con, f"SELECT COUNT(*) {base} AND l.tipo='receita' AND l.vencimento < ? AND (l.pagamento IS NULL OR l.pagamento='')", [hoje.isoformat()])
-    venc_v = _um(con, f"SELECT COALESCE(SUM(valor_cent),0) {base} AND l.tipo='receita' AND l.vencimento < ? AND (l.pagamento IS NULL OR l.pagamento='')", [hoje.isoformat()])
-    pagar = _um(con, f"SELECT COALESCE(SUM(valor_cent),0) {base} AND l.tipo='despesa' AND l.vencimento BETWEEN ? AND ? AND (l.pagamento IS NULL OR l.pagamento='')", [ini, fim])
-    cards = [
-        _card('a_receber', 'A receber no mês', None if rec is None else round(rec / 100), _reais(rec), '/financeiro'),
-        _card('recebido', 'Recebido no mês', None if pago is None else round(pago / 100), _reais(pago), '/financeiro'),
-        _card('vencidas', 'Receitas vencidas', venc_n, ('total ' + _reais(venc_v)) if venc_v is not None else '', '/financeiro'),
-        _card('a_pagar', 'A pagar no mês', None if pagar is None else round(pagar / 100), _reais(pagar), '/financeiro'),
-    ]
-    return {'titulo': 'Financeiro', 'cards': cards}
-
-
-def _secao_equipe(con, u):
-    hoje = date.today().isoformat()
-    lista, cards = [], []
-    users = _todos(con, "SELECT id, nome FROM usuarios WHERE ativo=1 ORDER BY id") or []
-    for r in users:
-        ab = _um(con, f"SELECT COUNT(*) FROM tarefas t JOIN tarefa_responsaveis tr ON tr.tarefa_id=t.id WHERE tr.usuario_id=? AND {ABERTA}", [r['id']])
-        at = _um(con, f"SELECT COUNT(*) FROM tarefas t JOIN tarefa_responsaveis tr ON tr.tarefa_id=t.id WHERE tr.usuario_id=? AND {ABERTA} AND {VENC} < ? AND {VENC} <> ''", [r['id'], hoje])
-        lista.append({'titulo': r['nome'], 'sub': f"{ab if ab is not None else '-'} abertas · {at if at is not None else '-'} atrasadas", 'link': '/tarefas'})
-    cards.append(_card('pessoas', 'Pessoas ativas', len(users) if users is not None else None, 'com login no sistema', '/usuarios'))
-    return {'titulo': 'Equipe', 'cards': cards, 'lista': lista}
+        lista.append({'titulo': r['beneficio'], 'sub': f"{r['n']} lead(s)", 'link': '/crm'})
+    return {'titulo': 'Leads por benefício', 'cards': cards, 'lista': lista}
 
 
 # ------------------------------------------------------------------ inventário
@@ -488,16 +410,10 @@ def resumo(u: Usuario = Depends(usuario_atual)):
     secoes = {}
     con = _con()
     try:
-        if 'juridico' in deps:
-            secoes['juridico'] = _secao_juridico(con, u)
         if 'atendimento' in deps:
             secoes['atendimento'] = _secao_atendimento(con, u)
         if _gestor(u):
             secoes['comercial'] = _secao_comercial(con, u)
-        if _financeiro(u):
-            secoes['financeiro'] = _secao_financeiro(con, u)
-        if _gestor(u):
-            secoes['equipe'] = _secao_equipe(con, u)
     finally:
         con.close()
     return {'gerado_em': datetime.now().isoformat(timespec='seconds'), 'secoes': secoes}

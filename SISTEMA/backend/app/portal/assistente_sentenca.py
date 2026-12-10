@@ -118,7 +118,10 @@ def bloco_para_contexto(pergunta, numero, eventos, traduzir, ler_doc, limpar=Non
         corpo = ('\n' + '=' * 40 + '\nRESULTADO LIBERADO: a %s de %s ja e definitiva (o tribunal registrou o transito '
                  'em julgado) e o escritorio ja conversou com o cliente sobre ela. VOCE PODE EXPLICAR O RESULTADO, '
                  'pedido por pedido, em portugues simples: o que foi aceito, o que foi negado e o que isso muda na '
-                 'pratica. Continue SEM citar valor em reais: o valor exato sai no calculo final.' % (tipo, quando))
+                 'pratica. Continue SEM citar valor em reais nem valor de beneficio (RMI, parcelas, atrasados): '
+                 'isso sai no calculo final. Se a decisao for favoravel, diga que a implantacao e o pagamento dependem '
+                 'de prazos e do INSS, e que nada e garantido ate la. Se for desfavoravel, diga com '
+                 'calma que o escritorio vai explicar os proximos passos, como o recurso.' % (tipo, quando))
         if texto:
             corpo += '\nTEXTO DA DECISAO:\n' + texto[:7000]
         else:

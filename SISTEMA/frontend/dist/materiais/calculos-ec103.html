@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cálculos Previdenciários após a EC 103/2019</title>
+<style>
+/* Layout: ebook em coluna única, capa em vinho, capítulos com filete dourado — identidade dos slides da aula */
+:root{
+  --creme:#F9F5EE;
+  --papel:#FFFDF8;
+  --vinho:#5E1A2C;
+  --vinho-claro:#7A2A3E;
+  --dourado:#C9A04E;
+  --dourado-escuro:#8A6A1E;
+  --rosado:#F1E0E3;
+  --areia:#F3E7C9;
+  --texto:#3B2F2F;
+  --suave:#6E6262;
+  --linha:#E6D9B8;
+  --serif:"Times New Roman", Times, "Liberation Serif", serif;
+  color-scheme: light;
+}
+body{background:var(--creme);color:var(--texto);font-family:var(--serif);font-size:18px;line-height:1.6;}
+.wrap{max-width:860px;margin:0 auto;padding-inline:20px;padding-block:0 48px;}
+h1,h2,h3{font-family:var(--serif);color:var(--vinho);text-wrap:balance;line-height:1.2;}
+h2{font-size:2rem;margin:0 0 .4rem;}
+h3{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--vinho);}
+p{margin:.6rem 0;}
+strong{color:var(--vinho);}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dourado-escuro);font-weight:bold;}
+.filete{width:84px;height:3px;background:var(--dourado);margin:.6rem 0 1.2rem;border:0;}
+
+/* Capa */
+.capa{background:var(--vinho);color:var(--creme);padding-block:64px 56px;padding-inline:20px;}
+.capa .in{max-width:860px;margin:0 auto;}
+.capa .eyebrow{color:var(--dourado);}
+.capa h1{color:#FFFDF8;font-size:clamp(2.1rem,6vw,3.4rem);margin:.6rem 0 .4rem;}
+.capa .sub{font-size:1.2rem;color:#F1E3C4;}
+.capa .filete{background:var(--dourado);}
+.capa .meta{margin-top:1.6rem;font-size:.95rem;color:#E8D6AE;}
+
+/* Sumário */
+.sumario{background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:22px 26px;margin:36px 0;}
+.sumario ol{margin:.4rem 0 0;padding-left:1.4rem;columns:2;column-gap:2rem;}
+.sumario li{break-inside:avoid;margin:.2rem 0;}
+.sumario a{color:var(--vinho);text-decoration:none;border-bottom:1px solid var(--linha);}
+.sumario a:hover,.sumario a:focus-visible{border-bottom-color:var(--dourado);}
+@media (max-width:560px){.sumario ol{columns:1;}}
+
+.cap{padding-top:44px;margin-top:20px;border-top:1px solid var(--linha);}
+.lead{font-size:1.12rem;color:var(--texto);}
+
+/* Passos */
+.passos{display:grid;gap:14px;margin:1.2rem 0;}
+.passo{display:grid;grid-template-columns:52px 1fr;gap:14px;background:var(--papel);border:1px solid var(--linha);border-radius:10px;padding:16px 18px;}
+.passo .n{width:44px;height:44px;border-radius:50%;background:var(--vinho);color:var(--dourado);display:grid;place-items:center;font-weight:bold;font-size:1.2rem;}
+.passo h4{margin:0 0 .2rem;color:var(--vinho);font-size:1.08rem;}
+.passo p,.passo ul{margin:.25rem 0;}
+.passo > div{min-width:0;}
+
+ul,ol{padding-left:1.3rem;}
+li{margin:.2rem 0;}
+
+/* Tabelas */
+.tab{overflow-x:auto;margin:1rem 0;border:1px solid var(--linha);border-radius:8px;background:var(--papel);}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums;}
+th{background:var(--vinho);color:#FFFDF8;text-align:left;padding:9px 12px;font-weight:bold;}
+td{padding:8px 12px;border-top:1px solid var(--linha);vertical-align:top;}
+tr.hoje td{background:var(--areia);font-weight:bold;color:var(--vinho);}
+
+/* Fórmula */
+.formula{background:var(--papel);border:1px solid var(--dourado);border-radius:10px;padding:18px 20px;text-align:center;font-size:1.15rem;color:var(--vinho);margin:1.2rem 0;overflow-x:auto;}
+.formula small{display:block;color:var(--suave);font-size:.85rem;margin-top:.3rem;}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em;}
+.frac span:first-child{border-bottom:1px solid var(--vinho);padding:0 .3em;}
+
+/* Exemplo e alertas */
+.exemplo{background:var(--vinho);color:#FFF8EC;border-radius:12px;padding:20px 24px;margin:1.4rem 0;}
+.exemplo h3{color:var(--dourado);margin-top:0;}
+.exemplo strong{color:#FFFDF8;}
+.exemplo .rmi{display:inline-block;margin-top:.4rem;font-size:1.5rem;color:var(--dourado);font-weight:bold;}
+.alerta{background:var(--rosado);border-radius:10px;padding:14px 20px;margin:1.2rem 0;}
+.alerta h3{margin-top:.2rem;}
+.nota{background:var(--areia);border-radius:10px;padding:14px 20px;margin:1.2rem 0;}
+.chip{display:inline-block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;background:var(--areia);color:var(--dourado-escuro);padding:2px 10px;border-radius:20px;font-weight:bold;}
+.exemplo .chip{background:rgba(201,160,78,.2);color:var(--dourado);}
+
+/* Rodapé */
+.fim{background:var(--vinho);color:var(--creme);text-align:center;padding-block:48px;padding-inline:20px;margin-top:56px;}
+.fim .obg{font-size:2.4rem;color:#FFFDF8;letter-spacing:.06em;margin:0;}
+.fim .ig{display:inline-block;margin-top:1rem;font-size:1.35rem;color:var(--dourado);text-decoration:none;border:1px solid var(--dourado);border-radius:30px;padding:8px 24px;}
+.fim .ig:hover,.fim .ig:focus-visible{background:rgba(201,160,78,.15);}
+.fim p{color:#E8D6AE;margin:.6rem 0 0;}
+a:focus-visible{outline:2px solid var(--dourado);outline-offset:2px;}
+@media (max-width:560px){body{font-size:17px;}h2{font-size:1.6rem;}.passo{grid-template-columns:40px 1fr;}.passo .n{width:36px;height:36px;font-size:1rem;}}
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="in">
+    <div class="eyebrow">Prática previdenciária · Ebook</div>
+    <h1>Cálculos Previdenciários após a EC 103/2019</h1>
+    <hr class="filete">
+    <div class="sub">Passo a passo até a RMI nas regras dos arts. 15, 16, 17, 18, 19, 20 e 21</div>
+    <div class="meta">Emenda Constitucional nº 103/2019 · em vigor desde 13/11/2019 · @fayabarreiros</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<nav class="sumario" aria-label="Sumário">
+  <div class="eyebrow">Sumário</div>
+  <ol>
+    <li><a href="#apresentacao">Apresentação</a></li>
+    <li><a href="#art26">Fundamentos: art. 26</a></li>
+    <li><a href="#art15">Art. 15 — pontos</a></li>
+    <li><a href="#art16">Art. 16 — idade progressiva</a></li>
+    <li><a href="#art17">Art. 17 — pedágio 50%</a></li>
+    <li><a href="#art18">Art. 18 — idade</a></li>
+    <li><a href="#art19">Art. 19 — regra permanente</a></li>
+    <li><a href="#art20">Art. 20 — pedágio 100%</a></li>
+    <li><a href="#art21">Art. 21 — especial</a></li>
+    <li><a href="#quadro">Quadro, checklist e base legal</a></li>
+  </ol>
+</nav>
+
+<section id="apresentacao" class="cap">
+  <div class="eyebrow">Apresentação</div>
+  <h2>Como usar este ebook</h2>
+  <hr class="filete">
+  <p class="lead">Toda aposentadoria programada após a EC 103/2019 se calcula em quatro passos: média, coeficiente, descarte e RMI. Cada capítulo aplica esse mesmo roteiro a uma regra, para que o cálculo de qualquer cliente siga sempre a mesma trilha.</p>
+  <h3>O padrão de cada capítulo</h3>
+  <ol>
+    <li><strong>Quem pode usar e requisitos</strong> — filiação, tempo de contribuição, idade, pontos ou pedágio.</li>
+    <li><strong>Passo 1 — Calcular a média</strong> dos salários de contribuição de 07/1994 até a DER.</li>
+    <li><strong>Passo 2 — Apurar o coeficiente</strong> próprio da regra.</li>
+    <li><strong>Passo 3 — Verificar o cabimento de descartes</strong> (art. 26, § 6º).</li>
+    <li><strong>Passo 4 — Resultado da RMI</strong>, com piso e teto.</li>
+    <li><strong>Exemplo resolvido</strong> e <strong>armadilhas</strong> da regra.</li>
+  </ol>
+  <h3>Abreviações</h3>
+  <div class="tab"><table>
+    <tr><th>Sigla</th><th>Significado</th></tr>
+    <tr><td>SC</td><td>Salário de contribuição</td></tr>
+    <tr><td>TC</td><td>Tempo de contribuição</td></tr>
+    <tr><td>DER</td><td>Data de entrada do requerimento</td></tr>
+    <tr><td>DIB</td><td>Data de início do benefício</td></tr>
+    <tr><td>RMI</td><td>Renda mensal inicial</td></tr>
+    <tr><td>PBC</td><td>Período básico de cálculo (07/1994 até a DER)</td></tr>
+    <tr><td>H / M</td><td>Homem / Mulher</td></tr>
+  </table></div>
+  <p>Os exemplos marcados como “caso da aula” reproduzem cálculos reais; os demais são hipotéticos.</p>
+</section>
+
+<section id="art26" class="cap">
+  <div class="eyebrow">Capítulo 1 · Art. 26 da EC 103/2019</div>
+  <h2>Fundamentos comuns: a fórmula que vale para quase tudo</h2>
+  <hr class="filete">
+  <p class="lead">Quase toda regra pós-reforma usa a mesma fórmula: média de 100% dos SC multiplicada por 60% + 2% por ano que exceder o tempo-base. Domine este capítulo e os demais viram variações.</p>
+  <div class="formula">RMI = Média de 100% dos SC × (60% + 2% × anos completos acima do tempo-base)<small>art. 26, caput, § 2º e § 5º</small></div>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div>
+      <h4>Calcular a média dos salários de 07/1994 até a DER</h4>
+      <ul>
+        <li><strong>Extraia o CNIS</strong> e confira vínculos, remunerações e indicadores (PEXT, PREC-MENOR-MIN, IREC-LC123 etc.). Indicador pendente pode tirar uma competência da média.</li>
+        <li><strong>Delimite o PBC:</strong> de 07/1994 (ou do início das contribuições, se posterior) até o mês anterior à DER.</li>
+        <li><strong>Limite cada SC ao teto</strong> vigente na competência.</li>
+        <li><strong>Corrija cada SC</strong> pelo índice acumulado até a DER (INPC — art. 29-B da Lei 8.213/91).</li>
+        <li><strong>Some 100% dos SC corrigidos</strong> e divida pelo número de SC computados.</li>
+      </ul>
+      <p><strong>Atenção:</strong> o tempo anterior a 07/1994 conta para TC, carência, pontos e coeficiente, mas não entra na média. Por isso o divisor costuma ser menor que o TC em meses.</p>
+    </div></div>
+
+    <div class="passo"><div class="n">2</div><div>
+      <h4>Apurar o coeficiente</h4>
+      <div class="tab"><table>
+        <tr><th>Situação</th><th>Tempo-base</th><th>Coeficiente</th></tr>
+        <tr><td>Homem (arts. 15, 16, 18, 19; especial de 20 ou 25)</td><td>20 anos</td><td>60% + 2% por ano acima de 20</td></tr>
+        <tr><td>Mulher (arts. 15, 16, 18, 19; especial de 20 ou 25)</td><td>15 anos</td><td>60% + 2% por ano acima de 15</td></tr>
+        <tr><td>Especial de 15 anos (H e M)</td><td>15 anos</td><td>60% + 2% por ano acima de 15</td></tr>
+        <tr><td>Art. 17 (pedágio 50%)</td><td>—</td><td>100% × fator previdenciário</td></tr>
+        <tr><td>Art. 20 (pedágio 100%)</td><td>—</td><td>100% fixo</td></tr>
+      </table></div>
+      <ul>
+        <li>Só contam <strong>anos completos</strong>: homem com 34 anos e 11 meses = 14 anos excedentes = 88%.</li>
+        <li>Pode passar de 100%: homem com 44 anos de TC = 108%.</li>
+        <li>Abaixo do tempo-base o coeficiente fica em 60%.</li>
+      </ul>
+    </div></div>
+
+    <div class="passo"><div class="n">3</div><div>
+      <h4>Verificar cabimento de descartes (art. 26, § 6º)</h4>
+      <p>É possível excluir da média os SC que a reduzem, desde que o segurado continue cumprindo o tempo mínimo exigido. O tempo excluído não pode ser usado para nada — nem para o acréscimo de 2%, nem para pontos.</p>
+      <ol>
+        <li>Ordene os SC corrigidos do menor para o maior.</li>
+        <li><strong>Descarte “gratuito”:</strong> a fração de meses acima do último ano completo não rende coeficiente. Descartar até esse número aumenta a média sem perda.</li>
+        <li><strong>Descarte “pago”:</strong> cada 12 SC a mais derrubam 2 pontos de coeficiente. Só compensa se a média subir mais do que o coeficiente cai.</li>
+        <li>Teste de 12 em 12 SC e fique com a maior RMI.</li>
+        <li><strong>Pare antes de violar qualquer requisito:</strong> TC mínimo, carência, pontos, pedágio ou tempo especial.</li>
+      </ol>
+      <div class="formula" style="font-size:1rem">Compensa descartar mais 12 SC se: <span class="frac"><span>nova média</span><span>média anterior</span></span> &gt; <span class="frac"><span>coeficiente anterior</span><span>coeficiente anterior − 2%</span></span></div>
+    </div></div>
+
+    <div class="passo"><div class="n">4</div><div>
+      <h4>Resultado da RMI</h4>
+      <ul>
+        <li>Multiplique a média (com ou sem descartes) pelo coeficiente.</li>
+        <li><strong>Piso:</strong> nunca inferior ao salário mínimo. <strong>Teto:</strong> nunca acima do limite máximo do RGPS na DIB.</li>
+        <li>Compare com as demais regras (direito ao melhor benefício — STF, RE 630.501) e teste a reafirmação da DER (STJ, Tema 995).</li>
+      </ul>
+    </div></div>
+  </div>
+</section>
+
+<section id="art15" class="cap">
+  <div class="eyebrow">Capítulo 2 · Art. 15</div>
+  <h2>Tempo de contribuição + pontos</h2>
+  <hr class="filete">
+  <p class="lead">A regra de pontos premia quem tem muito tempo de contribuição: o excedente sobre 20 (H) / 15 (M) anos eleva o coeficiente, que pode passar de 100%.</p>
+  <h3>Quem pode usar e requisitos</h3>
+  <ul>
+    <li>Filiado ao RGPS até 13/11/2019.</li>
+    <li><strong>TC mínimo:</strong> 35 anos (H) / 30 anos (M).</li>
+    <li><strong>Pontos:</strong> idade + TC, ambos com frações, conforme a tabela do ano da DER.</li>
+    <li><strong>Professor (§ 3º):</strong> 30 (H) / 25 (M) anos de magistério na educação básica; 91 (H) / 81 (M) pontos em 2019, +1 por ano até 100 (H) / 92 (M).</li>
+  </ul>
+  <div class="tab"><table>
+    <tr><th>Ano da DER</th><th>Mulher</th><th>Homem</th><th>Professora</th><th>Professor</th></tr>
+    <tr><td>2019</td><td>86</td><td>96</td><td>81</td><td>91</td></tr>
+    <tr><td>2020</td><td>87</td><td>97</td><td>82</td><td>92</td></tr>
+    <tr><td>2021</td><td>88</td><td>98</td><td>83</td><td>93</td></tr>
+    <tr><td>2022</td><td>89</td><td>99</td><td>84</td><td>94</td></tr>
+    <tr><td>2023</td><td>90</td><td>100</td><td>85</td><td>95</td></tr>
+    <tr><td>2024</td><td>91</td><td>101</td><td>86</td><td>96</td></tr>
+    <tr><td>2025</td><td>92</td><td>102</td><td>87</td><td>97</td></tr>
+    <tr class="hoje"><td>2026 (hoje)</td><td>93</td><td>103</td><td>88</td><td>98</td></tr>
+    <tr><td>2027</td><td>94</td><td>104</td><td>89</td><td>99</td></tr>
+    <tr><td>2028</td><td>95</td><td>105 (limite)</td><td>90</td><td>100 (limite)</td></tr>
+    <tr><td>2029</td><td>96</td><td>105</td><td>91</td><td>100</td></tr>
+    <tr><td>2030</td><td>97</td><td>105</td><td>92 (limite)</td><td>100</td></tr>
+    <tr><td>2033</td><td>100 (limite)</td><td>105</td><td>92</td><td>100</td></tr>
+  </table></div>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Calcular a média</h4><p>Média de 100% dos SC corrigidos de 07/1994 até a DER.</p></div></div>
+    <div class="passo"><div class="n">2</div><div><h4>Apurar o coeficiente</h4><p>60% + 2% por ano completo acima de 20 (H) / 15 (M). Homem com 35 anos ou mulher com 30 anos: 15 excedentes → 90%.</p></div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Verificar cabimento de descartes</h4><p>O descarte reduz o TC <strong>e</strong> os pontos. Confira se continuam cumpridos os 35/30 anos e a pontuação do ano. Quem atingiu os pontos no limite geralmente não tem margem.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Resultado da RMI</h4><p>Média × coeficiente, respeitados piso e teto.</p></div></div>
+  </div>
+
+  <div class="exemplo">
+    <span class="chip">Caso da aula</span>
+    <h3>Exemplo resolvido</h3>
+    <p>Segurado homem, 44 anos e 23 dias de TC após descarte, 113 anos 4 meses e 4 dias de pontos (exigidos 96).</p>
+    <ol>
+      <li><strong>Média:</strong> R$ 2.809.696,20 ÷ 355 SC (7 descartados) = R$ 7.914,63.</li>
+      <li><strong>Coeficiente:</strong> 44 − 20 = 24 anos excedentes → 60% + 48% = 108%.</li>
+      <li><strong>Descarte:</strong> 7 SC excluídos sem perder ano completo de excedente nem os requisitos.</li>
+      <li><strong>RMI:</strong> R$ 7.914,63 × 108%</li>
+    </ol>
+    <span class="rmi">RMI = R$ 8.547,80</span>
+  </div>
+
+  <div class="alerta">
+    <h3>Armadilhas</h3>
+    <ul>
+      <li>A pontuação usa as frações: 60 anos e 6 meses + 35 anos e 6 meses = 96 pontos.</li>
+      <li>A tabela aplicável é a do ano em que os pontos são atingidos — a reafirmação da DER pode antecipar o direito.</li>
+      <li>Não há fator previdenciário nesta regra.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="art16" class="cap">
+  <div class="eyebrow">Capítulo 3 · Art. 16</div>
+  <h2>Tempo de contribuição + idade mínima progressiva</h2>
+  <hr class="filete">
+  <p class="lead">O art. 16 exige o mesmo TC do art. 15, mas troca os pontos por uma idade mínima que sobe 6 meses por ano. O cálculo da renda é idêntico ao do art. 15.</p>
+  <h3>Quem pode usar e requisitos</h3>
+  <ul>
+    <li>Filiado ao RGPS até 13/11/2019.</li>
+    <li><strong>TC mínimo:</strong> 35 anos (H) / 30 anos (M).</li>
+    <li><strong>Idade mínima:</strong> 61 (H) / 56 (M) em 2019, +6 meses a cada 1º de janeiro, até 65 (H) / 62 (M).</li>
+    <li><strong>Professor (§ 2º):</strong> 30 (H) / 25 (M) anos de magistério; 56 (H) / 51 (M) anos em 2019, +6 meses por ano até 60 (H) / 57 (M).</li>
+  </ul>
+  <div class="tab"><table>
+    <tr><th>Ano da DER</th><th>Mulher</th><th>Homem</th><th>Professora</th><th>Professor</th></tr>
+    <tr><td>2019</td><td>56</td><td>61</td><td>51</td><td>56</td></tr>
+    <tr><td>2020</td><td>56a6m</td><td>61a6m</td><td>51a6m</td><td>56a6m</td></tr>
+    <tr><td>2021</td><td>57</td><td>62</td><td>52</td><td>57</td></tr>
+    <tr><td>2022</td><td>57a6m</td><td>62a6m</td><td>52a6m</td><td>57a6m</td></tr>
+    <tr><td>2023</td><td>58</td><td>63</td><td>53</td><td>58</td></tr>
+    <tr><td>2024</td><td>58a6m</td><td>63a6m</td><td>53a6m</td><td>58a6m</td></tr>
+    <tr><td>2025</td><td>59</td><td>64</td><td>54</td><td>59</td></tr>
+    <tr class="hoje"><td>2026 (hoje)</td><td>59a6m</td><td>64a6m</td><td>54a6m</td><td>59a6m</td></tr>
+    <tr><td>2027</td><td>60</td><td>65 (limite)</td><td>55</td><td>60 (limite)</td></tr>
+    <tr><td>2029</td><td>61</td><td>65</td><td>56</td><td>60</td></tr>
+    <tr><td>2031</td><td>62 (limite)</td><td>65</td><td>57 (limite)</td><td>60</td></tr>
+  </table></div>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Calcular a média</h4><p>Média de 100% dos SC corrigidos de 07/1994 até a DER.</p></div></div>
+    <div class="passo"><div class="n">2</div><div><h4>Apurar o coeficiente</h4><p>60% + 2% por ano completo acima de 20 (H) / 15 (M). Quem se aposenta com o TC exato (35 H / 30 M) chega a 90%.</p></div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Verificar cabimento de descartes</h4><p>O limite é o TC mínimo (35/30 anos, ou 30/25 do professor). Com TC exato, sobra apenas a fração de meses acima do último ano completo — o descarte gratuito.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Resultado da RMI</h4><p>Média × coeficiente, respeitados piso e teto.</p></div></div>
+  </div>
+
+  <div class="exemplo">
+    <span class="chip">Caso da aula</span>
+    <h3>Exemplo resolvido</h3>
+    <p>Segurado homem, 35 anos e 23 dias de TC, 63 anos 7 meses e 14 dias de idade (exigida 62a6m, DER em 2022).</p>
+    <ol>
+      <li><strong>Média:</strong> R$ 458.901,39 ÷ 242 SC (2 descartados) = R$ 1.896,28.</li>
+      <li><strong>Coeficiente:</strong> 35 − 20 = 15 anos excedentes → 60% + 30% = 90%.</li>
+      <li><strong>Descarte:</strong> 2 SC excluídos sem baixar dos 35 anos.</li>
+      <li><strong>RMI:</strong> R$ 1.896,28 × 90%</li>
+    </ol>
+    <span class="rmi">RMI = R$ 1.706,65</span>
+  </div>
+
+  <div class="nota">
+    <h3>Caso real: professora com DER reafirmada</h3>
+    <p>O INSS concedeu R$ 1.551,59 pela regra anterior, com DER em 20/02/2020. Reafirmada a DER para 31/12/2020, a segurada passou a cumprir o art. 16, § 2º, e a RMI recalculada pelo art. 26, §§ 2º e 5º, com descartes, chegou a <strong>R$ 2.147,33 (+38%)</strong>. Fundamentos: STJ, Tema 995, e IN PRES/INSS 128/2022, arts. 577 e 222, § 3º.</p>
+  </div>
+
+  <div class="alerta">
+    <h3>Armadilhas</h3>
+    <ul>
+      <li>A idade sobe em 1º de janeiro: uma DER em dezembro pode exigir 6 meses a menos que em janeiro.</li>
+      <li>Magistério exige tempo exclusivo em funções de magistério na educação básica — confira a CTPS e as declarações da escola.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="art17" class="cap">
+  <div class="eyebrow">Capítulo 4 · Art. 17</div>
+  <h2>Pedágio de 50% com fator previdenciário</h2>
+  <hr class="filete">
+  <p class="lead">O art. 17 dispensa idade mínima, mas aplica o fator previdenciário sobre 100% da média. Para quem é jovem, o fator costuma reduzir bastante a renda; para quem tem idade e muito tempo, pode passar de 1.</p>
+  <h3>Quem pode usar e requisitos</h3>
+  <ul>
+    <li>Em 13/11/2019, faltavam <strong>no máximo 2 anos</strong> para o TC mínimo da época: mais de 33 anos (H) / mais de 28 anos (M).</li>
+    <li><strong>TC:</strong> 35 (H) / 30 (M) anos <strong>+ pedágio de 50%</strong> do tempo que faltava em 13/11/2019.</li>
+    <li><strong>Sem idade mínima</strong> e sem pontos.</li>
+  </ul>
+  <div class="tab"><table>
+    <tr><th>Segurado(a) em 13/11/2019</th><th>Faltava</th><th>Pedágio (50%)</th><th>Tempo a cumprir</th></tr>
+    <tr><td>Ana, 29 anos e 6 meses de TC</td><td>6 meses</td><td>3 meses</td><td>9 meses</td></tr>
+    <tr><td>Carlos, 34 anos de TC</td><td>1 ano</td><td>6 meses</td><td>1 ano e 6 meses</td></tr>
+  </table></div>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Calcular a média</h4><p>Média de 100% dos SC corrigidos de 07/1994 até a DER.</p></div></div>
+    <div class="passo"><div class="n">2</div><div>
+      <h4>Apurar o coeficiente (fator previdenciário)</h4>
+      <p>100% multiplicado pelo fator (art. 29, § 7º, da Lei 8.213/91):</p>
+      <div class="formula">f = <span class="frac"><span>Tc × a</span><span>Es</span></span> × [ 1 + <span class="frac"><span>Id + Tc × a</span><span>100</span></span> ]</div>
+      <ul>
+        <li><strong>Tc:</strong> tempo de contribuição em anos, com frações. Mulher soma 5 anos; professor soma 5 e professora 10.</li>
+        <li><strong>a:</strong> alíquota fixa de 0,31.</li>
+        <li><strong>Es:</strong> expectativa de sobrevida na idade da DER (tábua do IBGE vigente).</li>
+        <li><strong>Id:</strong> idade na DER, em anos com frações.</li>
+      </ul>
+      <p>Aqui <strong>não</strong> existe a alternativa dos pontos 86/96 para afastar o fator.</p>
+    </div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Verificar cabimento de descartes</h4><p><strong>Limite:</strong> manter 35/30 anos <strong>mais</strong> o pedágio. <strong>Custo:</strong> cada mês descartado reduz o Tc do fator, que cai junto. Teste sempre o produto média × fator, não só a média.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Resultado da RMI</h4><p>Média × fator, respeitados piso e teto.</p></div></div>
+  </div>
+
+  <div class="exemplo">
+    <span class="chip">Hipotético</span>
+    <h3>Exemplo resolvido</h3>
+    <p>Ana tinha 29 anos e 6 meses de TC em 13/11/2019. Cumpre 30 anos + 3 meses de pedágio em 08/2020, com 52 anos e 9 meses. Média hipotética de R$ 3.200,00 e Es hipotética de 28,6 anos.</p>
+    <ol>
+      <li><strong>Média:</strong> R$ 3.200,00.</li>
+      <li><strong>Fator:</strong> Tc = 30,25 + 5 (bônus mulher) = 35,25 · Tc × a = 10,9275 · 10,9275 ÷ 28,6 = 0,3821 · 1 + (52,75 + 10,9275) ÷ 100 = 1,6368 · f = 0,6254.</li>
+      <li><strong>Descarte:</strong> sem margem — TC no limite de 30 anos + pedágio.</li>
+      <li><strong>RMI:</strong> R$ 3.200,00 × 0,6254 (redução de 37,5% pelo fator)</li>
+    </ol>
+    <span class="rmi">RMI = R$ 2.001,21</span>
+  </div>
+
+  <div class="alerta">
+    <h3>Armadilhas</h3>
+    <ul>
+      <li>O texto exige “mais de” 33 (H) / 28 (M) anos em 13/11/2019: um dia a menos exclui o segurado da regra — confira os dias no CNIS.</li>
+      <li>Compare sempre com os arts. 15, 16 e 20: o pedágio de 50% costuma ser a regra mais cedo, raramente a mais rentável.</li>
+      <li>Uma DER mais tarde aumenta Id e Tc e reduz Es: alguns meses a mais podem melhorar muito o fator.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="art18" class="cap">
+  <div class="eyebrow">Capítulo 5 · Art. 18</div>
+  <h2>Aposentadoria por idade (transição)</h2>
+  <hr class="filete">
+  <p class="lead">O art. 18 mantém para os já filiados a aposentadoria por idade com só 15 anos de TC. É a regra em que o descarte mais aparece, porque o segurado costuma ter tempo de sobra acima do mínimo.</p>
+  <h3>Quem pode usar e requisitos</h3>
+  <ul>
+    <li>Filiado ao RGPS até 13/11/2019.</li>
+    <li><strong>Idade:</strong> 65 (H); mulher 60 em 2019, +6 meses por ano até <strong>62 a partir de 2023</strong>.</li>
+    <li><strong>TC mínimo:</strong> 15 anos (H e M). <strong>Carência:</strong> 180 contribuições.</li>
+  </ul>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Calcular a média</h4><p>Média de 100% dos SC corrigidos de 07/1994 até a DER. O tempo anterior a 07/1994 entra no TC e no coeficiente, mas não no divisor.</p></div></div>
+    <div class="passo"><div class="n">2</div><div><h4>Apurar o coeficiente</h4><ul><li><strong>Mulher:</strong> 60% + 2% por ano completo acima de <strong>15</strong> anos (art. 26, § 5º).</li><li><strong>Homem:</strong> 60% + 2% por ano completo acima de <strong>20</strong> anos. Entre 15 e 20 anos de TC, fica em 60%.</li></ul></div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Verificar cabimento de descartes</h4><p>Limites: manter 15 anos de TC e 180 de carência. Simule com a técnica do Capítulo 1: primeiro a fração gratuita, depois de 12 em 12 SC.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Resultado da RMI</h4><p>Média × coeficiente, respeitados piso e teto.</p></div></div>
+  </div>
+
+  <div class="exemplo">
+    <span class="chip">Caso da aula</span>
+    <h3>Exemplo 1 — sem descarte</h3>
+    <p>Segurada, 62 anos e 2 dias, 20 anos 9 meses e 3 dias de TC, 258 meses de carência, DER em 06/08/2026.</p>
+    <ol>
+      <li><strong>Média:</strong> R$ 271.379,94 ÷ 108 SC = R$ 2.512,77. Só 108 SC estão após 07/1994; o restante do TC é anterior.</li>
+      <li><strong>Coeficiente:</strong> 15 anos = 60% + 5 anos excedentes × 2% = 70%.</li>
+      <li><strong>Descarte:</strong> os 9 meses de fração poderiam ser descartados sem perda — vale testar.</li>
+      <li><strong>RMI:</strong> R$ 2.512,77 × 70%</li>
+    </ol>
+    <span class="rmi">RMI = R$ 1.758,93</span>
+  </div>
+
+  <h3>Exemplo 2 — com descarte (caso da aula)</h3>
+  <p>Segurado, 65 anos 2 meses e 10 dias, cerca de 34 anos e 10 meses de TC.</p>
+  <div class="tab"><table>
+    <tr><th>Cenário</th><th>Soma dos SC</th><th>Divisor</th><th>Média</th><th>TC considerado</th><th>Coef.</th><th>RMI</th></tr>
+    <tr><td>Sem descarte</td><td>R$ 1.093.798,04</td><td>205</td><td>R$ 5.335,60</td><td>34 anos e fração</td><td>88%</td><td>R$ 4.695,32</td></tr>
+    <tr class="hoje"><td>Com descarte de 58 SC</td><td>R$ 965.768,11</td><td>147</td><td>R$ 6.569,85</td><td>30 anos e 8 dias</td><td>80%</td><td>R$ 5.255,88</td></tr>
+  </table></div>
+  <div class="nota">
+    <p><strong>Leitura do caso:</strong> os 58 SC descartados (4 anos e 10 meses) incluem a fração gratuita de 10 meses e mais 4 anos “pagos” (−8 pontos de coeficiente). A média subiu 23% e o coeficiente caiu 9%: ganho líquido de <strong>R$ 560,56 por mês (+11,9%)</strong>. O descarte parou em 30 anos e 8 dias porque o próximo bloco de 12 SC custaria mais 2% sem ganho de média suficiente.</p>
+  </div>
+
+  <div class="alerta">
+    <h3>Armadilhas</h3>
+    <ul>
+      <li>Para o homem, o excedente conta acima de 20 anos, não de 15 — erro comum em simuladores.</li>
+      <li>Carência e TC não são a mesma coisa: confirme que os 180 meses continuam cumpridos após o descarte.</li>
+      <li>Para a mulher, a idade está em 62 desde 2023; antes disso, verifique o ano da DER.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="art19" class="cap">
+  <div class="eyebrow">Capítulo 6 · Art. 19</div>
+  <h2>Regra permanente</h2>
+  <hr class="filete">
+  <p class="lead">O art. 19 é a regra de quem se filiou ao RGPS depois de 13/11/2019 e vale até que lei ordinária discipline o tema. Em 2026 ele serve sobretudo para <strong>planejamento</strong>: ninguém filiado após a reforma acumulou ainda 15 anos de TC.</p>
+  <h3>Quem pode usar e requisitos</h3>
+  <ul>
+    <li>Filiado ao RGPS <strong>após</strong> 13/11/2019.</li>
+    <li><strong>Idade:</strong> 65 (H) / 62 (M). <strong>TC mínimo:</strong> 20 (H) / 15 (M) anos. <strong>Carência:</strong> 180 contribuições.</li>
+    <li><strong>Professor:</strong> 60 (H) / 57 (M) anos + 25 anos de magistério na educação básica (art. 19, § 1º, II).</li>
+    <li><strong>Especial permanente:</strong> 15, 20 ou 25 anos de exposição (art. 19, § 1º, I) — ver Capítulo 8 sobre a ADI 6309.</li>
+  </ul>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Calcular a média</h4><p>Média de 100% dos SC corrigidos. Como a filiação é posterior a 07/1994, o PBC começa na primeira contribuição.</p></div></div>
+    <div class="passo"><div class="n">2</div><div><h4>Apurar o coeficiente</h4><p>60% + 2% por ano completo acima de 20 (H) / 15 (M). Para o homem, o requisito coincide com o tempo-base: aposentar no mínimo = 60%.</p></div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Verificar cabimento de descartes</h4><p>Limites: manter 20 (H) / 15 (M) anos de TC e 180 de carência. Com tempo exato, só a fração de meses.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Resultado da RMI</h4><p>Média × coeficiente, respeitados piso e teto.</p></div></div>
+  </div>
+
+  <div class="exemplo">
+    <span class="chip">Hipotético · projeção</span>
+    <h3>Exemplo resolvido</h3>
+    <p>Segurada filiada em 02/2020, que completará 62 anos com 17 anos e 4 meses de TC. Média projetada de R$ 3.000,00.</p>
+    <ol>
+      <li><strong>Média:</strong> R$ 3.000,00.</li>
+      <li><strong>Coeficiente:</strong> 17 − 15 = 2 anos excedentes → 60% + 4% = 64%.</li>
+      <li><strong>Descarte:</strong> até 4 SC (a fração de 4 meses) sem perder coeficiente; mais 12 SC só compensam se a média subir mais de 3,2% (64% ÷ 62%).</li>
+      <li><strong>RMI:</strong> R$ 3.000,00 × 64%</li>
+    </ol>
+    <span class="rmi">RMI = R$ 1.920,00</span>
+  </div>
+
+  <div class="alerta">
+    <h3>Armadilhas</h3>
+    <ul>
+      <li>Confirme a data da <strong>primeira</strong> filiação: um único vínculo antigo, ainda que curto, abre as regras de transição.</li>
+      <li>Para o homem filiado antes da reforma, o art. 18 exige só 15 anos; o art. 19 exige 20. A diferença está na filiação, não no cálculo.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="art20" class="cap">
+  <div class="eyebrow">Capítulo 7 · Art. 20</div>
+  <h2>Pedágio de 100%</h2>
+  <hr class="filete">
+  <p class="lead">O art. 20 paga 100% da média, sem fator previdenciário, em troca de idade mínima fixa e pedágio igual ao dobro do tempo que faltava. Costuma pagar mais a quem tem média alta e pouco excedente de TC.</p>
+  <div class="tab"><table>
+    <tr><th>Requisito</th><th>Mulher</th><th>Homem</th><th>Professor(a)</th></tr>
+    <tr><td>Idade mínima</td><td>57 anos</td><td>60 anos</td><td>52 (M) / 55 (H)</td></tr>
+    <tr><td>TC</td><td>30 anos</td><td>35 anos</td><td>25 (M) / 30 (H) de magistério</td></tr>
+    <tr><td>Pedágio</td><td>100% do que faltava em 13/11/2019</td><td>100% do que faltava</td><td>100% do que faltava</td></tr>
+  </table></div>
+  <p>Filiado até 13/11/2019; não há limite de tempo faltante (diferente do art. 17).</p>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Calcular a média</h4><p>Média de 100% dos SC corrigidos de 07/1994 até a DER.</p></div></div>
+    <div class="passo"><div class="n">2</div><div><h4>Apurar o coeficiente</h4><p><strong>100% fixo</strong> (art. 26, § 3º, I). Não há acréscimo por excedente.</p></div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Verificar cabimento de descartes</h4><p>Como o coeficiente é fixo, descartar não custa nada — é a regra em que o descarte mais rende. O limite é manter TC mínimo <strong>+ pedágio</strong>.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Resultado da RMI</h4><p>Média × 100%, respeitados piso e teto.</p></div></div>
+  </div>
+
+  <div class="exemplo">
+    <span class="chip">Hipotético</span>
+    <h3>Exemplo resolvido</h3>
+    <p>Segurado com 32 anos de TC em 13/11/2019 (faltavam 3 anos → pedágio de 3 anos). Precisa de 38 anos de TC e 60 de idade. Média de R$ 4.000,00.</p>
+    <ol>
+      <li><strong>Média:</strong> R$ 4.000,00.</li>
+      <li><strong>Coeficiente:</strong> 100%.</li>
+      <li><strong>Descarte:</strong> sem margem — 38 anos é exatamente o mínimo com pedágio.</li>
+      <li><strong>RMI:</strong> R$ 4.000,00 × 100%. Pelos arts. 15 ou 16, com os mesmos 38 anos, seria 96% (R$ 3.840,00).</li>
+    </ol>
+    <span class="rmi">RMI = R$ 4.000,00</span>
+  </div>
+</section>
+
+<section id="art21" class="cap">
+  <div class="eyebrow">Capítulo 8 · Art. 21</div>
+  <h2>Aposentadoria especial (transição)</h2>
+  <hr class="filete">
+  <p class="lead">A especial de transição soma tempo de efetiva exposição e pontos fixos, que não sobem com os anos. A renda deixou de ser 100% da média: segue o 60% + 2% do art. 26.</p>
+  <h3>Quem pode usar e requisitos</h3>
+  <ul>
+    <li>Filiado ao RGPS até 13/11/2019.</li>
+    <li>Tempo de <strong>efetiva exposição</strong> (PPP e LTCAT) e pontos = idade + TC total, com frações. <strong>Carência:</strong> 180 contribuições.</li>
+    <li><strong>Vedação:</strong> tempo especial posterior a 13/11/2019 não se converte em comum (art. 25, § 2º).</li>
+  </ul>
+  <div class="tab"><table>
+    <tr><th>Especial</th><th>Pontos</th><th>Exemplos de atividade</th></tr>
+    <tr><td>15 anos</td><td>66</td><td>Mineração subterrânea na frente de produção</td></tr>
+    <tr><td>20 anos</td><td>76</td><td>Amianto; mineração subterrânea afastada da frente</td></tr>
+    <tr><td>25 anos</td><td>86</td><td>Ruído, agentes químicos e biológicos — a maioria dos casos</td></tr>
+  </table></div>
+
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Calcular a média</h4><p>Média de 100% dos SC corrigidos de 07/1994 até a DER.</p></div></div>
+    <div class="passo"><div class="n">2</div><div>
+      <h4>Apurar o coeficiente</h4>
+      <div class="tab"><table>
+        <tr><th>Modalidade</th><th>Homem</th><th>Mulher</th></tr>
+        <tr><td>Especial de 15 anos</td><td>60% + 2% acima de 15</td><td>60% + 2% acima de 15</td></tr>
+        <tr><td>Especial de 20 ou 25 anos</td><td>60% + 2% acima de 20</td><td>60% + 2% acima de 15</td></tr>
+      </table></div>
+      <p>O excedente é contado sobre o <strong>TC total</strong> (especial + comum).</p>
+    </div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Verificar cabimento de descartes</h4><p>Limites: manter o tempo especial mínimo (15/20/25), a pontuação e a carência. Nunca descarte a ponto de quebrar o mínimo de exposição.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Resultado da RMI</h4><p>Média × coeficiente, respeitados piso e teto.</p></div></div>
+  </div>
+
+  <div class="exemplo">
+    <span class="chip">Hipotético</span>
+    <h3>Exemplo resolvido</h3>
+    <p>Segurado exposto a ruído, filiado antes da reforma: 26 anos especiais + 4 anos comuns = 30 anos de TC, 56 anos de idade (86 pontos). Média de R$ 4.500,00.</p>
+    <ol>
+      <li><strong>Média:</strong> R$ 4.500,00.</li>
+      <li><strong>Coeficiente:</strong> 30 − 20 = 10 anos excedentes → 60% + 20% = 80%.</li>
+      <li><strong>Descarte:</strong> pontos no limite — sem margem além de eventuais meses de fração.</li>
+      <li><strong>RMI:</strong> R$ 4.500,00 × 80%</li>
+    </ol>
+    <span class="rmi">RMI = R$ 3.600,00</span>
+  </div>
+
+  <div class="nota">
+    <h3>ADI 6309: impacto no cálculo</h3>
+    <p>Conforme o material da aula, o STF concluiu em 03/06/2026, por 6 × 5, o julgamento que derrubou as idades mínimas de 55, 58 e 60 anos da especial <strong>permanente</strong> (art. 19, § 1º, I). Ficaram mantidos o cálculo de 60% + 2% e a vedação de conversão; os pontos do art. 21 não foram afastados expressamente.</p>
+    <p><strong>Efeito prático:</strong> sem idade, a regra permanente pede só 15/20/25 anos especiais e carência — ficou mais branda que a transição. Simule as duas e sustente que a transição não pode ser mais gravosa. Confira o acórdão, a modulação e eventuais embargos antes de ajuizar.</p>
+  </div>
+
+  <div class="alerta">
+    <h3>Armadilhas</h3>
+    <ul>
+      <li>Pontos usam o TC total e a idade, com frações — o tempo comum ajuda a fechar os pontos.</li>
+      <li>EPI eficaz afasta a especialidade, exceto para ruído (STF, Tema 555): confira o PPP campo a campo.</li>
+    </ul>
+  </div>
+</section>
+
+
+<section id="quadro" class="cap">
+  <div class="eyebrow">Encerramento</div>
+  <h2>Quadro comparativo, checklist e base legal</h2>
+  <hr class="filete">
+  <p class="lead">O coeficiente decide a renda; a data decide quanto o segurado deixa de receber enquanto espera. Compare sempre os dois.</p>
+  <div class="tab"><table>
+    <tr><th>Regra</th><th>Filiação</th><th>Requisitos (H / M) em 2026</th><th>Coeficiente</th><th>Descarte</th></tr>
+    <tr><td>Art. 15 — pontos</td><td>Até 13/11/2019</td><td>35 / 30 anos + 103 / 93 pontos</td><td>60% + 2% acima de 20 / 15</td><td>Limitado por TC e pontos</td></tr>
+    <tr><td>Art. 16 — idade progressiva</td><td>Até 13/11/2019</td><td>35 / 30 anos + 64a6m / 59a6m</td><td>60% + 2% acima de 20 / 15</td><td>Limitado pelo TC</td></tr>
+    <tr><td>Art. 17 — pedágio 50%</td><td>Até 13/11/2019, faltando ≤ 2 anos</td><td>35 / 30 anos + 50% do que faltava</td><td>100% × fator</td><td>Reduz o Tc do fator</td></tr>
+    <tr><td>Art. 18 — idade</td><td>Até 13/11/2019</td><td>65 / 62 anos + 15 anos + 180 de carência</td><td>60% + 2% acima de 20 / 15</td><td>Amplo — testar sempre</td></tr>
+    <tr><td>Art. 19 — permanente</td><td>Após 13/11/2019</td><td>65 / 62 anos + 20 / 15 anos</td><td>60% + 2% acima de 20 / 15</td><td>Limitado pelo TC</td></tr>
+    <tr><td>Art. 20 — pedágio 100%</td><td>Até 13/11/2019</td><td>60 / 57 anos + 35 / 30 anos + 100% do que faltava</td><td>100% fixo</td><td>Sem custo no coeficiente</td></tr>
+    <tr><td>Art. 21 — especial</td><td>Até 13/11/2019</td><td>15/20/25 anos especiais + 66/76/86 pontos</td><td>60% + 2% acima de 20 / 15 (15 para ambos na de 15 anos)</td><td>Limitado pelo tempo especial e pontos</td></tr>
+  </table></div>
+
+  <h3>Checklist do cálculo</h3>
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><div><h4>Conferir o CNIS</h4><p>Vínculos, remunerações, indicadores, períodos especiais (PPP e LTCAT).</p></div></div>
+    <div class="passo"><div class="n">2</div><div><h4>Fotografar 13/11/2019</h4><p>TC, idade e carência na data — define direito adquirido e pedágios.</p></div></div>
+    <div class="passo"><div class="n">3</div><div><h4>Mapear as regras</h4><p>Para cada uma, a primeira data em que o segurado é elegível.</p></div></div>
+    <div class="passo"><div class="n">4</div><div><h4>Calcular a média</h4><p>100% dos SC desde 07/1994 e simulação de descartes.</p></div></div>
+    <div class="passo"><div class="n">5</div><div><h4>Aplicar o coeficiente</h4><p>Comparar RMI e data de cada regra, inclusive com DER reafirmada.</p></div></div>
+    <div class="passo"><div class="n">6</div><div><h4>Parecer e conferência</h4><p>Indicar a melhor opção e conferir a carta de concessão do INSS.</p></div></div>
+  </div>
+
+  <h3>Base legal e precedentes</h3>
+  <ul>
+    <li>EC 103/2019, arts. 15 a 26.</li>
+    <li>Lei 8.213/91 (art. 29, §§ 7º a 9º — fator previdenciário; art. 29-B — correção dos SC).</li>
+    <li>Decreto 3.048/99.</li>
+    <li>IN PRES/INSS 128/2022 (arts. 222, § 3º, e 577 — opção pelo cálculo mais vantajoso).</li>
+    <li>STF, RE 630.501 — direito ao melhor benefício.</li>
+    <li>STJ, Tema 995 — reafirmação da DER.</li>
+    <li>STF, ADI 6309 — idade mínima da especial permanente (conferir acórdão e modulação).</li>
+  </ul>
+</section>
+</main>
+
+<footer class="fim">
+  <p class="obg">OBRIGADA</p>
+  <a class="ig" href="https://www.instagram.com/fayabarreiros/" target="_blank" rel="noopener">Instagram @fayabarreiros</a>
+  <p>EC 103/2019 · Cálculos previdenciários na prática</p>
+</footer>
+
+</body></html>

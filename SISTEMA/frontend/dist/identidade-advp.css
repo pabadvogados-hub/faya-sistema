@@ -1,55 +1,58 @@
-/* Identidade "Faya Barreiros" (kit da Faya Barreiros): cobre #dcac84, cobre claro #efd6b8,
-   verde-petróleo #2a0b0f e petróleo #4e151c (cores da logo FAYA_BARREIROS, tiradas do timbrado oficial).
-   - advp        = escuro: fundo grafite com cobre
-   - advp-claro  = claro: fundo marfim, texto petróleo e cobre
-   So cor/token: nada muda de lugar. Vale com a camada visual-novo ligada (tokens --vv-*) e
-   desligada (tokens antigos --bg, --surface, --id-*...). O seletor repete o atributo para ganhar
-   de html[data-visual="novo"][data-visual] e de html[data-visual="novo"][data-tema="claro"].
-   Contraste conferido (texto >= 4,5:1): ver comentarios de cada token. */
+/* Identidade "Faya Barreiros" (identidade visual da Dra. Faya Barreiros, tirada dos artefatos dela):
+   bordo #7A1F35 (hover #9A2E48, suave #F1E3E7), dourado #A67C1E (claro #EBCB7A, #C9A23A),
+   fundo #F5F2F2, texto #2A1A1E. Escuro: #171114 com bordo #D2677F e dourado #D9B45A.
+   Titulos em Newsreader, texto em Public Sans (ver o link de fontes em visual-novo.js).
+   - advp        = escuro
+   - advp-claro  = claro
+   Vale com a camada visual-novo ligada (tokens --vv-*) e desligada (tokens antigos --bg, --surface, --id-*...).
+   O seletor repete o atributo para ganhar de html[data-visual="novo"][data-visual].
+   Contraste (texto corrido >= 4,5:1): escuro, texto #F2E8EA sobre #171114 ~ 15:1, acento #D2677F ~ 5,6:1;
+   claro, texto #2A1A1E sobre #F5F2F2 ~ 14:1, acento #7A1F35 ~ 11:1, dourado de texto #8A6414 ~ 4,9:1. */
 
 html[data-identidade^="advp"] {
-  --ry-ouro: #dcac84;
-  --ry-ouro-claro: #efd6b8;
-  --ry-preto: #2a0b0f;
-  --ry-marrom: #4e151c;
-  --ry-marfim: color-mix(in srgb, var(--ry-ouro-claro) 14%, #ffffff);   /* ~ #faf6f1 */
+  --ry-ouro: #A67C1E;
+  --ry-ouro-claro: #EBCB7A;
+  --ry-preto: #171114;
+  --ry-marrom: #7A1F35;
+  --ry-marfim: #F5F2F2;
+  --ry-bordo-2: #9A2E48;
+  --ry-bordo-hi: #D2677F;
+  --ry-dourado-esc: #D9B45A;
+  --faya-topo: linear-gradient(90deg, #4A0E20 0%, #6E1A30 55%, #86263E 100%);
 }
 
 /* ------------------------------------------------------------------ ESCURO */
 html[data-identidade="advp"][data-identidade][data-tema] {
-  --vv-fundo: color-mix(in srgb, var(--ry-preto) 80%, #000000);          /* ~ #1C1C1C */
-  --vv-fundo-2: color-mix(in srgb, var(--ry-preto) 75%, #000000);
-  --vv-fundo-3: color-mix(in srgb, var(--ry-preto) 66%, #000000);        /* barra lateral */
-  --vv-fundo-4: color-mix(in srgb, var(--ry-preto) 58%, #000000);
-  --vv-sup-1: var(--ry-preto);
-  --vv-sup-1b: color-mix(in srgb, var(--ry-preto) 96%, var(--ry-ouro-claro));
-  --vv-sup-2: color-mix(in srgb, var(--ry-preto) 94%, var(--ry-ouro-claro));   /* ~ #3a0d12 */
-  --vv-sup-3: color-mix(in srgb, var(--ry-preto) 88%, var(--ry-ouro-claro));
-  --vv-sup-5: color-mix(in srgb, var(--ry-preto) 91%, var(--ry-ouro-claro));
-  --vv-ativo: color-mix(in srgb, var(--ry-preto) 80%, var(--ry-ouro));
-  --vv-cart-a: color-mix(in srgb, var(--ry-preto) 93%, var(--ry-ouro-claro));
-  --vv-cart-b: color-mix(in srgb, var(--ry-preto) 97%, var(--ry-ouro-claro));
-  --vv-cart-c: var(--vv-cart-a);
-  --vv-cart-d: var(--vv-cart-a);
-  --vv-borda: color-mix(in srgb, var(--ry-preto) 72%, var(--ry-ouro));
-  --vv-txt: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);       /* ~ #f7f3ec, 15:1 */
-  --vv-txt-forte: #ffffff;
-  --vv-txt-2: color-mix(in srgb, var(--ry-ouro-claro) 45%, #ffffff);
-  --vv-txt-3: color-mix(in srgb, var(--ry-ouro-claro) 75%, #ffffff);     /* ~ #E2CFBD, 11:1 */
-  --vv-txt-4: color-mix(in srgb, var(--ry-ouro-claro) 78%, #6f6a66);    /* ~ #BCA690, 7:1 sobre #3a0d12 */
-  --vv-txt-5: var(--vv-txt-4);
-  --vv-txt-6: color-mix(in srgb, var(--ry-ouro-claro) 50%, #4a4643);    /* so detalhes, nao texto corrido */
-  --vv-side-mud: color-mix(in srgb, var(--ry-ouro-claro) 80%, #6f6a66);
-  --vv-azul: var(--ry-ouro-claro);                                       /* destaque: 9:1 sobre o fundo */
-  --vv-azul-2: color-mix(in srgb, var(--ry-ouro-claro) 60%, #ffffff);
-  --vv-azul-3: var(--ry-ouro);
-  --vv-azul-4: color-mix(in srgb, var(--ry-ouro) 70%, #6f6a66);
-  --vv-petroleo: color-mix(in srgb, #6fb3a6 85%, var(--ry-ouro-claro));
-  --vv-ambar: color-mix(in srgb, #dcac84 80%, var(--ry-ouro));
-  --vv-verde: color-mix(in srgb, #8fc79c 85%, var(--ry-ouro-claro));
-  --vv-ameixa: color-mix(in srgb, #c99bbb 85%, var(--ry-ouro-claro));
-  --vv-vermelho: color-mix(in srgb, #ef8a7a 90%, var(--ry-ouro-claro));
-  --vv-erro-txt: color-mix(in srgb, var(--vv-vermelho) 55%, #ffffff);
+  --vv-fundo: #171114;
+  --vv-fundo-2: #151013;
+  --vv-fundo-3: #120E10;                 /* barra lateral */
+  --vv-fundo-4: #0F0C0E;
+  --vv-sup-1: #1B1417;
+  --vv-sup-1b: #1E171A;
+  --vv-sup-2: #211A1D;                   /* cartoes */
+  --vv-sup-3: #2B2226;                   /* chips, realce */
+  --vv-sup-5: #1E171A;
+  --vv-ativo: #3A1F28;
+  --vv-cart-a: #211A1D;  --vv-cart-b: #1E171A;  --vv-cart-c: #211A1D;  --vv-cart-d: #211A1D;
+  --vv-borda: #4A3138;
+  --vv-txt: #F2E8EA;                     /* ~15:1 */
+  --vv-txt-forte: #FFFFFF;
+  --vv-txt-2: #E8DCDF;
+  --vv-txt-3: #D9CCD0;
+  --vv-txt-4: #B3A2A7;                   /* ~7,4:1 */
+  --vv-txt-5: #B3A2A7;
+  --vv-txt-6: #8C7C81;                   /* so detalhes, nao texto corrido */
+  --vv-side-mud: #B3A2A7;
+  --vv-azul: #D2677F;                    /* acento bordo claro ~5,6:1 */
+  --vv-azul-2: #E08297;
+  --vv-azul-3: #D9B45A;
+  --vv-azul-4: #C98A96;
+  --vv-petroleo: #D9B45A;
+  --vv-ambar: #E3AE62;
+  --vv-verde: #7CC49B;
+  --vv-ameixa: #E08297;
+  --vv-vermelho: #F08A90;
+  --vv-erro-txt: #F4A7AC;
   --vv-brilho: #ffffff;
   --vv-sombra: #000000;
 
@@ -57,132 +60,129 @@ html[data-identidade="advp"][data-identidade][data-tema] {
   --bg: var(--vv-fundo);  --bg-soft: var(--vv-sup-1);
   --surface: var(--vv-sup-2);  --surface-solid: var(--vv-sup-2);
   --surface-2: var(--vv-sup-3);  --surface-3: var(--vv-borda);
-  --border: color-mix(in srgb, var(--ry-ouro) 24%, transparent);
-  --border-soft: color-mix(in srgb, var(--ry-ouro) 12%, transparent);
+  --border: rgba(217, 180, 90, .24);
+  --border-soft: rgba(217, 180, 90, .12);
   --text: var(--vv-txt);  --muted: var(--vv-txt-4);
-  --gold: var(--ry-ouro-claro);  --gold-2: var(--vv-azul-2);  --gold-soft: var(--ry-ouro);
+  --gold: #D9B45A;  --gold-2: #EBCB7A;  --gold-soft: #A67C1E;
   --navy-900: var(--vv-fundo);  --navy-800: var(--vv-sup-2);  --navy-700: var(--vv-borda);
   --navy-600: var(--vv-sup-3);  --navy-400: var(--vv-azul-4);
   --danger: var(--vv-vermelho);  --success: var(--vv-verde);
-  --shadow: 0 8px 26px color-mix(in srgb, #000000 35%, transparent);
-  --shadow-lg: 0 20px 50px color-mix(in srgb, #000000 50%, transparent);
-  --glow-gold: 0 0 0 1px color-mix(in srgb, var(--ry-ouro) 45%, transparent), 0 8px 22px color-mix(in srgb, #000000 30%, transparent);
+  --shadow: 0 8px 26px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, .5);
+  --glow-gold: 0 0 0 1px rgba(217, 180, 90, .45), 0 8px 22px rgba(0, 0, 0, .3);
   --chat-bg: var(--vv-fundo);  --col-bg: var(--vv-sup-1);  --chip: var(--vv-sup-3);  --active: var(--vv-ativo);
-  --bubble-them: var(--vv-sup-2);  --bubble-us: color-mix(in srgb, var(--ry-preto) 70%, var(--ry-ouro));
-  --nota-bg: color-mix(in srgb, var(--vv-ambar) 10%, transparent);
-  --nota-border: color-mix(in srgb, var(--vv-ambar) 45%, transparent);
+  --bubble-them: var(--vv-sup-2);  --bubble-us: #4A0E20;
+  --nota-bg: rgba(227, 174, 98, .10);
+  --nota-border: rgba(227, 174, 98, .45);
   --nota-text: var(--vv-ambar);
 
-  --esc-azul: var(--vv-azul);  --esc-azul-bg: color-mix(in srgb, var(--vv-azul) 14%, transparent);
-  --esc-ciano: var(--vv-petroleo);  --esc-ciano-bg: color-mix(in srgb, var(--vv-petroleo) 14%, transparent);
-  --esc-ambar: var(--vv-ambar);  --esc-ambar-bg: color-mix(in srgb, var(--vv-ambar) 14%, transparent);
-  --esc-roxo: var(--vv-ameixa);  --esc-roxo-bg: color-mix(in srgb, var(--vv-ameixa) 14%, transparent);
-  --esc-verde: var(--vv-verde);  --esc-verde-bg: color-mix(in srgb, var(--vv-verde) 14%, transparent);
-  --esc-vermelho: var(--vv-vermelho);  --esc-vermelho-bg: color-mix(in srgb, var(--vv-vermelho) 14%, transparent);
-  --esc-cinza: var(--vv-txt-4);  --esc-cinza-bg: color-mix(in srgb, var(--vv-txt-4) 12%, transparent);
-  --esc-azul-forte: var(--ry-ouro);  --esc-verde-forte: var(--vv-verde);  --esc-rotulo: var(--vv-txt-3);
-  --esc-titulo: linear-gradient(180deg, var(--vv-txt-2) 0%, var(--ry-ouro-claro) 55%, var(--ry-ouro) 100%);
+  --esc-azul: var(--vv-azul);  --esc-azul-bg: rgba(210, 103, 127, .14);
+  --esc-ciano: var(--vv-petroleo);  --esc-ciano-bg: rgba(217, 180, 90, .14);
+  --esc-ambar: var(--vv-ambar);  --esc-ambar-bg: rgba(227, 174, 98, .14);
+  --esc-roxo: var(--vv-ameixa);  --esc-roxo-bg: rgba(224, 130, 151, .14);
+  --esc-verde: var(--vv-verde);  --esc-verde-bg: rgba(124, 196, 155, .14);
+  --esc-vermelho: var(--vv-vermelho);  --esc-vermelho-bg: rgba(240, 138, 144, .14);
+  --esc-cinza: var(--vv-txt-4);  --esc-cinza-bg: rgba(179, 162, 167, .12);
+  --esc-azul-forte: #EBCB7A;  --esc-verde-forte: var(--vv-verde);  --esc-rotulo: var(--vv-txt-3);
+  --esc-titulo: linear-gradient(180deg, var(--vv-txt-2) 0%, #EBCB7A 55%, #D9B45A 100%);
   --esc-campo: var(--vv-sup-1);
   --esc-chip: var(--vv-sup-3);  --esc-chip-txt: var(--vv-azul-2);
-  --esc-chip-borda: color-mix(in srgb, var(--ry-ouro) 35%, transparent);
+  --esc-chip-borda: rgba(217, 180, 90, .35);
 
   --id-page: var(--vv-fundo);
   --id-sidebar: var(--vv-fundo-3);  --id-sidebar-img: none;
   --id-side-ink: var(--vv-txt);  --id-side-muted: var(--vv-side-mud);
-  --id-side-rule: color-mix(in srgb, var(--ry-ouro) 20%, transparent);
-  --id-band: linear-gradient(100deg, color-mix(in srgb, var(--ry-ouro) 16%, transparent) 0%, transparent 70%);
+  --id-side-rule: rgba(217, 180, 90, .2);
+  --id-band: linear-gradient(100deg, rgba(122, 31, 53, .45) 0%, transparent 70%);
   --id-logo-filtro: none;
-  --id-btn: linear-gradient(135deg, var(--ry-ouro-claro), var(--ry-ouro));   /* tinta preta: 5:1 no pior ponto */
-  --id-btn-ink: var(--ry-preto);
+  --id-btn: #9A2E48;                     /* tinta branca: ~8,7:1 */
+  --id-btn-ink: #FFFFFF;
   --ids-azul: var(--vv-azul);  --ids-petroleo: var(--vv-petroleo);  --ids-ambar: var(--vv-ambar);
   --ids-verde: var(--vv-verde);  --ids-ameixa: var(--vv-ameixa);  --ids-vermelho: var(--vv-vermelho);
-  --hair: color-mix(in srgb, var(--ry-ouro) 24%, transparent);
-  --hair-on: color-mix(in srgb, var(--ry-ouro-claro) 60%, transparent);
+  --hair: rgba(217, 180, 90, .24);
+  --hair-on: rgba(235, 203, 122, .6);
   color-scheme: dark;
 }
 
 /* ------------------------------------------------------------------ CLARO */
 html[data-identidade="advp-claro"][data-identidade][data-tema] {
-  --vv-fundo: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);    /* marfim ~ #f7f3ec */
-  --vv-fundo-2: color-mix(in srgb, var(--ry-ouro-claro) 12%, #ffffff);
-  --vv-fundo-3: color-mix(in srgb, var(--ry-ouro-claro) 34%, #ffffff);  /* barra lateral, areia */
-  --vv-fundo-4: color-mix(in srgb, var(--ry-ouro-claro) 45%, #ffffff);
-  --vv-sup-1: color-mix(in srgb, var(--ry-ouro-claro) 10%, #ffffff);
-  --vv-sup-1b: color-mix(in srgb, var(--ry-ouro-claro) 14%, #ffffff);
-  --vv-sup-2: #ffffff;
-  --vv-sup-3: color-mix(in srgb, var(--ry-ouro-claro) 26%, #ffffff);
-  --vv-sup-5: color-mix(in srgb, var(--ry-ouro-claro) 8%, #ffffff);
-  --vv-ativo: color-mix(in srgb, var(--ry-ouro-claro) 40%, #ffffff);
-  --vv-cart-a: #ffffff;
-  --vv-cart-b: color-mix(in srgb, var(--ry-ouro-claro) 8%, #ffffff);
-  --vv-cart-c: #ffffff;
-  --vv-cart-d: color-mix(in srgb, var(--ry-ouro-claro) 5%, #ffffff);
-  --vv-borda: color-mix(in srgb, var(--ry-ouro) 40%, #ffffff);
-  --vv-txt: var(--ry-marrom);                                            /* 9:1 sobre o marfim */
-  --vv-txt-forte: color-mix(in srgb, var(--ry-marrom) 70%, #000000);
-  --vv-txt-2: color-mix(in srgb, var(--ry-marrom) 92%, #000000);
-  --vv-txt-3: var(--ry-marrom);
-  --vv-txt-4: color-mix(in srgb, var(--ry-marrom) 82%, #ffffff);        /* ~ #72655D, 5:1 */
-  --vv-txt-5: var(--vv-txt-4);
-  --vv-txt-6: color-mix(in srgb, var(--ry-marrom) 70%, #ffffff);
-  --vv-side-mud: color-mix(in srgb, var(--ry-marrom) 86%, #ffffff);
-  --vv-azul: color-mix(in srgb, var(--ry-ouro) 45%, var(--ry-marrom));  /* cobre escurecido ~ #7C6149: 5,2:1 */
-  --vv-azul-2: color-mix(in srgb, var(--ry-ouro) 55%, var(--ry-marrom));
-  --vv-azul-3: var(--ry-ouro);
-  --vv-azul-4: color-mix(in srgb, var(--ry-ouro) 70%, #ffffff);
-  --vv-petroleo: #1f6b62;
-  --vv-ambar: color-mix(in srgb, #7a4a2e 85%, var(--ry-marrom));
-  --vv-verde: #2b7340;
-  --vv-ameixa: #7a3f6c;
-  --vv-vermelho: #a8321f;
-  --vv-erro-txt: color-mix(in srgb, var(--vv-vermelho) 80%, #000000);
+  --vv-fundo: #F5F2F2;
+  --vv-fundo-2: #F0ECEC;
+  --vv-fundo-3: #ECE6E7;                 /* barra lateral */
+  --vv-fundo-4: #E6DEE0;
+  --vv-sup-1: #FAF8F8;
+  --vv-sup-1b: #F7F4F4;
+  --vv-sup-2: #FFFFFF;
+  --vv-sup-3: #F1E3E7;
+  --vv-sup-5: #FBF9F9;
+  --vv-ativo: #EBD9DE;
+  --vv-cart-a: #FFFFFF;  --vv-cart-b: #FBF9F9;  --vv-cart-c: #FFFFFF;  --vv-cart-d: #FBF9F9;
+  --vv-borda: #D9CCD0;
+  --vv-txt: #2A1A1E;                     /* ~14:1 */
+  --vv-txt-forte: #1A0F13;
+  --vv-txt-2: #3A2A2F;
+  --vv-txt-3: #4A3A3F;
+  --vv-txt-4: #6F5E63;                   /* ~6,3:1 */
+  --vv-txt-5: #6F5E63;
+  --vv-txt-6: #8A7A7F;                   /* so detalhes */
+  --vv-side-mud: #5E4E53;
+  --vv-azul: #7A1F35;                    /* acento bordo ~11:1 */
+  --vv-azul-2: #9A2E48;
+  --vv-azul-3: #A67C1E;
+  --vv-azul-4: #8A6414;                  /* dourado de texto ~4,9:1 */
+  --vv-petroleo: #7A5414;
+  --vv-ambar: #9A5B0C;
+  --vv-verde: #2F6B4A;
+  --vv-ameixa: #86263E;
+  --vv-vermelho: #A3262F;
+  --vv-erro-txt: #8A1F27;
   --vv-brilho: #ffffff;
-  --vv-sombra: var(--ry-marrom);
+  --vv-sombra: #7A1F35;
 
   --bg: var(--vv-fundo);  --bg-soft: var(--vv-sup-1);
   --surface: #ffffff;  --surface-solid: #ffffff;
   --surface-2: var(--vv-sup-5);  --surface-3: var(--vv-sup-3);
-  --border: color-mix(in srgb, var(--ry-marrom) 18%, transparent);
-  --border-soft: color-mix(in srgb, var(--ry-marrom) 9%, transparent);
+  --border: rgba(122, 31, 53, .18);
+  --border-soft: rgba(122, 31, 53, .09);
   --text: var(--vv-txt);  --muted: var(--vv-txt-4);
-  --gold: var(--vv-azul);  --gold-2: var(--vv-azul-2);  --gold-soft: var(--vv-azul-4);
+  --gold: #7A1F35;  --gold-2: #9A2E48;  --gold-soft: #A67C1E;
   --navy-900: var(--vv-fundo-2);  --navy-800: var(--vv-sup-3);
-  --navy-700: color-mix(in srgb, var(--ry-ouro-claro) 55%, #ffffff);  --navy-600: var(--vv-fundo-4);  --navy-400: var(--vv-azul-4);
+  --navy-700: #E3D6DA;  --navy-600: var(--vv-fundo-4);  --navy-400: var(--vv-azul-4);
   --danger: var(--vv-vermelho);  --success: var(--vv-verde);
-  --shadow: 0 1px 2px color-mix(in srgb, var(--ry-marrom) 7%, transparent), 0 6px 18px color-mix(in srgb, var(--ry-marrom) 9%, transparent);
-  --shadow-lg: 0 12px 36px color-mix(in srgb, var(--ry-marrom) 16%, transparent);
-  --glow-gold: 0 0 0 1px color-mix(in srgb, var(--ry-ouro) 45%, transparent), 0 6px 18px color-mix(in srgb, var(--ry-ouro) 14%, transparent);
+  --shadow: 0 1px 2px rgba(122, 31, 53, .07), 0 6px 18px rgba(122, 31, 53, .09);
+  --shadow-lg: 0 12px 36px rgba(122, 31, 53, .16);
+  --glow-gold: 0 0 0 1px rgba(166, 124, 30, .45), 0 6px 18px rgba(166, 124, 30, .14);
   --chat-bg: var(--vv-sup-1);  --col-bg: var(--vv-fundo);  --chip: var(--vv-sup-3);  --active: var(--vv-ativo);
-  --bubble-them: #ffffff;  --bubble-us: color-mix(in srgb, var(--ry-ouro-claro) 38%, #ffffff);
-  --nota-bg: color-mix(in srgb, #dcac84 16%, #ffffff);
-  --nota-border: color-mix(in srgb, #c0946a 45%, #ffffff);
-  --nota-text: color-mix(in srgb, #6b4520 90%, #000000);
+  --bubble-them: #FFFFFF;  --bubble-us: #F1E3E7;
+  --nota-bg: rgba(166, 124, 30, .12);
+  --nota-border: rgba(166, 124, 30, .45);
+  --nota-text: #6E4A12;
 
-  --esc-azul: var(--vv-azul);  --esc-azul-bg: color-mix(in srgb, var(--ry-ouro-claro) 22%, #ffffff);
-  --esc-ciano: var(--vv-petroleo);  --esc-ciano-bg: color-mix(in srgb, var(--vv-petroleo) 10%, #ffffff);
-  --esc-ambar: var(--vv-ambar);  --esc-ambar-bg: color-mix(in srgb, var(--vv-ambar) 10%, #ffffff);
-  --esc-roxo: var(--vv-ameixa);  --esc-roxo-bg: color-mix(in srgb, var(--vv-ameixa) 10%, #ffffff);
-  --esc-verde: var(--vv-verde);  --esc-verde-bg: color-mix(in srgb, var(--vv-verde) 10%, #ffffff);
-  --esc-vermelho: var(--vv-vermelho);  --esc-vermelho-bg: color-mix(in srgb, var(--vv-vermelho) 9%, #ffffff);
-  --esc-cinza: var(--vv-txt-4);  --esc-cinza-bg: color-mix(in srgb, var(--ry-marrom) 7%, #ffffff);
-  --esc-azul-forte: var(--ry-marrom);  --esc-verde-forte: var(--vv-verde);  --esc-rotulo: var(--ry-marrom);
-  --esc-titulo: linear-gradient(180deg, var(--vv-azul) 0%, var(--ry-marrom) 60%, var(--vv-azul) 100%);
+  --esc-azul: var(--vv-azul);  --esc-azul-bg: #F1E3E7;
+  --esc-ciano: var(--vv-petroleo);  --esc-ciano-bg: rgba(122, 84, 20, .10);
+  --esc-ambar: var(--vv-ambar);  --esc-ambar-bg: rgba(154, 91, 12, .10);
+  --esc-roxo: var(--vv-ameixa);  --esc-roxo-bg: rgba(134, 38, 62, .10);
+  --esc-verde: var(--vv-verde);  --esc-verde-bg: rgba(47, 107, 74, .10);
+  --esc-vermelho: var(--vv-vermelho);  --esc-vermelho-bg: rgba(163, 38, 47, .09);
+  --esc-cinza: var(--vv-txt-4);  --esc-cinza-bg: rgba(122, 31, 53, .07);
+  --esc-azul-forte: #7A1F35;  --esc-verde-forte: var(--vv-verde);  --esc-rotulo: #7A1F35;
+  --esc-titulo: linear-gradient(180deg, #7A1F35 0%, #9A2E48 60%, #A67C1E 100%);
   --esc-campo: #ffffff;
-  --esc-chip: color-mix(in srgb, var(--ry-ouro-claro) 25%, #ffffff);  --esc-chip-txt: var(--ry-marrom);
-  --esc-chip-borda: color-mix(in srgb, var(--ry-ouro) 40%, transparent);
+  --esc-chip: #F1E3E7;  --esc-chip-txt: #7A1F35;
+  --esc-chip-borda: rgba(166, 124, 30, .4);
 
   --id-page: var(--vv-fundo);
   --id-sidebar: var(--vv-fundo-3);  --id-sidebar-img: none;
-  --id-side-ink: var(--ry-marrom);  --id-side-muted: var(--vv-side-mud);
-  --id-side-rule: color-mix(in srgb, var(--ry-marrom) 16%, transparent);
-  --id-band: linear-gradient(100deg, color-mix(in srgb, var(--ry-ouro-claro) 30%, transparent) 0%, transparent 70%);
+  --id-side-ink: #5A1528;  --id-side-muted: var(--vv-side-mud);
+  --id-side-rule: rgba(122, 31, 53, .16);
+  --id-band: linear-gradient(100deg, rgba(235, 203, 122, .25) 0%, transparent 70%);
   --id-logo-filtro: none;
-  --id-btn: var(--vv-azul);                                              /* tinta branca: 5,7:1 */
-  --id-btn-ink: #ffffff;
+  --id-btn: #7A1F35;                     /* tinta branca: ~11:1 */
+  --id-btn-ink: #FFFFFF;
   --ids-azul: var(--vv-azul);  --ids-petroleo: var(--vv-petroleo);  --ids-ambar: var(--vv-ambar);
   --ids-verde: var(--vv-verde);  --ids-ameixa: var(--vv-ameixa);  --ids-vermelho: var(--vv-vermelho);
-  --hair: color-mix(in srgb, var(--ry-marrom) 16%, transparent);
-  --hair-on: color-mix(in srgb, var(--ry-ouro) 60%, transparent);
+  --hair: rgba(122, 31, 53, .16);
+  --hair-on: rgba(166, 124, 30, .6);
   color-scheme: light;
 }
 
@@ -200,7 +200,7 @@ html[data-identidade="advp-claro"][data-identidade][data-tema] div[style*="align
 /* escuro: balao enviado com texto claro sobre o marrom-cobre */
 html[data-identidade="advp"] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] { color: var(--vv-txt) !important; }
 html[data-identidade^="advp"] ::selection { background: color-mix(in srgb, var(--ry-ouro) 35%, transparent); }
-/* item ativo do menu (camada vivo): tinta do fundo sobre o realce colorido. Escuro: #1C1C1C sobre #efd6b8 (9:1);
+/* item ativo do menu (camada vivo): tinta do fundo sobre o realce colorido. Escuro: #171114 sobre #EBCB7A (9:1);
    claro: marfim sobre o cobre escurecido (5:1). */
 html[data-identidade^="advp"][data-identidade][data-visual="novo"] .sidebar .nav-item.active { color: var(--vv-fundo) !important; }
 /* Gerar Peça: a barra de abas do bundle tem fundo claro cravado (#eef2fa) e aba ativa branca; aqui viram tokens */

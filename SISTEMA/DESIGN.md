@@ -30,7 +30,7 @@ Fundos escuros derivados do petróleo: `#1f070a` (fundo), `#2a0b0f` (painel), `#
 
 ## Tipografia
 
-Duas famílias: **Merriweather** para títulos (serifada) e **Montserrat** para texto. Número usa
+Duas famílias: **Newsreader** (ou Spectral) para títulos (serifada) e **Public Sans** (ou Inter) para texto. Número usa
 `font-variant-numeric: tabular-nums` na própria Montserrat.
 
 | Papel | px | Entrelinha | Peso | Tracking |

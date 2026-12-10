@@ -1,199 +1,256 @@
 # -*- coding: utf-8 -*-
-"""Áreas tributárias do Faya Barreiros: fonte única para o robô de atendimento, o CRM e os fluxos.
+"""Áreas previdenciárias da Faya Barreiros: fonte única para o robô de atendimento, o CRM e os fluxos.
 
-Atuação SÓ tributária, para EMPRESAS, nacional. Cada área tem:
+Atuação SÓ previdenciária (segurado e dependente), em todo o Brasil, com atendimento presencial em Salvador
+e online. Cada área tem:
   - rotulo / tag (texto que aparece no CRM e na ficha);
-  - palavras que denunciam a área na fala do cliente (sem acento, minúsculas);
+  - palavras que denunciam a área na fala da pessoa (sem acento, minúsculas);
   - perguntas de qualificação (o robô faz UMA por vez, no fio da conversa);
-  - checklist ENXUTO de documentos para pedir pelo WhatsApp (o completo é pós-contratação,
-    ver docs/ONBOARDING.md e o módulo tributario-faya-barreiros).
-
-Nomes: as áreas são chaves de texto ('divida_fiscal', etc.). Os símbolos FAMILIA, IMOBILIARIO,
-CIVEL, TRABALHISTA e PREVIDENCIARIO são APELIDOS LEGADOS para as áreas tributárias (routers e
-robôs herdados ainda importam esses nomes). Apelido não é área nova: não criar caso novo com eles.
+  - checklist ENXUTO de documentos para pedir pelo WhatsApp. O checklist completo sai na análise
+    (checklists/diagnostico do pacote previdenciário, CK-DIAG-PREV-01 a 06).
 
 Para ajustar perguntas ou documentos, edite AREAS abaixo: nada mais precisa mudar.
 """
+import re
 import unicodedata
 
 # ---------------- chaves das áreas ----------------
-DIVIDA = 'divida_fiscal'                      # negociação de dívida com a PGFN/Receita (transação, CAPAG, parcelamento)
-RECUPERACAO = 'recuperacao_creditos'          # recuperação de créditos tributários pagos a mais
-PLANEJAMENTO = 'planejamento_tributario'      # economia de impostos, regime, reorganização
-CONTENCIOSO = 'contencioso_fiscal'            # autuação, execução fiscal, defesa administrativa e judicial
-SED = 'sed'                                   # SED: cartório e produtor rural
-EMPRESA = 'empresa'                           # tema tributário ainda não identificado (triagem pergunta)
+INCAPACIDADE = 'incapacidade'          # auxílio por incapacidade, aposentadoria por incapacidade, auxílio-acidente
+APOSENTADORIA = 'aposentadoria'        # aposentadorias programadas: tempo, idade, pontos, especial, PcD, professor
+PLANEJAMENTO = 'planejamento'          # análise/planejamento previdenciário (quando e como se aposentar)
+BPC = 'bpc'                            # BPC/LOAS (idoso e pessoa com deficiência de baixa renda)
+PENSAO = 'pensao'                      # pensão por morte
+REVISAO = 'revisao'                    # revisão de benefício já concedido
+DESCONTOS = 'descontos'                # descontos indevidos, RMC, restituição de IR e de contribuição acima do teto
+OUTRO = 'outro'                        # tema previdenciário ainda não identificado (a triagem pergunta)
 
-# apelidos legados (mesmo valor; NÃO são áreas novas)
-FAMILIA = DIVIDA
-IMOBILIARIO = RECUPERACAO
-CIVEL = PLANEJAMENTO
-TRABALHISTA = CONTENCIOSO
-PREVIDENCIARIO = SED
+# símbolo legado: o router de atendimento (atendimento.py) ainda importa EMPRESA para o "tema a identificar"
+EMPRESA = OUTRO
 
 AREAS = {
-    DIVIDA: {
-        'rotulo': 'Negociação de dívidas (PGFN e CAPAG)',
-        'tag': 'DIVIDA_FISCAL',
+    INCAPACIDADE: {
+        'rotulo': 'Incapacidade (auxílio ou aposentadoria por incapacidade)',
+        'tag': 'INCAPACIDADE',
         'palavras': (
-            'pgfn', 'divida ativa', 'divida fiscal', 'divida da empresa', 'negociar divida', 'renegociar',
-            'parcelamento', 'parcelar', 'refis', 'transacao', 'capag', 'certidao positiva', 'cnd',
-            'certidao travada', 'receita federal', 'divida com a uniao', 'inscrita na divida', 'inscricao na divida',
-            'devo imposto', 'imposto atrasado', 'imposto em atraso', 'nome na divida', 'devendo a uniao',
+            'auxilio doenca', 'auxilio por incapacidade', 'incapacidade', 'incapacitado', 'incapacitada',
+            'aposentadoria por invalidez', 'aposentadoria por incapacidade', 'alta programada', 'cessou o beneficio',
+            'cessaram o beneficio', 'cessado', 'laudo', 'pericia medica', 'afastado', 'afastada', 'nao consigo trabalhar',
+            'auxilio acidente', 'acidente de trabalho', 'cirurgia', 'fibromialgia', 'cancer', 'doenca',
         ),
         'assuntos': {
-            'pgfn': 'Dívida inscrita na PGFN (transação, edital, adesão)',
-            'receita': 'Débito na Receita Federal (remessa à PGFN, parcelamento)',
-            'capag': 'Revisão da CAPAG',
-            'outro': 'Outro tema de dívida tributária',
+            'auxilio': 'Auxílio por incapacidade temporária (auxílio-doença)',
+            'aposentadoria': 'Aposentadoria por incapacidade permanente',
+            'acidente': 'Auxílio-acidente',
+            'outro': 'Outro tema de incapacidade',
         },
         'perguntas': {
             '_todas': [
-                'Qual o CNPJ da empresa e qual o regime tributário dela: Simples, Lucro Presumido ou Lucro Real?',
-                'Mais ou menos, qual é o valor total da dívida com o governo?',
-                'Essa dívida já está na PGFN, em execução fiscal, parcelada ou ainda não foi inscrita?',
-                'Chegou alguma coisa recente: certidão travada, bloqueio, penhora, aviso de exclusão do Simples ou carta de cobrança?',
-                'Quem decide sobre a empresa, o sócio, o contador ou os dois?',
+                'Qual a sua idade e em que cidade você mora?',
+                'Você já pediu o benefício no INSS? Se sim, qual a data e o número, se tiver?',
+                'O pedido foi negado, o benefício foi cessado ou ainda está em análise?',
+                'Você tem o CNIS ou acesso ao Meu INSS?',
+            ],
+            'auxilio': [
+                'Qual é a doença e desde quando a pessoa não consegue trabalhar?',
+                'Você tem laudo ou relatório do médico com data e CID?',
+                'Qual é a sua profissão ou atividade habitual?',
             ],
         },
         'documentos': [
-            'Cartão CNPJ e contrato social (ou última alteração)',
-            'Relatório de situação fiscal ou extrato da dívida (se tiver, print ou PDF do e-CAC)',
-            'Cópia das CDAs ou da execução fiscal, se houver',
+            'RG, CPF e comprovante de residência',
+            'CNIS e CTPS (todas as páginas com registro)',
+            'Laudos, exames e receitas, com data',
+            'Carta do INSS ou comunicado de cessação, se tiver',
         ],
     },
-    RECUPERACAO: {
-        'rotulo': 'Recuperação de créditos tributários',
-        'tag': 'RECUPERACAO',
+    APOSENTADORIA: {
+        'rotulo': 'Aposentadoria (tempo, idade, pontos, especial, PcD ou professor)',
+        'tag': 'APOSENTADORIA',
         'palavras': (
-            'recuperar imposto', 'recuperar impostos', 'credito tributario', 'creditos tributarios', 'pis',
-            'cofins', 'icms', 'exclusao do icms', 'tese do seculo', 'pago a mais', 'pagamos a mais',
-            'restituicao', 'compensacao', 'pagamento indevido', 'recuperacao de credito', 'recuperar credito',
+            'aposentadoria', 'aposentar', 'aposentado', 'aposentada', 'tempo de contribuicao', 'aposentadoria especial',
+            'tempo especial', 'insalubre', 'periculosidade', 'pontos', 'pessoa com deficiencia', 'professor',
+            'magisterio', 'conversao de tempo', 'indeferiu a aposentadoria', 'negaram a aposentadoria',
         ),
         'assuntos': {
-            'pis_cofins': 'PIS e COFINS pagos a mais',
-            'icms': 'ICMS (exclusão da base de cálculo, substituição)',
-            'outro': 'Outro crédito tributário a recuperar',
+            'tempo': 'Aposentadoria por tempo de contribuição',
+            'especial': 'Aposentadoria especial (agente nocivo)',
+            'idade': 'Aposentadoria por idade',
+            'outro': 'Outro tema de aposentadoria',
         },
         'perguntas': {
             '_todas': [
-                'Qual o CNPJ da empresa, o regime tributário e o ramo de atuação?',
-                'Qual o imposto que vocês acham que pagaram a mais: PIS, COFINS, ICMS ou outro?',
-                'Qual o período aproximado em que isso aconteceu (ano ou últimos 5 anos)?',
-                'A empresa já entrou com algum pedido de restituição ou compensação na Receita?',
-                'Quem decide sobre a empresa, o sócio, o contador ou os dois?',
+                'Qual a sua idade e em que cidade você mora?',
+                'Você já pediu a aposentadoria no INSS? Se sim, qual a data e o número, se tiver?',
+                'O pedido foi negado ou ainda está em análise? Qual o motivo na carta, se houver?',
+                'Você tem o CNIS ou acesso ao Meu INSS?',
+            ],
+            'especial': [
+                'Você trabalhou exposto a barulho, produtos químicos, eletricidade ou outro agente perigoso? Em que empresa e por quanto tempo?',
+                'A empresa deu um documento chamado PPP (ou LTCAT)?',
             ],
         },
         'documentos': [
-            'Cartão CNPJ e contrato social',
-            'Apurações de PIS e COFINS (ou guias pagas) dos períodos em questão',
-            'Notas fiscais de venda ou um arquivo de ECF/EFD, se a empresa tiver',
+            'RG, CPF e comprovante de residência',
+            'CNIS completo (com remunerações) e todas as CTPS',
+            'PPP de cada empresa com atividade especial, se houver',
+            'Carta de indeferimento do INSS, se já pediu',
         ],
     },
     PLANEJAMENTO: {
-        'rotulo': 'Planejamento tributário',
+        'rotulo': 'Análise e planejamento previdenciário',
         'tag': 'PLANEJAMENTO',
         'palavras': (
-            'planejamento tributario', 'economizar imposto', 'economizar impostos', 'economia de imposto',
-            'economia de impostos', 'reduzir imposto', 'reduzir impostos', 'pagar menos imposto', 'regime tributario',
-            'lucro presumido', 'lucro real', 'simples nacional', 'reorganizacao societaria', 'mudar de regime',
-            'carga tributaria', 'pagando muito imposto',
+            'planejamento previdenciario', 'planejar a aposentadoria', 'quando posso me aposentar', 'quando me aposento',
+            'quanto falta para aposentar', 'simulacao', 'simular aposentadoria', 'regra de transicao', 'reforma da previdencia',
+            'ec 103', 'pontos da reforma', 'direito adquirido',
         ),
         'assuntos': {
-            'regime': 'Troca ou escolha de regime tributário',
-            'economia': 'Redução legal de carga tributária',
-            'outro': 'Outro tema de planejamento',
+            'quando': 'Quando e de que forma a pessoa pode se aposentar',
+            'regra': 'Regra de transição ou direito adquirido',
+            'outro': 'Outro planejamento previdenciário',
         },
         'perguntas': {
             '_todas': [
-                'Qual o CNPJ e o regime tributário atual da empresa: Simples, Lucro Presumido ou Lucro Real?',
-                'Qual o faturamento mais ou menos por ano e quanto a empresa paga de imposto por mês?',
-                'Qual o ramo de atuação e quantas pessoas trabalham na empresa?',
-                'Vocês já têm contador? Ele participa das decisões?',
-                'Quem decide sobre a empresa, o sócio, o contador ou os dois?',
+                'Qual a sua idade e em que cidade você mora?',
+                'Você tem o CNIS ou acesso ao Meu INSS?',
+                'Mais ou menos, quanto tempo de contribuição você tem e desde qual ano começou a trabalhar?',
+                'Você já pediu a aposentadoria no INSS ou ainda não pediu?',
             ],
         },
         'documentos': [
-            'Cartão CNPJ e contrato social',
-            'Última declaração do regime (DAS, DCTF ou apurações) dos últimos 12 meses',
-            'Faturamento dos últimos 12 meses',
+            'CNIS completo (com remunerações)',
+            'Todas as CTPS',
+            'Carnês ou guias de contribuinte individual, se houver',
         ],
     },
-    CONTENCIOSO: {
-        'rotulo': 'Contencioso fiscal (administrativo e judicial)',
-        'tag': 'CONTENCIOSO_FISCAL',
+    BPC: {
+        'rotulo': 'BPC/LOAS (idoso ou pessoa com deficiência)',
+        'tag': 'BPC',
         'palavras': (
-            'execucao fiscal', 'auto de infracao', 'autuacao', 'autuada', 'multa da receita', 'multa da prefeitura',
-            'processo administrativo fiscal', 'carf', 'impugnacao', 'recurso administrativo', 'penhora', 'bloqueio',
-            'mandado de seguranca', 'sefaz', 'fiscalizacao', 'procedimento fiscal', 'intimacao fiscal', 'intimada',
-            'citacao da execucao', 'citada na execucao',
+            'bpc', 'loas', 'beneficio assistencial', 'beneficio de prestacao continuada', 'cadunico', 'baixa renda',
+            'idoso', 'deficiencia', 'deficiente',
         ),
         'assuntos': {
-            'execucao': 'Execução fiscal (embargos, exceção de pré-executividade, garantia)',
-            'autuacao': 'Auto de infração ou autuação (defesa administrativa)',
-            'bloqueio': 'Bloqueio ou penhora de conta, bens ou faturamento',
-            'outro': 'Outro contencioso tributário',
+            'idoso': 'BPC ao idoso',
+            'deficiencia': 'BPC à pessoa com deficiência',
+            'outro': 'Outro tema de assistência social',
         },
         'perguntas': {
             '_todas': [
-                'Qual o CNPJ da empresa e em qual órgão o problema está: Receita, PGFN, prefeitura ou Sefaz?',
-                'Vocês receberam algo oficial: auto de infração, intimação, citação ou aviso de execução? Qual a data?',
-                'Já há bloqueio, penhora ou prazo correndo? Qual é o prazo marcado?',
-                'Qual o valor envolvido, mais ou menos?',
-                'Quem decide sobre a empresa, o sócio, o contador ou os dois?',
+                'Qual a sua idade e em que cidade você mora?',
+                'Quem mora com você e, mais ou menos, qual a renda da casa?',
+                'Já pediu o BPC no INSS? Se foi negado, qual o motivo na carta?',
+                'Você tem o número do CadÚnico?',
             ],
         },
         'documentos': [
-            'Auto de infração, intimação, citação ou notificação recebida (foto de todas as páginas)',
-            'Cartão CNPJ e contrato social',
-            'Processo de execução ou andamento do processo administrativo, se tiver',
+            'RG, CPF e comprovante de residência',
+            'Comprovantes de renda de quem mora na casa (ou declaração de que não tem)',
+            'Laudos médicos, se for pedido por deficiência, e a carta do INSS, se houver',
         ],
     },
-    SED: {
-        'rotulo': 'SED (cartório e produtor rural)',
-        'tag': 'SED',
+    PENSAO: {
+        'rotulo': 'Pensão por morte',
+        'tag': 'PENSAO',
         'palavras': (
-            'cartorio', 'serventia', 'tabeliao', 'registro de imoveis', 'produtor rural', 'agronegocio',
-            'lavoura', 'sed',
+            'pensao por morte', 'pensao', 'faleceu', 'falecimento', 'obito', 'morreu', 'viuva', 'viuvo',
+            'companheiro falecido', 'marido faleceu', 'esposa faleceu',
         ),
         'assuntos': {
-            'cartorio': 'Cartório (serventia extrajudicial)',
-            'rural': 'Produtor rural',
-            'outro': 'Outro tema da SED',
+            'pensao': 'Pensão por morte',
+            'outro': 'Outro tema de pensão',
         },
         'perguntas': {
             '_todas': [
-                'É um cartório (serventia) ou um produtor rural? Qual o CNPJ ou o CPF?',
-                'Qual é o problema tributário: dívida, autuação, crédito a recuperar ou planejamento?',
-                'Qual o valor envolvido, mais ou menos, e há algum prazo ou cobrança recente?',
-                'Quem decide sobre a empresa ou a atividade, a pessoa ou o contador?',
+                'Qual a sua idade e em que cidade você mora?',
+                'Quem faleceu e em que data?',
+                'A pessoa que faleceu era aposentada ou estava contribuindo para o INSS?',
+                'Você era casada(o) ou vivia em união estável com ela(e)? Tinham filhos em comum?',
+                'Você já pediu a pensão no INSS? Se foi negada, qual o motivo na carta?',
             ],
         },
         'documentos': [
-            'Documento com CPF e RG ou CNPJ e contrato social',
-            'Último extrato ou relatório de situação fiscal, se tiver',
-            'Qualquer notificação ou cobrança recebida do órgão',
+            'Certidão de óbito',
+            'RG e CPF de quem pede e do falecido',
+            'Provas de união ou dependência (certidão de casamento, comprovante de residência conjunta)',
+            'Carta do INSS de negativa, se houver',
         ],
     },
-    EMPRESA: {
-        'rotulo': 'Tema tributário a identificar',
-        'tag': 'EMPRESA',
+    REVISAO: {
+        'rotulo': 'Revisão de benefício',
+        'tag': 'REVISAO',
+        'palavras': (
+            'revisao', 'revisar', 'revisão', 'renda mensal inicial', 'rmi', 'atrasados', 'valor errado', 'valor menor',
+            'pagaram errado', 'ajuste do beneficio', 'teto', 'reajuste',
+        ),
+        'assuntos': {
+            'rmi': 'Revisão da renda mensal inicial',
+            'teto': 'Revisão do teto ou do fator previdenciário',
+            'outro': 'Outro tema de revisão',
+        },
+        'perguntas': {
+            '_todas': [
+                'Qual é o benefício que você recebe e desde quando?',
+                'Você tem a carta de concessão ou o extrato de pagamento?',
+                'Já houve alguma revisão antes ou um pedido de revisão negado?',
+                'Você sabe a data do primeiro pagamento do benefício?',
+            ],
+        },
+        'documentos': [
+            'Carta de concessão e extrato de pagamento do benefício',
+            'CNIS completo (com remunerações)',
+            'Carta do INSS de revisão negada, se houver',
+        ],
+    },
+    DESCONTOS: {
+        'rotulo': 'Descontos indevidos no benefício (empréstimo, RMC, IR ou teto)',
+        'tag': 'DESCONTOS',
+        'palavras': (
+            'desconto', 'descontos', 'consignado', 'emprestimo', 'rmc', 'cartao consignado', 'reserva de margem',
+            'imposto de renda sobre o beneficio', 'isencao', 'isenção', 'contribuicao acima do teto', 'descontado',
+        ),
+        'assuntos': {
+            'emprestimo': 'Empréstimo consignado ou RMC que a pessoa não reconhece',
+            'ir': 'Isenção ou restituição de imposto de renda sobre o benefício',
+            'teto': 'Contribuição acima do teto',
+            'outro': 'Outro desconto no benefício',
+        },
+        'perguntas': {
+            '_todas': [
+                'Qual a sua idade e em que cidade você mora?',
+                'Qual o benefício que você recebe e de que banco ou empresa vêm os descontos?',
+                'Você reconhece esses contratos? Quanto está sendo descontado por mês?',
+                'Você já reclamou no INSS ou no banco?',
+            ],
+        },
+        'documentos': [
+            'RG, CPF e comprovante de residência',
+            'Extrato de empréstimos e descontos (Meu INSS)',
+            'Contratos de empréstimo ou cartão, se tiver',
+            'Carta de concessão ou extrato do benefício',
+        ],
+    },
+    OUTRO: {
+        'rotulo': 'Tema previdenciário a identificar',
+        'tag': 'OUTRO',
         'palavras': (),
-        'assuntos': {'outro': 'Tema tributário ainda não identificado'},
+        'assuntos': {'outro': 'Tema previdenciário ainda não identificado'},
         'perguntas': {
             '_todas': [
-                'Qual o CNPJ da empresa e o nome de quem está falando?',
-                'Qual é a situação com a Receita, a PGFN ou a prefeitura, em poucas palavras?',
+                'Qual a sua idade e em que cidade você mora?',
+                'Qual é a situação com o INSS, em poucas palavras?',
+                'Você já pediu algum benefício no INSS? Se foi negado ou cessado, qual o motivo na carta?',
             ],
         },
         'documentos': [
-            'Cartão CNPJ e contrato social',
-            'Qualquer notificação ou cobrança recebida do órgão',
+            'RG, CPF e comprovante de residência',
+            'CNIS, se tiver',
+            'Carta ou notificação do INSS, se houver',
         ],
     },
 }
 
-ORDEM = (DIVIDA, RECUPERACAO, PLANEJAMENTO, CONTENCIOSO, SED)
+ORDEM = (INCAPACIDADE, APOSENTADORIA, PLANEJAMENTO, BPC, PENSAO, REVISAO, DESCONTOS)
 
 
 def sa(s) -> str:
@@ -204,16 +261,15 @@ def sa(s) -> str:
 
 def pontuar(texto) -> dict:
     """Quantas palavras de cada área aparecem no texto (palavra inteira, sem acento)."""
-    import re
     t = ' '.join(sa(texto).split())
-    return {a: sum(1 for p in AREAS[a]['palavras'] if re.search(r'(?<![a-z0-9])%s(?![a-z0-9])' % re.escape(p), t))
+    return {a: sum(1 for p in AREAS[a]['palavras'] if re.search(r'(?<![a-z0-9])%s(?![a-z0-9])' % re.escape(sa(p)), t))
             for a in ORDEM}
 
 
 def detectar_area(texto):
-    """Área tributária mais provável pelo texto, ou None quando nada bate.
+    """Área previdenciária mais provável pelo texto, ou None quando nada bate.
 
-    'Simples' sozinho não basta: aparece em planejamento e em dívida. Empate sem sinal forte fica None
+    Palavra solta ('cirurgia', 'desconto') não basta para decidir: empate sem sinal forte fica None
     e a triagem pergunta."""
     pts = pontuar(texto)
     melhor = max(ORDEM, key=lambda a: pts[a])
@@ -221,7 +277,7 @@ def detectar_area(texto):
 
 
 def detectar_area_historico(historico):
-    """Área pelo que o CLIENTE falou na conversa inteira."""
+    """Área pelo que a PESSOA falou na conversa inteira."""
     txt = ' '.join(h.get('content', '') for h in (historico or []) if h.get('role') == 'user')
     return detectar_area(txt)
 
@@ -243,10 +299,10 @@ def area_da_tag(t):
 
 
 def documentos_enxutos(area) -> list:
-    """Checklist curto para o cliente (WhatsApp). Sem área: o básico de qualquer caso tributário."""
+    """Checklist curto para a pessoa (WhatsApp). Sem área: o básico de qualquer caso previdenciário."""
     cfg = AREAS.get(area)
     if not cfg:
-        return ['Cartão CNPJ e contrato social', 'Qualquer notificação ou cobrança recebida do órgão']
+        return ['RG, CPF e comprovante de residência', 'CNIS, se tiver', 'Carta ou notificação do INSS, se houver']
     return list(cfg['documentos'])
 
 
@@ -259,7 +315,7 @@ TIPO_CHECKLIST = {}
 
 
 def checklist_completo(area, assunto=None) -> list:
-    """Checklist para a equipe. Hoje: o enxuto daqui (o checklist completo sai na contratação)."""
+    """Checklist para a equipe. Hoje: o enxuto daqui (o completo do pacote previdenciário sai na análise)."""
     return documentos_enxutos(area)
 
 

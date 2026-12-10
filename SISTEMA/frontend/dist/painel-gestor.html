@@ -602,15 +602,51 @@ function secaoHTML(s) {
   }).join("") + "</div>";
   return h + "</div>";
 }
-var ORDEM = ["juridico", "comercial", "atendimento", "financeiro", "equipe"];
+var ORDEM = ["comercial", "prev_previdenciario", "prev_agenda", "prev_inss", "prev_processos", "prev_parcerias", "prev_financeiro", "atendimento"];
 function secoesOrdenadas() {
   var s = (RESUMO && RESUMO.secoes) || {};
   var ks = Object.keys(s).sort(function (a, b) { var ia = ORDEM.indexOf(a), ib = ORDEM.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
   return ks.map(function (k) { return s[k]; }).filter(Boolean);
 }
+/* indicadores dos módulos previdenciários: cada um expõe GET /api/<mod>/indicadores -> {titulo, cards, lista}
+   (mesmo formato das seções do /resumo). Módulo que ainda não existe no servidor (404) vira uma seção
+   "sem dados" e não derruba o resto do painel. */
+var PREV_FONTES = [
+  ["prev_previdenciario", "/api/previdenciario/indicadores", "Captação e contratos"],
+  ["prev_agenda", "/api/agenda_prev/indicadores", "Agenda previdenciária"],
+  ["prev_inss", "/api/inss_adm/indicadores", "Requerimentos no INSS"],
+  ["prev_processos", "/api/processos_prev/indicadores", "Processos judiciais e RPV"],
+  ["prev_parcerias", "/api/parcerias/indicadores", "Demandas de parceiros"],
+  ["prev_financeiro", "/api/fin_faya/indicadores", "Financeiro do mês"]
+];
+function apiModulo(path) {
+  return fetch(path, { headers: { Authorization: "Bearer " + token() }, cache: "no-store" }).then(function (r) {
+    if (r.status === 401) { sair(true); throw Erro(401, "Sessão expirada"); }
+    if (!r.ok) throw Erro(r.status, "Erro " + r.status);
+    if ((r.headers.get("content-type") || "").indexOf("json") < 0) throw Erro(404, "rota ainda não existe no servidor");
+    return r.json();
+  });
+}
+function carregarPrev() {
+  return Promise.all(PREV_FONTES.map(function (f) {
+    return apiModulo(f[1]).then(function (j) {
+      return [f[0], { titulo: j.titulo || f[2], cards: j.cards || [], lista: j.lista || [] }];
+    }, function (e) {
+      if (e.status === 401) throw e;
+      return [f[0], { titulo: f[2], cards: [{ id: "sem_" + f[0], rotulo: "Indicadores", valor: null,
+        detalhe: "módulo ainda não ligado neste servidor", link: "" }], lista: [] }];
+    });
+  })).then(function (pares) {
+    var out = {}; pares.forEach(function (p) { out[p[0]] = p[1]; }); return out;
+  });
+}
 function carregarResumo() {
-  return api("/resumo").then(function (j) { RESUMO = j; carimbo(); desenharGeral(); desenharMesa(); })
-    .catch(function (e) { if (e.status === 401) return; RESUMO = { erro: e }; desenharGeral(); desenharMesa(); carimbo(); });
+  var prev = (EU && EU.gestor) ? carregarPrev() : Promise.resolve({});
+  return Promise.all([api("/resumo"), prev]).then(function (r) {
+    RESUMO = r[0]; RESUMO.secoes = RESUMO.secoes || {};
+    Object.keys(r[1]).forEach(function (k) { RESUMO.secoes[k] = r[1][k]; });
+    carimbo(); desenharGeral(); desenharMesa();
+  }).catch(function (e) { if (e.status === 401) return; RESUMO = { erro: e }; desenharGeral(); desenharMesa(); carimbo(); });
 }
 function desenharGeral() {
   var v = $("#v-geral"); if (!EU || !EU.gestor) { v.innerHTML = ""; return; }

@@ -1,6 +1,6 @@
 /* Faya Barreiros - tela de login (marca) + tema claro completo.
-   Cores: petroleo #4e151c, cobre #dcac84 (no claro: cobre escuro #8a5a3c), papel #f7f3ec.
-   Titulos Merriweather, corpo Montserrat. Sem emoji. */
+   Cores: petroleo #7A1F35, cobre #8A6414 (no claro: cobre escuro #8A6414), papel #F5F2F2.
+   Titulos Newsreader, corpo Public Sans. Sem emoji. */
 
 /* ===================== LOGIN (vale nos dois temas) ===================== */
 body:has(.login-wrap) {
@@ -9,7 +9,7 @@ body:has(.login-wrap) {
 body:has(.login-wrap)::before {
   content: "";
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background-image: radial-gradient(rgba(220, 172, 132, .13) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(138, 100, 20, .13) 1px, transparent 1.2px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
           mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 80%);
@@ -17,8 +17,8 @@ body:has(.login-wrap)::before {
 body:has(.login-wrap)::after {
   content: "";
   position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse 60% 45% at 50% 35%, rgba(220, 172, 132, .07), transparent 70%),
-              radial-gradient(ellipse 80% 60% at 50% 110%, rgba(78, 21, 28, .9), transparent 70%);
+  background: radial-gradient(ellipse 60% 45% at 50% 35%, rgba(138, 100, 20, .07), transparent 70%),
+              radial-gradient(ellipse 80% 60% at 50% 110%, rgba(122, 31, 53, .9), transparent 70%);
 }
 .login-wrap {
   position: relative; z-index: 1;
@@ -26,7 +26,7 @@ body:has(.login-wrap)::after {
   display: flex; align-items: center; justify-content: center;
   padding: 32px 16px;
   box-sizing: border-box;
-  font-family: "Montserrat", system-ui, sans-serif;
+  font-family: "Public Sans", system-ui, sans-serif;
 }
 .login-form-side {
   display: flex; flex-direction: column; align-items: center;
@@ -49,14 +49,14 @@ body:has(.login-wrap)::after {
   background: linear-gradient(180deg, rgba(15, 52, 55, .92), rgba(9, 38, 40, .94)) !important;
   border: 1px solid transparent !important;
   background-clip: padding-box !important;
-  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .65), 0 0 0 1px rgba(220, 172, 132, .10) !important;
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, .65), 0 0 0 1px rgba(138, 100, 20, .10) !important;
   isolation: isolate;
 }
 /* borda em degrade fino petroleo -> cobre */
 .login-card::before {
   content: "";
   position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
-  background: linear-gradient(135deg, #1f6b6e 0%, rgba(220, 172, 132, .75) 100%);
+  background: linear-gradient(135deg, #1f6b6e 0%, rgba(138, 100, 20, .75) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   pointer-events: none; z-index: -1;
@@ -65,8 +65,8 @@ body:has(.login-wrap)::after {
   display: none !important;
 }
 .login-card h1, .login-card h2, .login-card .login-title {
-  font-family: "Merriweather", Georgia, serif !important;
-  color: #f4efe6 !important;
+  font-family: "Newsreader", Georgia, serif !important;
+  color: #F5F2F2 !important;
   font-weight: 700 !important;
   letter-spacing: -.01em;
 }
@@ -83,31 +83,31 @@ body:has(.login-wrap)::after {
 .login-card .field input,
 .login-card input:not([type=checkbox]):not([type=radio]) {
   background: #0a2629 !important;
-  color: #f4efe6 !important;
+  color: #F5F2F2 !important;
   border: 1px solid rgba(120, 170, 165, .22) !important;
   border-radius: 10px !important;
-  caret-color: #dcac84;
+  caret-color: #8A6414;
   transition: box-shadow .15s ease, border-color .15s ease;
 }
 .login-card input::placeholder { color: #6f8b89 !important; opacity: 1; }
 .login-card input:focus,
 .login-card input:focus-visible {
   outline: none !important;
-  border-color: #dcac84 !important;
-  box-shadow: 0 0 0 3px rgba(220, 172, 132, .35) !important;
+  border-color: #8A6414 !important;
+  box-shadow: 0 0 0 3px rgba(138, 100, 20, .35) !important;
 }
 .login-card .btn, .login-card button[type=submit] {
-  background: linear-gradient(135deg, #e0bd8e 0%, #dcac84 55%, #a8763f 100%) !important;
+  background: linear-gradient(135deg, #e0bd8e 0%, #8A6414 55%, #a8763f 100%) !important;
   color: #0b2b2d !important;
   border: 0 !important;
   border-radius: 10px !important;
   font-weight: 700 !important;
   letter-spacing: .02em;
-  box-shadow: 0 10px 26px -10px rgba(220, 172, 132, .7) !important;
+  box-shadow: 0 10px 26px -10px rgba(138, 100, 20, .7) !important;
   transition: filter .15s ease, transform .15s ease;
 }
 .login-card .btn:hover, .login-card button[type=submit]:hover { filter: brightness(1.06); }
-.login-card .btn:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgba(220, 172, 132, .45) !important; }
+.login-card .btn:focus-visible { outline: none !important; box-shadow: 0 0 0 3px rgba(138, 100, 20, .45) !important; }
 .login-card .btn:active { transform: translateY(1px); }
 
 /* frase de marca no rodape */
@@ -115,7 +115,7 @@ body:has(.login-wrap)::after {
   content: "Faya Barreiros Advocacia \00B7 Direito Tributário";
   position: absolute; left: 0; right: 0; bottom: 18px;
   text-align: center;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Public Sans", sans-serif;
   font-size: 12px; letter-spacing: .06em;
   color: #7d9a97;
   pointer-events: none;
@@ -128,12 +128,12 @@ body:has(.login-wrap)::after {
 
 /* ===================== TEMA CLARO (so html[data-tema="claro"]) ===================== */
 html[data-tema="claro"] {
-  --ss-papel: #f7f3ec;
+  --ss-papel: #F5F2F2;
   --ss-branco: #ffffff;
-  --ss-texto: #4e151c;
+  --ss-texto: #7A1F35;
   --ss-texto-2: #3b5658;
-  --ss-cobre-escuro: #8a5a3c;
-  --ss-borda: rgba(78, 21, 28, .14);
+  --ss-cobre-escuro: #8A6414;
+  --ss-borda: rgba(122, 31, 53, .14);
 }
 html[data-tema="claro"] body {
   background-color: var(--ss-papel) !important;
@@ -156,7 +156,7 @@ html[data-tema="claro"] [style*="color: #fff"],
 html[data-tema="claro"] [style*="color: white"],
 html[data-tema="claro"] [style*="color:#ffffff"],
 html[data-tema="claro"] [style*="color: #ffffff"],
-html[data-tema="claro"] [style*="color: #f4efe6"],
+html[data-tema="claro"] [style*="color: #F5F2F2"],
 html[data-tema="claro"] [style*="color: #e6ecf5"] {
   color: var(--ss-texto) !important;
 }
@@ -171,15 +171,15 @@ html[data-tema="claro"] select {
 html[data-tema="claro"] input:focus,
 html[data-tema="claro"] textarea:focus,
 html[data-tema="claro"] select:focus {
-  border-color: #dcac84 !important;
-  box-shadow: 0 0 0 3px rgba(220, 172, 132, .30) !important;
+  border-color: #8A6414 !important;
+  box-shadow: 0 0 0 3px rgba(138, 100, 20, .30) !important;
   outline: none;
 }
 /* destaque cobre escuro (AA sobre branco) */
 html[data-tema="claro"] a { color: var(--ss-cobre-escuro); }
-html[data-tema="claro"] [style*="color: rgb(220, 172, 132)"],
-html[data-tema="claro"] [style*="color: #dcac84"],
-html[data-tema="claro"] [style*="color:#dcac84"] {
+html[data-tema="claro"] [style*="color: rgb(138, 100, 20)"],
+html[data-tema="claro"] [style*="color: #8A6414"],
+html[data-tema="claro"] [style*="color:#8A6414"] {
   color: var(--ss-cobre-escuro) !important;
 }
 /* tabelas */

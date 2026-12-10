@@ -61,8 +61,8 @@ def cnpj_valido(cnpj: str) -> bool:
 
 def documento_valido(doc: str) -> bool:
     ""
-    c = so_digitos(doc)
-    return cpf_valido(c) if len(c) == 11 else cnpj_valido(c)
+    # Portal do segurado: o acesso e so por CPF (CNPJ nao entra aqui).
+    return cpf_valido(so_digitos(doc))
 
 
 def _sync_cfg():
@@ -134,7 +134,7 @@ def _melhor_cadastro(con, linhas):
 def resolver_cliente(documento: str):
     ""
     c = so_digitos(documento)
-    if len(c) not in (11, 14):
+    if len(c) != 11:   # so CPF: o portal e do segurado
         return None
     with _con() as con:
         candidatos = []

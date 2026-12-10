@@ -1,39 +1,54 @@
-"""Quem pode o quê na tela de Intimações (pacote de Intimações).
+"""Quem pode o que no sistema da Faya Barreiros (escritorio previdenciario, equipe pequena).
 
-Regra: o prazo fatal processual só aparece para a coordenação (papéis 'titular' e 'revisora' da
-juridico/equipe.json, e quem é admin no sistema). O resto da equipe vê o prazo interno. A regra vale no
-backend: a resposta para os outros usuários já sai sem a data; esconder só na tela não basta.
+Papeis da equipe (o login usa Usuario.papel: admin | advogado | usuario; estes papeis sao a funcao):
+- titular (admin): Dra. Faya Barreiros. Ve o prazo fatal, decide os achados, gera pecas, modera, ve o financeiro.
+- operacional: João Vitor. Responsavel pelos prazos e pelas tarefas do dia: ve o prazo fatal e gera pecas de
+  rotina. Nao modera nem decide achados.
+- estagiario: ve so o prazo interno. Nao gera peca nem decide nada sozinho.
+- financeiro: acesso_financeiro fica so com a titular por padrao (o cadastro decide, nao este modulo).
+- parceiro externo: nao tem login neste sistema; entra pelo link de pedido (frente Parcerias).
 
-Pessoas nunca ficam no código: os ids vêm da juridico/equipe.json (mesma fonte de `motor_tarefas.EQUIPE`).
-Escritório solo: a titular ocupa todos os papéis e vê tudo. Quando a equipe crescer, basta apontar o papel
-para a pessoa nova na equipe.json.
+Regra: o prazo fatal processual so aparece para quem VE_FATAL. O resto da equipe ve o prazo interno. A regra vale no
+backend: a resposta para os outros usuarios ja sai sem a data; esconder so na tela nao basta.
+
+Pessoas nunca ficam no codigo: o id da titular e do operacional vem de ESC_USUARIO_TITULAR_ID / ESC_USUARIO_OPERACIONAL_ID
+(.env) ou da juridico/equipe.json (mesma fonte de `motor_tarefas.EQUIPE`). Sem o id configurado, o papel fica vazio
+e so o admin (titular) ve o fatal.
 """
+import os
+
 from .juridico import equipe as _EQ
 
 
-def _ids(*papeis):
-    out = set()
-    for p in papeis:
-        i = _EQ.pessoa_do_papel(p).get('id')
-        if i is not None:
-            try:
-                out.add(int(i))
-            except (TypeError, ValueError):
-                pass
-    return frozenset(out)
+def _id_pessoa(papel, env=None):
+    if env:
+        v = (os.getenv(env) or '').strip()
+        if v.lstrip('-').isdigit():
+            return int(v)
+    i = _EQ.pessoa_do_papel(papel).get('id')
+    try:
+        return int(i) if i is not None else None
+    except (TypeError, ValueError):
+        return None
 
 
-TITULAR = _EQ.pessoa_do_papel('titular').get('id')
-REVISORA = _EQ.pessoa_do_papel('revisora').get('id')
-CONTROLADORIA = _EQ.pessoa_do_papel('controladoria_humana').get('id')
-FINANCEIRO = _EQ.pessoa_do_papel('financeiro').get('id')
+def _ids(*ids):
+    return frozenset(int(i) for i in ids if i is not None)
 
-VE_FATAL = _ids('titular', 'revisora')
-DECIDE_ACHADO = _ids('titular', 'revisora')
-GERA_PECA = _ids('titular', 'revisora', 'producao', 'controladoria_humana')
-VE_RELATORIO_CONFERIDAS = _ids('titular', 'revisora', 'controladoria_humana')
+
+TITULAR = _id_pessoa('titular', 'ESC_USUARIO_TITULAR_ID')
+OPERACIONAL = _id_pessoa('operacional', 'ESC_USUARIO_OPERACIONAL_ID')
+# nomes antigos, mantidos para quem importa: no escritorio solo tudo e a titular
+REVISORA = TITULAR
+CONTROLADORIA = TITULAR
+FINANCEIRO = TITULAR
+
+VE_FATAL = _ids(TITULAR, OPERACIONAL)
+DECIDE_ACHADO = _ids(TITULAR)
+GERA_PECA = _ids(TITULAR, OPERACIONAL)
+VE_RELATORIO_CONFERIDAS = _ids(TITULAR)
 # quem modera o que esta em teste (liberar peca, aprovar analise, licoes da conferencia): a titular
-MODERA = _ids('titular')
+MODERA = _ids(TITULAR)
 
 
 def _id(user):

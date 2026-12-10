@@ -1,4 +1,10 @@
 # -*- coding: utf-8 -*-
+# ============================================================================
+# NAO SE APLICA AO SISTEMA FAYA BARREIROS (previdenciario). DESLIGADO.
+# Robo herdado da operacao tributaria/Santos & Soares: o relatorio do dia referencia
+# a esteira e as rotinas da base antiga. Fora do crontab. Nao roda sem a variavel
+# FISCAL_DIARIO_ATIVO=1 (guarda logo abaixo). Nao apagar: fica de referencia.
+# ============================================================================
 """O Fiscal dos Fluxos entrega o relatorio do dia para a dona das tarefas, as 11h.
 
 O fiscal (SISTEMA/backend/app/fiscal.py) varre a operacao e aponta o que vai dar problema: card
@@ -97,6 +103,9 @@ def rodar(con):
 
 
 def main(argv=None):
+    if os.getenv('FISCAL_DIARIO_ATIVO') != '1':
+        print('fiscal_diario.py desligado para o Faya Barreiros (nao se aplica). Use FISCAL_DIARIO_ATIVO=1 para forcar.')
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument('--entregar', action='store_true')
     ap.add_argument('--forcar', action='store_true', help='entrega mesmo fora de dia util')

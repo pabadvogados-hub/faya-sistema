@@ -8,12 +8,13 @@ _TIPO = re.compile(r'(audi.ncia|per.cia|sess.o\s+de\s+julgamento|julgamento)', r
 
 
 PREPARO = {
-    'Audiência una': 'A empresa precisa levar preposto e testemunhas.',
-    'Audiência de instrução': 'A empresa precisa levar preposto e testemunhas.',
+    'Audiência una': 'O escritorio orienta antes da audiencia se voce precisa levar testemunhas.',
+    'Audiência de instrução': 'O escritorio orienta antes da audiencia se voce precisa levar testemunhas.',
     'Encerramento da instrução': 'Fase de provas se encerra. Em regra não há '
                                  'testemunha a levar.',
-    'Perícia': 'O perito examina o que foi pedido. A empresa costuma acompanhar '
-               'com assistente técnico.',
+    'Perícia': 'O perito examina voce. Leve documentos, laudos e exames em ordem de data, '
+               'chegue com antecedencia e fale a verdade sobre os sintomas. O material de '
+               'orientacao esta na aba Meu benefício.',
     'Audiência de conciliação': 'Tentativa de acordo. Exige preposto com poderes '
                                 'para negociar.',
     'Sessão de julgamento': 'O tribunal julga o recurso. Não exige presença.',

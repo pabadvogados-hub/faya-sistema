@@ -4,30 +4,30 @@
 
 /* Coluna: fundo em degrau de petroleo, rolagem suave */
 html.esc-id div[style*="flex: 0 0 250px"] {
-  background: linear-gradient(180deg, #3a0d12 0%, #2a0b0f 100%) !important;
-  border: 1px solid rgba(220, 172, 132, 0.14) !important;
+  background: linear-gradient(180deg, #F1E3E7 0%, #4A0E20 100%) !important;
+  border: 1px solid rgba(138, 100, 20, 0.14) !important;
   border-radius: 12px !important;
-  box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.04), 0 10px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: inset 0 1px 0 rgba(245, 242, 242, 0.04), 0 10px 24px rgba(0, 0, 0, 0.18);
   scrollbar-width: thin;
-  scrollbar-color: rgba(220, 172, 132, 0.35) transparent;
+  scrollbar-color: rgba(138, 100, 20, 0.35) transparent;
   scroll-behavior: smooth;
 }
 html.esc-id div[style*="flex: 0 0 250px"]:hover {
-  border-color: rgba(220, 172, 132, 0.24) !important;
+  border-color: rgba(138, 100, 20, 0.24) !important;
 }
 
 /* Cabecalho: linha separadora; nome em destaque; contador em pilula mono; ponto de cor da etapa */
 html.esc-id div[style*="flex: 0 0 250px"] > div:first-child {
-  border-bottom: 1px solid rgba(220, 172, 132, 0.16);
+  border-bottom: 1px solid rgba(138, 100, 20, 0.16);
 }
 html.esc-id div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(1) {
-  box-shadow: 0 0 0 3px rgba(78, 21, 28, 0.9), 0 0 10px rgba(220, 172, 132, 0.45);
+  box-shadow: 0 0 0 3px rgba(122, 31, 53, 0.9), 0 0 10px rgba(138, 100, 20, 0.45);
 }
 html.esc-id div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(2) {
-  font-family: "Merriweather", Georgia, serif !important;
+  font-family: "Newsreader", Georgia, serif !important;
   font-weight: 700 !important;
   font-size: 13px !important;
-  color: #f4efe6;
+  color: #F5F2F2;
   letter-spacing: 0.01em;
 }
 html.esc-id div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(3) {
@@ -35,8 +35,8 @@ html.esc-id div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(3) 
   font-size: 11px !important;
   letter-spacing: 0.04em;
   border-radius: 999px !important;
-  background: rgba(220, 172, 132, 0.12) !important;
-  color: #efd6b8 !important;
+  background: rgba(138, 100, 20, 0.12) !important;
+  color: #A67C1E !important;
   padding: 1px 8px !important;
   min-width: 22px;
   text-align: center;
@@ -50,42 +50,42 @@ html.esc-id div[style*="flex: 0 0 250px"] > div:first-child button:hover {
 
 /* Cartao do lead: hierarquia, hover com elevacao e borda cobre fina */
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] {
-  background: linear-gradient(180deg, rgba(15, 51, 53, 0.95), rgba(42, 11, 15, 0.95)) !important;
-  border: 1px solid rgba(244, 239, 230, 0.08) !important;
+  background: linear-gradient(180deg, rgba(241, 227, 231, 0.95), rgba(74, 14, 32, 0.95)) !important;
+  border: 1px solid rgba(245, 242, 242, 0.08) !important;
   border-radius: 10px !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"]:hover {
   transform: translateY(-2px);
-  border-color: rgba(220, 172, 132, 0.55) !important;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(220, 172, 132, 0.12);
+  border-color: rgba(138, 100, 20, 0.55) !important;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(138, 100, 20, 0.12);
 }
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"]:focus-visible {
-  outline: 2px solid #dcac84;
+  outline: 2px solid #8A6414;
   outline-offset: 2px;
 }
 /* nome do lead */
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:first-child div[style*="font-weight: 600"] {
-  font-family: "Montserrat", system-ui, sans-serif !important;
+  font-family: "Public Sans", system-ui, sans-serif !important;
   font-weight: 700 !important;
-  color: #f4efe6 !important;
+  color: #F5F2F2 !important;
 }
 /* data do cartao: mono pequeno */
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:first-child div[style*="font-size: 11px"] {
   font-family: "JetBrains Mono", "Consolas", monospace !important;
   font-size: 10.5px !important;
-  color: rgba(244, 239, 230, 0.5) !important;
+  color: rgba(245, 242, 242, 0.5) !important;
 }
 /* linha secundaria: discreta */
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:nth-child(2) {
-  color: rgba(244, 239, 230, 0.6) !important;
+  color: rgba(245, 242, 242, 0.6) !important;
 }
 /* etiquetas: cobre/petroleo, sem roxo */
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:nth-child(3) > span {
-  background: rgba(220, 172, 132, 0.10) !important;
-  color: #efd6b8 !important;
-  border: 1px solid rgba(220, 172, 132, 0.28) !important;
+  background: rgba(138, 100, 20, 0.10) !important;
+  color: #A67C1E !important;
+  border: 1px solid rgba(138, 100, 20, 0.28) !important;
   font-family: "JetBrains Mono", "Consolas", monospace !important;
   font-size: 10px !important;
   letter-spacing: 0.02em;
@@ -94,12 +94,12 @@ html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:nth-child(3) 
 html.esc-id div[style*="flex: 0 0 250px"] [draggable="true"] > div:last-child {
   font-family: "JetBrains Mono", "Consolas", monospace;
   font-size: 10.5px;
-  color: rgba(244, 239, 230, 0.55);
+  color: rgba(245, 242, 242, 0.55);
 }
 
 /* Estado vazio: a aparencia (icone + texto) ja vem do ss-acabamento.css. Aqui so o contorno tracejado. */
 html.esc-id div[style*="flex: 0 0 250px"] div[style*="text-align: center"][style*="padding: 14px 0px"] {
-  border: 1px dashed rgba(220, 172, 132, 0.22);
+  border: 1px dashed rgba(138, 100, 20, 0.22);
   border-radius: 10px;
   margin: 12px 10px;
 }
@@ -107,7 +107,7 @@ html.esc-id div[style*="flex: 0 0 250px"] div[style*="text-align: center"][style
 /* Foco visivel nos botoes do CRM */
 html.esc-id div[style*="flex: 0 0 250px"] button:focus-visible,
 html.esc-id .pt-add-btn:focus-visible {
-  outline: 2px solid #dcac84;
+  outline: 2px solid #8A6414;
   outline-offset: 2px;
 }
 

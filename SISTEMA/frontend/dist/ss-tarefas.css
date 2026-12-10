@@ -5,8 +5,8 @@
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table th {
   font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
   font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--cm-ink-3, #aaa096); font-weight: 500;
-  border-bottom: 1px solid var(--cm-borda, rgba(220,172,132,.15)) !important;
+  color: var(--cm-ink-3, #6F5E63); font-weight: 500;
+  border-bottom: 1px solid var(--cm-borda, rgba(138, 100, 20,.15)) !important;
 }
 
 /* ---------------------------------------------------------- LINHA: hover com leve realce */
@@ -14,19 +14,19 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   transition: background-color .16s ease, box-shadow .16s ease;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody tr:hover {
-  background-color: rgba(220, 172, 132, .055) !important;
-  box-shadow: inset 2px 0 0 rgba(220, 172, 132, .55);
+  background-color: rgba(138, 100, 20, .055) !important;
+  box-shadow: inset 2px 0 0 rgba(138, 100, 20, .55);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td {
-  border-bottom: 1px solid var(--cm-borda, rgba(220,172,132,.10)) !important;
+  border-bottom: 1px solid var(--cm-borda, rgba(138, 100, 20,.10)) !important;
 }
 
 /* ---------------------------------------------------------- HIERARQUIA: titulo forte, partes discretas */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(2) {
-  color: var(--cm-ink, #f4efe6);
+  color: var(--cm-ink, #F5F2F2);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(3) {
-  color: var(--cm-ink-2, #c4bbb0); font-size: 12px; letter-spacing: .02em;
+  color: var(--cm-ink-2, #8A7A7F); font-size: 12px; letter-spacing: .02em;
 }
 
 /* ---------------------------------------------------------- PRAZOS EM MONO */
@@ -40,15 +40,15 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5):not(:empty) > * {
   display: inline-block; padding: 2px 8px; border-radius: 999px;
   border: 1px solid rgba(220, 80, 70, .45); background: rgba(185, 28, 28, .16);
-  color: #ffb4a9 !important; font-weight: 600;
+  color: #A3262F !important; font-weight: 600;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:nth-child(5):not(:empty) {
-  color: #ffb4a9;
+  color: #A3262F;
 }
 
 /* ---------------------------------------------------------- CHECKBOX E ICONES: bem visiveis */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table input[type=checkbox] {
-  accent-color: #dcac84; width: 15px; height: 15px; cursor: pointer;
+  accent-color: #8A6414; width: 15px; height: 15px; cursor: pointer;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .content table tbody td:first-child {
   white-space: nowrap;
@@ -62,16 +62,16 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 
 /* ---------------------------------------------------------- TEMA CLARO */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table th {
-  color: #56696b;
+  color: #6F5E63;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(2) {
-  color: #4e151c;
+  color: #7A1F35;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(3) {
   color: #3c5759;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody td:nth-child(5):not(:empty) > * {
-  color: #9b1c1c !important; background: rgba(185, 28, 28, .08); border-color: rgba(185, 28, 28, .35);
+  color: #A3262F !important; background: rgba(185, 28, 28, .08); border-color: rgba(185, 28, 28, .35);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] .content table tbody tr:hover {
   background-color: rgba(156, 106, 53, .07) !important;

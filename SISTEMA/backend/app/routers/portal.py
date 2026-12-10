@@ -170,7 +170,7 @@ async def pedir_codigo(req: PedidoCodigo, request: Request):
     if _conta('doc:' + doc) >= LIMITE_PEDIDOS_DOC or _conta('ip:' + ip) >= LIMITE_PEDIDOS_IP:
         raise HTTPException(429, 'Muitas tentativas. Espere alguns minutos.')
     if not dados.documento_valido(doc):
-        raise HTTPException(400, 'Digite um CPF ou CNPJ valido.')
+        raise HTTPException(400, 'Digite um CPF valido, so os numeros.')
 
     _registra('doc:' + doc, 'ip:' + ip)
     cliente = await asyncio.to_thread(dados.resolver_cliente, doc)
@@ -402,6 +402,16 @@ async def me(tela: int = 0, cliente: dict = Depends(cliente_atual)):
             'processos': itens,
             'desbloqueio': [],
             'financeiro': await asyncio.to_thread(_situacao_fin, cliente)}
+
+
+@router.get('/previdenciario')
+async def previdenciario_do_segurado(cliente: dict = Depends(cliente_atual)):
+    """Andamento no INSS e na Justica, orientacoes de pericia, documentos e contrato."""
+    from ..portal import previdenciario as prev
+    processos = await asyncio.to_thread(dados.processos_do_cliente, cliente)
+    processos = await asyncio.to_thread(_so_com_historico, cliente, processos)
+    whats = await asyncio.to_thread(dados.whatsapp_escritorio)
+    return prev.pacote(processos, whats)
 
 
 def _situacao_fin(cliente):

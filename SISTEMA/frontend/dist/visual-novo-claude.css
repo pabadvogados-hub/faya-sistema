@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap");
 
 /* ==========================================================================
    CLAUDE - layout da Faya Barreiros com a cara do claude.ai.
@@ -14,40 +14,40 @@
 
 /* ------------------------------------------------------------------ TOKENS */
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] {
-  --cl-serif: "Merriweather", "Merriweather", Georgia, "Times New Roman", serif;
-  --cl-sans: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --cl-serif: "Newsreader", "Newsreader", Georgia, "Times New Roman", serif;
+  --cl-sans: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --at-serif: var(--cl-serif);
   --at-sans: var(--cl-sans);
 
   /* escuro (o claro abaixo e o padrao da variante) */
-  --cl-bg: #262624;
-  --cl-side: #2a0b0f;
-  --cl-side-hover: #3a0d12;
-  --cl-side-ativo: #3a0d12;
+  --cl-bg: #2A1A1E;
+  --cl-side: #4A0E20;
+  --cl-side-hover: #F1E3E7;
+  --cl-side-ativo: #F1E3E7;
   --cl-papel: #30302E;
-  --cl-papel-2: #3a0d12;
+  --cl-papel-2: #F1E3E7;
   --cl-borda: #3E3D38;
   --cl-borda-forte: #57564F;
-  --cl-ink: #f6ece0;               /* 14:1 sobre #262624 */
+  --cl-ink: #F5F2F2;               /* 14:1 sobre #2A1A1E */
   --cl-ink-2: #C2C0B6;             /* 9:1 */
   --cl-ink-3: #A6A39A;             /* 6:1 */
   --cl-acento: #D97757;            /* botao cheio com tinta escura */
   --cl-acento-hover: #E08A6C;
-  --cl-acento-tinta: #2a0b0f;
-  --cl-acento-texto: #E8977A;      /* 6,3:1 sobre #262624 */
+  --cl-acento-tinta: #4A0E20;
+  --cl-acento-texto: #E8977A;      /* 6,3:1 sobre #2A1A1E */
   --cl-acento-suave: rgba(217, 119, 87, .16);
   --cl-sombra: none;
   --cl-sombra-pop: 0 18px 40px -16px rgba(0, 0, 0, .6);
 
-  --vv-fundo: var(--cl-bg); --vv-fundo-2: var(--cl-bg); --vv-fundo-3: #22221F; --vv-fundo-4: #2a0b0f;
-  --vv-sup-1: #3a0d12; --vv-sup-1b: #3a0d12; --vv-sup-2: var(--cl-papel); --vv-sup-3: #3a0d12; --vv-sup-5: #3a0d12;
+  --vv-fundo: var(--cl-bg); --vv-fundo-2: var(--cl-bg); --vv-fundo-3: #22221F; --vv-fundo-4: #4A0E20;
+  --vv-sup-1: #F1E3E7; --vv-sup-1b: #F1E3E7; --vv-sup-2: var(--cl-papel); --vv-sup-3: #F1E3E7; --vv-sup-5: #F1E3E7;
   --vv-ativo: var(--cl-side-ativo);
   --vv-cart-a: var(--cl-papel); --vv-cart-b: var(--cl-papel); --vv-cart-c: var(--cl-papel); --vv-cart-d: var(--cl-papel);
   --vv-borda: var(--cl-borda);
   --vv-txt: var(--cl-ink); --vv-txt-forte: #FFFFFF; --vv-txt-2: #EEECE4; --vv-txt-3: #D9D6CC;
   --vv-txt-4: var(--cl-ink-2); --vv-txt-5: var(--cl-ink-2); --vv-txt-6: var(--cl-ink-3);
   --vv-side-mud: var(--cl-ink-2);
-  --vv-azul: var(--cl-acento-texto); --vv-azul-2: var(--cl-acento-hover); --vv-azul-3: var(--cl-acento); --vv-azul-4: #B5573A;
+  --vv-azul: var(--cl-acento-texto); --vv-azul-2: var(--cl-acento-hover); --vv-azul-3: var(--cl-acento); --vv-azul-4: #9A2E48;
   --hair: var(--cl-borda);
   --hair-on: var(--cl-borda-forte);
 
@@ -74,34 +74,34 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] {
   --surface: var(--cl-papel);
   --surface-solid: var(--cl-papel);
   --border: var(--cl-borda);
-  --border-soft: rgba(246, 236, 224, .06);
+  --border-soft: rgba(245, 242, 242, .06);
   color-scheme: dark;
 }
 
 /* claro: creme quente do claude.ai */
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] {
-  --cl-bg: #f6ece0;
+  --cl-bg: #F5F2F2;
   --cl-side: #F3F1EA;
   --cl-side-hover: #EAE7DD;
   --cl-side-ativo: #E6E2D6;
   --cl-papel: #FFFFFF;
-  --cl-papel-2: #F5F4ED;
+  --cl-papel-2: #F5F2F2;
   --cl-borda: #E8E6DC;
   --cl-borda-forte: #D1CEC2;
-  --cl-ink: #141413;               /* 18:1 sobre #f6ece0 */
+  --cl-ink: #141413;               /* 18:1 sobre #F5F2F2 */
   --cl-ink-2: #5E5D59;             /* 6,4:1 */
   --cl-ink-3: #6F6E69;             /* 5:1 */
   --cl-acento: #C96442;            /* terracota do Claude */
-  --cl-acento-hover: #B5573A;
+  --cl-acento-hover: #9A2E48;
   --cl-acento-tinta: #FFFFFF;
   --cl-acento-texto: #A64D2F;      /* 5,6:1 sobre o creme */
   --cl-acento-suave: rgba(201, 100, 66, .10);
   --cl-sombra: 0 1px 2px rgba(20, 20, 19, .04);
   --cl-sombra-pop: 0 18px 40px -18px rgba(20, 20, 19, .22);
 
-  --vv-fundo-3: #F5F4ED; --vv-fundo-4: #EFEDE4;
-  --vv-sup-1: #FFFFFF; --vv-sup-1b: #f6ece0; --vv-sup-3: #F0EEE6; --vv-sup-5: #F5F4ED;
-  --vv-txt-forte: #0B0B0A; --vv-txt-2: #2a0b0f; --vv-txt-3: #3D3C38;
+  --vv-fundo-3: #F5F2F2; --vv-fundo-4: #EFEDE4;
+  --vv-sup-1: #FFFFFF; --vv-sup-1b: #F5F2F2; --vv-sup-3: #F0EEE6; --vv-sup-5: #F5F2F2;
+  --vv-txt-forte: #0B0B0A; --vv-txt-2: #4A0E20; --vv-txt-3: #3D3C38;
   --border-soft: rgba(20, 20, 19, .05);
   color-scheme: light;
 }
@@ -228,7 +228,7 @@ html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade]
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] .panel[style*="flex: 0 0 320px"] > button div[style*="font-size: 12.5px"] { color: var(--vv-txt-4) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="var(--bubble-us)"],
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: #efe6d8 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(220, 172, 132, .35) !important;
+  background: #efe6d8 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(138, 100, 20, .35) !important;
 }
 
 /* ajustes Claude por cima dos trechos herdados */
@@ -281,7 +281,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sideba
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-mark { display: none !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws::before {
   content: ""; display: block; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px;
-  background: #4e151c url("/logo-esc-simbolo.svg") center / 20px no-repeat;
+  background: #7A1F35 url("/logo-esc-simbolo.svg") center / 20px no-repeat;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-info { display: flex; flex-direction: column; min-width: 0; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-info b {
@@ -455,7 +455,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-
   padding: 36px 34px 30px !important;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card::after { display: none !important; }
-html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .form-logo { border-radius: 12px !important; background: #4e151c !important; padding: 8px; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .form-logo { border-radius: 12px !important; background: #7A1F35 !important; padding: 8px; box-shadow: none !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card h2 {
   font-family: var(--cl-serif) !important; font-weight: 400 !important; font-size: 34px !important; line-height: 1.15 !important;
   letter-spacing: -.015em !important; color: var(--cl-ink) !important; -webkit-text-fill-color: currentColor !important; background: none !important;
@@ -477,7 +477,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .conten
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio { padding: 7vh 0 10px; text-align: center; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio .cl-marca {
   display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 12px;
-  background: #4e151c url("/logo-esc-simbolo.svg") center / 28px no-repeat;
+  background: #7A1F35 url("/logo-esc-simbolo.svg") center / 28px no-repeat;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio h2 {
   margin: 0 0 26px !important; font-family: var(--cl-serif) !important; font-weight: 400 !important;

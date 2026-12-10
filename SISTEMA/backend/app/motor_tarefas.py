@@ -1776,7 +1776,7 @@ def entregar_consultoria(c, tarefa_relatorio_id, titulo, relatorio, links=None, 
     if _tem_tabela(c, 'casos'):
         cur = c.execute(
             "INSERT INTO casos (titulo, tipo, area, cliente_nome, responsavel, responsavel_id, status, notas, criado_por, "
-            "criado_em, atualizado_em, conversa_id, origem) VALUES (?, 'consultoria', 'Trabalhista', ?, ?, ?, 'ativo', ?, ?, ?, ?, ?, ?)",
+            "criado_em, atualizado_em, conversa_id, origem) VALUES (?, 'consultoria', 'PREVIDENCIARIO', ?, ?, ?, 'ativo', ?, ?, ?, ?, ?, ?)",
             (titulo, t.get('cliente'), fl['nome'], fl['id'], (t.get('descricao') or '')[:3000], por, agora, agora,
              t.get('conversa_id'), 'canal central'))
         caso_id = cur.lastrowid

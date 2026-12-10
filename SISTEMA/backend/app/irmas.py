@@ -1,4 +1,4 @@
-"""Publicações irmãs (item 4 do pacote de Intimações, respostas 6 e 7 da seção 10.1).
+"""Publicações irmãs (intimações: DJEN, LegalMail e afins).
 
 O DJEN manda uma cópia por intimado: a mesma decisão chega duas ou três vezes no mesmo processo. Irmãs são
 publicações do mesmo processo, com o mesmo ato e até 3 dias úteis de diferença (decisão diferente no mesmo processo não pode sumir do alarme).

@@ -272,13 +272,13 @@ def lembrete_consulta(marco, nome, data_iso, hora='', modalidade='presencial', l
 
 # ------------------------------------------------------------------ audiência e perícia
 ORIENTACOES = {
-    # (tipo, area) -> lista; area None = qualquer. Escritório tributário: audiência só em contencioso judicial.
-    ('audiencia', A.CONTENCIOSO): [
-        'Leve documento com foto (RG ou CNH) e o CNPJ ou o contrato social da empresa.',
-        'Leve os papéis do processo que tiver (auto de infração, intimação, execução).',
-        'Chegue com 40 minutos de antecedência.',
-        'Use roupa discreta.',
-        'Se a outra parte puxar conversa sobre acordo, não feche nada sem falar com a %s.',
+    # (tipo, area) -> lista; area None = qualquer. Escritório previdenciário: perícia é a orientação principal.
+    ('pericia', A.INCAPACIDADE): [
+        'Leve documento com foto (RG ou CNH), CPF e todos os laudos, exames e receitas originais, em ordem de data.',
+        'Leve o relatório do médico assistente dizendo desde quando você não consegue trabalhar.',
+        'Chegue com 30 minutos de antecedência.',
+        'Conte com sinceridade o que você sente no dia a dia. Não aumente nem diminua.',
+        'Se não puder ir, avise o escritório antes: faltar sem justificativa pode encerrar o pedido.',
     ],
     ('audiencia', None): [
         'Leve documento com foto (RG ou CNH).',

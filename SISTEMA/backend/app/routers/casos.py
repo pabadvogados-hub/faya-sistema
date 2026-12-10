@@ -8,7 +8,7 @@ ainda nao foi distribuido. Tudo isso e CASO.
 O processo judicial e um ESTADO do caso, nao outra entidade:
 
     CASO (sempre existe)
-      +- tipo: CONSULTORIA | CONTENCIOSO | REVISAO CONTRATUAL | LEAD | PARECER...
+      +- tipo: CONSULTORIA | CONTENCIOSO | PLANEJAMENTO | LEAD | PARECER...
       +- cliente, responsavel, honorarios, pasta, anotacoes, TAREFAS
       +- ao DISTRIBUIR: ganha numero, tribunal, orgao, valor da causa, fase
          e so entao passa a casar com o SYNC e com as intimacoes
@@ -37,11 +37,10 @@ _DB = str(Path(__file__).resolve().parents[2] / "sistema_esc.db")
 # Ponto de partida. A tela oferece estes e aceita digitar outro - os que a
 # equipe usar entram sozinhos na lista (mesma ideia dos tipos de tarefa).
 TIPOS_PADRAO = [
-    "CONTENCIOSO", "CONSULTORIA", "REVISAO CONTRATUAL", "PARECER",
-    "LEAD", "ACORDO EXTRAJUDICIAL", "ADMINISTRATIVO",
+    "CONTENCIOSO", "ADMINISTRATIVO", "CONSULTORIA", "PARECER", "PLANEJAMENTO",
+    "DEMANDA DE PARCEIRO", "LEAD",
 ]
-AREAS_PADRAO = ["FAMILIA E SUCESSOES", "IMOBILIARIO", "CIVEL", "CONSUMIDOR", "TRABALHISTA",
-                "PREVIDENCIARIO", "EMPRESARIAL"]
+AREAS_PADRAO = ["PREVIDENCIARIO", "CALCULOS"]
 STATUS = ("ativo", "encerrado", "arquivado")
 
 

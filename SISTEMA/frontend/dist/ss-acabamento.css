@@ -2,45 +2,45 @@
    Escopo: layout "comando" + identidade advp. NAO move nada: so cor, fundo, sombra, borda,
    transicao, foco e tipografia de rotulos. Seletor com atributos repetidos para ganhar
    das regras de visual-novo-comando.css e identidade-advp.css, qualquer que seja a ordem.
-   Cores da marca: petroleo #4e151c (fundos derivados), cobre #dcac84, creme #f4efe6.
+   Cores da marca: petroleo #7A1F35 (fundos derivados), cobre #8A6414, creme #F5F2F2.
    Contraste: texto principal >= 4,5:1 (AA) sobre as superficies definidas aqui. */
 
 /* ---------------------------------------------------------- TOKENS: ESCURO */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="escuro"] {
-  --cm-bg: #06191a;                 /* fundo: petroleo profundo (~#06191a) */
+  --cm-bg: #171114;                 /* fundo: petroleo profundo (~#171114) */
   --cm-sup: #0a2426;                /* barra lateral e topo (degrau 1) */
-  --cm-sup-2: #34101a;              /* cartoes (degrau 2) */
+  --cm-sup-2: #4A0E20;              /* cartoes (degrau 2) */
   --cm-sup-3: #5a1a22;              /* hover e campos elevados (degrau 3) */
   --cm-vidro: rgba(14, 46, 48, .72);
   --cm-vidro-forte: rgba(10, 36, 38, .92);
-  --cm-borda: rgba(220, 172, 132, .15);
-  --cm-borda-on: rgba(220, 172, 132, .40);
+  --cm-borda: rgba(138, 100, 20, .15);
+  --cm-borda-on: rgba(138, 100, 20, .40);
   --cm-brilho: #3aa39b;             /* brilho da marca (uso sutil) */
-  --cm-ink: #f4efe6;                /* creme: 14:1 sobre #06191a */
-  --cm-ink-2: #c4bbb0;              /* ~7:1 sobre #34101a */
-  --cm-ink-3: #aaa096;              /* ~5:1 sobre #34101a */
-  --cm-grade: rgba(220, 172, 132, .075);
-  --cm-halo: rgba(47, 143, 138, .20);
-  --cm-sombra: 0 1px 0 rgba(244, 239, 230, .035) inset, 0 18px 40px -24px rgba(0, 0, 0, .75);
-  --cm-sombra-pop: 0 26px 60px -22px rgba(0, 0, 0, .9), 0 0 0 1px rgba(220, 172, 132, .18);
-  --cm-glow: 0 0 0 1px rgba(47, 143, 138, .40), 0 0 24px -6px rgba(47, 143, 138, .55);
+  --cm-ink: #F5F2F2;                /* creme: 14:1 sobre #171114 */
+  --cm-ink-2: #8A7A7F;              /* ~7:1 sobre #4A0E20 */
+  --cm-ink-3: #6F5E63;              /* ~5:1 sobre #4A0E20 */
+  --cm-grade: rgba(138, 100, 20, .075);
+  --cm-halo: rgba(47, 107, 74, .20);
+  --cm-sombra: 0 1px 0 rgba(245, 242, 242, .035) inset, 0 18px 40px -24px rgba(0, 0, 0, .75);
+  --cm-sombra-pop: 0 26px 60px -22px rgba(0, 0, 0, .9), 0 0 0 1px rgba(138, 100, 20, .18);
+  --cm-glow: 0 0 0 1px rgba(47, 107, 74, .40), 0 0 24px -6px rgba(47, 107, 74, .55);
 }
 
 /* ---------------------------------------------------------- TOKENS: CLARO */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="claro"] {
-  --cm-bg: #f7f3ec;                 /* papel creme */
-  --cm-sup: #fdfbf7;
+  --cm-bg: #F5F2F2;                 /* papel creme */
+  --cm-sup: #FBF9F9;
   --cm-sup-2: #ffffff;
-  --cm-sup-3: #efe8dc;
-  --cm-ink: #4e151c;                /* petroleo como texto: 12:1 sobre o papel */
+  --cm-sup-3: #ECE6E7;
+  --cm-ink: #7A1F35;                /* petroleo como texto: 12:1 sobre o papel */
   --cm-ink-2: #3c5759;              /* 7:1 */
-  --cm-ink-3: #56696b;              /* 5,3:1 */
-  --cm-ouro: #8a5a3c;               /* cobre escuro: 4,8:1 sobre branco */
-  --cm-borda: rgba(78, 21, 28, .13);
+  --cm-ink-3: #6F5E63;              /* 5,3:1 */
+  --cm-ouro: #8A6414;               /* cobre escuro: 4,8:1 sobre branco */
+  --cm-borda: rgba(122, 31, 53, .13);
   --cm-borda-on: rgba(156, 106, 53, .45);
-  --cm-grade: rgba(78, 21, 28, .05);
-  --cm-halo: rgba(47, 143, 138, .10);
-  --cm-sombra: 0 1px 2px rgba(78, 21, 28, .05), 0 12px 30px -22px rgba(78, 21, 28, .30);
+  --cm-grade: rgba(122, 31, 53, .05);
+  --cm-halo: rgba(47, 107, 74, .10);
+  --cm-sombra: 0 1px 2px rgba(122, 31, 53, .05), 0 12px 30px -22px rgba(122, 31, 53, .30);
 }
 
 /* ---------------------------------------------------------- FUNDO EM CAMADAS */
@@ -48,7 +48,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   background-color: var(--cm-bg) !important;
   background-image:
     radial-gradient(1100px 560px at 74% -180px, var(--cm-halo), transparent 70%),
-    radial-gradient(760px 420px at -4% 108%, rgba(220, 172, 132, .07), transparent 70%),
+    radial-gradient(760px 420px at -4% 108%, rgba(138, 100, 20, .07), transparent 70%),
     radial-gradient(circle at 1px 1px, var(--cm-grade) 1px, transparent 1.4px) !important;
   background-size: auto, auto, 22px 22px !important;
   background-attachment: fixed;
@@ -61,35 +61,35 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 
 /* ---------------------------------------------------------- BARRA LATERAL */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .sidebar {
-  background: linear-gradient(180deg, rgba(14, 46, 48, .96), rgba(6, 25, 26, .98)) !important;
-  border-right: 1px solid rgba(220, 172, 132, .12) !important;
-  box-shadow: 1px 0 0 rgba(47, 143, 138, .10), 18px 0 40px -28px rgba(0, 0, 0, .8);
+  background: linear-gradient(180deg, rgba(14, 46, 48, .96), rgba(23, 17, 20, .98)) !important;
+  border-right: 1px solid rgba(138, 100, 20, .12) !important;
+  box-shadow: 1px 0 0 rgba(47, 107, 74, .10), 18px 0 40px -28px rgba(0, 0, 0, .8);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .sidebar .nav-item {
   transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .sidebar .nav-item:hover {
-  background: rgba(220, 172, 132, .09) !important;
-  box-shadow: inset 0 0 0 1px rgba(220, 172, 132, .16);
+  background: rgba(138, 100, 20, .09) !important;
+  box-shadow: inset 0 0 0 1px rgba(138, 100, 20, .16);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .sidebar .nav-item.active {
-  background: linear-gradient(135deg, rgba(220, 172, 132, .20), rgba(47, 143, 138, .10)) !important;
-  box-shadow: inset 0 0 0 1px rgba(220, 172, 132, .34);
+  background: linear-gradient(135deg, rgba(138, 100, 20, .20), rgba(47, 107, 74, .10)) !important;
+  box-shadow: inset 0 0 0 1px rgba(138, 100, 20, .34);
 }
 /* ponto vivo no item ativo (absoluto: nao altera a caixa do item) */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .sidebar .nav-item.active::after {
   content: ""; position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--cm-ouro-claro); box-shadow: 0 0 0 2px rgba(220, 172, 132, .18), 0 0 8px rgba(220, 172, 132, .75);
+  background: var(--cm-ouro-claro); box-shadow: 0 0 0 2px rgba(138, 100, 20, .18), 0 0 8px rgba(138, 100, 20, .75);
 }
 
 /* ---------------------------------------------------------- TOPO */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .topbar {
-  background: linear-gradient(180deg, rgba(10, 36, 38, .94), rgba(6, 25, 26, .80)) !important;
+  background: linear-gradient(180deg, rgba(10, 36, 38, .94), rgba(23, 17, 20, .80)) !important;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .topbar::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, rgba(47, 143, 138, .55), rgba(220, 172, 132, .45) 45%, rgba(220, 172, 132, .06) 100%);
+  background: linear-gradient(90deg, rgba(47, 107, 74, .55), rgba(138, 100, 20, .45) 45%, rgba(138, 100, 20, .06) 100%);
 }
 
 /* ---------------------------------------------------------- CARTOES: borda em degrade fino */
@@ -99,19 +99,19 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
   border: 1px solid transparent !important;
   background:
     linear-gradient(180deg, var(--cm-sup-2), var(--cm-sup)) padding-box,
-    linear-gradient(135deg, rgba(47, 143, 138, .58), rgba(220, 172, 132, .40) 58%, rgba(220, 172, 132, .10)) border-box !important;
+    linear-gradient(135deg, rgba(47, 107, 74, .58), rgba(138, 100, 20, .40) 58%, rgba(138, 100, 20, .10)) border-box !important;
   box-shadow: var(--cm-sombra) !important;
   transition: box-shadow .18s ease;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .mod-card:hover,
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .panel:hover,
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] .card:hover {
-  box-shadow: var(--cm-sombra), 0 0 0 1px rgba(220, 172, 132, .10), 0 10px 30px -16px rgba(47, 143, 138, .45) !important;
+  box-shadow: var(--cm-sombra), 0 0 0 1px rgba(138, 100, 20, .10), 0 10px 30px -16px rgba(47, 107, 74, .45) !important;
 }
 
 /* ---------------------------------------------------------- FOCO E CAMPOS */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] :focus-visible {
-  outline: 3px solid rgba(220, 172, 132, .62) !important; outline-offset: 1px !important;
+  outline: 3px solid rgba(138, 100, 20, .62) !important; outline-offset: 1px !important;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] input:not([type=checkbox]):not([type=radio]),
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] textarea,
@@ -120,12 +120,12 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="escuro"] input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade][data-tema="escuro"] textarea {
-  background-color: rgba(6, 25, 26, .72);
+  background-color: rgba(23, 17, 20, .72);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] input:focus:not([type=checkbox]):not([type=radio]),
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] textarea:focus,
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] select:focus {
-  box-shadow: 0 0 0 3px rgba(220, 172, 132, .20) !important;
+  box-shadow: 0 0 0 3px rgba(138, 100, 20, .20) !important;
 }
 
 /* ---------------------------------------------------------- MOVIMENTO SUAVE (respeita reduced motion) */
@@ -141,8 +141,8 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
    (seletores por estilo inline do bundle, sem tocar em estrutura) */
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] div[style*="flex: 0 0 250px"][style*="min-height: 200px"] {
   border: 1px solid var(--cm-borda) !important;
-  background: linear-gradient(180deg, rgba(14, 46, 48, .42), rgba(6, 25, 26, .28)) !important;
-  box-shadow: inset 0 1px 0 rgba(244, 239, 230, .03);
+  background: linear-gradient(180deg, rgba(14, 46, 48, .42), rgba(23, 17, 20, .28)) !important;
+  box-shadow: inset 0 1px 0 rgba(245, 242, 242, .03);
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] div[style*="color: rgb(170, 180, 197)"][style*="text-align: center"][style*="padding: 14px 0px"] {
   display: flex !important; flex-direction: column; align-items: center; gap: 9px;
@@ -150,7 +150,7 @@ html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-ident
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] div[style*="color: rgb(170, 180, 197)"][style*="text-align: center"][style*="padding: 14px 0px"]::before {
   content: ""; width: 34px; height: 34px; opacity: .85; flex-shrink: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C89763' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13l2.5-7.5A2 2 0 0 1 7.4 4h9.2a2 2 0 0 1 1.9 1.5L21 13'/%3E%3Cpath d='M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5'/%3E%3Cpath d='M3 13h5l1 2.5h6l1-2.5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6414' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13l2.5-7.5A2 2 0 0 1 7.4 4h9.2a2 2 0 0 1 1.9 1.5L21 13'/%3E%3Cpath d='M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5'/%3E%3Cpath d='M3 13h5l1 2.5h6l1-2.5h5'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 html[data-visual-tema="comando"][data-visual][data-identidade="advp"][data-identidade][data-identidade][data-identidade] div[style*="color: rgb(170, 180, 197)"][style*="text-align: center"][style*="padding: 14px 0px"]::after {
   content: "Nenhum lead nesta etapa"; font-size: 12.5px; line-height: 1.4; color: var(--cm-ink-3); font-family: var(--cm-sans);
