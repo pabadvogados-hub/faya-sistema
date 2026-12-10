@@ -71,7 +71,6 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 #* * * * *  cd $R && flock -n /tmp/esc-operador.lock $PY SYNC/operador_agente.py >> /var/log/escritorio/operador.log 2>&1
 # PENDENTE DE ADAPTACAO (inicial trabalhista: skill peticao-inicial-reclamante, MOD_RT). Nao ligar ate a versao previdenciaria.
 # O script sai sozinho sem PRODUCAO_WATCHER_ATIVO=1.
-#0 9,15 * * *  cd $R && flock -n /tmp/esc-producao.lock $PY SYNC/producao_watcher.py --executar >> /var/log/escritorio/producao.log 2>&1
 #*/5 7-21 * * *  cd $R && flock -n /tmp/esc-aviso-producao.lock $PY SYNC/aviso_producao.py --enviar >> /var/log/escritorio/aviso-producao.log 2>&1
 #3,23,43 8-20 * * 1-5  cd $R/SISTEMA/backend && flock -n /tmp/esc-distribuicao.lock $PY $R/SYNC/vigia_distribuicao.py --aplicar >> /var/log/escritorio/distribuicao.log 2>&1
 #10 7,13 * * 1-5  cd $R/SYNC && $PY tarefas_conferir.py >> /var/log/escritorio/tarefas-conferir.log 2>&1
