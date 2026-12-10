@@ -2,11 +2,11 @@
 
 
 html[data-visual="novo"][data-visual] {
-  --pl-palco: #120E10;
+  --pl-palco: #171114;
   --pl-sala: #171114;
   --pl-piso: #211A1D;
-  --pl-display: "Newsreader", "Space Grotesk", "Segoe UI", sans-serif;
-  --chat-bg: #120E10;
+  --pl-display: "Newsreader", Georgia, serif;
+  --chat-bg: #171114;
 }
 
 
@@ -28,13 +28,13 @@ html[data-visual="novo"] .grid-mods > .mod-card:nth-child(15) { --k: #7CC49B; }
 
 
 html[data-visual="novo"] body {
-  background-color: #120E10 !important;
+  background-color: #171114 !important;
   background-image:
-    radial-gradient(ellipse 55% 42% at 58% -8%, rgba(210, 103, 127, .26), transparent 70%),
-    radial-gradient(ellipse 38% 60% at 30% -20%, rgba(224, 130, 151, .10), transparent 70%),
-    radial-gradient(ellipse 50% 30% at 20% 108%, rgba(217, 180, 90, .12), transparent 70%),
-    radial-gradient(ellipse 50% 30% at 85% 108%, rgba(224, 130, 151, .12), transparent 70%),
-    linear-gradient(180deg, #171114 0%, #120E10 60%) !important;
+    radial-gradient(ellipse 55% 42% at 58% -8%, rgba(210, 103, 127, 0.26), transparent 70%),
+    radial-gradient(ellipse 38% 60% at 30% -20%, rgba(224, 130, 151, 0.1), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 20% 108%, rgba(217, 180, 90, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 85% 108%, rgba(224, 130, 151, 0.12), transparent 70%),
+    linear-gradient(180deg, #171114 0%, #171114 60%) !important;
   background-size: 100% 100% !important;
   background-attachment: fixed !important;
 }
@@ -42,37 +42,37 @@ html[data-visual="novo"] body {
 
 html[data-visual="novo"] .sidebar {
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(210, 103, 127, .04) 100%),
-    linear-gradient(180deg, #120E10 0%, #030810 100%) !important;
-  border-right: 1px solid rgba(210, 103, 127, .10) !important;
-  box-shadow: inset -1px 0 0 rgba(224, 130, 151, .06), 12px 0 50px rgba(0, 0, 0, .55) !important;
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(210, 103, 127, 0.04) 100%),
+    linear-gradient(180deg, #171114 0%, #171114 100%) !important;
+  border-right: 1px solid rgba(210, 103, 127, 0.1) !important;
+  box-shadow: inset -1px 0 0 rgba(224, 130, 151, 0.06), 12px 0 50px rgba(0, 0, 0, 0.55) !important;
 }
-html[data-visual="novo"] .sidebar .ws { border-bottom-color: rgba(210, 103, 127, .10) !important; }
+html[data-visual="novo"] .sidebar .ws { border-bottom-color: rgba(210, 103, 127, 0.1) !important; }
 html[data-visual="novo"] .sidebar .ws-info b {
   font-family: var(--pl-display) !important; font-weight: 700 !important; font-size: 19px !important; letter-spacing: .02em !important; line-height: 19.5px !important;
-  background: linear-gradient(180deg, #FFFFFF 0%, #E9DCE0 60%, #E08297 100%) !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2E8EA 60%, #E08297 100%) !important;
   -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
 }
 html[data-visual="novo"] .nav-item { color: #B3A2A7 !important; border-radius: 10px !important; }
 html[data-visual="novo"] .nav-item .ico {
   border-radius: 8px !important; color: var(--k) !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--k) 16%, #171114), #171114) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 26%, transparent), inset 0 -3px 6px -3px color-mix(in srgb, var(--k) 45%, transparent) !important;
+  background: linear-gradient(180deg, rgb(from var(--k) r g b / 16%), #171114) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 26%), inset 0 -3px 6px -3px rgb(from var(--k) r g b / 45%) !important;
 }
-html[data-visual="novo"] .nav-item:hover { color: #FFFFFF !important; background: linear-gradient(90deg, color-mix(in srgb, var(--k) 12%, transparent), transparent 90%) !important; }
+html[data-visual="novo"] .nav-item:hover { color: #FFFFFF !important; background: linear-gradient(90deg, rgb(from var(--k) r g b / 12%), transparent 90%) !important; }
 html[data-visual="novo"] .nav-item.active {
   color: #171114 !important;
-  background: linear-gradient(90deg, var(--k) 0%, color-mix(in srgb, var(--k) 78%, #171114) 100%) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 70%, #FFFFFF), 0 0 22px color-mix(in srgb, var(--k) 55%, transparent),
-              0 8px 26px -6px color-mix(in srgb, var(--k) 60%, transparent), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -8px 16px -8px rgba(23, 17, 20, .35) !important;
+  background: linear-gradient(90deg, var(--k) 0%, rgb(from var(--k) r g b / 78%) 100%) !important;
+  box-shadow: 0 0 0 1px rgb(from var(--k) r g b / 70%), 0 0 22px rgb(from var(--k) r g b / 55%),
+              0 8px 26px -6px rgb(from var(--k) r g b / 60%), inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -8px 16px -8px rgba(23, 17, 20, 0.35) !important;
 }
 html[data-visual="novo"] .nav-item.active::before, html[data-visual="novo"] .nav-item.active:before { display: none !important; }
 html[data-visual="novo"] .nav-item.active .ico {
   background: #171114 !important; color: var(--k) !important;
-  box-shadow: inset 0 0 0 1px rgba(23, 17, 20, .6), 0 0 10px rgba(23, 17, 20, .35) !important;
+  box-shadow: inset 0 0 0 1px rgba(23, 17, 20, 0.6), 0 0 10px rgba(23, 17, 20, 0.35) !important;
 }
 html[data-visual="novo"] .nav-item.active .cnt { background: #171114 !important; color: var(--k) !important; }
-html[data-visual="novo"] .nav-sep { color: #5D6F8E !important; }
+html[data-visual="novo"] .nav-sep { color: #B3A2A7 !important; }
 
 
 html[data-visual="novo"] .topbar {
@@ -82,98 +82,98 @@ html[data-visual="novo"] .topbar::before {
   content: ""; position: absolute; left: 12px; right: 12px; top: 8px; bottom: 8px; z-index: -1; pointer-events: none;
   border-radius: 22px;
   background:
-    radial-gradient(ellipse 40% 140% at 12% 0%, rgba(210, 103, 127, .16), transparent 70%),
-    linear-gradient(180deg, #2B1A20 0%, #211A1D 100%);
-  box-shadow: inset 0 1px 0 rgba(233, 220, 224, .14), inset 0 0 0 1px rgba(210, 103, 127, .20),
-              0 14px 34px -12px rgba(0, 0, 0, .8), 0 0 40px -18px rgba(210, 103, 127, .45);
+    radial-gradient(ellipse 40% 140% at 12% 0%, rgba(210, 103, 127, 0.16), transparent 70%),
+    linear-gradient(180deg, #211A1D 0%, #211A1D 100%);
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.14), inset 0 0 0 1px rgba(210, 103, 127, 0.2),
+              0 14px 34px -12px rgba(0, 0, 0, 0.8), 0 0 40px -18px rgba(210, 103, 127, 0.45);
 }
 html[data-visual="novo"] .topbar::after {
   left: 64px !important; right: 64px !important; bottom: 8px !important; height: 1px !important; opacity: .9 !important;
-  background: linear-gradient(90deg, transparent, rgba(233, 220, 224, .7) 30%, #D2677F 55%, transparent) !important;
-  box-shadow: 0 0 12px rgba(210, 103, 127, .6) !important;
+  background: linear-gradient(90deg, transparent, rgba(242, 232, 234, 0.7) 30%, #D2677F 55%, transparent) !important;
+  box-shadow: 0 0 12px rgba(210, 103, 127, 0.6) !important;
 }
 html[data-visual="novo"] .topbar h1 {
   font-family: var(--pl-display) !important; font-weight: 700 !important; font-size: 27px !important; line-height: 25.2px !important; letter-spacing: .01em !important;
-  background: linear-gradient(180deg, #FFFFFF 10%, #E9DCE0 55%, #D2677F 100%);
+  background: linear-gradient(180deg, #FFFFFF 10%, #F2E8EA 55%, #D2677F 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none !important;
-  filter: drop-shadow(0 0 14px rgba(210, 103, 127, .35));
+  filter: drop-shadow(0 0 14px rgba(210, 103, 127, 0.35));
 }
-html[data-visual="novo"] .pt-ask { background: #120E10 !important; border-color: rgba(210, 103, 127, .24) !important; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55); }
-html[data-visual="novo"] .pt-tema { background: #120E10 !important; }
+html[data-visual="novo"] .pt-ask { background: #171114 !important; border-color: rgba(210, 103, 127, 0.24) !important; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55); }
+html[data-visual="novo"] .pt-tema { background: #171114 !important; }
 
 
 html[data-visual="novo"] .content > div:first-child:has(> h2) { position: relative; }
 html[data-visual="novo"] .content > div:first-child:has(> h2)::before {
   content: ""; position: absolute; left: -60px; top: -70px; width: 640px; height: 220px; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 30% 45%, rgba(210, 103, 127, .20), transparent 72%);
+  background: radial-gradient(ellipse 50% 50% at 30% 45%, rgba(210, 103, 127, 0.2), transparent 72%);
 }
 html[data-visual="novo"] .content > div:first-child:has(> h2)::after {
   content: "CENTRAL DE COMANDO"; position: absolute; left: 1px; top: -22px; pointer-events: none;
-  font: 600 10px/1 "JetBrains Mono", ui-monospace, Consolas, monospace; letter-spacing: .32em; color: #D2677F;
-  text-shadow: 0 0 10px rgba(210, 103, 127, .6);
+  font: 600 10px/1 "Public Sans", sans-serif; letter-spacing: .32em; color: #D2677F;
+  text-shadow: 0 0 10px rgba(210, 103, 127, 0.6);
 }
 html[data-visual="novo"] .content > div:first-child > h2 {
   font-family: var(--pl-display) !important; font-weight: 700 !important; font-size: 40px !important; line-height: 30px !important; letter-spacing: .005em !important;
-  background: linear-gradient(100deg, #FFFFFF 0%, #E9DCE0 35%, #E08297 62%, #D2677F 100%) !important;
+  background: linear-gradient(100deg, #FFFFFF 0%, #F2E8EA 35%, #E08297 62%, #D2677F 100%) !important;
   -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
-  text-shadow: none !important; filter: drop-shadow(0 0 18px rgba(210, 103, 127, .40));
+  text-shadow: none !important; filter: drop-shadow(0 0 18px rgba(210, 103, 127, 0.4));
 }
-html[data-visual="novo"] .content > div:first-child:has(> h2) > p { color: #E9DCE0 !important; }
+html[data-visual="novo"] .content > div:first-child:has(> h2) > p { color: #F2E8EA !important; }
 
 
 html[data-visual="novo"] .grid-mods > .mod-card {
   isolation: isolate;
   background:
-    radial-gradient(ellipse 95% 70% at 50% 118%, color-mix(in srgb, var(--k) 62%, transparent), transparent 70%),
+    radial-gradient(ellipse 95% 70% at 50% 118%, rgb(from var(--k) r g b / 62%), transparent 70%),
     linear-gradient(180deg, #171114 0%, #211A1D 100%) !important;
-  border: 1px solid color-mix(in srgb, var(--k) 22%, rgba(210, 103, 127, .10)) !important;
+  border: 1px solid rgb(from var(--k) r g b / 22%) !important;
   border-radius: 14px !important;
   box-shadow:
-    inset 0 1px 0 rgba(233, 220, 224, .10),
-    inset 0 -2px 0 color-mix(in srgb, var(--k) 85%, transparent),
-    0 10px 28px -14px rgba(0, 0, 0, .9),
-    0 16px 34px -22px color-mix(in srgb, var(--k) 80%, transparent) !important;
+    inset 0 1px 0 rgba(242, 232, 234, 0.1),
+    inset 0 -2px 0 rgb(from var(--k) r g b / 85%),
+    0 10px 28px -14px rgba(0, 0, 0, 0.9),
+    0 16px 34px -22px rgb(from var(--k) r g b / 80%) !important;
   transition: box-shadow .28s ease, border-color .28s ease, transform .22s ease;
 }
 
 html[data-visual="novo"] .grid-mods > .mod-card::before {
   content: "" !important; position: absolute !important; inset: 0 !important; left: 0 !important; top: 0 !important; width: auto !important; height: auto !important;
   z-index: -1; border-radius: inherit !important; pointer-events: none;
-  background: radial-gradient(ellipse 80% 80% at 50% 110%, color-mix(in srgb, var(--k) 55%, transparent), transparent 70%) !important;
+  background: radial-gradient(ellipse 80% 80% at 50% 110%, rgb(from var(--k) r g b / 55%), transparent 70%) !important;
   box-shadow: none !important; opacity: 0; transition: opacity .3s ease !important;
 }
 
 html[data-visual="novo"] .grid-mods > .mod-card::after {
   display: block !important; content: "" !important; position: absolute !important; left: auto !important; top: auto !important; right: -18px !important; bottom: -24px !important;
   width: 128px !important; height: 128px !important; z-index: -1; pointer-events: none; border-radius: 0 !important; inset: auto -18px -24px auto !important;
-  background: linear-gradient(200deg, #FFFFFF 0%, var(--k) 45%, color-mix(in srgb, var(--k) 40%, transparent) 100%);
+  background: linear-gradient(200deg, #FFFFFF 0%, var(--k) 45%, rgb(from var(--k) r g b / 40%) 100%);
   -webkit-mask: var(--ico, none) center / contain no-repeat; mask: var(--ico, none) center / contain no-repeat;
   opacity: .36; transform: rotate(-8deg); transition: opacity .3s ease, transform .35s ease;
 }
 html[data-visual="novo"] .grid-mods > .mod-card:hover {
-  border-color: color-mix(in srgb, var(--k) 60%, transparent) !important;
+  border-color: rgb(from var(--k) r g b / 60%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(233, 220, 224, .16),
+    inset 0 1px 0 rgba(242, 232, 234, 0.16),
     inset 0 -2px 0 var(--k),
-    0 0 0 1px color-mix(in srgb, var(--k) 35%, transparent),
-    0 18px 40px -16px rgba(0, 0, 0, .9),
-    0 22px 48px -18px color-mix(in srgb, var(--k) 90%, transparent) !important;
+    0 0 0 1px rgb(from var(--k) r g b / 35%),
+    0 18px 40px -16px rgba(0, 0, 0, 0.9),
+    0 22px 48px -18px rgb(from var(--k) r g b / 90%) !important;
 }
 html[data-visual="novo"] .grid-mods > .mod-card:hover::before { opacity: 1; }
 html[data-visual="novo"] .grid-mods > .mod-card:hover::after { opacity: .6; transform: rotate(-4deg) scale(1.06); }
 html[data-visual="novo"] .grid-mods > .mod-card h3 {
   font-family: var(--pl-display) !important; font-weight: 700 !important; font-size: 23px !important; line-height: 20px !important;
   letter-spacing: .01em !important; color: #FFFFFF !important;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--k) 45%, transparent);
+  text-shadow: 0 0 18px rgb(from var(--k) r g b / 45%);
 }
-html[data-visual="novo"] .grid-mods > .mod-card p { color: #E9DCE0 !important; }
+html[data-visual="novo"] .grid-mods > .mod-card p { color: #F2E8EA !important; }
 html[data-visual="novo"] .grid-mods > .mod-card.locked { opacity: 1; filter: saturate(.35); }
 
 
 html[data-visual="novo"] .panel {
   background: linear-gradient(180deg, #211A1D 0%, #171114 100%) !important;
-  border-color: rgba(210, 103, 127, .16) !important; border-radius: 14px !important;
-  box-shadow: inset 0 1px 0 rgba(233, 220, 224, .09), 0 18px 40px -20px rgba(0, 0, 0, .9) !important;
+  border-color: rgba(210, 103, 127, 0.16) !important; border-radius: 14px !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.09), 0 18px 40px -20px rgba(0, 0, 0, 0.9) !important;
 }
 html[data-visual="novo"] .panel::before { display: none !important; }
 html[data-visual="novo"] .content > h2, html[data-visual="novo"] .content h2:not(.content > div:first-child > h2) {
@@ -184,18 +184,18 @@ html[data-visual="novo"] .content > h2, html[data-visual="novo"] .content h2:not
 html[data-visual="novo"] div[style*="flex: 0 0 250px"] {
   --pk: #D2677F;
   isolation: isolate;
-  background: linear-gradient(180deg, #211A1D 0%, #120E10 55%) !important;
-  border: 1px solid color-mix(in srgb, var(--pk) 24%, transparent) !important; border-radius: 14px !important;
-  box-shadow: inset 0 3px 0 var(--pk), 0 -6px 22px -10px var(--pk), 0 20px 40px -24px rgba(0, 0, 0, .9) !important;
+  background: linear-gradient(180deg, #211A1D 0%, #171114 55%) !important;
+  border: 1px solid rgb(from var(--pk) r g b / 24%) !important; border-radius: 14px !important;
+  box-shadow: inset 0 3px 0 var(--pk), 0 -6px 22px -10px var(--pk), 0 20px 40px -24px rgba(0, 0, 0, 0.9) !important;
 }
 html[data-visual="novo"] div[style*="flex: 0 0 250px"]::before {
   content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important; width: auto !important; height: 160px !important;
   z-index: -1; border-radius: 14px 14px 0 0 !important; pointer-events: none;
-  background: radial-gradient(ellipse 80% 100% at 50% -12%, color-mix(in srgb, var(--pk) 55%, transparent), transparent 74%) !important;
+  background: radial-gradient(ellipse 80% 100% at 50% -12%, rgb(from var(--pk) r g b / 55%), transparent 74%) !important;
   box-shadow: none !important;
 }
 html[data-visual="novo"] div[style*="flex: 0 0 250px"] > div:first-child {
-  border-bottom: 1px solid color-mix(in srgb, var(--pk) 55%, transparent) !important;
+  border-bottom: 1px solid rgb(from var(--pk) r g b / 55%) !important;
   box-shadow: 0 8px 14px -12px var(--pk);
 }
 html[data-visual="novo"] div[style*="flex: 0 0 250px"] > div:first-child > span:first-child {
@@ -205,80 +205,80 @@ html[data-visual="novo"] div[style*="flex: 0 0 250px"] > div:first-child > span:
 html[data-visual="novo"] div[style*="flex: 0 0 250px"] [draggable="true"] {
   isolation: isolate;
   background:
-    radial-gradient(ellipse 90% 60% at 50% 125%, color-mix(in srgb, var(--pk) 30%, transparent), transparent 70%),
-    radial-gradient(ellipse 40% 70% at 0% 0%, color-mix(in srgb, var(--pk) 16%, transparent), transparent 70%),
-    linear-gradient(180deg, #2B1A20 0%, #171114 100%) !important;
-  border: 1px solid rgba(210, 103, 127, .12) !important; border-left: 3px solid var(--pk) !important;
+    radial-gradient(ellipse 90% 60% at 50% 125%, rgb(from var(--pk) r g b / 30%), transparent 70%),
+    radial-gradient(ellipse 40% 70% at 0% 0%, rgb(from var(--pk) r g b / 16%), transparent 70%),
+    linear-gradient(180deg, #211A1D 0%, #171114 100%) !important;
+  border: 1px solid rgba(210, 103, 127, 0.12) !important; border-left: 3px solid var(--pk) !important;
   border-radius: 10px !important;
-  box-shadow: inset 0 1px 0 rgba(233, 220, 224, .08), -4px 0 14px -6px color-mix(in srgb, var(--pk) 70%, transparent), 0 10px 20px -14px rgba(0, 0, 0, .9) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.08), -4px 0 14px -6px rgb(from var(--pk) r g b / 70%), 0 10px 20px -14px rgba(0, 0, 0, 0.9) !important;
 }
 html[data-visual="novo"] div[style*="flex: 0 0 250px"] [draggable="true"]:hover {
-  border-color: color-mix(in srgb, var(--pk) 45%, transparent) !important; border-left-color: var(--pk) !important;
-  box-shadow: inset 0 1px 0 rgba(233, 220, 224, .12), -6px 0 20px -6px var(--pk), 0 16px 30px -14px rgba(0, 0, 0, .9), 0 0 24px -10px var(--pk) !important;
+  border-color: rgb(from var(--pk) r g b / 45%) !important; border-left-color: var(--pk) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.12), -6px 0 20px -6px var(--pk), 0 16px 30px -14px rgba(0, 0, 0, 0.9), 0 0 24px -10px var(--pk) !important;
 }
 
 html[data-visual="novo"] .panel > div[style*="rgba(59, 130, 246, 0.18)"] {
-  background: linear-gradient(90deg, #D2677F 0%, color-mix(in srgb, #D2677F 75%, #171114) 100%) !important;
+  background: linear-gradient(90deg, #D2677F 0%, #D2677F 100%) !important;
   border-color: transparent !important;
-  box-shadow: 0 0 20px rgba(210, 103, 127, .45), inset 0 1px 0 rgba(255, 255, 255, .4) !important;
+  box-shadow: 0 0 20px rgba(210, 103, 127, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
 }
 html[data-visual="novo"] .panel > div[style*="rgba(59, 130, 246, 0.18)"] * { color: #171114 !important; }
 
 
-html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] { background: linear-gradient(180deg, #171114 0%, #120E10 100%) !important; }
+html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] { background: linear-gradient(180deg, #171114 0%, #171114 100%) !important; }
 html[data-visual="novo"] .panel > div[style*="blur(8px)"], html[data-visual="novo"] .panel > div[style*="position: sticky"] {
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
-  background: radial-gradient(ellipse 80% 120% at 20% 0%, rgba(210, 103, 127, .18), transparent 70%), #211A1D !important;
-  border-bottom: 1px solid rgba(210, 103, 127, .22) !important;
-  box-shadow: 0 1px 0 rgba(210, 103, 127, .1), 0 10px 20px -14px rgba(0, 0, 0, .9);
+  background: radial-gradient(ellipse 80% 120% at 20% 0%, rgba(210, 103, 127, 0.18), transparent 70%), #211A1D !important;
+  border-bottom: 1px solid rgba(210, 103, 127, 0.22) !important;
+  box-shadow: 0 1px 0 rgba(210, 103, 127, 0.1), 0 10px 20px -14px rgba(0, 0, 0, 0.9);
 }
 html[data-visual="novo"] .panel > div[style*="position: sticky"] h2, html[data-visual="novo"] .panel > div[style*="position: sticky"] h3 {
   font-family: var(--pl-display) !important; font-weight: 700 !important; font-size: 21px !important; line-height: 1 !important; letter-spacing: .01em !important;
 }
 html[data-visual="novo"] .panel > button[style*="var(--active)"] {
-  background: radial-gradient(ellipse 60% 120% at 0% 50%, rgba(210, 103, 127, .34), transparent 75%), linear-gradient(90deg, rgba(210, 103, 127, .16), rgba(210, 103, 127, .04)) !important;
+  background: radial-gradient(ellipse 60% 120% at 0% 50%, rgba(210, 103, 127, 0.34), transparent 75%), linear-gradient(90deg, rgba(210, 103, 127, 0.16), rgba(210, 103, 127, 0.04)) !important;
   border-left-color: #D2677F !important;
-  box-shadow: inset 3px 0 0 #D2677F, inset 12px 0 18px -12px rgba(210, 103, 127, .7), inset 0 1px 0 rgba(210, 103, 127, .18), inset 0 -1px 0 rgba(210, 103, 127, .18);
+  box-shadow: inset 3px 0 0 #D2677F, inset 12px 0 18px -12px rgba(210, 103, 127, 0.7), inset 0 1px 0 rgba(210, 103, 127, 0.18), inset 0 -1px 0 rgba(210, 103, 127, 0.18);
 }
 html[data-visual="novo"] .panel > button img[style*="border-radius: 50%"], html[data-visual="novo"] .panel > button div[style*="border-radius: 50%"][style*="width: 42px"] {
-  box-shadow: 0 0 0 2px #171114, 0 0 0 3px rgba(210, 103, 127, .45), 0 0 14px rgba(210, 103, 127, .35);
+  box-shadow: 0 0 0 2px #171114, 0 0 0 3px rgba(210, 103, 127, 0.45), 0 0 14px rgba(210, 103, 127, 0.35);
 }
 html[data-visual="novo"] .panel > button[style*="var(--active)"] img[style*="border-radius: 50%"] {
-  box-shadow: 0 0 0 2px #171114, 0 0 0 3px #D2677F, 0 0 18px rgba(210, 103, 127, .7);
+  box-shadow: 0 0 0 2px #171114, 0 0 0 3px #D2677F, 0 0 18px rgba(210, 103, 127, 0.7);
 }
-html[data-visual="novo"] .panel > button[style*="background: transparent"]:hover { background: rgba(210, 103, 127, .06) !important; }
+html[data-visual="novo"] .panel > button[style*="background: transparent"]:hover { background: rgba(210, 103, 127, 0.06) !important; }
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"][style*="flex-direction: column"] > div:first-child {
-  background: radial-gradient(ellipse 60% 140% at 15% 0%, rgba(210, 103, 127, .18), transparent 70%), linear-gradient(180deg, #2B1A20, #211A1D) !important;
+  background: radial-gradient(ellipse 60% 140% at 15% 0%, rgba(210, 103, 127, 0.18), transparent 70%), linear-gradient(180deg, #211A1D, #211A1D) !important;
   border-radius: 14px 14px 0 0;
 }
 html[data-visual="novo"] .panel > div[style*="var(--chat-bg)"], html[data-visual="novo"] div[style*="background: var(--chat-bg)"] {
   background:
-    radial-gradient(ellipse 42% 70% at 70% -12%, rgba(210, 103, 127, .26), transparent 72%),
-    radial-gradient(ellipse 30% 60% at 20% -12%, rgba(224, 130, 151, .10), transparent 72%),
-    radial-gradient(ellipse 70% 26% at 50% 106%, rgba(217, 180, 90, .14), transparent 72%),
-    #120E10 !important;
-  box-shadow: inset 0 14px 24px -18px rgba(0, 0, 0, .9);
+    radial-gradient(ellipse 42% 70% at 70% -12%, rgba(210, 103, 127, 0.26), transparent 72%),
+    radial-gradient(ellipse 30% 60% at 20% -12%, rgba(224, 130, 151, 0.1), transparent 72%),
+    radial-gradient(ellipse 70% 26% at 50% 106%, rgba(217, 180, 90, 0.14), transparent 72%),
+    #171114 !important;
+  box-shadow: inset 0 14px 24px -18px rgba(0, 0, 0, 0.9);
 }
 html[data-visual="novo"] div[style*="var(--bubble-them)"] {
-  background: linear-gradient(180deg, #2B1A20, #211A1D) !important;
-  border-color: rgba(210, 103, 127, .16) !important;
-  box-shadow: inset 0 1px 0 rgba(233, 220, 224, .08), 0 8px 18px -12px rgba(0, 0, 0, .9);
+  background: linear-gradient(180deg, #211A1D, #211A1D) !important;
+  border-color: rgba(210, 103, 127, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.08), 0 8px 18px -12px rgba(0, 0, 0, 0.9);
 }
 html[data-visual="novo"] div[style*="background: var(--navy-700)"][style*="border-radius"] {
   background: linear-gradient(160deg, #9A2E48 0%, #3A1F28 70%) !important;
-  box-shadow: inset 0 1px 0 rgba(224, 130, 151, .35), 0 0 0 1px rgba(210, 103, 127, .35), 0 12px 28px -14px rgba(210, 103, 127, .55);
+  box-shadow: inset 0 1px 0 rgba(224, 130, 151, 0.35), 0 0 0 1px rgba(210, 103, 127, 0.35), 0 12px 28px -14px rgba(210, 103, 127, 0.55);
 }
 html[data-visual="novo"] div[style*="var(--surface-2)"][style*="border-radius: 24px"] {
-  background: #120E10 !important; border-color: rgba(210, 103, 127, .26) !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6), 0 0 18px -8px rgba(210, 103, 127, .5);
+  background: #171114 !important; border-color: rgba(210, 103, 127, 0.26) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 18px -8px rgba(210, 103, 127, 0.5);
 }
 
-html[data-visual="novo"] [style*="rgba(59, 130, 246, 0.35)"], html[data-visual="novo"] [style*="rgba(59, 130, 246, 0.4)"] { border-color: rgba(210, 103, 127, .30) !important; }
+html[data-visual="novo"] [style*="rgba(59, 130, 246, 0.35)"], html[data-visual="novo"] [style*="rgba(59, 130, 246, 0.4)"] { border-color: rgba(210, 103, 127, 0.3) !important; }
 
 
 html[data-visual="novo"] .btn-gold, html[data-visual="novo"] .pt-add-btn {
   background: linear-gradient(180deg, #E08297 0%, #D2677F 55%, #9A2E48 100%) !important;
-  box-shadow: 0 0 22px rgba(210, 103, 127, .45), 0 8px 18px -8px rgba(210, 103, 127, .7), inset 0 1px 0 rgba(255, 255, 255, .55) !important;
+  box-shadow: 0 0 22px rgba(210, 103, 127, 0.45), 0 8px 18px -8px rgba(210, 103, 127, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.55) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

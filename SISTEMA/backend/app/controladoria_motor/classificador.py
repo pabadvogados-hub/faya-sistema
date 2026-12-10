@@ -664,19 +664,25 @@ if __name__ == '__main__':   # bateria rapida: python -m app.controladoria_motor
         ok += bom
         casos.append((nome, texto, esperado))
         print('%s  %-28s -> %s (esperado %s)' % ('OK  ' if bom else 'FALHA', nome, got, esperado))
-    # despacho composto (a equipe 86458, 06/10/2026): emenda recebida + audiencia designada + 5 dias para documentos
-    exemplo_despacho = 'PODER JUDICIÁRIO JUSTIÇA DO TRABALHO TRIBUNAL REGIONAL DO TRABALHO DA 2a REGIÃO 1a VARA DO TRABALHO DE SANTOS ATOrd 9431272-85.2026.5.02.6259 RECLAMANTE: FULANA DE TAL EXEMPLO RECLAMADO: RESTAURANTE EXEMPLO LTDA INTIMAÇÃO Fica V. Sa. intimado para tomar ciência do Despacho ID 03ea768 proferido nos autos. CONCLUSÃO Nesta data, faço os autos conclusos ao (à) Exmo. (a) Juiz (íza) do Trabalho. Santos, 05/10/2026 FULANA DE TAL Estagiário Conhecimento DECISÃO Recebo a petição Id d77d687 como emenda à inicial. Retifique-se o valor da causa, a fim de constar R$ 78.623,52. Designo a audiência Inicial: 01/12/2026 10:05 na modalidade HÍBRIDA na qual partes e advogados deverão comparecer de forma presencial na SALA DE AUDIÊNCIAS da 1a Vara do Trabalho de Santos, situada na Rua Braz Cubas, 158 - 1o andar, Centro, Santos - SP, 11013-162, OU telepresencial, por meio da plataforma ZOOM, no link abaixo. A ausência do reclamante e/ou seu advogado à audiência importa o arquivamento da reclamação, e o não comparecimento do reclamado importa revelia, além de confissão quanto à matéria de fato, nos termos do art. 844, CLT. Ante a conclusão do julgamento da ADC 80, deverá o(a) requerente da gratuidade juntar em 5 dias, sob pena de preclusão e à luz do § 2o do art. 99 do CPC: a) integralidade de sua CTPS digital; b) 3 últimos holerites (se empregado) , sem prejuízo da juntada de documentos que entender pertinente para demonstrar a precariedade financeira, caso possua rendimento(s) superior a faixa limite ou patrimônio(s) suficientes a arcar com as custas e despesas judicias, tudo sob pena de indeferimento do pedido. Recomenda-se a chegada com 30 minutos de antecedência por ser necessária a identificação individualizada para acesso ao Fórum. No momento da audiência, os participantes que comparecerem presencialmente serão apregoados pelo servidor designado para acompanhamento da sessão A audiência é INICIAL, não sendo o momento para produção da prova testemunhal. A defesa deverá ser efetuada via peticionamento eletrônico, atribuindo-lhe ou não sigilo, no sistema Pje, an'  # texto real do DJEN (cache do SYNC, 06/10/2026)
-    r = classificar({'processo': '9431272-85.2026.5.02.6259', 'tribunal': 'TRT2', 'orgao': '1a Vara do Trabalho de Santos',
+    # despacho composto (previdenciario, JEF/TRF1, caso FICTICIO): audiencia designada + prazo de 5 dias para manifestar
+    exemplo_despacho = ('PODER JUDICIÁRIO JUSTIÇA FEDERAL TRIBUNAL REGIONAL FEDERAL DA 1a REGIÃO SEÇÃO JUDICIÁRIA DA BAHIA '
+                        'JUIZADO ESPECIAL FEDERAL CÍVEL DE SALVADOR 1a VARA GABINETE PROCESSO 1234567-89.2026.4.01.3300 '
+                        'AUTOR: FULANO DE TAL EXEMPLO RÉU: INSTITUTO NACIONAL DO SEGURO SOCIAL - INSS '
+                        'INTIMAÇÃO Fica V. Sa. intimado para tomar ciência do Despacho ID 03ea768 proferido nos autos. '
+                        'CONCLUSÃO Nesta data, faço os autos conclusos ao (à) Exmo. (a) Juiz (íza) Federal. Salvador, 05/10/2026 '
+                        'FULANO DE TAL Servidor DECISÃO Fica o autor notificado a comparecer à audiência de conciliação no dia 01/12/2026 10:05, '
+                        'na modalidade TELEPRESENCIAL, pelo link abaixo. Manifeste-se a parte autora, no prazo de 5 dias, sobre os documentos juntados pelo INSS.')
+    r = classificar({'processo': '1234567-89.2026.4.01.3300', 'tribunal': 'TRF1', 'orgao': '1a Vara do Juizado Especial Federal de Salvador',
                      'texto': exemplo_despacho, 'data': '2026-10-06T03:00:00+00:00', 'requer_manifestacao': True, 'prazo_dias': 5})
     aud = r.get('audiencia') or {}
     par = [p for p in r.get('prazos') or [] if p.get('compromisso')]
-    bom = (r.get('ato') == 'JUNTADA DE DOCUMENTOS' and aud.get('data') == '2026-12-01' and aud.get('hora') == '10:05'
+    bom = (r.get('ato') == 'MANIFESTACAO GENERICA' and aud.get('data') == '2026-12-01' and aud.get('hora') == '10:05'
            and len(par) == 1 and par[0]['vencimento'] == '2026-12-01' and [p for p in r['prazos'] if not p.get('paralelo')][0].get('dias') == 5)
     ok += bom
-    casos.append(('despacho composto: juntada + audiencia', exemplo_despacho, 'JUNTADA DE DOCUMENTOS + audiencia 01/12'))
+    casos.append(('despacho composto: manifestacao + audiencia', exemplo_despacho, 'MANIFESTACAO GENERICA + audiencia 01/12'))
     print('%s  %-28s -> %s + audiencia %s %s %s' % ('OK  ' if bom else 'FALHA', 'despacho composto', r.get('ato'), aud.get('data'), aud.get('hora'), aud.get('modalidade')))
     # audiencia que ja passou nao e designacao: texto que so cita a audiencia de ontem nao vira compromisso
-    r2 = classificar({'processo': 'x', 'tribunal': 'TRT2', 'texto': 'Junte os documentos em 5 dias. Audiencia inicial realizada em 01/09/2026 10:00.',
+    r2 = classificar({'processo': 'x', 'tribunal': 'TRF1', 'texto': 'Junte os documentos em 5 dias. Audiencia inicial realizada em 01/09/2026 10:00.',
                       'data': '2026-10-06T03:00:00+00:00'})
     bom2 = not r2.get('audiencia')
     ok += bom2

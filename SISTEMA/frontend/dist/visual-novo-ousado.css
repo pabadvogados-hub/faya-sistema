@@ -2,13 +2,13 @@
 
 
 html[data-visual="novo"][data-visual] {
-  --os-display: "Newsreader", "Space Grotesk", "Segoe UI", sans-serif;
+  --os-display: "Newsreader", Georgia, serif;
   --chat-bg:
-    radial-gradient(60% 50% at 100% 0%, rgba(210, 103, 127, .10), transparent 70%),
-    radial-gradient(50% 40% at 0% 100%, rgba(217, 180, 90, .07), transparent 70%),
-    radial-gradient(rgba(233, 220, 224, .06) 1px, transparent 1px) 0 0 / 18px 18px,
+    radial-gradient(60% 50% at 100% 0%, rgba(210, 103, 127, 0.1), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(217, 180, 90, 0.07), transparent 70%),
+    radial-gradient(rgba(242, 232, 234, 0.06) 1px, transparent 1px) 0 0 / 18px 18px,
     #171114;
-  --bubble-them: linear-gradient(160deg, #1A3152 0%, #122542 100%);
+  --bubble-them: linear-gradient(160deg, #3A2D32 0%, #211A1D 100%);
 }
 
 
@@ -16,11 +16,11 @@ html[data-visual="novo"] body {
   background-color: #171114 !important;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .80 0 0 0 0 .84 0 0 0 0 .89 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(900px 520px at 82% -8%, rgba(210, 103, 127, .20), transparent 65%),
-    radial-gradient(700px 500px at 12% 108%, rgba(217, 180, 90, .12), transparent 65%),
-    radial-gradient(600px 420px at 55% 55%, rgba(224, 130, 151, .06), transparent 70%),
-    linear-gradient(rgba(210, 103, 127, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(210, 103, 127, .045) 1px, transparent 1px) !important;
+    radial-gradient(900px 520px at 82% -8%, rgba(210, 103, 127, 0.2), transparent 65%),
+    radial-gradient(700px 500px at 12% 108%, rgba(217, 180, 90, 0.12), transparent 65%),
+    radial-gradient(600px 420px at 55% 55%, rgba(224, 130, 151, 0.06), transparent 70%),
+    linear-gradient(rgba(210, 103, 127, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(210, 103, 127, 0.045) 1px, transparent 1px) !important;
   background-size: 180px 180px, 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px !important;
   background-attachment: fixed !important;
   line-height: normal !important;   
@@ -41,7 +41,7 @@ html[data-visual="novo"] .mod-card[data-mod="crm"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(2):not([data-mod]) {
   --k: #D9B45A;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23171114%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%221%22/%3E%3Cline x1=%229%22 y1=%224%22 x2=%229%22 y2=%2220%22/%3E%3Cline x1=%2215%22 y1=%224%22 x2=%2215%22 y2=%2220%22/%3E%3C/svg%3E");
-  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%221%22/%3E%3Cline x1=%229%22 y1=%224%22 x2=%229%22 y2=%2220%22/%3E%3Cline x1=%2215%22 y1=%224%22 x2=%2215%22 y2=%2220%22/%3E%3C/svg%3E");
+  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23D9B45A%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%223%22 y=%224%22 width=%2218%22 height=%2216%22 rx=%221%22/%3E%3Cline x1=%229%22 y1=%224%22 x2=%229%22 y2=%2220%22/%3E%3Cline x1=%2215%22 y1=%224%22 x2=%2215%22 y2=%2220%22/%3E%3C/svg%3E");
 }
 html[data-visual="novo"] .mod-card[data-mod="contatos"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(3):not([data-mod]) {
@@ -95,7 +95,7 @@ html[data-visual="novo"] .mod-card[data-mod="tarefas"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(11):not([data-mod]) {
   --k: #D9B45A;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23171114%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%229 11 12 14 22 4%22/%3E%3Cpath d=%22M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11%22/%3E%3C/svg%3E");
-  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%229 11 12 14 22 4%22/%3E%3Cpath d=%22M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11%22/%3E%3C/svg%3E");
+  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23D9B45A%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpolyline points=%229 11 12 14 22 4%22/%3E%3Cpath d=%22M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11%22/%3E%3C/svg%3E");
 }
 html[data-visual="novo"] .mod-card[data-mod="assinatura"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(12):not([data-mod]) {
@@ -107,7 +107,7 @@ html[data-visual="novo"] .mod-card[data-mod="marketing"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(13):not([data-mod]) {
   --k: #D9B45A;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23171114%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 5L6 9H2v6h4l5 4V5z%22/%3E%3Cpath d=%22M15.5 8.5a5 5 0 0 1 0 7%22/%3E%3Cpath d=%22M19 5a10 10 0 0 1 0 14%22/%3E%3C/svg%3E");
-  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 5L6 9H2v6h4l5 4V5z%22/%3E%3Cpath d=%22M15.5 8.5a5 5 0 0 1 0 7%22/%3E%3Cpath d=%22M19 5a10 10 0 0 1 0 14%22/%3E%3C/svg%3E");
+  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23D9B45A%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M11 5L6 9H2v6h4l5 4V5z%22/%3E%3Cpath d=%22M15.5 8.5a5 5 0 0 1 0 7%22/%3E%3Cpath d=%22M19 5a10 10 0 0 1 0 14%22/%3E%3C/svg%3E");
 }
 html[data-visual="novo"] .mod-card[data-mod="resultado-portal"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(14):not([data-mod]) {
@@ -125,18 +125,18 @@ html[data-visual="novo"] .mod-card[data-mod="usuarios"],
 html[data-visual="novo"] .grid-mods > .mod-card:nth-child(16):not([data-mod]) {
   --k: #D9B45A;
   --ico: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23171114%22 stroke-opacity=%221%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3Cpath d=%22M23 21v-2a4 4 0 0 0-3-3.87%22/%3E%3Cpath d=%22M16 3.13a4 4 0 0 1 0 7.75%22/%3E%3C/svg%3E");
-  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23EAB354%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3Cpath d=%22M23 21v-2a4 4 0 0 0-3-3.87%22/%3E%3Cpath d=%22M16 3.13a4 4 0 0 1 0 7.75%22/%3E%3C/svg%3E");
+  --wm: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23D9B45A%22 stroke-opacity=%220.16%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2%22/%3E%3Ccircle cx=%229%22 cy=%227%22 r=%224%22/%3E%3Cpath d=%22M23 21v-2a4 4 0 0 0-3-3.87%22/%3E%3Cpath d=%22M16 3.13a4 4 0 0 1 0 7.75%22/%3E%3C/svg%3E");
 }
 
 html[data-visual="novo"][data-visual] .mod-card {
   border-radius: 16px !important;
-  border: 1px solid color-mix(in srgb, var(--k) 30%, rgba(210, 103, 127, .10)) !important;
+  border: 1px solid rgb(from var(--k) r g b / 30%) !important;
   background:
     var(--wm) right -30px bottom -38px / 136px 136px no-repeat,
-    radial-gradient(120% 85% at 100% 0%, color-mix(in srgb, var(--k) 20%, transparent) 0%, transparent 58%),
-    linear-gradient(90deg, var(--k) 0%, color-mix(in srgb, var(--k) 30%, transparent) 55%, transparent 100%) top left / 100% 3px no-repeat,
-    linear-gradient(180deg, #132848 0%, #0E1D35 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(242, 232, 234, .06), 0 16px 32px -20px rgba(0, 0, 0, .95) !important;
+    radial-gradient(120% 85% at 100% 0%, rgb(from var(--k) r g b / 20%) 0%, transparent 58%),
+    linear-gradient(90deg, var(--k) 0%, rgb(from var(--k) r g b / 30%) 55%, transparent 100%) top left / 100% 3px no-repeat,
+    linear-gradient(180deg, #211A1D 0%, #211A1D 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.06), 0 16px 32px -20px rgba(0, 0, 0, 0.95) !important;
   transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease, border-color .22s ease !important;
 }
 
@@ -146,31 +146,31 @@ html[data-visual="novo"][data-visual] .mod-card::before {
   width: 44px !important; height: 44px !important; border-radius: 13px !important;
   background:
     var(--ico) center / 22px 22px no-repeat,
-    linear-gradient(145deg, color-mix(in srgb, var(--k) 78%, #F2E8EA) 0%, var(--k) 45%, color-mix(in srgb, var(--k) 70%, #171114) 100%) !important;
+    linear-gradient(145deg, rgb(from var(--k) r g b / 78%) 0%, var(--k) 45%, rgb(from var(--k) r g b / 70%) 100%) !important;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--k) 55%, transparent),
-    0 0 0 5px color-mix(in srgb, var(--k) 10%, transparent),
-    0 10px 24px -8px color-mix(in srgb, var(--k) 75%, transparent),
-    inset 0 1px 0 rgba(242, 232, 234, .5) !important;
+    0 0 0 1px rgb(from var(--k) r g b / 55%),
+    0 0 0 5px rgb(from var(--k) r g b / 10%),
+    0 10px 24px -8px rgb(from var(--k) r g b / 75%),
+    inset 0 1px 0 rgba(242, 232, 234, 0.5) !important;
   transition: transform .22s cubic-bezier(.2, .8, .2, 1), box-shadow .22s ease !important;
 }
 
 html[data-visual="novo"][data-visual] .mod-card::after {
   display: block !important; content: "" !important; position: absolute !important; inset: 0 !important;
   pointer-events: none; border-radius: inherit; opacity: 0;
-  background: radial-gradient(240px circle at var(--mx, 70%) var(--my, 0%), color-mix(in srgb, var(--k) 14%, transparent), transparent 70%) !important;
+  background: radial-gradient(240px circle at var(--mx, 70%) var(--my, 0%), rgb(from var(--k) r g b / 14%), transparent 70%) !important;
   transition: opacity .25s ease;
 }
 html[data-visual="novo"][data-visual] .mod-card:hover {
   transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--k) 65%, transparent) !important;
-  box-shadow: inset 0 1px 0 rgba(242, 232, 234, .08), 0 24px 40px -18px rgba(0, 0, 0, .95),
-    0 0 0 1px color-mix(in srgb, var(--k) 35%, transparent), 0 0 36px -8px color-mix(in srgb, var(--k) 45%, transparent) !important;
+  border-color: rgb(from var(--k) r g b / 65%) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.08), 0 24px 40px -18px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgb(from var(--k) r g b / 35%), 0 0 36px -8px rgb(from var(--k) r g b / 45%) !important;
 }
 html[data-visual="novo"][data-visual] .mod-card:hover::before {
   width: 44px !important; transform: translateY(-1px) scale(1.06);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 80%, transparent), 0 0 0 6px color-mix(in srgb, var(--k) 16%, transparent),
-    0 14px 30px -8px color-mix(in srgb, var(--k) 90%, transparent), inset 0 1px 0 rgba(242, 232, 234, .55) !important;
+  box-shadow: 0 0 0 1px rgb(from var(--k) r g b / 80%), 0 0 0 6px rgb(from var(--k) r g b / 16%),
+    0 14px 30px -8px rgb(from var(--k) r g b / 90%), inset 0 1px 0 rgba(242, 232, 234, 0.55) !important;
 }
 html[data-visual="novo"][data-visual] .mod-card:hover::after { opacity: 1; }
 html[data-visual="novo"][data-visual] .mod-card h3 {
@@ -179,8 +179,8 @@ html[data-visual="novo"][data-visual] .mod-card h3 {
 }
 html[data-visual="novo"][data-visual] .mod-card p { color: #B3A2A7 !important; }
 html[data-visual="novo"][data-visual] .mod-card .tag-lock {
-  color: var(--k) !important; background: color-mix(in srgb, var(--k) 12%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 40%, transparent); border-radius: 999px !important;
+  color: var(--k) !important; background: rgb(from var(--k) r g b / 12%) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 40%); border-radius: 999px !important;
 }
 html[data-visual="novo"][data-visual] .mod-card.locked { opacity: .72; filter: saturate(.45); }
 html[data-visual="novo"][data-visual] .mod-card.locked:hover { transform: none; }
@@ -189,14 +189,14 @@ html[data-visual="novo"][data-visual] .mod-card.locked:hover { transform: none; 
 html[data-visual="novo"][data-visual] .content > div:first-child:has(+ .grid-mods) > h2 {
   font-family: var(--os-display) !important; font-weight: 700 !important; font-size: 25px !important; line-height: 34px !important;
   letter-spacing: .01em !important; transform-origin: 0 100%; transform: translateY(-3px) scale(1.6);
-  background: linear-gradient(95deg, #FFFFFF 0px, #E9DCE0 55px, #E08297 110px, #D2677F 170px);
+  background: linear-gradient(95deg, #FFFFFF 0px, #F2E8EA 55px, #E08297 110px, #D2677F 170px);
   -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent;
-  text-shadow: none !important; filter: drop-shadow(0 0 22px rgba(210, 103, 127, .28));
+  text-shadow: none !important; filter: drop-shadow(0 0 22px rgba(210, 103, 127, 0.28));
 }
 html[data-visual="novo"][data-visual] .content > div:first-child:has(+ .grid-mods) > p { color: #B3A2A7 !important; }
 html[data-visual="novo"][data-visual] .content > div:first-child:has(+ .grid-mods) > p::before {
   content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 10px; vertical-align: 1px;
-  background: #7CC49B; box-shadow: 0 0 0 3px rgba(124, 196, 155, .18), 0 0 10px #7CC49B;
+  background: #7CC49B; box-shadow: 0 0 0 3px rgba(124, 196, 155, 0.18), 0 0 10px #7CC49B;
 }
 html[data-visual="novo"][data-visual] .content > div:first-child:has(+ .grid-mods) > p[data-n]::after {
   content: "  ·  " attr(data-n); white-space: pre; font-family: var(--vn-mono); font-size: .8em; letter-spacing: .08em; color: #D2677F;
@@ -205,34 +205,34 @@ html[data-visual="novo"][data-visual] .content > div:first-child:has(+ .grid-mod
 
 html[data-visual="novo"][data-visual] .sidebar {
   background:
-    radial-gradient(260px 220px at 0% 0%, rgba(210, 103, 127, .16), transparent 70%),
-    radial-gradient(240px 260px at 100% 100%, rgba(217, 180, 90, .08), transparent 70%),
-    repeating-linear-gradient(135deg, rgba(233, 220, 224, .022) 0 1px, transparent 1px 7px),
-    linear-gradient(180deg, #120E10 0%, #040A14 100%) !important;
-  border-right: 1px solid rgba(210, 103, 127, .18) !important;
-  box-shadow: inset -1px 0 0 rgba(242, 232, 234, .03), 14px 0 48px -12px rgba(0, 0, 0, .7) !important;
+    radial-gradient(260px 220px at 0% 0%, rgba(210, 103, 127, 0.16), transparent 70%),
+    radial-gradient(240px 260px at 100% 100%, rgba(217, 180, 90, 0.08), transparent 70%),
+    repeating-linear-gradient(135deg, rgba(242, 232, 234, 0.022) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #171114 0%, #171114 100%) !important;
+  border-right: 1px solid rgba(210, 103, 127, 0.18) !important;
+  box-shadow: inset -1px 0 0 rgba(242, 232, 234, 0.03), 14px 0 48px -12px rgba(0, 0, 0, 0.7) !important;
 }
-html[data-visual="novo"][data-visual] .nav-sep { position: relative; color: #6F82A3 !important; }
+html[data-visual="novo"][data-visual] .nav-sep { position: relative; color: #B3A2A7 !important; }
 html[data-visual="novo"][data-visual] .nav-sep::after {
   content: ""; position: absolute; left: 12px; right: 12px; bottom: 1px; height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, rgba(210, 103, 127, .45), rgba(210, 103, 127, .08) 60%, transparent);
+  background: linear-gradient(90deg, rgba(210, 103, 127, 0.45), rgba(210, 103, 127, 0.08) 60%, transparent);
 }
 html[data-visual="novo"][data-visual] .nav-item { border-radius: 12px !important; }
 html[data-visual="novo"][data-visual] .nav-item .ico {
   border-radius: 7px !important;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--k) 34%, transparent), color-mix(in srgb, var(--k) 10%, transparent)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 50%, transparent), inset 0 1px 0 rgba(242, 232, 234, .12) !important;
+  background: linear-gradient(145deg, rgb(from var(--k) r g b / 34%), rgb(from var(--k) r g b / 10%)) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 50%), inset 0 1px 0 rgba(242, 232, 234, 0.12) !important;
 }
-html[data-visual="novo"][data-visual] .nav-item:hover { background: color-mix(in srgb, var(--k) 10%, transparent) !important; }
+html[data-visual="novo"][data-visual] .nav-item:hover { background: rgb(from var(--k) r g b / 10%) !important; }
 html[data-visual="novo"][data-visual] .nav-item.active {
   color: #171114 !important; font-weight: 700 !important;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--k) 85%, #F2E8EA) 0%, var(--k) 45%, color-mix(in srgb, var(--k) 75%, #9A2E48) 100%) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 70%, transparent), 0 10px 26px -8px color-mix(in srgb, var(--k) 75%, transparent),
-    0 0 30px -6px color-mix(in srgb, var(--k) 55%, transparent), inset 0 1px 0 rgba(242, 232, 234, .5) !important;
+  background: linear-gradient(90deg, rgb(from var(--k) r g b / 85%) 0%, var(--k) 45%, rgb(from var(--k) r g b / 75%) 100%) !important;
+  box-shadow: 0 0 0 1px rgb(from var(--k) r g b / 70%), 0 10px 26px -8px rgb(from var(--k) r g b / 75%),
+    0 0 30px -6px rgb(from var(--k) r g b / 55%), inset 0 1px 0 rgba(242, 232, 234, 0.5) !important;
 }
 html[data-visual="novo"][data-visual] .nav-item.active::before { opacity: 0 !important; }
 html[data-visual="novo"][data-visual] .nav-item.active .ico {
-  background: rgba(23, 17, 20, .16) !important; color: #171114 !important; box-shadow: inset 0 0 0 1px rgba(23, 17, 20, .28) !important;
+  background: rgba(23, 17, 20, 0.16) !important; color: #171114 !important; box-shadow: inset 0 0 0 1px rgba(23, 17, 20, 0.28) !important;
 }
 html[data-visual="novo"][data-visual] .nav-item.active .cnt { background: #171114 !important; color: var(--k) !important; }
 
@@ -243,64 +243,64 @@ html[data-visual="novo"][data-visual] .topbar {
 html[data-visual="novo"][data-visual] .topbar::before {
   content: ""; position: absolute; inset: 9px 16px 9px 14px; z-index: -1; pointer-events: none; border-radius: 22px;
   background:
-    radial-gradient(420px 120px at 12% 0%, rgba(210, 103, 127, .16), transparent 70%),
-    linear-gradient(180deg, #14294A 0%, #0D1C34 100%);
-  border: 1px solid rgba(210, 103, 127, .24);
-  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, .95), 0 0 0 1px rgba(4, 10, 20, .7), inset 0 1px 0 rgba(242, 232, 234, .08);
+    radial-gradient(420px 120px at 12% 0%, rgba(210, 103, 127, 0.16), transparent 70%),
+    linear-gradient(180deg, #211A1D 0%, #211A1D 100%);
+  border: 1px solid rgba(210, 103, 127, 0.24);
+  box-shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(23, 17, 20, 0.7), inset 0 1px 0 rgba(242, 232, 234, 0.08);
 }
 html[data-visual="novo"][data-visual] .topbar::after { left: 60px !important; right: 60px !important; bottom: 9px !important; opacity: .9; }
 html[data-visual="novo"][data-visual] .topbar h1 {
-  background: linear-gradient(95deg, #FFFFFF 0%, #E9DCE0 55%, #E08297 100%);
+  background: linear-gradient(95deg, #FFFFFF 0%, #F2E8EA 55%, #E08297 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent !important; -webkit-text-fill-color: transparent;
   text-shadow: none !important;
 }
 html[data-visual="novo"][data-visual] .pt-ask {
-  background: linear-gradient(180deg, #171114, #211A1D) !important; border-color: rgba(210, 103, 127, .30) !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5) !important;
+  background: linear-gradient(180deg, #171114, #211A1D) !important; border-color: rgba(210, 103, 127, 0.3) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5) !important;
 }
-html[data-visual="novo"][data-visual] .pt-ask:hover { border-color: #D2677F !important; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5), 0 0 18px rgba(210, 103, 127, .25) !important; }
+html[data-visual="novo"][data-visual] .pt-ask:hover { border-color: #D2677F !important; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5), 0 0 18px rgba(210, 103, 127, 0.25) !important; }
 html[data-visual="novo"][data-visual] .pt-add-btn {
   background: linear-gradient(180deg, #E08297 0%, #D2677F 100%) !important; border-radius: 12px !important;
-  box-shadow: 0 10px 24px -8px rgba(210, 103, 127, .8), inset 0 1px 0 rgba(242, 232, 234, .6) !important;
+  box-shadow: 0 10px 24px -8px rgba(210, 103, 127, 0.8), inset 0 1px 0 rgba(242, 232, 234, 0.6) !important;
 }
 html[data-visual="novo"][data-visual] .pt-tema { border-radius: 999px !important; }
 
 html[data-visual="novo"][data-visual] .pt-tema button { min-width: 0 !important; min-height: 0 !important; }
 html[data-visual="novo"][data-visual] .pt-add-btn { min-height: 0 !important; }
-html[data-visual="novo"][data-visual] .pt-av { border-radius: 50% !important; box-shadow: 0 0 0 2px #0D1C34, 0 0 0 3.5px #D2677F, 0 0 14px rgba(210, 103, 127, .5) !important; }
+html[data-visual="novo"][data-visual] .pt-av { border-radius: 50% !important; box-shadow: 0 0 0 2px #211A1D, 0 0 0 3.5px #D2677F, 0 0 14px rgba(210, 103, 127, 0.5) !important; }
 
 
 html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"] {
   border-radius: 14px !important;
-  border: 1px solid color-mix(in srgb, var(--k) 26%, rgba(210, 103, 127, .08)) !important;
+  border: 1px solid rgb(from var(--k) r g b / 26%) !important;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--k) 26%, transparent) 0px, color-mix(in srgb, var(--k) 8%, transparent) 58px, transparent 160px),
-    radial-gradient(rgba(233, 220, 224, .05) 1px, transparent 1px) 0 0 / 14px 14px,
-    linear-gradient(180deg, #0A162B 0%, #060E1C 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(242, 232, 234, .04), 0 18px 36px -22px rgba(0, 0, 0, .95) !important;
+    linear-gradient(180deg, rgb(from var(--k) r g b / 26%) 0px, rgb(from var(--k) r g b / 8%) 58px, transparent 160px),
+    radial-gradient(rgba(242, 232, 234, 0.05) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #171114 0%, #171114 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.04), 0 18px 36px -22px rgba(0, 0, 0, 0.95) !important;
 }
 html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"]::before,
 html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"]:hover::before {
   top: 0 !important; left: 0 !important; right: 0 !important; width: auto !important; height: 5px !important; border-radius: 14px 14px 0 0 !important;
-  background: linear-gradient(90deg, var(--k) 0%, color-mix(in srgb, var(--k) 55%, transparent) 70%, color-mix(in srgb, var(--k) 20%, transparent) 100%) !important;
-  box-shadow: 0 2px 18px color-mix(in srgb, var(--k) 55%, transparent) !important;
+  background: linear-gradient(90deg, var(--k) 0%, rgb(from var(--k) r g b / 55%) 70%, rgb(from var(--k) r g b / 20%) 100%) !important;
+  box-shadow: 0 2px 18px rgb(from var(--k) r g b / 55%) !important;
 }
-html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom-color: color-mix(in srgb, var(--k) 22%, transparent) !important; }
+html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom-color: rgb(from var(--k) r g b / 22%) !important; }
 html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"] > div:first-child > span:first-child {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--k) 25%, transparent), 0 0 12px var(--k) !important;
+  box-shadow: 0 0 0 3px rgb(from var(--k) r g b / 25%), 0 0 12px var(--k) !important;
 }
 html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"] > div:first-child > span:nth-child(3) {
-  background: color-mix(in srgb, var(--k) 18%, #171114) !important; color: #F2E8EA !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 45%, transparent) !important;
+  background: rgb(from var(--k) r g b / 18%) !important; color: #F2E8EA !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 45%) !important;
 }
 html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"] [draggable="true"] {
   background:
-    radial-gradient(140% 90% at 0% 0%, color-mix(in srgb, var(--k) 12%, transparent), transparent 60%),
-    linear-gradient(165deg, #173055 0%, #2B1A20 55%, #0D1C33 100%) !important;
+    radial-gradient(140% 90% at 0% 0%, rgb(from var(--k) r g b / 12%), transparent 60%),
+    linear-gradient(165deg, #3A2D32 0%, #211A1D 55%, #211A1D 100%) !important;
   
-  border: 1px solid rgba(210, 103, 127, .14) !important;
+  border: 1px solid rgba(210, 103, 127, 0.14) !important;
   border-radius: 12px !important;
-  box-shadow: inset 3px 0 0 var(--k), inset 0 1px 0 rgba(242, 232, 234, .07), 0 10px 22px -14px rgba(0, 0, 0, .95) !important;
+  box-shadow: inset 3px 0 0 var(--k), inset 0 1px 0 rgba(242, 232, 234, 0.07), 0 10px 22px -14px rgba(0, 0, 0, 0.95) !important;
   transition: transform .2s cubic-bezier(.2, .8, .2, 1), box-shadow .2s ease, border-color .2s ease !important;
 }
 
@@ -317,43 +317,43 @@ html[data-visual="novo"][data-visual] [draggable="true"] span[style*="font-size:
 html[data-visual="novo"][data-visual] [draggable="true"] span[style*="font-size: 12px"] { font-size: 12px !important; }
 html[data-visual="novo"][data-visual] div[style*="flex: 0 0 250px"] [draggable="true"]:hover {
   transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--k) 55%, transparent) !important;
-  box-shadow: inset 3px 0 0 var(--k), inset 0 1px 0 rgba(242, 232, 234, .08), 0 20px 32px -14px rgba(0, 0, 0, .95), 0 0 26px -6px color-mix(in srgb, var(--k) 50%, transparent) !important;
+  border-color: rgb(from var(--k) r g b / 55%) !important;
+  box-shadow: inset 3px 0 0 var(--k), inset 0 1px 0 rgba(242, 232, 234, 0.08), 0 20px 32px -14px rgba(0, 0, 0, 0.95), 0 0 26px -6px rgb(from var(--k) r g b / 50%) !important;
 }
 html[data-visual="novo"][data-visual] [draggable="true"] img[style*="border-radius: 50%"],
 html[data-visual="novo"][data-visual] [draggable="true"] div[style*="border-radius: 50%"] {
-  background: linear-gradient(145deg, color-mix(in srgb, var(--k) 45%, #3A1F28), #162A48) !important; color: #F2E8EA !important;
-  box-shadow: 0 0 0 2px #2B1A20, 0 0 0 3.5px var(--k), 0 0 14px color-mix(in srgb, var(--k) 55%, transparent) !important;
+  background: linear-gradient(145deg, rgb(from var(--k) r g b / 45%), #211A1D) !important; color: #F2E8EA !important;
+  box-shadow: 0 0 0 2px #211A1D, 0 0 0 3.5px var(--k), 0 0 14px rgb(from var(--k) r g b / 55%) !important;
 }
 
 
 html[data-visual="novo"][data-visual] div[style*="var(--bubble-them)"] {
-  border-radius: 4px 16px 16px 16px !important; border-color: rgba(210, 103, 127, .16) !important;
-  box-shadow: inset 0 1px 0 rgba(242, 232, 234, .06), 0 8px 18px -12px rgba(0, 0, 0, .9) !important;
+  border-radius: 4px 16px 16px 16px !important; border-color: rgba(210, 103, 127, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.06), 0 8px 18px -12px rgba(0, 0, 0, 0.9) !important;
 }
 html[data-visual="novo"][data-visual] div[style*="background: var(--navy-700)"][style*="border-radius: 7px"] {
-  background: linear-gradient(160deg, color-mix(in srgb, #9A2E48 70%, #3A1F28) 0%, #3A1F28 100%) !important;
-  border-color: rgba(210, 103, 127, .35) !important; border-radius: 16px 4px 16px 16px !important;
-  box-shadow: inset 0 1px 0 rgba(242, 232, 234, .14), 0 10px 22px -12px rgba(154, 46, 72, .8) !important;
+  background: linear-gradient(160deg, #9A2E48 0%, #3A1F28 100%) !important;
+  border-color: rgba(210, 103, 127, 0.35) !important; border-radius: 16px 4px 16px 16px !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.14), 0 10px 22px -12px rgba(154, 46, 72, 0.8) !important;
 }
 html[data-visual="novo"][data-visual] .panel > button[style*="var(--active)"] {
-  background: linear-gradient(90deg, rgba(210, 103, 127, .24) 0%, rgba(210, 103, 127, .06) 100%) !important;
-  border-left-color: #D2677F !important; box-shadow: inset 0 1px 0 rgba(242, 232, 234, .05), inset 8px 0 18px -12px rgba(210, 103, 127, .7) !important;
+  background: linear-gradient(90deg, rgba(210, 103, 127, 0.24) 0%, rgba(210, 103, 127, 0.06) 100%) !important;
+  border-left-color: #D2677F !important; box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.05), inset 8px 0 18px -12px rgba(210, 103, 127, 0.7) !important;
 }
 html[data-visual="novo"][data-visual] div[style*="border-radius: 50%"][style*="var(--navy-700), var(--navy-600)"] {
   background: linear-gradient(145deg, #9A2E48, #3A1F28) !important;
-  box-shadow: 0 0 0 2px #2B1A20, 0 0 0 3.5px rgba(210, 103, 127, .7), 0 0 14px rgba(210, 103, 127, .35) !important;
+  box-shadow: 0 0 0 2px #211A1D, 0 0 0 3.5px rgba(210, 103, 127, 0.7), 0 0 14px rgba(210, 103, 127, 0.35) !important;
 }
 html[data-visual="novo"][data-visual] div[style*="var(--surface-2)"][style*="border-radius: 24px"] {
-  background: linear-gradient(180deg, #171114, #211A1D) !important; border-color: rgba(210, 103, 127, .28) !important;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .55) !important;
+  background: linear-gradient(180deg, #171114, #211A1D) !important; border-color: rgba(210, 103, 127, 0.28) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55) !important;
 }
 
 
 html[data-visual="novo"][data-visual] .panel, html[data-visual="novo"][data-visual] .card {
   border-radius: 14px !important;
-  background: linear-gradient(180deg, #122645 0%, #0E1D35 100%) !important;
-  box-shadow: inset 0 1px 0 rgba(242, 232, 234, .05), 0 18px 36px -24px rgba(0, 0, 0, .95) !important;
+  background: linear-gradient(180deg, #211A1D 0%, #211A1D 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(242, 232, 234, 0.05), 0 18px 36px -24px rgba(0, 0, 0, 0.95) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

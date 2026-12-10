@@ -90,6 +90,7 @@
   }
   function sincronizar() {
     var p = location.pathname;
+    montarMenu();
     if (p === ROTA) {
       if (!admin()) { if (estado.aberta) fecharTela(); location.replace("/"); return; }
       if (estado.aberta && (!estado.raiz || !estado.raiz.isConnected)) { estado.aberta = false; estado.raiz = null; }

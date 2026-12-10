@@ -2,16 +2,16 @@
 
 
 html[data-visual="novo"][data-visual] {
-  --mc-cond: "Newsreader", "Arial Narrow", "Segoe UI", sans-serif;
-  --mc-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --mc-grid: color-mix(in srgb, var(--vv-azul) 5.5%, transparent);
-  --mc-grid-fina: color-mix(in srgb, var(--vv-azul) 2.5%, transparent);
+  --mc-cond: "Newsreader", Georgia, serif;
+  --mc-mono: "Public Sans", sans-serif;
+  --mc-grid: rgb(from var(--vv-azul) r g b / 5.5%);
+  --mc-grid-fina: rgb(from var(--vv-azul) r g b / 2.5%);
   --mc-cut: 14px;
 }
 
 html[data-visual="novo"][data-tema="claro"] {
-  --mc-grid: color-mix(in srgb, var(--vv-azul) 11%, transparent);
-  --mc-grid-fina: color-mix(in srgb, var(--vv-azul) 5%, transparent);
+  --mc-grid: rgb(from var(--vv-azul) r g b / 11%);
+  --mc-grid-fina: rgb(from var(--vv-azul) r g b / 5%);
 }
 
 
@@ -30,9 +30,9 @@ html[data-visual="novo"] body {
 html[data-visual="novo"] body::before {
   content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(ellipse 60% 45% at 18% 4%, color-mix(in srgb, var(--vv-petroleo) 13%, transparent), transparent 70%),
-    radial-gradient(ellipse 55% 50% at 88% 2%, color-mix(in srgb, var(--vv-azul) 16%, transparent), transparent 70%),
-    radial-gradient(ellipse 90% 60% at 50% 100%, color-mix(in srgb, var(--vv-azul-3) 14%, transparent), transparent 70%);
+    radial-gradient(ellipse 60% 45% at 18% 4%, rgb(from var(--vv-petroleo) r g b / 13%), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 88% 2%, rgb(from var(--vv-azul) r g b / 16%), transparent 70%),
+    radial-gradient(ellipse 90% 60% at 50% 100%, rgb(from var(--vv-azul-3) r g b / 14%), transparent 70%);
   
   transition: opacity .6s ease;
 }
@@ -69,28 +69,28 @@ html[data-visual="novo"] .grid-mods { counter-reset: mcmod; position: relative; 
 
 html[data-visual="novo"] .grid-mods::before {
   content: ""; position: absolute; left: -17px; top: -6px; bottom: 8px; width: 1px; pointer-events: none;
-  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--vv-azul) 55%, transparent) 0 6px, transparent 6px 12px);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--vv-azul) 25%, transparent);
+  background: repeating-linear-gradient(180deg, rgb(from var(--vv-azul) r g b / 55%) 0 6px, transparent 6px 12px);
+  box-shadow: 0 0 8px rgb(from var(--vv-azul) r g b / 25%);
 }
 html[data-visual="novo"] .grid-mods::after {
   content: ""; position: absolute; left: -21px; top: -10px; width: 9px; height: 9px; pointer-events: none;
-  border: 1px solid var(--vv-azul); background: var(--vv-fundo); transform: rotate(45deg); box-shadow: 0 0 10px color-mix(in srgb, var(--vv-azul) 60%, transparent);
+  border: 1px solid var(--vv-azul); background: var(--vv-fundo); transform: rotate(45deg); box-shadow: 0 0 10px rgb(from var(--vv-azul) r g b / 60%);
 }
 
 html[data-visual="novo"] .mod-card {
   counter-increment: mcmod;
-  --kc: color-mix(in srgb, var(--k) 55%, transparent);
+  --kc: rgb(from var(--k) r g b / 55%);
   background:
     linear-gradient(225deg, transparent calc(50% - .8px), var(--kc) calc(50% - .8px), var(--kc) calc(50% + .8px), transparent calc(50% + .8px)) right top / var(--mc-cut) var(--mc-cut) no-repeat,
     linear-gradient(45deg, transparent calc(50% - .8px), var(--kc) calc(50% - .8px), var(--kc) calc(50% + .8px), transparent calc(50% + .8px)) left bottom / var(--mc-cut) var(--mc-cut) no-repeat,
-    radial-gradient(ellipse 80% 70% at 100% 100%, color-mix(in srgb, var(--k) 14%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--k) 5%, transparent) 1px, transparent 1px) 0 0 / 12px 12px,
-    linear-gradient(90deg, color-mix(in srgb, var(--k) 5%, transparent) 1px, transparent 1px) 0 0 / 12px 12px,
+    radial-gradient(ellipse 80% 70% at 100% 100%, rgb(from var(--k) r g b / 14%), transparent 70%),
+    linear-gradient(rgb(from var(--k) r g b / 5%) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgb(from var(--k) r g b / 5%) 1px, transparent 1px) 0 0 / 12px 12px,
     linear-gradient(180deg, var(--vv-cart-a) 0%, var(--vv-cart-b) 100%) !important;
-  border: 1px solid color-mix(in srgb, var(--k) 34%, transparent) !important;
+  border: 1px solid rgb(from var(--k) r g b / 34%) !important;
   border-radius: 3px !important;
   clip-path: polygon(0 0, calc(100% - var(--mc-cut)) 0, 100% var(--mc-cut), 100% 100%, var(--mc-cut) 100%, 0 calc(100% - var(--mc-cut)));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vv-brilho) 5%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--vv-fundo) 40%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgb(from var(--vv-brilho) r g b / 5%), inset 0 0 0 1px rgb(from var(--vv-fundo) r g b / 40%) !important;
 }
 
 html[data-visual="novo"] .grid-mods .mod-card::before {
@@ -98,11 +98,11 @@ html[data-visual="novo"] .grid-mods .mod-card::before {
   position: absolute; top: 0; left: 0; right: 0; width: auto; height: 30px; border-radius: 0;
   box-sizing: border-box; padding: 0 44px 0 30px; white-space: pre; overflow: hidden;
   font: 600 10px/30px var(--mc-mono); letter-spacing: .16em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--k) 55%, var(--vv-txt)); text-shadow: none;
+  color: rgb(from var(--k) r g b / 55%); text-shadow: none;
   background:
-    radial-gradient(circle at 16px 15px, var(--st) 0 3px, color-mix(in srgb, var(--st) 35%, transparent) 3.5px 6px, transparent 6.5px),
-    linear-gradient(90deg, color-mix(in srgb, var(--k) 24%, transparent), color-mix(in srgb, var(--k) 8%, transparent) 65%, transparent);
-  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--k) 50%, transparent);
+    radial-gradient(circle at 16px 15px, var(--st) 0 3px, rgb(from var(--st) r g b / 35%) 3.5px 6px, transparent 6.5px),
+    linear-gradient(90deg, rgb(from var(--k) r g b / 24%), rgb(from var(--k) r g b / 8%) 65%, transparent);
+  box-shadow: inset 0 -1px 0 rgb(from var(--k) r g b / 50%);
   pointer-events: none; transition: background-color .25s ease;
 }
 
@@ -121,8 +121,8 @@ html[data-visual="novo"] .grid-mods .mod-card h3 {
 
 html[data-visual="novo"] .grid-mods .mod-card h3::before {
   content: ""; position: absolute; top: -37px; right: -24px; width: 30px; height: 30px; pointer-events: none;
-  background: linear-gradient(145deg, var(--k), color-mix(in srgb, var(--k) 70%, var(--vv-fundo)));
-  box-shadow: 0 0 18px color-mix(in srgb, var(--k) 45%, transparent);
+  background: linear-gradient(145deg, var(--k), rgb(from var(--k) r g b / 70%));
+  box-shadow: 0 0 18px rgb(from var(--k) r g b / 45%);
 }
 html[data-visual="novo"] .grid-mods .mod-card h3::after {
   content: ""; position: absolute; top: -31px; right: -18px; width: 18px; height: 18px; pointer-events: none;
@@ -134,10 +134,10 @@ html[data-visual="novo"] .grid-mods .mod-card:has(.tag-lock) { --st: var(--vv-am
 html[data-visual="novo"] .grid-mods .mod-card.locked { --st: var(--vv-txt-4); }
 html[data-visual="novo"] .grid-mods .mod-card p { color: var(--vv-txt-3) !important; }
 html[data-visual="novo"] .grid-mods .mod-card:hover {
-  border-color: color-mix(in srgb, var(--k) 70%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 35%, transparent), inset 0 0 36px color-mix(in srgb, var(--k) 14%, transparent) !important;
+  border-color: rgb(from var(--k) r g b / 70%) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 35%), inset 0 0 36px rgb(from var(--k) r g b / 14%) !important;
 }
-html[data-visual="novo"] .grid-mods .mod-card:hover::before { background-color: color-mix(in srgb, var(--k) 14%, transparent); }
+html[data-visual="novo"] .grid-mods .mod-card:hover::before { background-color: rgb(from var(--k) r g b / 14%); }
 html[data-visual="novo"] .grid-mods .mod-card:hover::after { opacity: .18; }
 html[data-visual="novo"] .grid-mods .mod-card.locked { opacity: .72; filter: saturate(.6); }
 
@@ -147,9 +147,9 @@ html[data-visual="novo"] .content > div:first-child:has(> h2 + p.muted)::before 
   content: ""; position: absolute; left: -18px; right: 0; top: -14px; bottom: -14px; pointer-events: none; z-index: -1;
   border-left: 3px solid var(--vv-azul);
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 16%, transparent), color-mix(in srgb, var(--vv-petroleo) 6%, transparent) 45%, transparent 80%),
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 35%, transparent) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat;
-  box-shadow: -8px 0 24px -10px color-mix(in srgb, var(--vv-azul) 70%, transparent);
+    linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 16%), rgb(from var(--vv-petroleo) r g b / 6%) 45%, transparent 80%),
+    repeating-linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 35%) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat;
+  box-shadow: -8px 0 24px -10px rgb(from var(--vv-azul) r g b / 70%);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%, 0 calc(100% - 16px));
 }
 html[data-visual="novo"] .content > div:first-child:has(> h2 + p.muted)::after {
@@ -160,7 +160,7 @@ html[data-visual="novo"] .content > div:first-child > h2 {
   font-family: var(--mc-cond) !important; font-weight: 700 !important; font-size: 40px !important; line-height: 34px !important;
   letter-spacing: .01em; text-transform: uppercase;
   color: var(--vv-txt) !important; -webkit-text-fill-color: var(--vv-txt) !important; background: none !important;
-  text-shadow: 0 0 28px color-mix(in srgb, var(--vv-azul) 45%, transparent), 0 2px 0 color-mix(in srgb, var(--vv-fundo) 80%, transparent) !important;
+  text-shadow: 0 0 28px rgb(from var(--vv-azul) r g b / 45%), 0 2px 0 rgb(from var(--vv-fundo) r g b / 80%) !important;
 }
 html[data-visual="novo"] .content > div:first-child > h2 + p.muted::before {
   content: "SYS/ "; font-family: var(--mc-mono); font-size: 11px; line-height: 1; letter-spacing: .12em; color: var(--vv-petroleo);
@@ -169,25 +169,25 @@ html[data-visual="novo"] .content > div:first-child > h2 + p.muted::before {
 
 html[data-visual="novo"] .sidebar {
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 3.5%, transparent) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 3.5%) 1px, transparent 1px) 0 0 / 16px 16px,
     linear-gradient(180deg, var(--vv-fundo-2) 0%, var(--vv-fundo-4) 100%) !important;
-  border-right: 1px solid color-mix(in srgb, var(--vv-azul) 28%, transparent) !important;
+  border-right: 1px solid rgb(from var(--vv-azul) r g b / 28%) !important;
 }
 html[data-visual="novo"] .nav-item .ico {
   position: relative; z-index: 1; border-radius: 3px !important;
-  background: color-mix(in srgb, var(--k) 16%, var(--vv-fundo)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 45%, transparent) !important;
+  background: rgb(from var(--k) r g b / 16%) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 45%) !important;
 }
 
 html[data-visual="novo"] .nav-item::after {
   content: ""; position: absolute; left: 24px; top: -3px; bottom: -3px; width: 1px; pointer-events: none; z-index: 0;
-  background: color-mix(in srgb, var(--vv-azul) 34%, transparent);
+  background: rgb(from var(--vv-azul) r g b / 34%);
 }
-html[data-visual="novo"] .nav-item:hover { background: color-mix(in srgb, var(--k) 10%, transparent) !important; }
+html[data-visual="novo"] .nav-item:hover { background: rgb(from var(--k) r g b / 10%) !important; }
 html[data-visual="novo"] .nav-item.active {
   color: var(--vv-fundo) !important;
-  background: linear-gradient(90deg, var(--k) 0%, color-mix(in srgb, var(--k) 78%, var(--vv-fundo)) 100%) !important;
-  box-shadow: 0 0 22px color-mix(in srgb, var(--k) 40%, transparent) !important;
+  background: linear-gradient(90deg, var(--k) 0%, rgb(from var(--k) r g b / 78%) 100%) !important;
+  box-shadow: 0 0 22px rgb(from var(--k) r g b / 40%) !important;
   border-radius: 3px !important;
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
@@ -197,26 +197,26 @@ html[data-visual="novo"] .nav-item.active::before, html[data-visual="novo"] .nav
 html[data-visual="novo"] .nav-item.active::after { background: var(--vv-fundo); opacity: .35; }
 html[data-visual="novo"] .nav-item.active .ico {
   background: var(--vv-fundo) !important; color: var(--k) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vv-fundo) 60%, transparent) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--vv-fundo) r g b / 60%) !important;
 }
 html[data-visual="novo"] .nav-item.active .cnt { background: var(--vv-fundo) !important; color: var(--k) !important; }
 html[data-visual="novo"] .nav-sep { color: var(--vv-azul) !important; opacity: .75 !important; }
 html[data-visual="novo"] .nav-sep::before { content: "// "; opacity: .6; }
-html[data-visual="novo"] .sidebar .ws-info b { color: var(--vv-txt) !important; text-shadow: 0 0 14px color-mix(in srgb, var(--vv-azul) 45%, transparent); }
+html[data-visual="novo"] .sidebar .ws-info b { color: var(--vv-txt) !important; text-shadow: 0 0 14px rgb(from var(--vv-azul) r g b / 45%); }
 
 
 html[data-visual="novo"] .topbar {
   isolation: isolate;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--vv-fundo) 97%, transparent), color-mix(in srgb, var(--vv-fundo) 90%, transparent)) !important;
+  background: linear-gradient(180deg, rgb(from var(--vv-fundo) r g b / 97%), rgb(from var(--vv-fundo) r g b / 90%)) !important;
   border-bottom: 1px solid transparent !important;
 }
 html[data-visual="novo"] .topbar::before {
   content: ""; position: absolute; left: 16px; right: 14px; top: 9px; bottom: 9px; z-index: -1; pointer-events: none;
-  border-radius: 999px; border: 1px solid color-mix(in srgb, var(--vv-azul) 32%, transparent);
+  border-radius: 999px; border: 1px solid rgb(from var(--vv-azul) r g b / 32%);
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 14%, transparent), color-mix(in srgb, var(--vv-sup-2) 90%, transparent) 30%, color-mix(in srgb, var(--vv-sup-2) 90%, transparent) 70%, color-mix(in srgb, var(--vv-petroleo) 12%, transparent)),
+    linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 14%), rgb(from var(--vv-sup-2) r g b / 90%) 30%, rgb(from var(--vv-sup-2) r g b / 90%) 70%, rgb(from var(--vv-petroleo) r g b / 12%)),
     var(--vv-sup-1);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--vv-sombra) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--vv-brilho) 6%, transparent), 0 0 0 4px color-mix(in srgb, var(--vv-fundo) 60%, transparent);
+  box-shadow: 0 10px 30px rgb(from var(--vv-sombra) r g b / 45%), inset 0 1px 0 rgb(from var(--vv-brilho) r g b / 6%), 0 0 0 4px rgb(from var(--vv-fundo) r g b / 60%);
 }
 html[data-visual="novo"] .topbar::after {
   left: 60px; right: 60px; bottom: 9px; height: 1px; opacity: .9;
@@ -231,16 +231,16 @@ html[data-visual="novo"] .topbar .tb-left::before {
   content: ""; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; pointer-events: none;
   background: var(--vv-verde); box-shadow: 0 0 10px var(--vv-verde);
 }
-html[data-visual="novo"] .pt-ask { background: var(--vv-fundo) !important; border-color: color-mix(in srgb, var(--vv-azul) 35%, transparent) !important; }
+html[data-visual="novo"] .pt-ask { background: var(--vv-fundo) !important; border-color: rgb(from var(--vv-azul) r g b / 35%) !important; }
 
 
 html[data-visual="novo"] [data-vv="col"] {
   border-radius: 3px !important;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--k) 20%, transparent), color-mix(in srgb, var(--k) 6%, transparent) 62px, transparent 160px),
-    linear-gradient(color-mix(in srgb, var(--vv-azul) 3%, transparent) 1px, transparent 1px) 0 0 / 100% 12px,
+    linear-gradient(180deg, rgb(from var(--k) r g b / 20%), rgb(from var(--k) r g b / 6%) 62px, transparent 160px),
+    linear-gradient(rgb(from var(--vv-azul) r g b / 3%) 1px, transparent 1px) 0 0 / 100% 12px,
     var(--vv-sup-1) !important;
-  border: 1px solid color-mix(in srgb, var(--k) 30%, transparent) !important;
+  border: 1px solid rgb(from var(--k) r g b / 30%) !important;
 }
 html[data-visual="novo"] [data-vv="col"]::before {
   top: -1px; left: -1px; right: -1px; width: auto; height: 3px; border-radius: 0;
@@ -249,39 +249,39 @@ html[data-visual="novo"] [data-vv="col"]:hover::before { width: auto; }
 
 html[data-visual="novo"] [data-vv="col"]::after {
   content: ""; position: absolute; top: 17px; right: -12px; width: 12px; height: 14px; pointer-events: none;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--k) 70%, transparent), color-mix(in srgb, var(--vv-azul) 50%, transparent));
+  background: linear-gradient(90deg, rgb(from var(--k) r g b / 70%), rgb(from var(--vv-azul) r g b / 50%));
   clip-path: polygon(0 0, 55% 0, 100% 50%, 55% 100%, 0 100%, 45% 50%);
 }
 html[data-visual="novo"] [data-vv="col"]:last-child::after { display: none; }
-html[data-visual="novo"] [data-vv="col"] > div:first-child { position: relative; isolation: isolate; border-bottom: 1px solid color-mix(in srgb, var(--k) 40%, transparent); }
+html[data-visual="novo"] [data-vv="col"] > div:first-child { position: relative; isolation: isolate; border-bottom: 1px solid rgb(from var(--k) r g b / 40%); }
 
 html[data-visual="novo"] [data-vv="col"] > div:first-child::after {
   content: "ETAPA " attr(data-etapa); position: absolute; left: 21px; bottom: 0; z-index: -1; pointer-events: none;
-  font: 600 9px/11px var(--mc-mono); letter-spacing: .18em; color: color-mix(in srgb, var(--k) 60%, var(--vv-txt)); opacity: .85;
+  font: 600 9px/11px var(--mc-mono); letter-spacing: .18em; color: rgb(from var(--k) r g b / 60%); opacity: .85;
 }
 html[data-visual="novo"] [data-vv="col"] > div:first-child > span:first-child {
-  border-radius: 2px !important; background: var(--k) !important; box-shadow: 0 0 10px var(--k), 0 0 0 3px color-mix(in srgb, var(--vv-fundo) 60%, transparent) !important; transform: rotate(45deg) scale(.85);
+  border-radius: 2px !important; background: var(--k) !important; box-shadow: 0 0 10px var(--k), 0 0 0 3px rgb(from var(--vv-fundo) r g b / 60%) !important; transform: rotate(45deg) scale(.85);
 }
 html[data-visual="novo"] [data-vv="col"] > div:first-child > span:nth-child(3) {
-  background: color-mix(in srgb, var(--k) 18%, var(--vv-fundo)) !important; color: var(--vv-txt-forte) !important; border-radius: 2px !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 50%, transparent);
+  background: rgb(from var(--k) r g b / 18%) !important; color: var(--vv-txt-forte) !important; border-radius: 2px !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 50%);
 }
 html[data-visual="novo"] [data-vv="col"] [data-vv="card"] {
   
   position: relative; border-radius: 2px !important;
   background: var(--vv-cart-c) !important;
-  border-left: 2px solid color-mix(in srgb, var(--k) 70%, transparent) !important;
+  border-left: 2px solid rgb(from var(--k) r g b / 70%) !important;
   box-shadow: none !important;
 }
 html[data-visual="novo"] [data-vv="col"] [data-vv="card"]:hover {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 45%, transparent) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 45%) !important;
 }
 html[data-visual="novo"] [data-vv="col"] [data-vv="card"] > div:first-child div[style*="font-weight: 600"] { color: var(--vv-txt-forte); }
 
 
 html[data-visual="novo"] .panel {
   border-radius: 3px !important;
-  --br: color-mix(in srgb, var(--vv-azul) 75%, transparent);
+  --br: rgb(from var(--vv-azul) r g b / 75%);
   background:
     linear-gradient(var(--br), var(--br)) right top / 18px 2px no-repeat,
     linear-gradient(var(--br), var(--br)) right top / 2px 18px no-repeat,
@@ -289,35 +289,35 @@ html[data-visual="novo"] .panel {
     linear-gradient(var(--br), var(--br)) left bottom / 2px 18px no-repeat,
     linear-gradient(var(--br), var(--br)) right bottom / 18px 2px no-repeat,
     linear-gradient(var(--br), var(--br)) right bottom / 2px 18px no-repeat,
-    linear-gradient(color-mix(in srgb, var(--vv-azul) 3%, transparent) 1px, transparent 1px) 0 0 / 12px 12px,
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 3%, transparent) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(rgb(from var(--vv-azul) r g b / 3%) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 3%) 1px, transparent 1px) 0 0 / 12px 12px,
     linear-gradient(180deg, var(--vv-cart-d) 0%, var(--vv-sup-1b) 100%) !important;
-  border: 1px solid color-mix(in srgb, var(--vv-azul) 28%, transparent) !important;
+  border: 1px solid rgb(from var(--vv-azul) r g b / 28%) !important;
 }
 html[data-visual="novo"] .panel::before { left: -1px; top: -1px; width: 64px; height: 3px; border-radius: 0; }
 
 
 html[data-visual="novo"] .panel > div[style*="position: sticky"] {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--vv-petroleo) 18%, transparent), color-mix(in srgb, var(--vv-petroleo) 3%, transparent) 75%), var(--vv-sup-1) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--vv-petroleo) 45%, transparent) !important; backdrop-filter: none !important;
+  background: linear-gradient(180deg, rgb(from var(--vv-petroleo) r g b / 18%), rgb(from var(--vv-petroleo) r g b / 3%) 75%), var(--vv-sup-1) !important;
+  border-bottom: 1px solid rgb(from var(--vv-petroleo) r g b / 45%) !important; backdrop-filter: none !important;
 }
 html[data-visual="novo"] .panel > div[style*="position: sticky"] > div:first-child > span:first-child {
   background: linear-gradient(90deg, var(--vv-txt) 0%, var(--vv-azul-2) 55%, var(--vv-petroleo) 100%) !important; -webkit-background-clip: text !important; background-clip: text !important;
 }
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button { transition: background-color .16s ease, box-shadow .16s ease; }
-html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button:hover { background: color-mix(in srgb, var(--vv-petroleo) 7%, transparent) !important; }
+html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button:hover { background: rgb(from var(--vv-petroleo) r g b / 7%) !important; }
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button:not([style*="border-left: 3px solid transparent"]) {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--vv-petroleo) 18%, transparent), color-mix(in srgb, var(--vv-petroleo) 4%, transparent) 70%) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vv-petroleo) 25%, transparent);
+  background: linear-gradient(90deg, rgb(from var(--vv-petroleo) r g b / 18%), rgb(from var(--vv-petroleo) r g b / 4%) 70%) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--vv-petroleo) r g b / 25%);
 }
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button img,
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child > img {
-  box-shadow: 0 0 0 2px var(--vv-fundo), 0 0 0 3px color-mix(in srgb, var(--vv-petroleo) 60%, transparent), 0 0 14px color-mix(in srgb, var(--vv-petroleo) 30%, transparent);
+  box-shadow: 0 0 0 2px var(--vv-fundo), 0 0 0 3px rgb(from var(--vv-petroleo) r g b / 60%), 0 0 14px rgb(from var(--vv-petroleo) r g b / 30%);
 }
 
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--vv-petroleo) 13%, transparent), color-mix(in srgb, var(--vv-azul) 5%, transparent) 60%, transparent) !important;
-  border-bottom-color: color-mix(in srgb, var(--vv-petroleo) 40%, transparent) !important;
+  background: linear-gradient(90deg, rgb(from var(--vv-petroleo) r g b / 13%), rgb(from var(--vv-azul) r g b / 5%) 60%, transparent) !important;
+  border-bottom-color: rgb(from var(--vv-petroleo) r g b / 40%) !important;
 }
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child > div > div:first-child {
   background: linear-gradient(90deg, var(--vv-txt) 0%, var(--vv-azul-2) 60%, var(--vv-petroleo) 100%) !important; -webkit-background-clip: text !important; background-clip: text !important;
@@ -325,29 +325,29 @@ html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child > div >
 
 html[data-visual="novo"] div[style*="var(--chat-bg)"] {
   background:
-    radial-gradient(ellipse 70% 50% at 100% 0%, color-mix(in srgb, var(--vv-azul) 8%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--vv-azul) 4%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 4%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgb(from var(--vv-azul) r g b / 8%), transparent 70%),
+    linear-gradient(rgb(from var(--vv-azul) r g b / 4%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 4%) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--vv-fundo) !important;
 }
 html[data-visual="novo"] div[style*="var(--bubble-them)"] {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--vv-petroleo) 10%, transparent), transparent 60%), var(--vv-sup-2) !important;
-  border-color: color-mix(in srgb, var(--vv-petroleo) 28%, transparent) !important; border-radius: 2px 10px 10px 10px !important;
-  box-shadow: inset 3px 0 0 var(--vv-petroleo), 0 6px 18px color-mix(in srgb, var(--vv-sombra) 25%, transparent);
+  background: linear-gradient(90deg, rgb(from var(--vv-petroleo) r g b / 10%), transparent 60%), var(--vv-sup-2) !important;
+  border-color: rgb(from var(--vv-petroleo) r g b / 28%) !important; border-radius: 2px 10px 10px 10px !important;
+  box-shadow: inset 3px 0 0 var(--vv-petroleo), 0 6px 18px rgb(from var(--vv-sombra) r g b / 25%);
 }
 html[data-visual="novo"] div[style*="var(--bubble-us)"],
 html[data-visual="novo"] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: linear-gradient(270deg, color-mix(in srgb, var(--vv-azul) 20%, transparent), color-mix(in srgb, var(--vv-borda) 0%, transparent) 70%), var(--vv-borda) !important;
+  background: linear-gradient(270deg, rgb(from var(--vv-azul) r g b / 20%), rgb(from var(--vv-borda) r g b / 0%) 70%), var(--vv-borda) !important;
   border-radius: 10px 2px 10px 10px !important;
-  box-shadow: inset -3px 0 0 var(--vv-azul), inset 0 0 0 1px color-mix(in srgb, var(--vv-azul) 35%, transparent), 0 6px 18px color-mix(in srgb, var(--vv-sombra) 30%, transparent);
+  box-shadow: inset -3px 0 0 var(--vv-azul), inset 0 0 0 1px rgb(from var(--vv-azul) r g b / 35%), 0 6px 18px rgb(from var(--vv-sombra) r g b / 30%);
 }
 html[data-visual="novo"] div[style*="var(--chat-bg)"] > div > div[style*="font-size: 10.5px"] {
   color: var(--vv-azul-2) !important;
 }
 
 html[data-visual="novo"] div[style*="border-radius: 24px"]:has(> input[placeholder="Digite uma mensagem"]) {
-  background: var(--vv-fundo) !important; border-color: color-mix(in srgb, var(--vv-petroleo) 40%, transparent) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vv-petroleo) 7%, transparent), inset 0 0 18px color-mix(in srgb, var(--vv-petroleo) 6%, transparent);
+  background: var(--vv-fundo) !important; border-color: rgb(from var(--vv-petroleo) r g b / 40%) !important;
+  box-shadow: 0 0 0 3px rgb(from var(--vv-petroleo) r g b / 7%), inset 0 0 18px rgb(from var(--vv-petroleo) r g b / 6%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -377,61 +377,61 @@ html[data-visual="novo"] .mod-card[data-mod="usuarios"] { --k: var(--vv-ambar); 
 
 html[data-visual="novo"] .nav-item:focus-visible {
   outline: 2px solid var(--k) !important; outline-offset: -2px !important;
-  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--vv-fundo) 85%, transparent), 0 0 18px color-mix(in srgb, var(--k) 45%, transparent) !important;
+  box-shadow: inset 0 0 0 4px rgb(from var(--vv-fundo) r g b / 85%), 0 0 18px rgb(from var(--k) r g b / 45%) !important;
 }
 html[data-visual="novo"] .nav-item.active:focus-visible { outline-color: var(--vv-txt) !important; }
 html[data-visual="novo"] .grid-mods .mod-card:focus-visible,
 html[data-visual="novo"] .grid-mods .mod-card:focus-within {
-  outline: 2px solid color-mix(in srgb, var(--k) 70%, var(--vv-txt)) !important; outline-offset: -3px !important;
+  outline: 2px solid rgb(from var(--k) r g b / 70%) !important; outline-offset: -3px !important;
   border-color: var(--k) !important;
 }
 
 
 html[data-visual="novo"] [data-vv="col"] > div:first-child {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--k) 26%, transparent), color-mix(in srgb, var(--k) 6%, transparent) 70%, transparent) !important;
+  background: linear-gradient(90deg, rgb(from var(--k) r g b / 26%), rgb(from var(--k) r g b / 6%) 70%, transparent) !important;
   box-shadow: inset 2px 0 0 var(--k);
 }
 html[data-visual="novo"] [data-vv="col"] > div:first-child > span:nth-child(2) { color: var(--vv-txt) !important; }
 
 
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button {
-  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--vv-azul) 8%, transparent);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--vv-petroleo) 3.5%, transparent), transparent 40%) !important;
+  box-shadow: inset 0 -1px 0 rgb(from var(--vv-azul) r g b / 8%);
+  background: linear-gradient(90deg, rgb(from var(--vv-petroleo) r g b / 3.5%), transparent 40%) !important;
 }
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button:not([style*="border-left: 3px solid transparent"]) {
   border-left-color: var(--vv-petroleo) !important;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--vv-petroleo) 26%, transparent), color-mix(in srgb, var(--vv-petroleo) 7%, transparent) 65%, color-mix(in srgb, var(--vv-sup-2) 40%, transparent)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vv-petroleo) 35%, transparent), -6px 0 18px -6px color-mix(in srgb, var(--vv-petroleo) 80%, transparent) !important;
+  background: linear-gradient(90deg, rgb(from var(--vv-petroleo) r g b / 26%), rgb(from var(--vv-petroleo) r g b / 7%) 65%, rgb(from var(--vv-sup-2) r g b / 40%)) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--vv-petroleo) r g b / 35%), -6px 0 18px -6px rgb(from var(--vv-petroleo) r g b / 80%) !important;
 }
 
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child {
   background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--vv-petroleo) 45%, transparent) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat,
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-petroleo) 20%, transparent), color-mix(in srgb, var(--vv-azul) 7%, transparent) 55%, color-mix(in srgb, var(--vv-fundo) 20%, transparent)) !important;
+    repeating-linear-gradient(90deg, rgb(from var(--vv-petroleo) r g b / 45%) 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat,
+    linear-gradient(90deg, rgb(from var(--vv-petroleo) r g b / 20%), rgb(from var(--vv-azul) r g b / 7%) 55%, rgb(from var(--vv-fundo) r g b / 20%)) !important;
 }
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child .btn:not([style*="background"]):not(.esc-wa-ligar-btn) { background: var(--vv-fundo) !important; }   
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child .btn {
   border-radius: 3px !important;
-  border-color: color-mix(in srgb, var(--vv-petroleo) 38%, transparent) !important;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vv-azul) 8%, transparent), 0 0 0 1px color-mix(in srgb, var(--vv-fundo) 60%, transparent) !important;
+  border-color: rgb(from var(--vv-petroleo) r g b / 38%) !important;
+  box-shadow: inset 0 1px 0 rgb(from var(--vv-azul) r g b / 8%), 0 0 0 1px rgb(from var(--vv-fundo) r g b / 60%) !important;
 }
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] > div:first-child .btn:hover {
-  border-color: var(--vv-petroleo) !important; box-shadow: 0 0 14px color-mix(in srgb, var(--vv-petroleo) 30%, transparent) !important;
+  border-color: var(--vv-petroleo) !important; box-shadow: 0 0 14px rgb(from var(--vv-petroleo) r g b / 30%) !important;
 }
 
 html[data-visual="novo"] div[style*="var(--chat-bg)"] {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D9B45A' stroke-opacity='.10' stroke-width='.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M8 9h8M8 13h5'/%3E%3C/svg%3E") left 36px bottom 24px / 300px 300px no-repeat,
-    radial-gradient(ellipse 60% 55% at 0% 100%, color-mix(in srgb, var(--vv-petroleo) 12%, transparent), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 100% 0%, color-mix(in srgb, var(--vv-azul) 10%, transparent), transparent 70%),
-    linear-gradient(color-mix(in srgb, var(--vv-azul) 5%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 5%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(ellipse 60% 55% at 0% 100%, rgb(from var(--vv-petroleo) r g b / 12%), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgb(from var(--vv-azul) r g b / 10%), transparent 70%),
+    linear-gradient(rgb(from var(--vv-azul) r g b / 5%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 5%) 1px, transparent 1px) 0 0 / 24px 24px,
     var(--vv-fundo) !important;
 }
 html[data-visual="novo"] div[style*="var(--bubble-us)"],
 html[data-visual="novo"] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: linear-gradient(160deg, color-mix(in srgb, var(--vv-azul-3) 42%, var(--vv-sup-2)) 0%, var(--vv-sup-3) 100%) !important;
-  box-shadow: inset -3px 0 0 var(--vv-azul), inset 0 0 0 1px color-mix(in srgb, var(--vv-azul) 40%, transparent), 0 8px 22px color-mix(in srgb, var(--vv-sombra) 35%, transparent), 0 0 22px color-mix(in srgb, var(--vv-azul) 12%, transparent);
+  background: linear-gradient(160deg, rgb(from var(--vv-azul-3) r g b / 42%) 0%, var(--vv-sup-3) 100%) !important;
+  box-shadow: inset -3px 0 0 var(--vv-azul), inset 0 0 0 1px rgb(from var(--vv-azul) r g b / 40%), 0 8px 22px rgb(from var(--vv-sombra) r g b / 35%), 0 0 22px rgb(from var(--vv-azul) r g b / 12%);
 }
 
 html[data-visual="novo"] .panel[style*="flex: 1 1 0%"] .btn { border-radius: 3px !important; }
@@ -506,7 +506,7 @@ html[data-visual="novo"] .sidebar[data-nav-pronto]::after {
 html[data-visual="novo"] .sidebar[data-nav-pronto]::before {
   left: var(--nav-x, 12px); width: var(--nav-w, 200px); border-radius: 3px;
   background-color: var(--nav-k, var(--vv-azul));
-  background-image: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--vv-fundo) 24%, transparent) 100%);
+  background-image: linear-gradient(90deg, transparent 0%, rgb(from var(--vv-fundo) r g b / 24%) 100%);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
 
@@ -528,7 +528,7 @@ html[data-visual="novo"] .sidebar .nav-item .ico {
 }
 @media (hover: hover) and (pointer: fine) {
   html[data-visual="novo"] .sidebar .nav-item:not(.active):hover .ico { translate: 2px 0; scale: 1.06; }
-  html[data-visual="novo"] .sidebar .nav-item:not(.active):hover::after { background: color-mix(in srgb, var(--vv-azul) 80%, transparent); }
+  html[data-visual="novo"] .sidebar .nav-item:not(.active):hover::after { background: rgb(from var(--vv-azul) r g b / 80%); }
 }
 
 html[data-visual="novo"] .sidebar[data-nav-anim] .nav-item.active .ico { animation: vv-ico 200ms var(--vv-out) 120ms backwards; }
@@ -548,7 +548,7 @@ html[data-visual="novo"] .grid-mods .mod-card {
 html[data-visual="novo"] .grid-mods .mod-card > .vv-luz {
   position: absolute; left: 50%; top: 50%; width: 280px; height: 280px; margin: -140px 0 0 -140px;
   z-index: 0; pointer-events: none; opacity: 0; border-radius: 50%;
-  background: radial-gradient(circle closest-side, color-mix(in srgb, var(--k) 26%, transparent), transparent 100%);
+  background: radial-gradient(circle closest-side, rgb(from var(--k) r g b / 26%), transparent 100%);
   transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0);
   will-change: transform, opacity; transition: opacity 220ms ease-out;
 }
@@ -621,7 +621,7 @@ html[data-visual="novo"] [data-arrastando] [data-vv="col"][data-alvo] { opacity:
 html[data-visual="novo"] [data-vv="col"][data-alvo]::before { transform: scaleY(2.3); filter: brightness(1.4); }
 html[data-visual="novo"] [data-vv="col"] > div:first-child::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--k) 30%, transparent), color-mix(in srgb, var(--k) 10%, transparent));
+  background: linear-gradient(90deg, rgb(from var(--k) r g b / 30%), rgb(from var(--k) r g b / 10%));
   transition: opacity 160ms var(--vv-out);
 }
 html[data-visual="novo"] [data-vv="col"][data-alvo] > div:first-child::before { opacity: 1; }
@@ -644,7 +644,7 @@ html[data-visual="novo"] .main[data-entrada] .panel[style*="flex: 0 0 320px"] > 
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button img { transition: transform 200ms var(--vv-out); }
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button::before {
   content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 3px; pointer-events: none;
-  background: var(--vv-petroleo); box-shadow: 0 0 10px color-mix(in srgb, var(--vv-petroleo) 80%, transparent);
+  background: var(--vv-petroleo); box-shadow: 0 0 10px rgb(from var(--vv-petroleo) r g b / 80%);
   transform: scaleY(0); transform-origin: center; transition: transform 200ms var(--vv-out);
 }
 html[data-visual="novo"] .panel[style*="flex: 0 0 320px"] > button:not([style*="border-left: 3px solid transparent"])::before { transform: scaleY(1); }
@@ -669,8 +669,8 @@ html[data-visual="novo"] div[style*="var(--chat-bg)"] > div[style*="align-self"]
 html[data-visual="novo"] div[style*="border-radius: 24px"]:has(> input[placeholder="Digite uma mensagem"])::after {
   content: ""; position: absolute; inset: -1.5px; border-radius: 24px; pointer-events: none; padding: 1.5px;
   background: linear-gradient(90deg, var(--vv-petroleo), var(--vv-azul), var(--vv-azul-2));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000000 0 0) content-box, linear-gradient(#000000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000000 0 0) content-box exclude, linear-gradient(#000000 0 0);
   opacity: 0; transform: scale(.985);
   transition: opacity 150ms var(--vv-out), transform 150ms var(--vv-out);
 }
@@ -716,7 +716,7 @@ html[data-visual="novo"]:not([data-rota="crm"]) div[style*="flex: 0 0 250px"] > 
 
 
 html[data-visual="novo"] .ctrl-rail {
-  --k: var(--vv-ameixa); --br: color-mix(in srgb, var(--vv-ameixa) 75%, transparent);
+  --k: var(--vv-ameixa); --br: rgb(from var(--vv-ameixa) r g b / 75%);
   padding: 8px; border-radius: 3px;
   background:
     linear-gradient(var(--br), var(--br)) right top / 18px 2px no-repeat,
@@ -725,11 +725,11 @@ html[data-visual="novo"] .ctrl-rail {
     linear-gradient(var(--br), var(--br)) left bottom / 2px 18px no-repeat,
     linear-gradient(var(--br), var(--br)) right bottom / 18px 2px no-repeat,
     linear-gradient(var(--br), var(--br)) right bottom / 2px 18px no-repeat,
-    linear-gradient(color-mix(in srgb, var(--vv-azul) 3%, transparent) 1px, transparent 1px) 0 0 / 12px 12px,
-    linear-gradient(90deg, color-mix(in srgb, var(--vv-azul) 3%, transparent) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(rgb(from var(--vv-azul) r g b / 3%) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(90deg, rgb(from var(--vv-azul) r g b / 3%) 1px, transparent 1px) 0 0 / 12px 12px,
     linear-gradient(180deg, var(--vv-cart-d) 0%, var(--vv-sup-1b) 100%);
-  border: 1px solid color-mix(in srgb, var(--vv-azul) 28%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vv-brilho) 4%, transparent);
+  border: 1px solid rgb(from var(--vv-azul) r g b / 28%);
+  box-shadow: inset 0 1px 0 rgb(from var(--vv-brilho) r g b / 4%);
 }
 html[data-visual="novo"] .ctrl-rail::before {
   content: ""; display: block; height: 3px; margin: -8px -8px 6px; width: 64px; background: var(--k); box-shadow: 0 0 12px var(--k);
@@ -740,62 +740,62 @@ html[data-visual="novo"] .ctrl-nav {
 }
 html[data-visual="novo"] .ctrl-nav::before {
   content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--k);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--k) 80%, transparent); transform: scaleY(0); transition: transform 200ms var(--vv-out, ease-out);
+  box-shadow: 0 0 10px rgb(from var(--k) r g b / 80%); transform: scaleY(0); transition: transform 200ms var(--vv-out, ease-out);
 }
-html[data-visual="novo"] .ctrl-nav:hover { background: color-mix(in srgb, var(--k) 8%, transparent); color: var(--vv-txt); }
+html[data-visual="novo"] .ctrl-nav:hover { background: rgb(from var(--k) r g b / 8%); color: var(--vv-txt); }
 html[data-visual="novo"] .ctrl-nav.on {
   color: var(--vv-txt-forte);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--k) 26%, transparent), color-mix(in srgb, var(--k) 7%, transparent) 65%, color-mix(in srgb, var(--vv-sup-2) 40%, transparent));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 40%, transparent), -6px 0 18px -6px color-mix(in srgb, var(--k) 80%, transparent);
+  background: linear-gradient(90deg, rgb(from var(--k) r g b / 26%), rgb(from var(--k) r g b / 7%) 65%, rgb(from var(--vv-sup-2) r g b / 40%));
+  box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 40%), -6px 0 18px -6px rgb(from var(--k) r g b / 80%);
 }
 html[data-visual="novo"] .ctrl-nav.on::before { transform: scaleY(1); }
 html[data-visual="novo"] .ctrl-nav .cnt2, html[data-visual="novo"] .ctrl-tab .cnt {
-  font-family: var(--vn-mono, "JetBrains Mono", monospace); font-size: 10.5px; letter-spacing: .04em; border-radius: 2px;
-  background: color-mix(in srgb, var(--vv-fundo) 60%, transparent); color: var(--vv-azul-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vv-azul) 28%, transparent);
+  font-family: var(--vn-mono, "Public Sans", sans-serif); font-size: 10.5px; letter-spacing: .04em; border-radius: 2px;
+  background: rgb(from var(--vv-fundo) r g b / 60%); color: var(--vv-azul-2); box-shadow: inset 0 0 0 1px rgb(from var(--vv-azul) r g b / 28%);
 }
-html[data-visual="novo"] .ctrl-nav.on .cnt2 { background: color-mix(in srgb, var(--k) 22%, var(--vv-fundo)); color: var(--vv-txt-forte); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 55%, transparent); }
+html[data-visual="novo"] .ctrl-nav.on .cnt2 { background: rgb(from var(--k) r g b / 22%); color: var(--vv-txt-forte); box-shadow: inset 0 0 0 1px rgb(from var(--k) r g b / 55%); }
 
-html[data-visual="novo"] .ctrl-tabs { border-bottom-color: color-mix(in srgb, var(--vv-azul) 22%, transparent); }
+html[data-visual="novo"] .ctrl-tabs { border-bottom-color: rgb(from var(--vv-azul) r g b / 22%); }
 html[data-visual="novo"] .ctrl-tab { border-radius: 2px 2px 0 0; }
-html[data-visual="novo"] .ctrl-tab.on { color: var(--vv-txt-forte); border-bottom-color: var(--vv-ameixa); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--vv-ameixa) 12%, transparent)); }
-html[data-visual="novo"] .ctrl-card { border-radius: 3px !important; border-color: color-mix(in srgb, var(--vv-azul) 28%, transparent) !important; }
-html[data-visual="novo"] .ctrl-card:hover { border-color: color-mix(in srgb, var(--vv-ameixa) 45%, transparent) !important; box-shadow: 0 14px 34px color-mix(in srgb, var(--vv-sombra) 40%, transparent) !important; }
-html[data-visual="novo"] .ctrl-inp { border-radius: 2px; background: var(--vv-sup-1); border-color: color-mix(in srgb, var(--vv-azul) 28%, transparent); }
-html[data-visual="novo"] .ctrl-inp:focus { border-color: var(--vv-ameixa); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vv-ameixa) 18%, transparent); }
+html[data-visual="novo"] .ctrl-tab.on { color: var(--vv-txt-forte); border-bottom-color: var(--vv-ameixa); background: linear-gradient(180deg, transparent, rgb(from var(--vv-ameixa) r g b / 12%)); }
+html[data-visual="novo"] .ctrl-card { border-radius: 3px !important; border-color: rgb(from var(--vv-azul) r g b / 28%) !important; }
+html[data-visual="novo"] .ctrl-card:hover { border-color: rgb(from var(--vv-ameixa) r g b / 45%) !important; box-shadow: 0 14px 34px rgb(from var(--vv-sombra) r g b / 40%) !important; }
+html[data-visual="novo"] .ctrl-inp { border-radius: 2px; background: var(--vv-sup-1); border-color: rgb(from var(--vv-azul) r g b / 28%); }
+html[data-visual="novo"] .ctrl-inp:focus { border-color: var(--vv-ameixa); box-shadow: 0 0 0 3px rgb(from var(--vv-ameixa) r g b / 18%); }
 @media (prefers-reduced-motion: reduce) { html[data-visual="novo"] .ctrl-nav, html[data-visual="novo"] .ctrl-nav::before { transition: none; } }
 
 
 html[data-visual="novo"] .ctrl-row {
-  position: relative; border-bottom: 1px solid color-mix(in srgb, var(--vv-azul) 12%, transparent) !important;
+  position: relative; border-bottom: 1px solid rgb(from var(--vv-azul) r g b / 12%) !important;
   padding-left: 12px !important;   
   transition: background-color .16s ease;
 }
 html[data-visual="novo"] .ctrl-row::before {
   content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; border-radius: 1px;
-  background: color-mix(in srgb, var(--k, var(--vv-ameixa)) 55%, transparent); transition: background-color .16s ease, box-shadow .16s ease;
+  background: rgb(from var(--k, var(--vv-ameixa)) r g b / 55%); transition: background-color .16s ease, box-shadow .16s ease;
 }
-html[data-visual="novo"] .ctrl-row.clic:hover { background: linear-gradient(90deg, color-mix(in srgb, var(--k, var(--vv-ameixa)) 10%, transparent), transparent 60%) !important; border-radius: 2px !important; }
-html[data-visual="novo"] .ctrl-row.clic:hover::before { background: var(--k, var(--vv-ameixa)); box-shadow: 0 0 10px color-mix(in srgb, var(--k, var(--vv-ameixa)) 80%, transparent); }
+html[data-visual="novo"] .ctrl-row.clic:hover { background: linear-gradient(90deg, rgb(from var(--k, var(--vv-ameixa)) r g b / 10%), transparent 60%) !important; border-radius: 2px !important; }
+html[data-visual="novo"] .ctrl-row.clic:hover::before { background: var(--k, var(--vv-ameixa)); box-shadow: 0 0 10px rgb(from var(--k, var(--vv-ameixa)) r g b / 80%); }
 
 html[data-visual="novo"] .ctrl-row span[style*="ui-monospace"] {
-  font-family: var(--vn-mono, "JetBrains Mono", monospace) !important; font-weight: 500 !important; letter-spacing: .02em; color: var(--vv-txt) !important;
+  font-family: var(--vn-mono, "Public Sans", sans-serif) !important; font-weight: 500 !important; letter-spacing: .02em; color: var(--vv-txt) !important;
 }
 
 html[data-visual="novo"] .ctrl-row span[style*="border-radius: 5px"],
 html[data-visual="novo"] .ctrl-main .panel > div:first-child > span[style*="margin-left: auto"] {
-  font-family: var(--vn-mono, "JetBrains Mono", monospace) !important; font-weight: 600 !important; letter-spacing: .06em;
-  border-radius: 2px !important; background: color-mix(in srgb, var(--vv-fundo) 60%, transparent) !important; color: var(--vv-azul-2) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vv-azul) 35%, transparent);
+  font-family: var(--vn-mono, "Public Sans", sans-serif) !important; font-weight: 600 !important; letter-spacing: .06em;
+  border-radius: 2px !important; background: rgb(from var(--vv-fundo) r g b / 60%) !important; color: var(--vv-azul-2) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--vv-azul) r g b / 35%);
 }
 html[data-visual="novo"] .ctrl-row > div:nth-child(2) { color: var(--vv-txt); }
 html[data-visual="novo"] .ctrl-row > div.muted { color: var(--vv-txt-5) !important; }
 
 html[data-visual="novo"] .ctrl-main .panel > div:first-child > span:first-child {
-  border-radius: 2px !important; background: color-mix(in srgb, var(--k, var(--vv-ameixa)) 22%, var(--vv-fundo)) !important; color: var(--k, var(--vv-ameixa)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k, var(--vv-ameixa)) 45%, transparent), 0 0 14px color-mix(in srgb, var(--k, var(--vv-ameixa)) 25%, transparent);
+  border-radius: 2px !important; background: rgb(from var(--k, var(--vv-ameixa)) r g b / 22%) !important; color: var(--k, var(--vv-ameixa)) !important;
+  box-shadow: inset 0 0 0 1px rgb(from var(--k, var(--vv-ameixa)) r g b / 45%), 0 0 14px rgb(from var(--k, var(--vv-ameixa)) r g b / 25%);
 }
 html[data-visual="novo"] .ctrl-main .panel > div:first-child > span:nth-child(2) {
-  font-family: var(--vn-display, "Space Grotesk", sans-serif) !important; font-size: 15px !important; letter-spacing: .01em;
+  font-family: var(--vn-display, "Newsreader", Georgia, serif) !important; font-size: 15px !important; letter-spacing: .01em;
 }
 html[data-visual="novo"] .ctrl-main { --k: var(--vv-ameixa); }
 
@@ -810,17 +810,17 @@ html[data-visual="novo"] .ctrl-main { --k: var(--vv-ameixa); }
 
 
 html[data-visual="novo"][data-tema="claro"] .grid-mods .mod-card::before {
-  color: color-mix(in srgb, var(--k) 26%, var(--vv-txt));
+  color: rgb(from var(--k) r g b / 26%);
 }
 html[data-visual="novo"][data-tema="claro"] [data-vv="col"] > div:first-child > span {
-  color: color-mix(in srgb, var(--k) 30%, var(--vv-txt));
+  color: rgb(from var(--k) r g b / 30%);
 }
 
 
 html[data-visual="novo"][data-tema="claro"] .mod-card,
 html[data-visual="novo"][data-tema="claro"] .panel,
 html[data-visual="novo"][data-tema="claro"] .card {
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--vv-brilho) 70%, transparent), var(--shadow) !important;
+  box-shadow: inset 0 1px 0 rgb(from var(--vv-brilho) r g b / 70%), var(--shadow) !important;
 }
 
 
@@ -840,8 +840,8 @@ html[data-visual="novo"][data-tema="claro"] [style*="color: rgb(59, 130, 246)"] 
 
 html[data-visual="novo"][data-tema="claro"] div[style*="var(--bubble-us)"],
 html[data-visual="novo"][data-tema="claro"] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: linear-gradient(160deg, #F2E8EA 0%, #E9DCE0 100%) !important;
+  background: linear-gradient(160deg, #F2E8EA 0%, #F2E8EA 100%) !important;
   box-shadow: inset -3px 0 0 var(--vv-azul),
-              inset 0 0 0 1px color-mix(in srgb, var(--vv-azul) 20%, transparent),
-              0 2px 8px color-mix(in srgb, var(--vv-sombra) 10%, transparent) !important;
+              inset 0 0 0 1px rgb(from var(--vv-azul) r g b / 20%),
+              0 2px 8px rgb(from var(--vv-sombra) r g b / 10%) !important;
 }
