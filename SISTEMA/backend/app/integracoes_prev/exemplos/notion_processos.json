@@ -1,0 +1,90 @@
+{
+  "_aviso": "EXEMPLO FICTICIO (modo simulado). Nao contem dados de cliente real.",
+  "object": "list",
+  "results": [
+    {
+      "object": "page",
+      "id": "exemplo-processo-0001",
+      "properties": {
+        "Processo": {
+          "type": "title",
+          "title": [
+            {
+              "plain_text": "0000003-23.2026.8.05.0003"
+            }
+          ]
+        },
+        "Cliente": {
+          "type": "rich_text",
+          "rich_text": [
+            {
+              "plain_text": "CLIENTE EXEMPLO C"
+            }
+          ]
+        },
+        "Tribunal": {
+          "type": "select",
+          "select": {
+            "name": "TJBA"
+          }
+        },
+        "Tipo de ação": {
+          "type": "select",
+          "select": {
+            "name": "Aposentadoria por idade"
+          }
+        },
+        "Fase": {
+          "type": "select",
+          "select": {
+            "name": "Calculo"
+          }
+        },
+        "Responsável": {
+          "type": "select",
+          "select": {
+            "name": "Faya Barreiros"
+          }
+        },
+        "Situação": {
+          "type": "status",
+          "status": {
+            "name": "Ativo"
+          }
+        },
+        "Próximo passo": {
+          "type": "rich_text",
+          "rich_text": [
+            {
+              "plain_text": "Exemplo: aguardar perícia."
+            }
+          ]
+        },
+        "Observações": {
+          "type": "rich_text",
+          "rich_text": []
+        },
+        "Protocolado em": {
+          "type": "date",
+          "date": {
+            "start": "2026-11-02"
+          }
+        },
+        "Parceiro": {
+          "type": "rich_text",
+          "rich_text": [
+            {
+              "plain_text": "PARCEIRO EXEMPLO X"
+            }
+          ]
+        },
+        "Link dos autos": {
+          "type": "url",
+          "url": "https://exemplo.invalid/autos/0000003"
+        }
+      }
+    }
+  ],
+  "has_more": false,
+  "next_cursor": null
+}

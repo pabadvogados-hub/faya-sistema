@@ -15,7 +15,7 @@
     modelos: [], grupos: {}, nomesGrupos: {}, sel: null, normas: null, corpo: null };
 
   var CSS = ".mprev-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}" +
-    ".mprev-tela h1{font-family:Newsreader,Georgia,serif;font-size:24px;margin:0;color:var(--text)}" +
+    ".mprev-tela h1{font-family:Newsreader,serif;font-size:24px;margin:0;color:var(--text)}" +
     ".mprev-tela .mprev-sub{margin:6px 0 0;font-size:13.5px;color:var(--muted)}" +
     ".mprev-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start;margin-top:16px}" +
     ".mprev-lista{display:grid;gap:4px;max-height:70vh;overflow:auto}" +

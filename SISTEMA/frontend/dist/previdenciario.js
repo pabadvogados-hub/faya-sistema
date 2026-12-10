@@ -13,7 +13,7 @@
   var API = "/api/previdenciario", ROTA = "/previdenciario";
 
   var CSS = ".prev-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}" +
-    ".prev-cab h1{font-family:Newsreader,Georgia,serif;font-size:24px;margin:0;color:var(--text)}" +
+    ".prev-cab h1{font-family:Newsreader,serif;font-size:24px;margin:0;color:var(--text)}" +
     ".prev-cab p{margin:6px 0 0;font-size:13.5px;color:var(--muted);max-width:72ch}" +
     ".prev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;margin-top:14px}" +
     ".prev-grid>.ry-card{margin:0;min-width:0}.prev-larg{grid-column:1/-1}" +
@@ -24,7 +24,7 @@
     ".prev-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}" +
     ".prev-erro{color:var(--esc-vermelho);font-size:13px;min-height:1em}" +
     ".prev-nota{font-size:12.5px;color:var(--muted);line-height:1.5;margin:6px 0 0}" +
-    ".prev-ben h3{font-family:Newsreader,Georgia,serif;font-size:16px;margin:0 0 4px}" +
+    ".prev-ben h3{font-family:Newsreader,serif;font-size:16px;margin:0 0 4px}" +
     ".prev-ben ul{margin:4px 0 8px;padding-left:18px;font-size:13px;line-height:1.5}" +
     ".prev-chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}" +
     ".prev-tab-ativo{font-weight:700}" +

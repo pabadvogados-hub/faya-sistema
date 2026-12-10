@@ -59,6 +59,8 @@ CADASTROS/
 *.json
 !SYNC/kit_boasvindas_config.json
 !SYNC/contratacao_config.json
+!SISTEMA/backend/app/previdenciario/exemplo_caso.json
+!SISTEMA/backend/app/integracoes_prev/exemplos/*.json
 !SISTEMA/frontend/portal/manifest.json
 !**/package.json
 !**/package-lock.json

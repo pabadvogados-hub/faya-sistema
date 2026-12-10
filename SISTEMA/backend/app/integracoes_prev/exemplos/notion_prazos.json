@@ -1,0 +1,117 @@
+{
+  "_aviso": "EXEMPLO FICTICIO (modo simulado). Nao contem dados de cliente real.",
+  "object": "list",
+  "results": [
+    {
+      "object": "page",
+      "id": "exemplo-prazo-0001",
+      "properties": {
+        "Processo": {
+          "type": "title",
+          "title": [
+            {
+              "plain_text": "0000001-59.2026.8.05.0001"
+            }
+          ]
+        },
+        "Cliente": {
+          "type": "rich_text",
+          "rich_text": [
+            {
+              "plain_text": "CLIENTE EXEMPLO A"
+            }
+          ]
+        },
+        "Ato": {
+          "type": "select",
+          "select": {
+            "name": "Contestacao"
+          }
+        },
+        "Vencimento": {
+          "type": "date",
+          "date": {
+            "start": "2026-12-15"
+          }
+        },
+        "Responsável": {
+          "type": "select",
+          "select": {
+            "name": "Faya Barreiros"
+          }
+        },
+        "Status": {
+          "type": "status",
+          "status": {
+            "name": "Pendente"
+          }
+        },
+        "Observações": {
+          "type": "rich_text",
+          "rich_text": [
+            {
+              "plain_text": "Exemplo: conferir prazo em dias uteis."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "object": "page",
+      "id": "exemplo-prazo-0002",
+      "properties": {
+        "Processo": {
+          "type": "title",
+          "title": [
+            {
+              "plain_text": "0000002-85.2026.4.01.0002"
+            }
+          ]
+        },
+        "Cliente": {
+          "type": "rich_text",
+          "rich_text": [
+            {
+              "plain_text": "CLIENTE EXEMPLO B"
+            }
+          ]
+        },
+        "Ato": {
+          "type": "select",
+          "select": {
+            "name": "Recurso"
+          }
+        },
+        "Vencimento": {
+          "type": "date",
+          "date": {
+            "start": "2026-12-20"
+          }
+        },
+        "Responsável": {
+          "type": "multi_select",
+          "multi_select": [
+            {
+              "name": "Faya Barreiros"
+            },
+            {
+              "name": "João Vitor"
+            }
+          ]
+        },
+        "Status": {
+          "type": "status",
+          "status": {
+            "name": "Em andamento"
+          }
+        },
+        "Observações": {
+          "type": "rich_text",
+          "rich_text": []
+        }
+      }
+    }
+  ],
+  "has_more": false,
+  "next_cursor": null
+}
