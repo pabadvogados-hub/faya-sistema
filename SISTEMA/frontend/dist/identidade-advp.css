@@ -297,3 +297,14 @@ html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-
   color: #F6DD9B !important;
   opacity: 1;
 }
+
+/* topo: botao dourado (Adicionar) com texto bordo escuro; contadores em vermelho da paleta */
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar button[class*="gold"],
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar [class*="btn-gold"],
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar [class*="gold"] {
+  color: #4A0E20 !important;
+}
+html[data-identidade^="advp"][data-identidade][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar [class*="badge"] {
+  background: #A3262F !important;
+  color: #FBF1E4 !important;
+}

@@ -51,7 +51,7 @@
     }
     quadro.hidden = false;
     var cor = getComputedStyle(document.body).backgroundColor;
-    quadro.style.background = (cor && cor !== "rgba(0, 0, 0, 0)") ? cor : (localStorage.getItem("esc_tema") === "claro" ? "#F6F3F1" : "#0A0809");
+    quadro.style.background = (cor && cor !== "rgba(0, 0, 0, 0)") ? cor : (localStorage.getItem("esc_tema") === "claro" ? "#F5F2F2" : "#171114");
     document.documentElement.setAttribute("data-pg-aberto", "1");
     if (location.hash !== HASH) history.replaceState(history.state, "", location.pathname + location.search + HASH);
     posicionar(); setTimeout(posicionar, 300);

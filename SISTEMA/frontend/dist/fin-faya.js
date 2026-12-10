@@ -15,7 +15,7 @@
   + "--ff-ouro-soft:#F4EAD2;--ff-bg:#F5F2F2;--ff-panel:#FFFFFF;--ff-fg:#2A1A1E;--ff-muted:#6F5E63;--ff-linha:#E3DADC;"
   + "--ff-ok:#2F6B4A;--ff-ok-soft:#DDEEE4;--ff-warn:#9A5B0C;--ff-warn-soft:#F8E9CF;--ff-bad:#A3262F;--ff-bad-soft:#F7E0E1;"
   + "flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:18px 26px 48px;"
-  + "color:var(--ff-fg);background:var(--ff-bg);font-family:'Public Sans',Inter,system-ui,sans-serif;font-size:14px;line-height:1.45}"
+  + "color:var(--ff-fg);background:var(--ff-bg);font-family:'Public Sans',system-ui,sans-serif;font-size:14px;line-height:1.45}"
   + ".ff-tela *{box-sizing:border-box}.ff-tela [hidden]{display:none!important}"
   + "html[data-visual-tema][data-visual][data-tema][data-identidade] .ff-tela .ff-in,html[data-visual-tema][data-visual][data-tema][data-identidade] .ff-tela input.ff-in,html[data-visual-tema][data-visual][data-tema][data-identidade] .ff-tela select.ff-in,html[data-visual-tema][data-visual][data-tema][data-identidade] .ff-tela textarea{background:#FFFFFF!important;color:#2A1A1E!important;border:1px solid #A67C1E!important;opacity:1!important}"
   + ".ff-tela input[type=checkbox]{background:auto!important}"
@@ -88,7 +88,7 @@
   + ".ff-chip .c{font-weight:400;opacity:.8}"
   + ".ff-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}"
   + ".ff-chart{position:relative;min-height:220px}.ff-chart svg{display:block;width:100%;height:auto;overflow:visible}"
-  + ".ff-chart text{font-family:'Public Sans',Inter,system-ui,sans-serif;font-size:12px;fill:var(--ff-muted)}"
+  + ".ff-chart text{font-family:'Public Sans',system-ui,sans-serif;font-size:12px;fill:var(--ff-muted)}"
   + ".ff-chart .ff-forte{fill:var(--ff-bordo);font-weight:600}"
   + ".ff-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ff-muted)}"
   + ".ff-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}"
@@ -1028,7 +1028,7 @@
     + "10/12/2026;Cliente Exemplo A;Escritório Exemplo;Cálculo de RMI;1.500,00;Pago;12/12/2026\n"
     + "11/12/2026;Cliente Exemplo B;;Petição inicial;800,00;Pendente;\n";
   function vImportar(pn) {
-    var ta = h("textarea", { class: "ff-in", rows: "8", style: "width:100%;font-family:monospace", placeholder: "Cole aqui o conteúdo do CSV (com cabeçalho)", "aria-label": "Conteúdo do CSV" });
+    var ta = h("textarea", { class: "ff-in", rows: "8", style: "width:100%;font-family:'Public Sans',system-ui,sans-serif", placeholder: "Cole aqui o conteúdo do CSV (com cabeçalho)", "aria-label": "Conteúdo do CSV" });
     ta.value = S.imp.texto;
     var selPadrao = h("select", { class: "ff-in" }, [opt("Entrada", "Entrada"), opt("Saída", "Saída")]);
     var arq = h("input", { type: "file", accept: ".csv,text/csv", "aria-label": "Arquivo CSV" });

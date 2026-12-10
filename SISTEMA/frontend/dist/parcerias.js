@@ -17,11 +17,11 @@
 
   var CSS = ".parc-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}"
     + ".parc-cab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}"
-    + ".parc-cab h1{font-family:Merriweather,Georgia,serif;font-size:24px;margin:0;color:var(--text)}"
+    + ".parc-cab h1{font-family:Newsreader,serif;font-size:24px;margin:0;color:var(--text)}"
     + ".parc-cab p{margin:6px 0 0;font-size:13.5px;color:var(--muted);max-width:72ch}"
     + ".parc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}"
     + ".parc-kpi{display:grid;gap:4px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-solid,var(--surface))}"
-    + ".parc-kpi b{font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:20px;color:var(--text)}"
+    + ".parc-kpi b{font-family:'Public Sans',system-ui,sans-serif;font-size:20px;color:var(--text)}"
     + ".parc-kpi small{font-size:12px;color:var(--muted)}"
     + ".parc-tab{margin-top:18px}"
     + ".parc-tblwrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}"
@@ -30,7 +30,7 @@
     + ".parc-tbl td.parc-caso{white-space:normal;min-width:180px}"
     + ".parc-tbl th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}"
     + ".parc-linha{cursor:pointer}.parc-linha:hover{background:var(--surface-2)}"
-    + ".parc-link{word-break:break-all;font-family:\"JetBrains Mono\",ui-monospace,Consolas,monospace;font-size:12.5px}"
+    + ".parc-link{word-break:break-all;font-family:'Public Sans',system-ui,sans-serif;font-size:12.5px}"
     + ".parc-aviso{padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:13px;color:var(--muted);margin:10px 0}"
     + ".parc-sit{font-size:12.5px;font-weight:600}"
     + ".parc-sit-atrasada,.parc-sit-critica{color:var(--esc-vermelho)}.parc-sit-atencao{color:var(--esc-ambar,var(--gold))}"
@@ -45,7 +45,7 @@
   var ABAS = [["resumo", "Resumo", "balanca"], ["fila", "Fila de demandas", "lista"], ["parceiros", "Parceiros", "pasta"], ["como", "Como funciona a parceria", "doc"]];
   var STATUS_ROT = { recebida: "Recebida", em_calculo: "Em cálculo", revisao: "Revisão", entregue: "Entregue", faturada: "Faturada", paga: "Paga", cancelada: "Cancelada" };
   var STATUS_PADRAO = [["recebida", "Recebida"], ["em_calculo", "Em cálculo"], ["revisao", "Revisão"], ["entregue", "Entregue"], ["faturada", "Faturada"], ["paga", "Paga"], ["cancelada", "Cancelada"]];
-  var estado = { aberta: false, raiz: null, conteudo: null, displayAnterior: "", aba: "fila", resumo: null, demandas: [], parceiros: [], filtro: "" };
+  var estado = { aberta: false, pendenteReload: location.pathname === ROTA, raiz: null, conteudo: null, displayAnterior: "", aba: "fila", resumo: null, demandas: [], parceiros: [], filtro: "" };
 
   function injetarCss() {
     if (document.getElementById("ss-parc-estilos")) return;
@@ -126,6 +126,9 @@
       marcarMenu(true);
       return;
     }
+    /* recarga em ROTA: o bundle manda para "/" (rota desconhecida); volta o endereco e mantem a tela */
+    if (location.pathname === "/" && estado.pendenteReload) { estado.pendenteReload = false; history.replaceState(history.state, "", ROTA); return; }
+    estado.pendenteReload = false;
     if (estado.aberta) fecharTela();
   }
 

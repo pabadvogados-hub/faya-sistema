@@ -4,10 +4,10 @@
 (function () {
   "use strict";
   var ID = "pv-meu-beneficio";
-  var CSS = ".pv-bloco{background:#FFFFFF;border:1px solid #E3DADC;border-radius:16px;padding:18px;margin:0 0 14px;display:grid;gap:14px;font-family:'Public Sans',Inter,system-ui,sans-serif;color:#2A1A1E}" +
+  var CSS = ".pv-bloco{background:#FFFFFF;border:1px solid #E3DADC;border-radius:16px;padding:18px;margin:0 0 14px;display:grid;gap:14px;font-family:'Public Sans',sans-serif;color:#2A1A1E}" +
     ".pv-selo{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A67C1E}" +
-    ".pv-topo h2{font-family:Newsreader,Spectral,Georgia,serif;font-size:22px;color:#7A1F35;margin:4px 0 0}" +
-    ".pv-grupo h3{font-family:Newsreader,Spectral,Georgia,serif;font-size:17px;color:#7A1F35;margin:0 0 6px}" +
+    ".pv-topo h2{font-family:Newsreader,serif;font-size:22px;color:#7A1F35;margin:4px 0 0}" +
+    ".pv-grupo h3{font-family:Newsreader,serif;font-size:17px;color:#7A1F35;margin:0 0 6px}" +
     ".pv-aviso{font-size:13px;background:#F1E3E7;border-radius:10px;padding:10px 12px;margin:0;color:#2A1A1E}" +
     ".pv-nota{font-size:13px;color:#6F5E63;margin:4px 0}" +
     ".pv-caso{border-top:1px solid #E3DADC;padding-top:10px}.pv-caso summary{cursor:pointer;font-size:15px}.pv-caso small{display:block;color:#6F5E63}" +

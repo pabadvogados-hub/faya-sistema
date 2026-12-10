@@ -94,7 +94,7 @@ html[data-visual="novo"][data-visual] {
   --esc-chip-borda: rgb(from var(--vv-azul) r g b / 30%);
 
   
-  --id-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --id-display: "Newsreader", Georgia, serif;
   --id-display-peso: 600;
   --id-body: "Public Sans", "Segoe UI", system-ui, sans-serif;   
   --id-page: var(--vv-fundo);

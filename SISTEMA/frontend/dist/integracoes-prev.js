@@ -11,14 +11,14 @@
   window.__escIntegracoesPrev = true;
   var R = window.ESCR, el = R.el, ico = R.ico;
   var API = "/api/integracoes_prev", ROTA = "/integracoes-prev";
-  var estado = { aberta: false, raiz: null, conteudo: null, displayAnterior: "", status: null, resultado: null, msg: null, envio: null };
+  var estado = { aberta: false, pendenteReload: location.pathname === ROTA, raiz: null, conteudo: null, displayAnterior: "", status: null, resultado: null, msg: null, envio: null };
 
   var CSS = ".ip-tela{flex:1 1 auto;min-height:0;overflow:auto;box-sizing:border-box;width:100%;max-width:1180px;padding:26px 30px 48px;color:var(--text)}" +
-    ".ip-tela h1{font-family:Newsreader,Spectral,Georgia,serif;font-size:26px;color:#7A1F35;margin:0 0 4px}" +
+    ".ip-tela h1{font-family:Newsreader,serif;font-size:26px;color:#7A1F35;margin:0 0 4px}" +
     ".ip-tela .ip-sub{color:var(--muted,#6F5E63);margin:0 0 20px;font-size:14px}" +
     ".ip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:22px}" +
     ".ip-card{background:var(--surface,#FFFFFF);border:1px solid #E3DADC;border-radius:10px;padding:16px 18px}" +
-    ".ip-card h3{font-family:Newsreader,Spectral,Georgia,serif;margin:0 0 8px;font-size:17px;color:#2A1A1E}" +
+    ".ip-card h3{font-family:Newsreader,serif;margin:0 0 8px;font-size:17px;color:#2A1A1E}" +
     ".ip-chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;margin-right:6px;background:#F1E3E7;color:#7A1F35}" +
     ".ip-chip.v{background:#DDEEE4;color:#2F6B4A}.ip-chip.a{background:#F8E9CF;color:#9A5B0C}" +
     ".ip-btn{background:#7A1F35;color:#FFFFFF;border:0;border-radius:7px;padding:7px 14px;cursor:pointer;font-size:13px;margin-top:8px}" +
@@ -98,6 +98,9 @@
       montarMenu(); marcarTopo();
       return;
     }
+    /* recarga em ROTA: o bundle manda para "/" (rota desconhecida); volta o endereco e mantem a tela */
+    if (location.pathname === "/" && estado.pendenteReload) { estado.pendenteReload = false; history.replaceState(history.state, "", ROTA); return; }
+    estado.pendenteReload = false;
     if (estado.aberta) fecharTela();
   }
 
