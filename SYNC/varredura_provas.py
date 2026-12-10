@@ -2,8 +2,8 @@
 """
 VARREDURA DE DOCUMENTOS DO CLIENTE (Faya Barreiros) - roda ANTES da cobranca de documentos.
 
-Portado do sistema de origem em 01/12/2026 e adaptado as areas do escritorio (familia e
-sucessoes, imobiliario/usucapiao, civel/consumidor, trabalhista, previdenciario). Roteiro:
+Adaptado ao escritorio previdenciario (taxonomia de documentos: INSS, saude, tempo de
+contribuicao, dependentes, provas). Roteiro:
 
   1. ARQUIVA os documentos que o cliente mandou pelo WhatsApp na pasta dele no Drive
      (DOCUMENTOS DO CLIENTE), cada um na sua subpasta e em PDF, pelo organizador_drive.py
@@ -110,13 +110,12 @@ ETAPAS_ADIANTE = tuple(_COL_PROD[2:]) or ("Revisão", "Protocolo", "Protocolado"
 # tipo sem destino cai em "06 PROVAS".
 TIPOS = (
     "rg", "cnh", "cpf", "comprovante_residencia", "conta_consumo",
-    "certidao_nascimento", "certidao_casamento", "certidao_obito", "uniao_estavel",
-    "pacto_antenupcial", "testamento", "sentenca_divorcio", "comprovante_renda", "despesas_filhos",
-    "matricula", "escritura", "contrato_compra_venda", "iptu", "planta", "contrato_locacao",
-    "ctps", "contrato_trabalho", "trct", "holerite", "folha_ponto", "extrato_fgts", "cct",
-    "cnis", "carta_inss", "cadunico", "laudo_medico",
+    "certidao_nascimento", "certidao_casamento", "certidao_obito", "uniao_estavel", "cadunico",
+    "cnis", "carta_inss", "memoria_calculo", "extrato_beneficio",
+    "laudo_medico", "atestado_medico", "exame", "prontuario",
+    "ctps", "contrato_trabalho", "trct", "holerite", "ppp", "ltcat",
     "extrato_bancario", "comprovante_pagamento", "fatura", "contrato", "nota_fiscal",
-    "documento_processual", "bo", "print_whatsapp", "foto", "video", "audio", "outro")
+    "documento_processual", "print_whatsapp", "foto", "video", "audio", "outro")
 
 ID_PESSOAL = ("rg", "cnh", "cpf")
 ENDERECO = ("comprovante_residencia", "conta_consumo", "fatura")
@@ -126,38 +125,31 @@ ROTULO = {
     "rg": "RG", "cnh": "CNH", "cpf": "CPF", "comprovante_residencia": "Comprovante de endereço",
     "conta_consumo": "Conta de consumo (luz/água)", "certidao_nascimento": "Certidão de nascimento",
     "certidao_casamento": "Certidão de casamento", "certidao_obito": "Certidão de óbito",
-    "uniao_estavel": "União estável (escritura/contrato)", "pacto_antenupcial": "Pacto antenupcial",
-    "testamento": "Testamento", "sentenca_divorcio": "Sentença/acordo de família",
-    "comprovante_renda": "Comprovante de renda", "despesas_filhos": "Despesas dos filhos",
-    "matricula": "Matrícula do imóvel", "escritura": "Escritura", "contrato_compra_venda":
-    "Contrato de compra e venda", "iptu": "IPTU", "planta": "Planta/memorial descritivo",
-    "contrato_locacao": "Contrato de locação", "ctps": "CTPS", "contrato_trabalho": "Contrato de trabalho",
-    "trct": "TRCT / rescisão", "holerite": "Holerite", "folha_ponto": "Controle de ponto",
-    "extrato_fgts": "Extrato do FGTS", "cct": "Convenção coletiva", "cnis": "CNIS",
-    "carta_inss": "Carta/decisão do INSS", "cadunico": "CadÚnico", "laudo_medico": "Laudo/exame médico",
+    "uniao_estavel": "União estável (escritura/contrato)", "cadunico": "CadÚnico",
+    "cnis": "CNIS", "carta_inss": "Carta/decisão do INSS", "memoria_calculo": "Memória de cálculo do benefício",
+    "extrato_beneficio": "Extrato de pagamento do benefício",
+    "laudo_medico": "Laudo médico", "atestado_medico": "Atestado médico", "exame": "Exame",
+    "prontuario": "Prontuário", "ctps": "CTPS", "contrato_trabalho": "Contrato de trabalho",
+    "trct": "TRCT / rescisão", "holerite": "Holerite", "ppp": "PPP", "ltcat": "LTCAT",
     "extrato_bancario": "Extrato bancário", "comprovante_pagamento": "Comprovante de pagamento",
     "fatura": "Fatura", "contrato": "Contrato", "nota_fiscal": "Nota fiscal",
-    "documento_processual": "Documento do processo", "bo": "Boletim de ocorrência",
+    "documento_processual": "Documento do processo",
     "print_whatsapp": "Print de conversa", "foto": "Foto", "video": "Vídeo", "audio": "Áudio",
     "outro": "Outros"}
 
 NOME_AMIGAVEL = {
     "rg": "o RG", "cnh": "a CNH", "cpf": "o CPF",
-    "comprovante_residencia": "o comprovante de endereço", "conta_consumo": "as contas de consumo",
+    "comprovante_residencia": "o comprovante de endereço", "conta_consumo": "a conta de consumo",
     "certidao_casamento": "a certidão de casamento", "certidao_nascimento": "a certidão de nascimento",
     "certidao_obito": "a certidão de óbito", "uniao_estavel": "o documento da união estável",
-    "pacto_antenupcial": "o pacto antenupcial", "testamento": "o testamento",
-    "sentenca_divorcio": "a decisão anterior do caso de família", "matricula": "a matrícula do imóvel",
-    "escritura": "a escritura", "contrato_compra_venda": "o contrato de compra e venda",
-    "iptu": "o IPTU", "planta": "a planta do imóvel", "contrato_locacao": "o contrato de locação",
-    "contrato": "o contrato", "ctps": "a carteira de trabalho", "contrato_trabalho": "o contrato de trabalho",
-    "trct": "o termo de rescisão", "holerite": "os holerites", "folha_ponto": "os controles de ponto",
-    "extrato_fgts": "o extrato do FGTS", "cct": "a convenção coletiva", "cnis": "o CNIS",
-    "carta_inss": "a carta do INSS", "cadunico": "o CadÚnico", "laudo_medico": "os laudos e exames",
-    "comprovante_renda": "os comprovantes de renda", "despesas_filhos": "os comprovantes de despesas",
+    "cadunico": "o CadÚnico", "cnis": "o CNIS", "carta_inss": "a carta do INSS",
+    "memoria_calculo": "a memória de cálculo", "extrato_beneficio": "o extrato de pagamento do benefício",
+    "laudo_medico": "os laudos médicos", "atestado_medico": "os atestados médicos", "exame": "os exames",
+    "prontuario": "o prontuário", "ctps": "a carteira de trabalho", "contrato_trabalho": "o contrato de trabalho",
+    "trct": "o termo de rescisão", "holerite": "os holerites", "ppp": "o PPP", "ltcat": "o LTCAT",
     "extrato_bancario": "o extrato bancário", "comprovante_pagamento": "os comprovantes de pagamento",
-    "fatura": "as faturas", "nota_fiscal": "as notas fiscais",
-    "documento_processual": "os documentos do processo", "bo": "o boletim de ocorrência",
+    "fatura": "as faturas", "contrato": "o contrato", "nota_fiscal": "as notas fiscais",
+    "documento_processual": "os documentos do processo",
     "print_whatsapp": "os prints das conversas", "foto": "as fotos", "video": "os vídeos",
     "audio": "os áudios", "outro": "os outros documentos que você enviou"}
 
@@ -177,73 +169,49 @@ RX_TESTEMUNHA = re.compile(r"^\W*testemunh|\bnomes?\b[^()]*testemunh|\bcolegas?\
 # (conferencia humana). "EMAIL" = satisfeito por e-mail escrito na conversa.
 MAPA_CHECKLIST = [
     (RX_TESTEMUNHA, None),
-    (re.compile(r"relacao do patrimonio|composicao familiar|dados dos filhos|rotina das criancas"
-                r"|confrontantes|dados do vendedor"), None),
+    (re.compile(r"tempo de contribuicao|vinculos|composicao familiar|dependentes|renda familiar"), None),
     (re.compile(r"procuracao"), ("outro",)),
     (re.compile(r"honorarios"), ("contrato", "outro")),
     (re.compile(r"hipossuficiencia"), ("outro",)),
     (re.compile(r"numero do processo|peticao inicial|\binicial\b|contestacao|citacao|sentenca"
-                r"|laudo pericial|atas? de audiencia|apelacao|contrarrazoes|parte contraria"
-                r"|copia da reclamacao"), ("documento_processual", "sentenca_divorcio")),
-    (re.compile(r"uniao estavel|pacto antenupcial"),
-     ("uniao_estavel", "pacto_antenupcial", "conta_consumo", "comprovante_residencia") + PROVAS_LIVRES),
-    (re.compile(r"\bposse\b|esbulho|turbacao"),
-     ("conta_consumo", "comprovante_residencia", "iptu", "contrato_compra_venda", "contrato",
-      "escritura", "bo") + PROVAS_LIVRES),
-    (re.compile(r"prova do fato|provas dos fatos"), ("bo",) + PROVAS_LIVRES),
-    (re.compile(r"falta grave"), ("extrato_fgts", "holerite", "extrato_bancario") + PROVAS_LIVRES),
-    (re.compile(r"\bvicio\b|ordens? de servico"), ("nota_fiscal", "laudo_medico") + PROVAS_LIVRES),
-    (re.compile(r"extrato do inss|descontos"),
-     ("carta_inss", "cnis", "extrato_bancario", "print_whatsapp", "outro")),
+                r"|laudo pericial|atas? de audiencia|apelacao|recurso|contrarrazoes|parte contraria"
+                r"|copia do processo|copia da reclamacao"), ("documento_processual",)),
+    (re.compile(r"uniao estavel|pacto antenupcial"), ("uniao_estavel",) + ENDERECO + PROVAS_LIVRES),
+    (re.compile(r"extrato do inss|extrato de pagamento|descontos"),
+     ("extrato_beneficio", "carta_inss", "cnis", "extrato_bancario", "print_whatsapp", "outro")),
     (re.compile(r"\bcnis\b|extrato previdenciario|meu inss"), ("cnis",)),
-    (re.compile(r"\binss\b|indeferimento|comunicacao de decisao|processo administrativo"
-                r"|beneficios anteriores|decisao .*recorrida"), ("carta_inss", "cnis")),
+    (re.compile(r"\binss\b|indeferimento|cessacao|concessao|comunicacao de decisao|processo administrativo"
+                r"|beneficios anteriores|decisao .*recorrida|comunicado"), ("carta_inss", "cnis")),
+    (re.compile(r"memoria de calculo|calculo do beneficio|carta de concessao"), ("memoria_calculo", "carta_inss")),
     (re.compile(r"cadastro unico|cadunico"), ("cadunico",)),
-    (re.compile(r"prints?\b|conversas"), ("laudo_medico",) + PROVAS_LIVRES),
-    (re.compile(r"laudo|exames?\b|atestado|receitas|relatorio medico|\bcat\b|\bppp\b|\basos?\b"
-                r"|gravidez"), ("laudo_medico",)),
-    (re.compile(r"matricula|escritura|registro de imoveis|transcricao|crlv|documentos? dos bens"
-                r"|documentos do imovel|croqui"), ("matricula", "escritura", "iptu", "outro")),
+    (re.compile(r"prints?\b|conversas"), PROVAS_LIVRES),
+    (re.compile(r"laudo|exames?\b|atestado|receitas|relatorio medico|\bcat\b|prontuario|incapacidade"),
+     ("laudo_medico", "atestado_medico", "exame", "prontuario")),
+    (re.compile(r"\bppp\b|perfil profissiografico|\bltcat\b|agentes nocivos|exposicao|pericia tecnica"),
+     ("ppp", "ltcat")),
     (re.compile(r"certidao de obito|^\W*obito"), ("certidao_obito",)),
-    (re.compile(r"negativas?|distribuidores|censec|testamento"), ("testamento", "outro")),
-    (re.compile(r"falecido|herdeiros"),
-     ID_PESSOAL + ("certidao_casamento", "certidao_nascimento", "certidao_obito")),
+    (re.compile(r"falecido|herdeiros|pensao|dependente"),
+     ID_PESSOAL + ("certidao_casamento", "certidao_nascimento", "certidao_obito", "uniao_estavel")),
     (re.compile(r"certidao de casamento|certidao de nascimento|certidoes"),
      ("certidao_casamento", "certidao_nascimento", "certidao_obito")),
     (re.compile(r"\brg\b|\bcpf\b|\bcnh\b|documento (oficial )?com foto|identidade"), ID_PESSOAL),
     (re.compile(r"comprovante de (endereco|residencia)|conta de consumo"), ENDERECO),
-    (re.compile(r"contas? de (luz|agua)"), ENDERECO + ("iptu",)),
-    (re.compile(r"\biptu\b|carnes?\b"), ("iptu",)),
-    (re.compile(r"planta|memorial|\bart\b|\brrt\b"), ("planta",)),
-    (re.compile(r"compromisso de compra|compra e venda|contrato de gaveta|cessao de direitos"
-                r"|recibo de compra|distrato"),
-     ("contrato_compra_venda", "contrato", "escritura", "comprovante_pagamento", "outro")),
-    (re.compile(r"locacao|alugue"), ("contrato_locacao", "contrato", "comprovante_pagamento", "outro")),
-    (re.compile(r"contratos? socia|estatuto|preposicao"), ("contrato", "outro")),
-    (re.compile(r"habite-?se|alvara|certidao de construcao"), ("outro",)),
-    (re.compile(r"\brenda\b"),
-     ("comprovante_renda", "holerite", "extrato_bancario", "print_whatsapp", "foto", "outro")),
-    (re.compile(r"holerite|contracheque"), ("holerite", "comprovante_renda")),
-    (re.compile(r"rescisao|trct"), ("trct",)),
+    (re.compile(r"contas? de (luz|agua)"), ENDERECO),
     (re.compile(r"carteira de trabalho|ctps|ficha de registro"), ("ctps", "contrato_trabalho")),
-    (re.compile(r"fgts"), ("extrato_fgts",)),
-    (re.compile(r"\bponto\b|jornada"), ("folha_ponto",)),
-    (re.compile(r"convencao|acordo coletivo|\bcct\b"), ("cct",)),
-    (re.compile(r"gastos|despesas"), ("despesas_filhos", "comprovante_pagamento", "nota_fiscal", "outro")),
-    (re.compile(r"acordo anterior|decisao/acordo"), ("sentenca_divorcio", "documento_processual", "outro")),
-    (re.compile(r"boletim de ocorrencia|\bb\.o\b"), ("bo",)),
+    (re.compile(r"rescisao|trct"), ("trct",)),
+    (re.compile(r"holerite|contracheque"), ("holerite",)),
+    (re.compile(r"vinculo|empregador|empresa em que trabalh|contrato de trabalho"),
+     ("ctps", "contrato_trabalho", "trct", "holerite", "outro")),
+    (re.compile(r"\brenda\b"),
+     ("holerite", "extrato_beneficio", "extrato_bancario", "print_whatsapp", "foto", "outro")),
+    (re.compile(r"comprovantes?|recibos?|\bpix\b|deposito|pagamento|extratos?\b"),
+     ("comprovante_pagamento", "extrato_bancario", "extrato_beneficio", "nota_fiscal", "print_whatsapp", "foto", "outro")),
     (re.compile(r"nota fiscal|fatura"), ("nota_fiscal", "fatura", "contrato", "outro")),
     (re.compile(r"negativacao|serasa|\bspc\b|boa vista"), ("print_whatsapp", "outro")),
     (re.compile(r"reclamacao|protocolo|procon|\bsac\b"), ("print_whatsapp", "outro")),
-    (re.compile(r"comprovantes?|recibos?|\bpix\b|deposito|orcamentos|pagamento|extratos?\b"),
-     ("comprovante_pagamento", "extrato_bancario", "nota_fiscal", "print_whatsapp", "foto", "outro")),
-    (re.compile(r"imposto de renda|declaracao de (imposto|ir)"), ("outro",)),
-    (re.compile(r"autodeclaracao|prova material|\bitr\b|ccir|produtor|arrendamento|sindicato|rural"),
-     ("matricula", "escritura", "contrato", "outro")),
-    (re.compile(r"notificac"), ("documento_processual", "print_whatsapp", "outro")),
+    (re.compile(r"notificac"), ("documento_processual", "carta_inss", "print_whatsapp", "outro")),
     (re.compile(r"^\W*(seu )?e-?mail\b"), "EMAIL"),
-    (re.compile(r"\bcontrato\b"),
-     ("contrato", "contrato_compra_venda", "contrato_locacao", "contrato_trabalho", "outro")),
+    (re.compile(r"\bcontrato\b"), ("contrato", "contrato_trabalho", "outro")),
     (re.compile(r"fotos?\b|audios?\b|videos?\b|mensagens|e-?mails|provas?\b"), PROVAS_LIVRES),
 ]
 
@@ -687,20 +655,22 @@ def update_drive(file_id, conteudo, mime):
 # ---- classificacao ----------------------------------------------------------
 
 INSTRUCAO_CLASSIFICACAO = (
-    "Classifique o documento enviado pelo cliente de um escritorio de advocacia (familia e "
-    "sucessoes, imobiliario/usucapiao, civel/consumidor, trabalhista, previdenciario). Responda "
+    "Classifique o documento enviado pelo segurado de um escritorio de advocacia previdenciario "
+    "(aposentadoria, auxilio por incapacidade, BPC/LOAS, revisao, pensao por morte). Responda "
     "APENAS JSON {\"tipo\": \"...\"} com um destes: " + ", ".join(TIPOS) + ". "
     "rg/cnh/cpf = documento pessoal; comprovante_residencia = comprovante de endereco em nome "
-    "do cliente; conta_consumo = conta de luz/agua/gas (inclusive antiga, prova de posse); "
-    "matricula = certidao de matricula/transcricao do Registro de Imoveis; escritura = escritura "
-    "publica; contrato_compra_venda = compromisso, contrato de gaveta, cessao de direitos ou "
-    "recibo de compra de imovel; planta = planta/memorial descritivo/ART/RRT; carta_inss = "
-    "carta, comunicacao de decisao ou processo administrativo do INSS; cnis = extrato "
-    "previdenciario; laudo_medico = laudo, exame, atestado, receita ou CAT; documento_processual "
-    "= peca, decisao, citacao, intimacao ou sentenca de processo judicial; extrato_bancario = "
-    "extrato de conta corrente/poupanca; comprovante_pagamento = comprovante de Pix, "
-    "transferencia, deposito, boleto pago ou recibo; print_whatsapp = captura de tela de "
-    "conversa; foto = fotografia que nao e documento; outro = o que nao se encaixa.")
+    "do segurado; conta_consumo = conta de luz/agua/gas; cnis = extrato do CNIS (Previdencia Social "
+    "ou Meu INSS); carta_inss = carta, comunicado ou decisao do INSS (concessao, indeferimento, "
+    "cessacao); memoria_calculo = memoria de calculo do beneficio; extrato_beneficio = extrato de "
+    "pagamento do beneficio; cadunico = CadUnico; laudo_medico = laudo ou relatorio medico; "
+    "atestado_medico = atestado; exame = exame; prontuario = prontuario; ppp = PPP "
+    "(perfil profissiografico); ltcat = LTCAT; ctps = carteira de trabalho; contrato_trabalho = "
+    "contrato de trabalho; trct = termo de rescisao; holerite = contracheque; certidao_obito = "
+    "certidao de obito; uniao_estavel = escritura ou contrato de uniao estavel; documento_processual "
+    "= peca, decisao, citacao ou sentenca de processo judicial; extrato_bancario = extrato de conta "
+    "corrente/poupanca; comprovante_pagamento = comprovante de Pix, transferencia, deposito, boleto "
+    "pago ou recibo; print_whatsapp = captura de tela de conversa; foto = fotografia que nao e "
+    "documento; outro = o que nao se encaixa.")
 
 
 def classificar(conteudo, ctype):

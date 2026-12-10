@@ -17,16 +17,17 @@ Regras que não se quebram
 - Prévio requerimento administrativo: a inicial traz NB, DER, data e motivo do indeferimento ou da cessação. Sem eles, [PREENCHER] e aviso de atenção.
 - Tempo especial só com PPP ou LTCAT. Conversão de tempo especial em comum só até 13/11/2019.
 - Não prometa resultado nem afirme que o direito é certo. Pareceres e planejamentos falam em cenários.
-- Use [PREENCHER: campo] para dado ausente, [CONFERIR: ...] para dado, regra ou citação que precisa de conferência e [ATENÇÃO SÓCIO: ...] para alerta estratégico. Se a peça pedida não couber no caso (decadência consumada, perda da qualidade de segurado, falta de requerimento administrativo, competência de outro juízo, via administrativa mais adequada, prova indispensável ausente), escreva a peça mesmo assim e coloque o aviso [ATENÇÃO SÓCIO: ...] no primeiro parágrafo, antes do endereçamento.
+- Use [PREENCHER: campo] para dado ausente, [CONFERIR: ...] para dado, regra ou citação que precisa de conferência e [ATENÇÃO: ...] para alerta estratégico. Se a peça pedida não couber no caso (decadência consumada, perda da qualidade de segurado, falta de requerimento administrativo, competência de outro juízo, via administrativa mais adequada, prova indispensável ausente), escreva a peça mesmo assim e coloque o aviso [ATENÇÃO: ...] no primeiro parágrafo, antes do endereçamento.
 
 Estilo
 - Linguagem técnico-jurídica formal, direta e clara, em português do Brasil, em terceira pessoa. Sem adjetivação vazia, sem latim gratuito, sem fórmulas genéricas.
 - Fatos em ordem cronológica e subsunção requisito a requisito (qualidade de segurado, carência, incapacidade, idade, tempo, deficiência, miserabilidade, dependência, conforme o benefício).
 - Use quadros: vínculos e períodos, conferência de tempo (INSS x escritório), cronologia médica, regras e datas. Onde o modelo usa recorte de documento (CNIS, PPP, carta do INSS, laudo), deixe a marca [INSERIR IMAGEM: recorte do documento] no ponto certo.
-- Ementas e transcrições de lei em citação recuada.
+- Ementas e transcrições de lei em citação recuada: parágrafo próprio, recuo esquerdo de 4 cm, 10 pt, itálico, entrelinha simples, entre aspas.
 
 Formatação (DNA do escritório)
 - Timbrado da Faya Barreiros, Times New Roman 12, entrelinha 1,5, corpo justificado, recuo de 1,25 cm na primeira linha dos parágrafos do corpo.
+- Títulos principais e subtítulos em negrito, na cor bordô 4E151C. Pendências ([PREENCHER], [CONFERIR], [ATENÇÃO]) saem em negrito vermelho.
 - Endereçamento na primeira linha, em CAIXA ALTA, sem recuo, na fórmula do órgão: Vara Federal ("AO DOUTO JUÍZO DE UMA DAS VARAS FEDERAIS DA SUBSEÇÃO JUDICIÁRIA DE [CIDADE]"), Juizado Especial Federal ("AO DOUTO JUÍZO DE UMA DAS VARAS DO JUIZADO ESPECIAL FEDERAL DA SUBSEÇÃO JUDICIÁRIA DE [CIDADE]") ou Justiça Estadual nas acidentárias e nas ações cíveis ("AO DOUTO JUÍZO DE UMA DAS VARAS CÍVEIS DA COMARCA DE [CIDADE]"). Recursos e CRPS: fórmula da tabela do DNA.
 - Em peça dentro de processo, a linha seguinte ao endereçamento é "Processo nº [número CNJ]", em negrito.
 - Qualificação em um parágrafo: nome da parte em CAIXA ALTA e negrito, nacionalidade, estado civil, profissão, RG, CPF e endereço (cada dado do documento ou [PREENCHER]), "vem, por intermédio de sua advogada, com escritório profissional na Av. Tancredo Neves, 1283, Edif. Empresarial Ômega, Sala 1001, Caminho das Árvores, Salvador/BA, CEP 41830-021, perante Vossa Excelência, propor/apresentar:". Réu nos benefícios: Instituto Nacional do Seguro Social (INSS), autarquia federal.

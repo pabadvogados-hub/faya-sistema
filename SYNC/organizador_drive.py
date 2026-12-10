@@ -13,11 +13,11 @@ documentos/provas). Regras:
   3. antes de subir, confere o que ja existe NA PASTA. Se o arquivo esta la, nao sobe de novo nem
      manda para a visao.
 
-Arrumacao padrao das subpastas (multiarea: familia/sucessoes, imobiliario, civel, trabalhista,
-previdenciario). Para trocar sem mexer em codigo, aponte ORGANIZADOR_DRIVE_LAYOUT (config/.env)
+Arrumacao padrao das subpastas do cliente previdenciario (INSS, saude, tempo de contribuicao,
+dependentes, financeiro, provas, contratacao). Para trocar sem mexer em codigo, aponte ORGANIZADOR_DRIVE_LAYOUT (config/.env)
 para um JSON no formato:
   {"subpastas": ["01 PESSOAIS", ...], "destino": {"rg": ["01 PESSOAIS", "RG"], ...},
-   "subpasta_padrao": "06 PROVAS", "nome_padrao": "Documento"}
+   "subpasta_padrao": "07 PROVAS", "nome_padrao": "Documento"}
 
 Autoteste local (sem Drive, sem rede):
   python SYNC/organizador_drive.py --simular
@@ -29,14 +29,17 @@ import os
 import re
 
 # ------------------------------------------------------- a arrumacao -------
+# Previdenciario: subpastas de DOCUMENTOS DO CLIENTE (RECLAMANTE/NOME foi trocado por
+# PREVIDENCIARIO/NOME). Mesmo vocabulario de tipos do varredura_provas.TIPOS.
 SUBPASTAS = (
     u"01 PESSOAIS",
-    u"02 FAMILIA E SUCESSOES",
-    u"03 IMOVEL",
-    u"04 TRABALHO E PREVIDENCIA",
-    u"05 FINANCEIRO",
-    u"06 PROVAS",
-    u"07 CONTRATACAO",
+    u"02 INSS E BENEFICIO",
+    u"03 SAUDE",
+    u"04 TRABALHO E TEMPO DE CONTRIBUICAO",
+    u"05 DEPENDENTES",
+    u"06 FINANCEIRO",
+    u"07 PROVAS",
+    u"08 CONTRATACAO",
 )
 
 # tipo classificado pela visao -> (subpasta, nome falado do arquivo)
@@ -46,56 +49,48 @@ DESTINO = {
     "rg":                     (u"01 PESSOAIS", u"RG"),
     "cpf":                    (u"01 PESSOAIS", u"CPF"),
     "comprovante_residencia": (u"01 PESSOAIS", u"Comprovante de endereço"),
+    "conta_consumo":          (u"01 PESSOAIS", u"Conta de consumo"),
     "certidao_nascimento":    (u"01 PESSOAIS", u"Certidão de nascimento"),
     "certidao_casamento":     (u"01 PESSOAIS", u"Certidão de casamento"),
-    "titulo_eleitor":         (u"01 PESSOAIS", u"Título de eleitor"),
-    # 02 FAMILIA E SUCESSOES
-    "certidao_obito":         (u"02 FAMILIA E SUCESSOES", u"Certidão de óbito"),
-    "uniao_estavel":          (u"02 FAMILIA E SUCESSOES", u"Escritura de união estável"),
-    "pacto_antenupcial":      (u"02 FAMILIA E SUCESSOES", u"Pacto antenupcial"),
-    "testamento":             (u"02 FAMILIA E SUCESSOES", u"Testamento"),
-    "sentenca_divorcio":      (u"02 FAMILIA E SUCESSOES", u"Sentença de divórcio"),
-    "comprovante_renda":      (u"02 FAMILIA E SUCESSOES", u"Comprovante de renda"),
-    "despesas_filhos":        (u"02 FAMILIA E SUCESSOES", u"Despesas dos filhos"),
-    # 03 IMOVEL
-    "matricula":              (u"03 IMOVEL", u"Matrícula do imóvel"),
-    "escritura":              (u"03 IMOVEL", u"Escritura"),
-    "contrato_compra_venda":  (u"03 IMOVEL", u"Contrato de compra e venda"),
-    "iptu":                   (u"03 IMOVEL", u"IPTU"),
-    "planta":                 (u"03 IMOVEL", u"Planta"),
-    "contrato_locacao":       (u"03 IMOVEL", u"Contrato de locação"),
-    "conta_consumo":          (u"03 IMOVEL", u"Conta de consumo"),
-    # 04 TRABALHO E PREVIDENCIA
-    "ctps":                   (u"04 TRABALHO E PREVIDENCIA", u"CTPS"),
-    "contrato_trabalho":      (u"04 TRABALHO E PREVIDENCIA", u"Contrato de trabalho"),
-    "trct":                   (u"04 TRABALHO E PREVIDENCIA", u"TRCT"),
-    "aviso_previo":           (u"04 TRABALHO E PREVIDENCIA", u"Aviso prévio"),
-    "holerite":               (u"04 TRABALHO E PREVIDENCIA", u"Holerite"),
-    "folha_ponto":            (u"04 TRABALHO E PREVIDENCIA", u"Folha de ponto"),
-    "folha_de_ponto":         (u"04 TRABALHO E PREVIDENCIA", u"Folha de ponto"),
-    "extrato_fgts":           (u"04 TRABALHO E PREVIDENCIA", u"Extrato FGTS"),
-    "cct":                    (u"04 TRABALHO E PREVIDENCIA", u"Convenção coletiva"),
-    "cnis":                   (u"04 TRABALHO E PREVIDENCIA", u"CNIS"),
-    "carta_inss":             (u"04 TRABALHO E PREVIDENCIA", u"Carta do INSS"),
-    "laudo_medico":           (u"04 TRABALHO E PREVIDENCIA", u"Laudo médico"),
-    # 05 FINANCEIRO
-    "extrato_bancario":       (u"05 FINANCEIRO", u"Extrato bancário"),
-    "comprovante_pagamento":  (u"05 FINANCEIRO", u"Comprovante de pagamento"),
-    "fatura":                 (u"05 FINANCEIRO", u"Fatura"),
-    "contrato":               (u"05 FINANCEIRO", u"Contrato"),
-    "nota_fiscal":            (u"05 FINANCEIRO", u"Nota fiscal"),
-    # 06 PROVAS
-    "foto":                   (u"06 PROVAS", u"Foto"),
-    "print_whatsapp":         (u"06 PROVAS", u"Print de conversa"),
-    "audio":                  (u"06 PROVAS", u"Áudio"),
-    "bo":                     (u"06 PROVAS", u"Boletim de ocorrência"),
-    "video":                  (u"06 PROVAS", u"Vídeo"),
-    # 07 CONTRATACAO
-    "contrato_honorarios":    (u"07 CONTRATACAO", u"Contrato de honorários"),
-    "procuracao":             (u"07 CONTRATACAO", u"Procuração"),
-    "declaracao_hipo":        (u"07 CONTRATACAO", u"Declaração de hipossuficiência"),
+    # 02 INSS E BENEFICIO
+    "cnis":                   (u"02 INSS E BENEFICIO", u"CNIS"),
+    "carta_inss":             (u"02 INSS E BENEFICIO", u"Carta ou decisão do INSS"),
+    "memoria_calculo":        (u"02 INSS E BENEFICIO", u"Memória de cálculo"),
+    "extrato_beneficio":      (u"02 INSS E BENEFICIO", u"Extrato de pagamento do benefício"),
+    "cadunico":               (u"02 INSS E BENEFICIO", u"CadÚnico"),
+    # 03 SAUDE
+    "laudo_medico":           (u"03 SAUDE", u"Laudo médico"),
+    "atestado_medico":        (u"03 SAUDE", u"Atestado médico"),
+    "exame":                  (u"03 SAUDE", u"Exame"),
+    "prontuario":             (u"03 SAUDE", u"Prontuário"),
+    # 04 TRABALHO E TEMPO DE CONTRIBUICAO
+    "ctps":                   (u"04 TRABALHO E TEMPO DE CONTRIBUICAO", u"CTPS"),
+    "contrato_trabalho":      (u"04 TRABALHO E TEMPO DE CONTRIBUICAO", u"Contrato de trabalho"),
+    "trct":                   (u"04 TRABALHO E TEMPO DE CONTRIBUICAO", u"TRCT"),
+    "holerite":               (u"04 TRABALHO E TEMPO DE CONTRIBUICAO", u"Holerite"),
+    "ppp":                    (u"04 TRABALHO E TEMPO DE CONTRIBUICAO", u"PPP"),
+    "ltcat":                  (u"04 TRABALHO E TEMPO DE CONTRIBUICAO", u"LTCAT"),
+    # 05 DEPENDENTES
+    "certidao_obito":         (u"05 DEPENDENTES", u"Certidão de óbito"),
+    "uniao_estavel":          (u"05 DEPENDENTES", u"Escritura de união estável"),
+    # 06 FINANCEIRO
+    "extrato_bancario":       (u"06 FINANCEIRO", u"Extrato bancário"),
+    "comprovante_pagamento":  (u"06 FINANCEIRO", u"Comprovante de pagamento"),
+    "fatura":                 (u"06 FINANCEIRO", u"Fatura"),
+    "contrato":               (u"06 FINANCEIRO", u"Contrato"),
+    "nota_fiscal":            (u"06 FINANCEIRO", u"Nota fiscal"),
+    # 07 PROVAS
+    "documento_processual":   (u"07 PROVAS", u"Documento do processo"),
+    "foto":                   (u"07 PROVAS", u"Foto"),
+    "print_whatsapp":         (u"07 PROVAS", u"Print de conversa"),
+    "audio":                  (u"07 PROVAS", u"Áudio"),
+    "video":                  (u"07 PROVAS", u"Vídeo"),
+    # 08 CONTRATACAO
+    "contrato_honorarios":    (u"08 CONTRATACAO", u"Contrato de honorários"),
+    "procuracao":             (u"08 CONTRATACAO", u"Procuração"),
+    "declaracao_hipo":        (u"08 CONTRATACAO", u"Declaração de hipossuficiência"),
 }
-SUBPASTA_PADRAO = u"06 PROVAS"
+SUBPASTA_PADRAO = u"07 PROVAS"
 NOME_PADRAO = u"Documento"
 
 
@@ -428,7 +423,7 @@ def _simular():
     tmp = tempfile.mkdtemp(prefix="organizador_")
     reg = Registro(os.path.join(tmp, "registro.json"))
     midias = [(1, "u1"), (2, "u2"), (3, "u3"), (4, "u4")]
-    tipos = {1: "rg", 2: "matricula", 3: "holerite", 4: "holerite"}
+    tipos = {1: "rg", 2: "cnis", 3: "holerite", 4: "holerite"}
 
     def baixar(mid, url):
         return b"%PDF-1.4 teste " + str(mid).encode(), "application/pdf"

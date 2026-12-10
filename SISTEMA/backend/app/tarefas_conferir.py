@@ -1,4 +1,4 @@
-"""TAREFAS PARA CONFERIR - Sistema Faya Barreiros (29/09/2026, a Advogada avisou: "tem tarefa marcada como
+"""TAREFAS PARA CONFERIR - Sistema Faya Barreiros (29/09/2026, a Dra. Faya avisou: "tem tarefa marcada como
 atrasada que nao esta").
 
 A causa: tarefas que NAO vieram do ADVBOX (o "motor" da Controladoria abriu 15 de uma vez
@@ -7,7 +7,7 @@ copia daqui ficou aberta, vencida. As que vem do ADVBOX o espelho ja fecha sozin
 
 O vigia (SYNC/tarefas_conferir.py, 7h10 e 13h10) olha cada tarefa aberta, vencida e que
 nao veio do ADVBOX, e procura no ADVBOX (so leitura) o que foi feito no mesmo processo:
-  forte  -> tarefa do mesmo tipo concluida la (ex.: CONTRARRAZOES feita pela Advogada em 21/08)
+  forte  -> tarefa do mesmo tipo concluida la (ex.: CONTRARRAZOES feita pela equipe em 21/08)
   medio  -> PROTOCOLO concluido la depois que a tarefa nasceu
   fraco  -> nada la; venceu ha dias e ninguem mexeu aqui (so para as abertas por robo:
             motor ou intimacao; tarefa criada a mao sem prova continua atrasada)
@@ -43,7 +43,7 @@ FAMILIAS = [
 # familias de peca (o protocolo delas e medio: PROTOCOLO concluido la depois que a tarefa nasceu)
 PECAS = {"RECURSO INOMINADO", "UNIFORMIZACAO TNU", "RECURSO ESPECIAL", "APELACAO", "RECURSO AO CRPS", "CONTRARRAZOES",
          "AGRAVO", "EMBARGOS", "IMPUGNACAO", "CUMPRIMENTO"}
-# dia em que a equipe parou de cadastrar tarefa no ADVBOX (Advogada, 01/10/2026)
+# dia em que a equipe parou de cadastrar tarefa no ADVBOX (desde 01/10/2026)
 CORTE_ADVBOX = dt.date(2026, 10, 6)
 
 

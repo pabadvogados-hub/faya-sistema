@@ -356,7 +356,7 @@
       if (cancelada) cobrar.disabled = true;
       /* anexos: download so com login (R.baixar manda o Bearer) */
       var listaAnx = (d.anexos_lista || []).map(function (a) {
-        return el("li", {}, [el("a", { href: a.url, text: a.nome + " (" + Math.round((a.tamanho || 0) / 1024) + " KB)",
+        return el("li", {}, [el("a", { href: a.url, text: a.nome + " (" + Math.max(1, Math.round((a.tamanho || 0) / 1024)) + " KB)",
           on: { click: function (ev) { ev.preventDefault(); R.baixar(a.url, a.nome).catch(function (e) { msg.textContent = msgErro(e); }); } } })]);
       });
       var anx = el("ul", { class: "trib-lista" }, listaAnx);

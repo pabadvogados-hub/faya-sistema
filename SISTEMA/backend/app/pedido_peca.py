@@ -37,7 +37,7 @@ SKILLS = (
     ('Petição inicial', 'PETICAO INICIAL', 'peticao-inicial-reclamante'),
     ('Contestação', 'CONTESTACAO', 'contestacao-reclamada'),
 )
-SEM_SKILL = ('Recurso de revista', 'Agravo de instrumento', 'Agravo de petição', 'Agravo interno',
+SEM_SKILL = ('Recurso especial', 'Agravo de instrumento', 'Recurso extraordinário', 'Agravo interno',
              'Manifestação sobre laudo', 'Impugnação aos cálculos', 'Especificação de provas')
 
 

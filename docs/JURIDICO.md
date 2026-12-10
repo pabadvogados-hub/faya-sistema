@@ -18,8 +18,11 @@
 - Peças e minutas são do escritório: sem dado de outro escritório, sem cabeçalho de outro advogado.
 
 ## O que é da base e não se aplica ao escritório
-- `SISTEMA/backend/app/juridico/agentes/` e `juridico/agentes_pecas.json`: peças trabalhistas e cíveis da base. Ficam
-  parados. Não ligar sem reescrever com a linguagem previdenciária e os modelos do escritório.
+- Agentes de peça em `SISTEMA/backend/app/juridico/agentes/` (um prompt por área) e `juridico/agentes_pecas.json`
+  (**v3.0**, previdenciário): **5 áreas e 24 peças** em lista fechada. Áreas: concessão de benefícios (5 peças),
+  revisões de benefício (4), outras ações previdenciárias (5), recursos e processo (5) e análise, cálculo e
+  planejamento (5). Pedido fora da lista não é produzido pelo agente. Para trocar a composição, edite só o
+  `agentes_pecas.json`; depois rode `python -m app.juridico.agentes --conferir`.
 - `controladoria_motor/`: motor de prazos com regras de tribunais de outras áreas. Os prazos do escritório vêm do
   DJEN/Notion/LegalMail e são conferidos pelo operacional (ver `docs/ENV_JURIDICO.md`).
 

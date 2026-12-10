@@ -129,7 +129,7 @@ _PROMPTS = {"cnh": _PROMPT_CNH, "ctps": _PROMPT_CTPS,
 # vigia classificava e a varredura classificava de novo) e nenhuma das duas
 # olhava se o documento estava legivel: a CNH ilegivel de um cliente passou como
 # "cnh" e o intake seguiu com ela. Uma chamada so tambem e a metade do token.
-_PROMPT_LEITURA = u"""Você lê documentos que clientes de um escritório de advocacia (família, sucessões, imóveis, cível, trabalhista e previdenciário) mandam
+_PROMPT_LEITURA = u"""Você lê documentos que segurados de um escritório de advocacia previdenciário (INSS, BPC/LOAS, pensão) mandam
 pelo WhatsApp. Diga O QUE É, se DÁ PARA LER e extraia os dados. Responda SÓ este JSON:
 
 {"tipo": "cnh | ctps | comprovante_residencia | outro",
@@ -463,14 +463,11 @@ def _so_logradouro(bruto):
     return _limpo(texto)
 
 
-def _vinculo_da_reclamada(vinculos):
-    """(vinculo escolhido, aviso). Prefere o que ENCERROU, nao o emprego atual.
-
-    Quem reclama normalmente reclama do vinculo que acabou. Por o empregador
-    ATUAL no polo passivo e erro grave: alem de mudar a acao, pode custar o
-    emprego do cliente. Havendo vinculo em aberto tambem, devolve aviso, porque
-    reclamar de quem ainda emprega existe (rescisao indireta) e a escolha e da
-    advogada.
+def _vinculo_principal(vinculos):
+    """(vinculo escolhido, aviso). Previdenciario: o vinculo da CTPS so serve de referencia
+    (tempo de contribuicao). A parte contraria do contrato e sempre o INSS, entao o vinculo
+    escolhido NAO vai para documento nenhum; a escolha por "encerrado" fica so para a
+    conferencia da advogada.
     """
     validos = [v for v in (vinculos or []) if _limpo(v.get("empresa"))]
     if not validos:
@@ -482,7 +479,7 @@ def _vinculo_da_reclamada(vinculos):
         aviso = ""
         if abertos:
             aviso = (u"a CTPS tem vínculo EM ABERTO com %s; usei o vínculo "
-                     u"encerrado (%s, saída %s) como reclamada" % (
+                     u"encerrado (%s, saída %s) como referência" % (
                          _limpo(abertos[0].get("empresa")),
                          _limpo(escolhido.get("empresa")),
                          _limpo(escolhido.get("saida"))))
@@ -575,7 +572,7 @@ def qualificacao(docs, texto_conversa="", entrevista=None, card=None):
             vinc = [v for v in (lido.get("vinculos") or []) if _limpo(v.get("empresa"))]
             if vinc:
                 dados["vinculos"] = vinc
-                escolhido, aviso = _vinculo_da_reclamada(vinc)
+                escolhido, aviso = _vinculo_principal(vinc)
                 if aviso:
                     leitura.setdefault("avisos", []).append(aviso)
                 if escolhido:
@@ -609,7 +606,7 @@ def qualificacao(docs, texto_conversa="", entrevista=None, card=None):
         "cidade_estado": ("cidade_estado", "cidade", "cidade_cliente"),
         "cpf": ("cpf", "cpf_cliente"),
         "nome": ("nome_cliente", "nome_completo"),
-        "qual_empresa": ("razao_social", "empresa", "qual_empresa", "reclamada",
+        "qual_empresa": ("razao_social", "empresa", "qual_empresa",
                          "nome_empresa"),
         "cnpj_empresa": ("cnpj", "cnpj_empresa"),
     }

@@ -235,3 +235,17 @@ html[data-identidade^="advp"][data-identidade][data-tema][data-visual][data-visu
 body:has(.login-wrap) {
   background: linear-gradient(135deg, #4A0E20, #6E1A30 55%, #86263E) !important;
 }
+
+/* ------------------------------------------------------------ CLARO: ouro so como filete/icone
+   No claro o ouro da paleta (#A67C1E) fica abaixo de 4,5:1 sobre o branco. Por isso o ouro
+   nao e usado como cor de TEXTO: texto em bordo (#7A1F35) ou no fg (#2A1A1E). */
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema] {
+  --cm-ouro: #A67C1E;
+  --cm-ouro-claro: #EBCB7A;
+}
+html[data-identidade="advp-claro"][data-tema="claro"] .cm-rot,
+html[data-identidade="advp-claro"][data-tema="claro"] .ss-prev-dt,
+html[data-identidade="advp-claro"][data-tema="claro"] .ss-fa,
+html[data-identidade="advp-claro"][data-tema="claro"] .sidebar-toggle {
+  color: #7A1F35 !important;
+}

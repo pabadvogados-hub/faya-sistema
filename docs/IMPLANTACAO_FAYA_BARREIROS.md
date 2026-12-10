@@ -60,13 +60,14 @@ arquivo de exemplo antes de usar com dados reais.
 
 - **Painel comercial** (`routers/comercial_kpi.py`) ainda tem o motor de contratos e comissão de outro produto.
   Reescrever com as regras do escritório antes de usar; enquanto isso, esconder o menu.
-- **Rotinas trabalhistas e judiciais** (audiências, DJEN por processo, juntada no PJe, vigia de prazos,
-  `audiencias_vigia.py`, `relatorio_audiencias_semana.py`). Não se aplicam ao escritório: ficam comentadas em
-  `deploy/crontab.txt`. Não ligar.
+- **Rotinas de audiências e prazos judiciais** (DJEN por processo, juntada no PJe, vigia de prazos,
+  `audiencias_vigia.py`, `relatorio_audiencias_semana.py`). Foram escritas para outra área e não cobrem o
+  escritório previdenciário: ficam comentadas em `deploy/crontab.txt`. Não ligar até existir a versão
+  previdenciária (perícias do INSS, prazos de recurso ao CRPS e audiências do JEF e da Vara Federal).
 - **Feriados locais** (`controladoria_motor/feriados_locais.json`) são de TJSP, TRT2 e TRF3. Para Bahia precisam
   ser TJBA, TRT5, TRF1 e feriados de Salvador (conferir o ano).
-- **Textos de robôs** com linguagem de peça trabalhista em `SYNC/` e `INTEGRACOES/google_integration.py`
-  (contrato de "Reclamatória Trabalhista", pasta RECLAMANTE). Revisar antes de ligar.
+- **Textos de robôs** com linguagem de peça de outra área em `SYNC/` e `INTEGRACOES/google_integration.py`
+  (modelo de contrato de ação de outra área e estrutura de pasta de cliente não previdenciária). Revisar antes de ligar.
 - **Tela de tema**: o visual ainda usa Merriweather; a identidade da Faya é serifa para títulos (Newsreader/Spectral)
   e Public Sans/Inter para texto. Mudança visual só com aprovação da titular.
 

@@ -215,7 +215,6 @@ DECISAO_DO_CLIENTE = 'DECISAO DO CLIENTE'
 VERIFICAR_RECURSO = 'VERIFICAR RECURSO DA PARTE CONTRARIA'
 COMUNICAR_PARCEIRA = 'COMUNICAR A PARCEIRA'
 INFORMAR_PARCEIRO = 'INFORMAR O PARCEIRO'      # parceiro: so comunicar, pelo botao da intimacao
-_RECURSO_DA_SENTENCA = re.compile(r'^(RECURSO ORDINARIO|RECURSO DE REVISTA|APELACAO|RECURSO ESPECIAL)')
 
 
 def validar_data_pf(data_pf, interno, venc, motivo):
@@ -1724,7 +1723,7 @@ _EXTENSO_DIAS = {'CINCO': 5, 'OITO': 8, 'DEZ': 10, 'QUINZE': 15, 'VINTE': 20, 'T
                  'QUARENTA E OITO HORAS': 2}
 _ATA = [
     ('REPLICA', re.compile(r'\bREPLICA\b|MANIFESTA\w+ SOBRE (A )?(DEFESA|CONTESTACAO)|IMPUGNA\w+ (A|DA) (DEFESA|CONTESTACAO)|'
-                           r'VISTA (A|AO) (PARTE )?(RECLAMANTE|AUTORA?|SEGURAD[OA]) DA (DEFESA|CONTESTACAO)')),
+                           r'VISTA (A|AO) (PARTE )?(AUTORA?|SEGURAD[OA]) DA (DEFESA|CONTESTACAO)')),
     ('MANIFESTACAO SOBRE LAUDO', re.compile(r'(MANIFESTA\w+|IMPUGNA\w+) (SOBRE|AO|DO|ACERCA DO) (O )?LAUDO|VISTA (AS PARTES )?DO LAUDO')),
     ('QUESITOS', re.compile(r'QUESITOS')),
     ('PERICIA', re.compile(r'(DESIGN|DETERMIN|NOMEI|DEFIR)\w* .{0,80}(PERICIA|PERITO)|(PERICIA|PERITO).{0,60}(DESIGNAD|NOMEAD|DETERMINAD)')),
@@ -1799,7 +1798,7 @@ def abrir_validacao_pos_audiencia(c, processo, data_audiencia, providencias, cli
         '\n(uma providencia por linha; apague a que nao procede, corrija o tipo ou a data e acrescente o que faltar no mesmo formato)'
     partes = ('%s x %s' % (cliente or '', adversa or '')).strip(' x')
     corpo = ('%s\n\nValidar o que a audiencia de %s gerou. A automacao leu o processo inteiro e a ata e levantou as '
-             'providencias acima. Ao concluir, cada linha que ficar vira tarefa: as de peca (razoes finais, replica, laudo, '
+             'providencias acima. Ao concluir, cada linha que ficar vira tarefa: as de peca (replica, laudo, '
              'quesitos) ja nascem com a cadeia inteira e a primeira versao em fila; pericia e nova audiencia vao para a '
              'Dra. Faya cadastrar na Agenda.%s%s\n\nO QUE A ATA DIZ:\n%s'
              % (topo, _br(data_audiencia), ('\nAta: %s' % link_ata) if link_ata else '',
