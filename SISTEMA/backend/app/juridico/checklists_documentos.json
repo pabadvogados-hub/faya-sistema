@@ -1,0 +1,506 @@
+{
+ "_doc": "CHECKLISTS DE DOCUMENTOS POR AREA TRIBUTARIA (Faya Barreiros). Usado pela Analise de Documentos (juridico/analise_documentos.py) para dizer o que chegou e o que falta em cada caso. Cada item: id (nao mudar), nome (como aparece no relatorio), obrigatorio (true = sem ele a peca nao sai), palavras (termos, sem acento e em minusculas, que identificam o documento pelo nome do arquivo ou pelo texto lido; a IA confirma depois), por_que (para a equipe explicar ao cliente). 'base' entra em todo caso; 'areas.<area>.comuns' entra em todo caso da area; 'areas.<area>.tipos.<tipo>' e o checklist proprio da peca/variante. Prazos e percentuais citados aqui devem ser conferidos no dia [CONFERIR].",
+ "versao": "2.0 - 07/12/2026 (Faya Barreiros: nucleo tributario; checklists de transacao/CAPAG, execucao fiscal, recuperacao de creditos, contencioso administrativo e mandado de seguranca/planejamento)",
+ "base": [
+  {
+   "id": "cnpj_contrato_social",
+   "nome": "Cartão CNPJ e contrato social (ou última alteração consolidada)",
+   "obrigatorio": true,
+   "palavras": ["cnpj", "contrato social", "alteracao contratual", "alteracao consolidada", "ficha cadastral", "junta comercial", "jucis"],
+   "por_que": "Qualificação da parte, poderes de quem assina e quadro societário (relevante para redirecionamento)."
+  },
+  {
+   "id": "documento_representante",
+   "nome": "Documento de identidade com CPF do representante legal (RG ou CNH)",
+   "obrigatorio": true,
+   "palavras": ["rg", "cpf", "cnh", "carteira de identidade", "habilitacao", "registro geral", "identidade"],
+   "por_que": "Qualificação do representante e prova de que ele pode outorgar poderes."
+  },
+  {
+   "id": "procuracao",
+   "nome": "Procuração assinada (ad judicia ou para o e-CAC/Regularize)",
+   "obrigatorio": true,
+   "palavras": ["procuracao", "outorgante", "ad judicia", "e-cac", "ecac", "outorga"],
+   "por_que": "Representação no processo judicial ou no atendimento digital da Receita Federal e da PGFN."
+  },
+  {
+   "id": "situacao_fiscal_ecac",
+   "nome": "Print da situação fiscal no e-CAC (pendências e débitos), com data",
+   "obrigatorio": true,
+   "palavras": ["e-cac", "ecac", "situacao fiscal", "pendencias", "relatorio de situacao", "print"],
+   "por_que": "Retrato da situação na data da análise: pendências, débitos e parcelamentos."
+  },
+  {
+   "id": "contrato_honorarios",
+   "nome": "Contrato de honorários assinado",
+   "obrigatorio": true,
+   "palavras": ["contrato de honorarios", "prestacao de servicos advocaticios", "honorarios advocaticios", "exito"],
+   "por_que": "Regularidade da contratação e destaque dos honorários."
+  }
+ ],
+ "areas": {
+  "transacao_capag": {
+   "comuns": [
+    {
+     "id": "extrato_pgfn_cdas",
+     "nome": "Extrato da dívida ativa na PGFN (Regularize) com CDAs, números de inscrição, tipo e valor de cada inscrição",
+     "obrigatorio": true,
+     "palavras": ["pgfn", "cda", "certidao de divida ativa", "inscricao", "divida ativa", "regularize", "extrato de divida"],
+     "por_que": "Base da transação: saldo, natureza e valor de cada inscrição."
+    },
+    {
+     "id": "parcelamentos_rescisoes",
+     "nome": "Parcelamentos e transações anteriores, com datas de adesão e de rescisão (se houver)",
+     "obrigatorio": true,
+     "palavras": ["parcelamento", "rescindido", "rescisao", "transacao anterior", "sisparc", "reparcelamento"],
+     "por_que": "Rescisão nos últimos 2 anos veda nova transação (art. 4º, § 4º, da Lei 13.988/2020; art. 18 da Portaria PGFN 6.757/2022) [CONFERIR]."
+    },
+    {
+     "id": "darfs_pagamentos",
+     "nome": "DARFs e comprovantes de pagamento das últimas parcelas e de entrada",
+     "obrigatorio": false,
+     "palavras": ["darf", "comprovante de pagamento", "documento de arrecadacao", "arrecadacao", "guia paga"],
+     "por_que": "Prova de pagamento e de parcelas em dia ou em atraso."
+    }
+   ],
+   "tipos": {
+    "transacao": {
+     "nome": "Transação tributária (adesão a edital, individual ou entrada indevida)",
+     "itens": [
+      {
+       "id": "edital_vigente",
+       "nome": "Print do edital vigente no dia (prazo de adesão, entrada, desconto e parcelas), conferido no Regularize",
+       "obrigatorio": true,
+       "palavras": ["edital", "transacao", "regularize", "prazo de adesao"],
+       "por_que": "Percentuais, entrada e prazos só valem do edital conferido no dia [CONFERIR]."
+      },
+      {
+       "id": "faixa_capag",
+       "nome": "Faixa de CAPAG informada pela PGFN no Regularize (A, B, C ou D)",
+       "obrigatorio": true,
+       "palavras": ["capag", "faixa", "capacidade de pagamento"],
+       "por_que": "Faixas A e B não têm desconto (só entrada facilitada); o desconto está nas faixas C e D [CONFERIR]."
+      },
+      {
+       "id": "relacao_inscricoes",
+       "nome": "Relação das inscrições por tipo de dívida (tributária, previdenciária ou não tributária) e modalidade pretendida",
+       "obrigatorio": false,
+       "palavras": ["relacao de inscricoes", "tipo de divida", "nao tributaria", "previdenciaria"],
+       "por_que": "Define o que entra na proposta e as modalidades aplicáveis."
+      }
+     ]
+    },
+    "capag": {
+     "nome": "Revisão da CAPAG (capacidade de pagamento)",
+     "itens": [
+      {
+       "id": "balanco_dre_dfc",
+       "nome": "Balanço patrimonial, DRE e DFC dos 2 últimos exercícios e do exercício em curso (DFC pelo método direto)",
+       "obrigatorio": false,
+       "palavras": ["balanco", "dre", "dfc", "demonstracao do resultado", "fluxo de caixa", "demonstracao dos fluxos"],
+       "por_que": "Obrigatório na via efetiva (art. 30 da Portaria PGFN 6.757/2022); sem ele o pedido não é conhecido após a diligência (art. 31, § 1º) [CONFERIR]."
+      },
+      {
+       "id": "laudo_viabilidade",
+       "nome": "Laudo técnico de viabilidade econômico-financeira, com metodologia e profissional habilitado",
+       "obrigatorio": false,
+       "palavras": ["laudo", "viabilidade", "contador", "crc", "metodologia"],
+       "por_que": "Sustenta a capacidade efetiva na via efetiva; sem metodologia explícita a PGFN costuma exigir complemento."
+      },
+      {
+       "id": "darfs_12_meses",
+       "nome": "DARFs pagos nos últimos 12 meses",
+       "obrigatorio": false,
+       "palavras": ["darf", "pagamentos", "arrecadacao"],
+       "por_que": "Vetor da CAPAG presumida: pune quem paga em dia; deve ser contestado se distorce a capacidade."
+      },
+      {
+       "id": "notas_fiscais_saida",
+       "nome": "Notas fiscais de saída e de entrada (amostra dos últimos 12 meses)",
+       "obrigatorio": false,
+       "palavras": ["nota fiscal", "nfe", "nf-e", "nfs-e", "notas fiscais", "saida"],
+       "por_que": "Vetor contestável: as notas de saída são custo e duplicam o dado contábil."
+      },
+      {
+       "id": "endividamento_bancario",
+       "nome": "Contratos de financiamento e extratos de dívidas bancárias e despesas operacionais",
+       "obrigatorio": false,
+       "palavras": ["financiamento", "emprestimo", "extrato", "contrato bancario", "despesas operacionais"],
+       "por_que": "Endividamento e despesas operacionais entram na análise (art. 30, III e V, da Portaria PGFN 6.757/2022) [CONFERIR]."
+      },
+      {
+       "id": "bens_operacao",
+       "nome": "Relação de bens e direitos usados na operação, com matrículas ou notas de aquisição",
+       "obrigatorio": false,
+       "palavras": ["matricula", "bem", "imobilizado", "patrimonio", "veiculo", "crlv"],
+       "por_que": "Patrimônio é avaliado pela utilização na operação (art. 30, parágrafo único) [CONFERIR]."
+      },
+      {
+       "id": "decisao_capag",
+       "nome": "Decisão da PGFN sobre a CAPAG (para recurso), com data da ciência",
+       "obrigatorio": false,
+       "palavras": ["decisao", "capag", "indeferimento", "ciencia", "revisao"],
+       "por_que": "Prazo recursal conta da ciência [CONFERIR]; só se recorre se a decisão não reconheceu ganho de faixa."
+      }
+     ]
+    },
+    "njp": {
+     "nome": "Negociação por Programa de Parcelamento (NJP) para cliente impedido",
+     "itens": [
+      {
+       "id": "motivo_impedimento",
+       "nome": "Documento que comprova o impedimento para a transação (rescisão anterior ou inscrição fora do edital)",
+       "obrigatorio": true,
+       "palavras": ["rescisao", "rescindido", "impedimento", "transacao anterior", "fora do edital"],
+       "por_que": "Define a via de negociação quando a transação não é possível."
+      },
+      {
+       "id": "parcelas_em_atraso",
+       "nome": "Parcelamentos vigentes e em atraso (PGFN e Receita Federal), com datas e valores das parcelas",
+       "obrigatorio": true,
+       "palavras": ["parcelamento", "parcela", "atraso", "vencida", "sisparc", "pgfn"],
+       "por_que": "Parcelas em atraso podem levar à rescisão; precisam ser conferidas antes de negociar."
+      },
+      {
+       "id": "fluxo_caixa_12_meses",
+       "nome": "Fluxo de caixa dos últimos 12 meses e capacidade de pagamento mensal",
+       "obrigatorio": false,
+       "palavras": ["fluxo de caixa", "fluxo", "caixa", "faturamento mensal"],
+       "por_que": "Dimensiona o valor da parcela proposta."
+      }
+     ]
+    }
+   }
+  },
+  "execucao_fiscal_defesa": {
+   "comuns": [
+    {
+     "id": "processo_execucao",
+     "nome": "Processo de execução fiscal com número (CNJ), vara federal e partes, e petição inicial",
+     "obrigatorio": true,
+     "palavras": ["execucao fiscal", "execução fiscal", "cnj", "vara federal", "peticao inicial", "processo"],
+     "por_que": "Competência da Justiça Federal e identificação exata do feito."
+    },
+    {
+     "id": "cda_execucao",
+     "nome": "CDA (certidão de dívida ativa) com número de inscrição, valores, datas e fundamento",
+     "obrigatorio": true,
+     "palavras": ["cda", "certidao de divida ativa", "inscricao", "fundamento legal"],
+     "por_que": "Requisitos formais da CDA e origem do crédito; base das nulidades e da prescrição [CONFERIR]."
+    },
+    {
+     "id": "citacao_penhora",
+     "nome": "Mandado ou AR de citação, auto de penhora, bloqueio (SISBAJUD) ou termo de constrição, com data de juntada",
+     "obrigatorio": false,
+     "palavras": ["citacao", "mandado", "aviso de recebimento", "ar", "penhora", "bloqueio", "sisbajud", "constricao"],
+     "por_que": "Marca o início de prazos e a legalidade da constrição [CONFERIR]."
+    }
+   ],
+   "tipos": {
+    "execucao": {
+     "nome": "Embargos, exceção de pré-executividade e defesas na execução fiscal",
+     "itens": [
+      {
+       "id": "data_citacao",
+       "nome": "Data da citação ou intimação da penhora (início do prazo de embargos)",
+       "obrigatorio": true,
+       "palavras": ["citacao", "intimacao", "penhora", "mandado", "ar"],
+       "por_que": "Prazo dos embargos conta da citação ou da intimação da penhora [CONFERIR]."
+      },
+      {
+       "id": "comprovante_pagamento_parcelamento",
+       "nome": "Comprovantes de pagamento, parcelamentos e transações vinculados à inscrição",
+       "obrigatorio": false,
+       "palavras": ["pagamento", "darf", "parcelamento", "transacao", "comprovante", "quitacao"],
+       "por_que": "Base da exceção de pagamento ou parcelamento."
+      },
+      {
+       "id": "datas_constituicao_prescricao",
+       "nome": "Datas de constituição do crédito (entrega da declaração ou lançamento) e de cada causa interruptiva",
+       "obrigatorio": false,
+       "palavras": ["dctf", "declaracao", "lancamento", "notificacao", "interrupcao", "prescricao", "decadencia"],
+       "por_que": "Cômputo de prescrição e decadência (Lei 6.830/1980 e CTN) [CONFERIR]."
+      },
+      {
+       "id": "contrato_social_socio",
+       "nome": "Contrato social e alterações da época dos fatos (para redirecionamento ao sócio)",
+       "obrigatorio": false,
+       "palavras": ["contrato social", "alteracao contratual", "retirada", "dissolucao", "encerramento"],
+       "por_que": "Prova de ausência de poder de gerência ou de dissolução irregular [CONFERIR]."
+      },
+      {
+       "id": "extratos_bloqueio",
+       "nome": "Extratos bancários e comprovantes do bloqueio ou da penhora (com natureza da conta)",
+       "obrigatorio": false,
+       "palavras": ["extrato", "conta", "bloqueio", "sisbajud", "salario", "poupanca"],
+       "por_que": "Prova de impenhorabilidade e de valores bloqueados indevidamente."
+      }
+     ]
+    },
+    "recurso_ef": {
+     "nome": "Recurso na execução fiscal (apelação ou agravo)",
+     "itens": [
+      {
+       "id": "decisao_recorrida",
+       "nome": "Sentença ou decisão recorrida, com data da intimação",
+       "obrigatorio": true,
+       "palavras": ["sentenca", "decisao", "intimacao", "dispositivo", "acordao"],
+       "por_que": "Objeto do recurso e prazo recursal, que conta da intimação [CONFERIR]."
+      },
+      {
+       "id": "comprovante_preparo",
+       "nome": "Comprovante de interposição e de preparo (se exigido)",
+       "obrigatorio": false,
+       "palavras": ["preparo", "guia", "gru", "comprovante"],
+       "por_que": "Ausência de preparo pode tornar o recurso deserto [CONFERIR]."
+      }
+     ]
+    }
+   }
+  },
+  "recuperacao_creditos": {
+   "comuns": [
+    {
+     "id": "dctf_efd_periodos",
+     "nome": "DCTF e EFD-Contribuições (ou EFD-Reinf) dos períodos a recuperar",
+     "obrigatorio": true,
+     "palavras": ["dctf", "efd", "sped", "contribuicoes", "reinf", "declaracao"],
+     "por_que": "Base do crédito e da declaração do pagamento a maior ou indevido."
+    },
+    {
+     "id": "darfs_pagos_periodos",
+     "nome": "DARFs e comprovantes de pagamento dos períodos (com valor e data)",
+     "obrigatorio": true,
+     "palavras": ["darf", "comprovante de pagamento", "documento de arrecadacao", "arrecadacao"],
+     "por_que": "Prova do pagamento indevido ou a maior e da data de cada pagamento."
+    },
+    {
+     "id": "notas_fiscais_periodos",
+     "nome": "Notas fiscais de venda e de compra dos períodos",
+     "obrigatorio": false,
+     "palavras": ["nota fiscal", "nfe", "nf-e", "nfs-e", "notas fiscais"],
+     "por_que": "Comprovam a base de cálculo e a exclusão do tributo."
+    }
+   ],
+   "tipos": {
+    "credito": {
+     "nome": "Repetição de indébito e compensação tributária, exclusão de base e retificação",
+     "itens": [
+      {
+       "id": "data_pagamento_periodo",
+       "nome": "Data de cada pagamento indevido ou a maior (para o cômputo da prescrição)",
+       "obrigatorio": true,
+       "palavras": ["data do pagamento", "competencia", "periodo", "vencimento"],
+       "por_que": "Prazo de 5 anos para repetição e compensação (art. 168 do CTN; art. 74 da Lei 9.430/1996) [CONFERIR]."
+      },
+      {
+       "id": "faturamento_dre",
+       "nome": "Relatório de faturamento e DRE dos períodos",
+       "obrigatorio": false,
+       "palavras": ["faturamento", "dre", "demonstracao do resultado", "receita"],
+       "por_que": "Demonstra a base de cálculo e a receita considerada (para exclusão de tributo da base)."
+      },
+      {
+       "id": "pedido_administrativo",
+       "nome": "Pedido de restituição ou de compensação já protocolado (PER/DCOMP) e decisão, se houver",
+       "obrigatorio": false,
+       "palavras": ["per", "dcomp", "restituicao", "compensacao", "despacho decisorio", "pedido"],
+       "por_que": "Define se a via é administrativa ou judicial e o que já foi decidido."
+      },
+      {
+       "id": "decisao_judicial_tese",
+       "nome": "Decisões ou acórdãos que reconhecem a tese (com número e data), se houver",
+       "obrigatorio": false,
+       "palavras": ["acordao", "decisao", "stj", "stf", "trf4", "tema", "sumula"],
+       "por_que": "Sustenta a tese; toda citação deve ser conferida no banco de teses [CONFERIR]."
+      }
+     ]
+    },
+    "parecer_credito": {
+     "nome": "Parecer de viabilidade de créditos e memória de cálculo",
+     "itens": [
+      {
+       "id": "planilha_apuracao",
+       "nome": "Planilha de apuração do crédito (memória de cálculo) do cliente ou do contador",
+       "obrigatorio": true,
+       "palavras": ["planilha", "apuracao", "memoria de calculo", "calculo", "xlsx"],
+       "por_que": "Números do parecer e da memória de cálculo devem bater com a apuração."
+      },
+      {
+       "id": "balancete_encerramento",
+       "nome": "Balancete ou declaração do contador de encerramento dos períodos",
+       "obrigatorio": false,
+       "palavras": ["balancete", "declaracao do contador", "contador", "encerramento"],
+       "por_que": "Confirma os valores contábeis que suportam a apuração."
+      },
+      {
+       "id": "documentos_servico_compra",
+       "nome": "Documentos de suporte da base de cálculo (notas, contratos e relatórios de faturamento)",
+       "obrigatorio": false,
+       "palavras": ["nota fiscal", "contrato", "relatorio", "faturamento"],
+       "por_que": "Suporta a exclusão ou a inclusão de cada parcela na base."
+      }
+     ]
+    }
+   }
+  },
+  "contencioso_administrativo": {
+   "comuns": [
+    {
+     "id": "auto_ou_notificacao",
+     "nome": "Auto de infração, notificação de lançamento ou despacho decisório, com data da ciência",
+     "obrigatorio": true,
+     "palavras": ["auto de infracao", "notificacao de lancamento", "nld", "despacho decisorio", "ciencia", "dare"],
+     "por_que": "Ato impugnado e prazo, que corre da ciência [CONFERIR]."
+    },
+    {
+     "id": "demonstrativo_lancamento",
+     "nome": "Demonstrativo do lançamento (DCTF, PER/DCOMP, auditoria e termo de fiscalização)",
+     "obrigatorio": false,
+     "palavras": ["dctf", "per", "dcomp", "termo de fiscalizacao", "demonstrativo", "auditoria"],
+     "por_que": "Mostra a origem da cobrança e os pontos que a Receita considerou."
+    },
+    {
+     "id": "documentos_operacao",
+     "nome": "Documentos que provam a operação (notas, contratos e livros fiscais)",
+     "obrigatorio": false,
+     "palavras": ["nota fiscal", "contrato", "livro", "razao", "escrituracao"],
+     "por_que": "Prova do fato gerador, da base de cálculo e do crédito contestado."
+    }
+   ],
+   "tipos": {
+    "defesa_adm": {
+     "nome": "Impugnação e manifestação de inconformidade (defesa administrativa)",
+     "itens": [
+      {
+       "id": "prazo_impugnacao",
+       "nome": "Data da ciência e prazo para defesa (impugnação ou manifestação)",
+       "obrigatorio": true,
+       "palavras": ["ciencia", "prazo", "intimacao", "notificacao", "aviso de recebimento"],
+       "por_que": "Prazo de impugnação ou manifestação de inconformidade conta da ciência [CONFERIR]."
+      },
+      {
+       "id": "decisao_nao_homologacao",
+       "nome": "Despacho decisório que não homologou a compensação, com o motivo indicado",
+       "obrigatorio": false,
+       "palavras": ["despacho decisorio", "nao homologada", "nao homologacao", "compensacao"],
+       "por_que": "Define o objeto da impugnação quando a compensação não foi homologada."
+      }
+     ]
+    },
+    "recurso_adm": {
+     "nome": "Recurso voluntário, embargos e recurso especial no contencioso administrativo (CARF)",
+     "itens": [
+      {
+       "id": "acordao_drj",
+       "nome": "Acórdão da DRJ ou do CARF, com data da ciência",
+       "obrigatorio": true,
+       "palavras": ["acordao", "drj", "carf", "ementa", "ciencia"],
+       "por_que": "Objeto do recurso; prazo de recurso conta da ciência [CONFERIR]."
+      },
+      {
+       "id": "comprovante_protocolo_anterior",
+       "nome": "Impugnação ou manifestação anterior e comprovante de protocolo",
+       "obrigatorio": false,
+       "palavras": ["impugnacao", "manifestacao", "protocolo", "comprovante"],
+       "por_que": "Mostra o que já foi alegado (vedação de inovação recursal) e a tempestividade."
+      },
+      {
+       "id": "garantia_recursal",
+       "nome": "Comprovante de depósito recursal ou arrolamento de bens (se exigido)",
+       "obrigatorio": false,
+       "palavras": ["deposito recursal", "arrolamento", "garantia", "seguro garantia"],
+       "por_que": "Exigência para seguimento do recurso [CONFERIR]."
+      }
+     ]
+    }
+   }
+  },
+  "mandado_seguranca_planejamento": {
+   "comuns": [
+    {
+     "id": "ato_coator",
+     "nome": "Ato coator (despacho, ofício, negativa no e-CAC ou mensagem do sistema), com print e data",
+     "obrigatorio": true,
+     "palavras": ["ato coator", "despacho", "oficio", "mensagem", "negativa", "print", "e-cac", "ecac"],
+     "por_que": "Objeto do mandado: a ilegalidade ou abuso do ato da autoridade."
+    },
+    {
+     "id": "protocolo_pedido",
+     "nome": "Protocolo do pedido à Receita ou à PGFN e data do protocolo",
+     "obrigatorio": true,
+     "palavras": ["protocolo", "pedido", "numero do processo", "processo administrativo", "requerimento"],
+     "por_que": "Demonstra a omissão e o prazo decorrido (art. 49 da Lei 9.784/1999) [CONFERIR]."
+    },
+    {
+     "id": "prova_pre_constituida",
+     "nome": "Prova pré-constituída do direito líquido e certo (documentos que dispensam dilação probatória)",
+     "obrigatorio": true,
+     "palavras": ["prova", "documento", "comprovante", "extrato", "declaracao", "dau", "simples"],
+     "por_que": "O mandado de segurança exige prova pré-constituída; não cabe dilação probatória."
+    }
+   ],
+   "tipos": {
+    "mandado": {
+     "nome": "Mandado de segurança (remessa de débitos à PGFN, enquadramento, data de corte ou ato ilegal)",
+     "itens": [
+      {
+       "id": "qualificacao_autoridade",
+       "nome": "Qualificação da autoridade coatora (cargo e unidade da Receita ou da PGFN)",
+       "obrigatorio": false,
+       "palavras": ["autoridade", "delegacia", "unidade", "procuradoria", "chefe"],
+       "por_que": "Endereçamento e legitimidade passiva do mandado."
+      },
+      {
+       "id": "extrato_simples_faturamento",
+       "nome": "Extrato do Simples Nacional (PGDAS), DAS e faturamento do período (enquadramento e data de corte)",
+       "obrigatorio": false,
+       "palavras": ["simples nacional", "pgdas", "das", "faturamento", "enquadramento", "receita bruta"],
+       "por_que": "Prova do enquadramento e da data de corte quando o pedido trata de remessa de débitos."
+      },
+      {
+       "id": "dossie_debitos_remessa",
+       "nome": "Relação dos débitos a serem remetidos à PGFN (DAU) e data de corte",
+       "obrigatorio": false,
+       "palavras": ["dau", "remessa", "divida ativa", "data de corte", "inscricao"],
+       "por_que": "Define o objeto do pedido de remessa e a data de corte pretendida."
+      }
+     ]
+    },
+    "planejamento": {
+     "nome": "Parecer de planejamento tributário, reorganização societária e consulta à Receita",
+     "itens": [
+      {
+       "id": "descricao_operacao",
+       "nome": "Descrição da operação planejada ou realizada, com cronograma e data de cada ato",
+       "obrigatorio": true,
+       "palavras": ["operacao", "cronograma", "reorganizacao", "cisao", "incorporacao", "fusao", "planejamento"],
+       "por_que": "O parecer depende dos fatos concretos e das datas; sem eles não há análise de risco."
+      },
+      {
+       "id": "atos_societarios",
+       "nome": "Contrato social alterado e atos societários da operação (cisão, incorporação, fusão ou transformação)",
+       "obrigatorio": false,
+       "palavras": ["contrato social", "alteracao contratual", "ata", "cisao", "incorporacao", "fusao", "transformacao"],
+       "por_que": "Base da reorganização e da análise de propósito negocial [CONFERIR]."
+      },
+      {
+       "id": "simulacao_carga",
+       "nome": "Simulação comparativa da carga tributária (antes e depois da operação)",
+       "obrigatorio": false,
+       "palavras": ["simulacao", "comparativo", "carga tributaria", "impacto", "planilha"],
+       "por_que": "Mostra o ganho esperado e o custo do planejamento."
+      },
+      {
+       "id": "consulta_receita_anterior",
+       "nome": "Consultas, pareceres ou decisões anteriores sobre o mesmo tema (com número e data)",
+       "obrigatorio": false,
+       "palavras": ["consulta", "solucao de consulta", "parecer", "decisao", "cosit"],
+       "por_que": "Evita contradição e identifica a interpretação já adotada pela Receita [CONFERIR]."
+      }
+     ]
+    }
+   }
+  }
+ }
+}

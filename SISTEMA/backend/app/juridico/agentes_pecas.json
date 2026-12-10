@@ -1,0 +1,520 @@
+{
+ "_doc": "AGENTES TRIBUTARIOS DA FAYA BARREIROS - lista FECHADA de peças por area (5 areas, 5 peças cada). Para trocar a composicao (o contrato permite ajustar no briefing mantendo a quantidade): edite só este arquivo, mantendo 5 peças por area. 'id' da peça e da variante não deve mudar depois que houver peça gerada (vira o nome do job). 'modelos' = arquivos .docx da equipe em jurídico/modelos/peças/ usados como PONTO DE PARTIDA (nunca como texto a copiar); 'palavras' ajudam o sistema a escolher o modelo certo quando há mais de um. 'estrutura' = modelo de outra peça usado só pela estrutura, quando ainda não há modelo próprio. 'checklist' aponta para checklists_documentos.json. Depois de editar: python -m app.jurídico.agentes --conferir (valida) e --documentar (atualiza docs/prompts).",
+ "versao": "2.0 - 07/12/2026 (Faya Barreiros: nucleo tributário; areas de transação/CAPAG, execução fiscal, recuperação de créditos, contencioso administrativo e mandado de seguranca/planejamento)",
+ "padrao_contratual": "Papel timbrado FAYA_BARREIROS (jurídico/modelos/TIMBRADO.docx; logo no cabecalho, rodape com a sede de Salvador/BA), fonte Arial 11, entrelinha 1,5, justificado, paragrafos numerados nas razoes, titulos em algarismo romano e caixa alta com travessao (I - DOS FATOS RELEVANTES), pedidos em alineas a), b), c), fecho \"Termos em que, pede deferimento.\" + \"Salvador, data do protocolo eletrônico.\" e assinatura centralizada com nome e OAB/RS (padrao da peça real da Faya Barreiros; ver DNA_ESCRITORIO.md)",
+ "pecas_por_area": 5,
+ "areas": {
+  "transacao_capag": {
+   "nome": "Transação Tributária e CAPAG",
+   "agente": "Agente de Transação Tributária e CAPAG",
+   "prompt": "agentes/transacao_capag.md",
+   "tribunais_jurisprudencia": [
+    "stj",
+    "trf4"
+   ],
+   "pecas": [
+    {
+     "id": "TRANS_REQUERIMENTO",
+     "nome": "Pedido de transação (por adesão ou individual)",
+     "variantes": [
+      {
+       "id": "adesao_edital",
+       "nome": "Adesão a edital de transação (PGFN)",
+       "checklist": "transacao",
+       "instrucoes": [
+        "Antes de redigir, confirmar no Regularize o edital vigente no dia: prazo de adesão, entrada, desconto, teto de parcelas e a faixa de CAPAG do cliente. Nunca usar percentuais de memória ou de edital antigo [CONFERIR no dia].",
+        "Faixas A e B não tem desconto, só entrada facilitada; o desconto e o prazo alongado estao nas faixas C e D. Se o cliente esta em A ou B, a peça deve tratar da revisão da CAPAG (TRANS_CAPAG) antes da adesao, e não prometer desconto.",
+        "Verificar a vedacao de 2 anos por rescisao de transação anterior (art. 4º, § 4º, da Lei 13.988/2020; art. 18 da Portaria PGFN 6.757/2022). Se houver rescisao nos ultimos 24 meses, a peça não pede adesao por edital: a via passa a ser outra (NJP ou transação individual, conforme o caso)."
+       ]
+      },
+      {
+       "id": "individual_simplificada",
+       "nome": "Transação individual simplificada (R$ 1 a 10 milhões)",
+       "checklist": "transacao",
+       "instrucoes": [
+        "Para dívida entre R$ 1 e 10 milhoes sem edital aberto ou acima do teto do edital (arts. 64, § 1º, e 66, § 1º, da Portaria PGFN 6.757/2022) [CONFERIR faixa e elementos I a V do art. 64 na versao vigente].",
+        "Proposta única com entrada, prazo, desconto e garantias. Sem resposta da PGFN em 10 dias, o pedido e encerrado: o cronograma de acompanhamento do POP e regra do escritorio, não da PGFN.",
+        "Não citar precedente sobre transação individual: a base de teses não tem julgado conferido para esse ponto."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Endereçamento e fecho: transação se pede no Regularize/PGFN, não em juízo. A peça e o requerimento de adesao ou a proposta, com a qualificacao do devedor, do CNPJ e do representante, a relacao das inscrições por tipo de dívida e a modalidade escolhida.",
+      "Não tratar pedido de transação como suspensão automatica de execução fiscal: a peça deve dizer que a suspensão depende do que a PGFN e o juízo decidirem [CONFERIR]."
+     ]
+    },
+    {
+     "id": "TRANS_CAPAG",
+     "nome": "Pedido de revisão da CAPAG (capacidade de pagamento)",
+     "variantes": [
+      {
+       "id": "via_vetor",
+       "nome": "Via 1: ataque a vetor errado da CAPAG presumida",
+       "checklist": "capag",
+       "instrucoes": [
+        "Vetores contestaveis: receita bruta (não mede capacidade, ignora margem); DARF pago (pune quem paga em dia); notas fiscais de saida (sao custo e duplicam o dado contabil); endividamento bancario e despesas operacionais (entram pelo art. 30, III e V); patrimonio (e da PJ ou do socio? e bem usado na operação, art. 30, parágrafo único).",
+        "Rodar antes o agente de CAPAG (avaliador-capag). So redigir com veredito favoravel: se a capacidade recalculada for igual ou maior que a presumida, a revisão piora o caso e não se pede.",
+        "Protocolo só pelo Regularize; a peça não suspende a cobrança. Os numeros da peça tem de bater com o laudo e os demonstrativos."
+       ]
+      },
+      {
+       "id": "via_efetiva",
+       "nome": "Via 2: CAPAG efetiva com laudo, balanco, DRE e DFC",
+       "checklist": "capag",
+       "instrucoes": [
+        "Laudo tecnico de viabilidade econômico-financeira com metodologia explicita e profissional habilitado; balanco, DRE e DFC dos 2 ultimos exercicios e do exercicio em curso; DFC pelo metodo direto (o indireto costuma gerar despacho de exigência). Art. 30 da Portaria PGFN 6.757/2022.",
+        "Sem os documentos, a PGFN da 10 dias para sanar (art. 31, § 1º); sem eles o pedido não e conhecido (art. 31, § 1º). Via 2 leva de 60 a 90 dias e depende do contador: avisar o cliente no inicio.",
+        "Revisão só com ganho de faixa: julgado o pedido, um novo só cabe com fato superveniente ou mudanca substancial da presumida (art. 34-B, incl. Portaria PGFN 1.241/2023) [CONFERIR redacao vigente]."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Cronograma: pedido em até 30 dias da ciência da CAPAG no Regularize ou no e-CAC (art. 29); 15 dias para informacao adicional, prorrogaveis (art. 31, § 2º); 10 dias para recorrer, só pelo Regularize (art. 34-A).",
+      "Nunca calcular a faixa A/B/C/D na peça: a formula da PGFN não e publica. A faixa e a que aparece no Regularize, com a data em que apareceu.",
+      "Grupo econômico (art. 21, § 2º): se houver coobrigados, a capacidade pode ser somada, e isso pode piorar o resultado. Apontar antes de peticionar."
+     ]
+    },
+    {
+     "id": "TRANS_ENTRADA_INDEVIDA",
+     "nome": "Requerimento de correção de entrada indevida (art. 14-A da Lei 10.522/2002)",
+     "checklist": "transacao",
+     "instrucoes": [
+      "A entrada de 10% ou 20% do art. 14-A só vale para reparcelamento de dívida que já esteve em parcelamento (art. 14-A, caput e § 2º, da Lei 10.522/2002; art. 17, §§ 2º e 3º, da Portaria PGFN 448/2019). Transação rescindida não conta como parcelamento anterior para esse fim [CONFERIR precedente do TRF4 contrario: não citar sem inteiro teor].",
+      "Se o pedido misturar inscrições de 20% com inscrições de 10% ou sem entrada, pedir a separacao por faixa (art. 3º, § 1º, art. 7º e art. 17, § 1º, II, da Portaria 448/2019). Portal pode não aceitar: a unidade cadastra [CONFERIR no portal].",
+      "Dívida do Simples não segue a Portaria 448/2019: base no art. 21, § 18, da LC 123/2006 e no CGSN, com modalidade própria [CONFERIR Resolucao CGSN 140/2018 antes de citar]."
+     ]
+    },
+    {
+     "id": "TRANS_NJP",
+     "nome": "Negociação por Programa de Parcelamento (NJP) para cliente impedido",
+     "checklist": "njp",
+     "instrucoes": [
+      "Aplicavel quando a transação esta vedada (rescisao nos ultimos 2 anos) e o cliente não tem caixa para parcelamento de 60 meses. Base: Portaria PGFN 742/2018, com base no art. 190 do CPC; calendario de até 120 meses [CONFERIR limites e condições no edital e na portaria vigente].",
+      "Antes de pedir, separar a parte que ainda e transacionavel da parte impedida (rescisao no SISPAR, aba Ocorrencias). Os PERT e RELP dependem de caso a caso [CONFERIR]."
+     ]
+    },
+    {
+     "id": "TRANS_RECURSO_CAPAG",
+     "nome": "Recurso contra a decisão de revisão da CAPAG",
+     "checklist": "capag",
+     "instrucoes": [
+      "Prazo de 10 dias da ciência da decisão, e só pelo Regularize (art. 34-A da Portaria PGFN 6.757/2022) [CONFERIR prazo e canal vigentes].",
+      "O recurso deve atacar o fundamento da decisão (vetor, documento faltante ou metodologia), com a prova que ficou de fora do pedido. Sem prova nova, não há o que recorrer: avaliar antes de protocolar."
+     ]
+    }
+   ]
+  },
+  "execucao_fiscal_defesa": {
+   "nome": "Execução Fiscal e Defesa",
+   "agente": "Agente de Execução Fiscal e Defesa",
+   "prompt": "agentes/execucao_fiscal_defesa.md",
+   "tribunais_jurisprudencia": [
+    "stj",
+    "trf4"
+   ],
+   "pecas": [
+    {
+     "id": "EF_EMBARGOS",
+     "nome": "Embargos à execução fiscal",
+     "checklist": "execucao",
+     "instrucoes": [
+      "Embargos exigem garantia integral do juízo (Lei 6.830/1980, art. 16, § 1º; CTN, art. 151, II, para o deposito) [CONFERIR regra vigente e a Súmula 393/STJ antes de citar]. Sem garantia, a via e a exceção de pré-executividade, só para materia de ordem publica com prova pré-constituída.",
+      "Prazo de 30 dias da intimacao da penhora ou da garantia (Lei 6.830/1980, art. 16) [CONFERIR]. Calcular a partir da data de juntada do mandado ou do aviso, nunca de memoria.",
+      "Endereçamento: Excelentíssimo Senhor Doutor Juiz Federal da [___] Vara Federal de [CIDADE]/RS, com o numero do processo da execução (CNJ) e a qualificacao da embargante."
+     ]
+    },
+    {
+     "id": "EF_EXCECAO",
+     "nome": "Exceção de pré-executividade",
+     "variantes": [
+      {
+       "id": "prescricao_decadencia",
+       "nome": "Prescrição ou decadência do crédito",
+       "checklist": "execucao",
+       "instrucoes": [
+        "Prescrição: 5 anos a partir da constituição definitiva (CTN, art. 174, caput e parágrafo único); interrupções pelo parágrafo único (I a IV). Aderir a parcelamento ou transação em geral renuncia a prescrição: conferir antes.",
+        "Decadência: CTN, art. 150, § 4º (havendo pagamento ou declaração) ou art. 173, I (omissao total ou fraude). Se o tributo e por homologacao, a escolha depende da prova (pagamento, declaração, dolo). Tema 163/STJ [CONFERIR teor].",
+        "Prescrição intercorrente na execução (Lei 6.830/1980, art. 40; Tema 566/STJ): corre automaticamente após 1 ano de suspensão sem bens localizados, sem despacho [CONFERIR]. Não citar como exceção de pré-executividade sem ler a tese."
+       ]
+      },
+      {
+       "id": "nulidade_cda",
+       "nome": "Nulidade da CDA (requisitos formais)",
+       "checklist": "execucao",
+       "instrucoes": [
+        "CDA sem os requisitos do art. 202 do CTN e do art. 2º, § 5º, da Lei 6.830/1980 e nula. Conferir nome, domicilio, valor, juros, multa, fundamento legal e data.",
+        "A LEF permite substituir ou emendar a CDA até a sentenca de primeiro grau [CONFERIR art. 2º, § 8º]. Se a nulidade for sanavel, dizer isso na peça e pedir o prazo.",
+        "Multa, encargo do DL 1.025/1969 e juros: conferir o alcance dos temas do STF 214, 408 e 810 na CDA. A base lista os temas, sem o teor: ler a tese antes de citar o alcance."
+       ]
+      },
+      {
+       "id": "pagamento_parcelamento",
+       "nome": "Pagamento, parcelamento ou quitação da inscrição",
+       "checklist": "execucao",
+       "instrucoes": [
+        "Provar o pagamento ou o parcelamento com o comprovante e o extrato do sistema da Receita/PGFN, por inscrição. Inscricao paga ou parcelada não pode seguir na execução: pedir a extincao parcial ou a suspensão, conforme o caso.",
+        "Se houver rescisao de parcelamento ou de transação, verificar a data da rescisao e a notificação antes de afirmar a situação."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Para materia de ordem publica sem garantia, a prova tem de estar pré-constituída (documento já nos autos). Materia que exige dilação probatoria vai para embargos, com garantia [CONFERIR Súmula 393/STJ e art. 16, § 1º da LEF]."
+     ]
+    },
+    {
+     "id": "EF_IMPENHORABILIDADE",
+     "nome": "Alegação de impenhorabilidade e desbloqueio de valores (SISBAJUD)",
+     "checklist": "execucao",
+     "instrucoes": [
+      "Valores bloqueados de natureza salarial, alimentar ou de pequeno valor sao impenhoraveis (CPC, art. 833, IV e X, aplicados subsidiariamente a execução fiscal, Lei 6.830/1980, art. 1º). Juntar o extrato da conta, a origem dos valores (folha, pro labore, aluguel, poupanca) e a prova de cada crédito.",
+      "Se o cliente também regularizou o parcelamento, pedir prazo para comprovar o pagamento da primeira parcela e a intimacao da PGFN sobre a situação atual, como alternativa subsidiária.",
+      "Pedido de diligencia de apuração da origem dos valores. O bloqueio e de pedido urgente: data e hora do bloqueio na peça."
+     ]
+    },
+    {
+     "id": "EF_REDIRECIONAMENTO",
+     "nome": "Defesa do sócio no redirecionamento da execução",
+     "checklist": "execucao",
+     "instrucoes": [
+      "Mero inadimplemento não autoriza o redirecionamento ao socio (Súmula 430/STJ). Dissolucao irregular autoriza (Súmula 435/STJ). Ato com excesso de poder ou infracao a lei (CTN, art. 135, III) exige prova [CONFERIR Súmulas 430, 435 e 392/STJ e o Tema 962/STJ].",
+      "Verificar a situação cadastral da empresa na consulta publica (CNPJ) antes de afirmar que ela esta ativa ou dissolvida.",
+      "Se o socio não era gerente ou administrador na data do fato gerador, a tese e a ilegitimidade passiva, com a ficha da Junta Comercial."
+     ]
+    },
+    {
+     "id": "EF_RECURSO",
+     "nome": "Recurso na execução fiscal",
+     "variantes": [
+      {
+       "id": "apelacao",
+       "nome": "Apelação (Tribunal Regional Federal da 4ª Região)",
+       "checklist": "recurso_ef",
+       "instrucoes": [
+        "Interposição no juízo de origem, com razoes dirigidas ao EGRÉGIO TRIBUNAL REGIONAL FEDERAL DA 4ª REGIÃO. Prazo de 15 dias úteis (CPC, art. 1.003, § 5º) [CONFERIR o prazo aplicavel a execução fiscal, com a intimacao da sentenca].",
+        "Preparo conforme a tabela vigente da Justiça Federal [CONFERIR]."
+       ]
+      },
+      {
+       "id": "agravo",
+       "nome": "Agravo de instrumento (art. 1.015 do CPC)",
+       "checklist": "recurso_ef",
+       "instrucoes": [
+        "So nas hipoteses do art. 1.015 do CPC (tutela provisoria, bloqueio ou penhora, por exemplo) [CONFERIR o rol e a jurisprudencia do TRF4 sobre execução fiscal]. Dirigido ao TRF4, com as peças obrigatorias do art. 1.017.",
+        "Prazo de 15 dias úteis da intimacao da decisão (CPC, art. 1.003, § 5º) [CONFERIR]."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Antes de recorrer, verificar se a materia já foi resolvida em embargos ou exceção. Peça de recurso sem o fundamento da decisão recorrida não se sustenta."
+     ]
+    }
+   ]
+  },
+  "recuperacao_creditos": {
+   "nome": "Recuperação de Créditos Tributários",
+   "agente": "Agente de Recuperação de Créditos Tributários",
+   "prompt": "agentes/recuperacao_creditos.md",
+   "tribunais_jurisprudencia": [
+    "stj",
+    "trf4"
+   ],
+   "pecas": [
+    {
+     "id": "REC_REPETICAO",
+     "nome": "Repetição de indébito tributário",
+     "variantes": [
+      {
+       "id": "judicial",
+       "nome": "Ação de repetição de indébito (Justiça Federal)",
+       "checklist": "credito",
+       "instrucoes": [
+        "Prazo de restituição: 5 anos (CTN, art. 168) [CONFERIR regra vigente e marco inicial; a base de teses cita o art. 165 do CTN]. Demonstrar a data de cada pagamento indevido.",
+        "Endereçamento: Excelentíssimo Senhor Doutor Juiz Federal da [___] Vara Federal de [CIDADE]/RS. Pedir a repeticao com juros pela Selic e a cumulacao com a compensação, se for o caso."
+       ]
+      },
+      {
+       "id": "administrativa",
+       "nome": "Pedido administrativo de restituição",
+       "checklist": "credito",
+       "instrucoes": [
+        "Pedido pelo sistema da Receita Federal, com o DARF de cada pagamento e a demonstracao do calculo do indebito. Prazo de 5 anos do pagamento [CONFERIR].",
+        "Não usar a via administrativa se houver tese que dependa de decisão judicial vinculante: avaliar antes qual via e mais rapida e com menos risco de glosa."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Todo valor da peça precisa de memoria de calculo com a fonte (DARF, DCTF, extrato). Não estimar crédito sem os documentos: marcar [CONFERIR: documento faltante]."
+     ]
+    },
+    {
+     "id": "REC_COMPENSACAO",
+     "nome": "Compensação tributária",
+     "variantes": [
+      {
+       "id": "administrativa_per_dcomp",
+       "nome": "Compensação administrativa (PER/DCOMP)",
+       "checklist": "credito",
+       "instrucoes": [
+        "Compensação pela declaração eletrônica (PER/DCOMP) com a base legal do art. 74 da Lei 9.430/1996 [CONFERIR redacao vigente]. A DCOMP pode ser glosada e vira debito: conferir a liquidez do crédito antes de compensar.",
+        "Antes de compensar, verificar se o debito a compensar esta com exigibilidade suspensa ou em execução: a compensação não pode ser feita contra dívida que não pode ser compensada."
+       ]
+      },
+      {
+       "id": "judicial_170a",
+       "nome": "Compensação judicial (vedação do art. 170-A do CTN)",
+       "checklist": "credito",
+       "instrucoes": [
+        "Art. 170-A do CTN: e vedada a compensação de tributo objeto de contestação judicial antes do transito em julgado da sentenca. Se o crédito depende de decisão transitada, a peça deve pedir a compensação ao final ou a declaração do direito, não a compensação imediata [CONFERIR precedentes; não citar sem inteiro teor].",
+        "Pedido de compensação com tutela só quando a base permitir: a peça deve dizer a prova da liquidez e certeza do crédito."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Conferir a prescrição do crédito e do debito antes de compensar: não compensar crédito prescrito."
+     ]
+    },
+    {
+     "id": "REC_EXCLUSAO_BASE",
+     "nome": "Exclusão de tributo da base de cálculo (PIS e COFINS)",
+     "checklist": "credito",
+     "instrucoes": [
+      "Exclusão do ICMS destacado da base de calculo do PIS e da COFINS: tema do STF (Tema 69, RE 574.706) [CONFERIR teor, modulacao e data de inicio dos efeitos antes de citar; não esta na base de teses do escritorio].",
+      "Demonstrar com as notas fiscais de saida e os valores destacados do ICMS, por periodo. O crédito apurado e de 5 anos, com a restituição ou compensação na forma escolhida.",
+      "Sem a memoria de calculo por competencia, a peça não sai. Marcar [CONFERIR: periodo ou nota faltante]."
+     ]
+    },
+    {
+     "id": "REC_PARECER",
+     "nome": "Parecer de viabilidade de créditos e memória de cálculo",
+     "variantes": [
+      {
+       "id": "viabilidade",
+       "nome": "Parecer de viabilidade de recuperação",
+       "checklist": "parecer_credito",
+       "instrucoes": [
+        "Documento para o cliente: diagnóstico do crédito, a tese (com a prova que existe hoje), o prazo, o risco de glosa e a recomendacao. Concluir com a via recomendada e as perguntas em aberto."
+       ]
+      },
+      {
+       "id": "memoria_calculo",
+       "nome": "Memória de cálculo do crédito (com correção pela Selic)",
+       "checklist": "parecer_credito",
+       "instrucoes": [
+        "Mostrar, por competencia: valor pago, base, tributo devido, diferenca, correcao pela taxa Selic (desde cada pagamento) e total. Indicar o indice e a data-base usados [CONFERIR indice vigente]."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Valores e alicotas sempre com a fonte. Não prometer resultado nem percentual de recuperação ao cliente."
+     ]
+    },
+    {
+     "id": "REC_RETIFICACAO",
+     "nome": "Retificação de declaração para recuperar pagamento a maior",
+     "checklist": "credito",
+     "instrucoes": [
+      "Retificar a declaração (DCTF, EFD ou DIPJ, conforme o tributo) antes de pedir a restituição ou a compensação: a declaração retificada e a prova do indebito, e a retificação depois de notificação ou de malha pode não ser aceita [CONFERIR a regra vigente].",
+      "Indicar os periodos, o campo retificado e o motivo, com os documentos de apoio."
+     ]
+    }
+   ]
+  },
+  "contencioso_administrativo": {
+   "nome": "Contencioso Administrativo Fiscal",
+   "agente": "Agente de Contencioso Administrativo Fiscal",
+   "prompt": "agentes/contencioso_administrativo.md",
+   "tribunais_jurisprudencia": [
+    "stj",
+    "trf4"
+   ],
+   "pecas": [
+    {
+     "id": "ADM_IMPUGNACAO",
+     "nome": "Impugnação de auto de infração ou lançamento",
+     "variantes": [
+      {
+       "id": "lancamento_oficio",
+       "nome": "Impugnação de lançamento de ofício (auto de infração)",
+       "checklist": "defesa_adm",
+       "instrucoes": [
+        "Prazo de 30 dias da ciência do auto de infracao (Decreto 70.235/1972, art. 15) [CONFERIR o prazo na data da ciência]. Contar a partir da data do AR ou da ciência eletrônica, nunca de memoria.",
+        "Endereçamento: ILUSTRÍSSIMO SENHOR PRESIDENTE DA DELEGACIA DA RECEITA FEDERAL DE JULGAMENTO [CONFERIR a DRJ competente]. A impugnação suspende a exigibilidade do crédito (art. 151, III, do CTN) [CONFERIR]."
+       ]
+      },
+      {
+       "id": "nao_homologacao_compensacao",
+       "nome": "Impugnação de não homologação de compensação (DCOMP)",
+       "checklist": "defesa_adm",
+       "instrucoes": [
+        "Prazo de 30 dias da ciência do despacho decisório (Decreto 70.235/1972, art. 15) [CONFERIR]. Demonstrar, por crédito, a certeza e a liquidez, com o DARF e a DCOMP originais.",
+        "Se a compensação foi feita com crédito prescrito ou sem prova, a peça deve dizer isso e pedir a homologacao parcial, não a total."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Tese por tese, com a prova de cada uma. Tese que o autuado não levantou na impugnação não pode ser inovada depois no recurso (preclusao) [CONFERIR]."
+     ]
+    },
+    {
+     "id": "ADM_MANIFESTACAO",
+     "nome": "Manifestação de inconformidade (decisão da Receita)",
+     "checklist": "defesa_adm",
+     "instrucoes": [
+      "Prazo da manifestação de inconformidade contra a decisão de não homologacao e a regra vigente na Receita Federal [CONFERIR: normas da RFB e o prazo de 30 dias da ciência].",
+      "Estrutura: tempestividade, resumo da decisão, razoes ponto a ponto com documento de cada fato, pedido de reforma e pedido de diligencia se cabível.",
+      "Sem pedido judicial: não cabe valor da causa, gratuidade nem honorarios na peça administrativa."
+     ]
+    },
+    {
+     "id": "ADM_RECURSO_VOLUNTARIO",
+     "nome": "Recurso ao CARF (recurso voluntário e embargos)",
+     "variantes": [
+      {
+       "id": "recurso_voluntario",
+       "nome": "Recurso voluntário ao CARF",
+       "checklist": "recurso_adm",
+       "instrucoes": [
+        "Prazo de 30 dias da ciência da decisão da DRJ (Decreto 70.235/1972, art. 33) [CONFERIR na data da ciência]. Garantia de instancia: conferir a exigência vigente para o recurso [CONFERIR].",
+        "Endereçamento: ILUSTRÍSSIMO SENHOR PRESIDENTE DA [___] CÂMARA [___] DA [___] SEÇÃO DO CONSELHO ADMINISTRATIVO DE RECURSOS FISCAIS [CONFERIR]. Razoes ponto a ponto, com a decisão recorrida transcrita."
+       ]
+      },
+      {
+       "id": "embargos",
+       "nome": "Embargos de declaração no CARF",
+       "checklist": "recurso_adm",
+       "instrucoes": [
+        "Embargos só para omissao, contradicao ou obscuridade da decisão. Prazo e requisitos do regimento interno [CONFERIR]. Não usar embargos para rediscutir o merito."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Jurisprudencia administrativa do CARF não esta no banco de teses do escritorio: qualquer acórdão citado vai com [CONFERIR: numero, câmara e data no inteiro teor]."
+     ]
+    },
+    {
+     "id": "ADM_RECURSO_ESPECIAL",
+     "nome": "Recurso especial à Câmara Superior (CSRF)",
+     "checklist": "recurso_adm",
+     "instrucoes": [
+      "Demonstrar a divergencia com paradigma (acórdão de outra câmara ou turma) com a identificacao completa, o trecho e a diferenca de fundamentos [CONFERIR prazo e regra do regimento interno, geralmente 15 dias].",
+      "Sem paradigma identificado, o recurso não e admitido: a peça só sai com o acórdão paradigma no inteiro teor."
+     ]
+    },
+    {
+     "id": "ADM_RETIFICACAO",
+     "nome": "Pedido de retificação e cancelamento de inscrição em dívida ativa (administrativo)",
+     "checklist": "defesa_adm",
+     "instrucoes": [
+      "Pedido administrativo para corrigir ou cancelar a inscrição quando houver erro de valor, de periodo, de sujeito passivo ou pagamento não considerado. Documentos: DARF, extrato do e-CAC e a CDA.",
+      "Antes de pedir, conferir se a inscrição já esta em execução: nesse caso o caminho e a exceção de pré-executividade, não o pedido administrativo [CONFERIR]."
+     ]
+    }
+   ]
+  },
+  "mandado_seguranca_planejamento": {
+   "nome": "Mandado de Segurança e Planejamento Tributário",
+   "agente": "Agente de Mandado de Segurança e Planejamento Tributário",
+   "prompt": "agentes/mandado_seguranca_planejamento.md",
+   "tribunais_jurisprudencia": [
+    "stj",
+    "trf4",
+    "stf"
+   ],
+   "pecas": [
+    {
+     "id": "MS_REMESSA_DAU",
+     "nome": "Mandado de segurança (remessa de débitos à PGFN e outros pedidos contra omissão da Receita)",
+     "variantes": [
+      {
+       "id": "remessa_dau",
+       "nome": "Remessa de débitos da Receita à PGFN (inscrição em DAU) após 90 dias",
+       "checklist": "mandado",
+       "instrucoes": [
+        "Debito declarado e vencido há mais de 90 dias, ainda na Receita, sem parcelamento ativo nem exigibilidade suspensa: direito a remessa para inscrição em dívida ativa da Uniao (Decreto-Lei 147/1967, art. 22; Portaria MF 447/2018, art. 2º; Lei 13.988/2020, art. 2º, I; Lei 12.016/2009, art. 7º, II) [CONFERIR a tese no banco de teses, marcada como verificada].",
+        "Precedentes de referencia do banco (TRF4, TRF3 e TRF1 sobre remessa): só citar com o numero conferido no inteiro teor; no texto, ficam marcados como [CONFERIR]."
+       ]
+      },
+      {
+       "id": "enquadramento_simples",
+       "nome": "Enquadramento extemporâneo no Simples Nacional",
+       "checklist": "mandado",
+       "instrucoes": [
+        "Tese condicionada (LC 123/2006, art. 16, pela janela de reingresso, via POP): usar como pedido subsidiário. Conferir a data do prazo, porque a peça pode trazer ano diferente no pedido e no relatório [CONFERIR] antes de protocolar.",
+        "A Receita tende a recusar: a peça deve justificar com a razoabilidade, a preservacao da empresa e a omissao ilegal, com prova da omissao."
+       ]
+      },
+      {
+       "id": "data_corte",
+       "nome": "Afastamento da data de corte do edital (inscrição recente em DAU)",
+       "checklist": "mandado",
+       "instrucoes": [
+        "Portaria PGFN 6.757/2022, art. 41, § 1º, II, a (incl. Portaria 1.457/2024): edital não pode excluir crédito inscrito há menos de 90 dias [CONFERIR a redacao vigente]. Demonstrar a data de inscrição e o prazo de adesao que corre.",
+        "Foro: o MS pode ser impetrado no DF (art. 109, § 2º, da CF) por opcao do impetrante, mas o foro do domicilio e o caminho sem risco de incompetencia [CONFERIR com a tese T02 do banco]. Precedente de primeiro grau no modelo não e conferido: não citar."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Mandado de seguranca: prazo decadencial de 120 dias da ciência do ato (Lei 12.016/2009, art. 23) [CONFERIR na data da ciência]. Anexar prova pré-constituída (extratos, DARFs, notificacoes, print do e-CAC).",
+      "Autoridade coatora: a autoridade federal competente (Lei 12.016/2009, art. 6º e art. 2º). A peça e o MS, não o pedido de tutela isolado."
+     ]
+    },
+    {
+     "id": "MS_GERAL",
+     "nome": "Mandado de segurança contra ato ilegal ou abusivo da Receita ou da PGFN",
+     "checklist": "mandado",
+     "instrucoes": [
+      "Base: CF, art. 5º, LXIX; Lei 12.016/2009. Pedido liminar com a demonstracao do fumus boni iuris e do periculum in mora (art. 7º, III, da Lei 12.016/2009) [CONFERIR].",
+      "Prazo de 120 dias (Lei 12.016/2009, art. 23) [CONFERIR na data da ciência]. Ato omissivo continua sendo impugnavel enquanto a omissao durar, conforme a jurisprudencia verificada [CONFERIR].",
+      "Pedidos: a ordem de fazer ou não fazer (ex.: a Receita deve analisar ou remeter o debito), com a intimacao da autoridade e da pessoa juridica interessada."
+     ]
+    },
+    {
+     "id": "PLAN_PARECER",
+     "nome": "Parecer de planejamento tributário",
+     "variantes": [
+      {
+       "id": "parecer_planejamento",
+       "nome": "Parecer de planejamento tributário (regime, operação ou estrutura)",
+       "checklist": "planejamento",
+       "instrucoes": [
+        "Documento para o cliente: diagnóstico do regime atual, alternativas licitas com a economia estimada e o custo de implantacao, riscos (fiscalização, glosa, desconsideracao da operação) e recomendacao.",
+        "Não prometer economia sem a planilha e os dados do exercicio. Aliquotas e limites sempre [CONFERIR vigência]."
+       ]
+      },
+      {
+       "id": "reorganizacao_societaria",
+       "nome": "Parecer de reorganização societária (cisão, incorporação, holding)",
+       "checklist": "planejamento",
+       "instrucoes": [
+        "Tributos envolvidos na operação (IRPJ, CSLL, ITBI, ICMS, ITCMD conforme o caso) com a base legal e o [CONFERIR] de cada alíquota e beneficio. Riscos de planejamento abusivo e os requisitos de propositos negociais.",
+        "Concluir com a via recomendada, o cronograma e o que depende do contador e do cliente."
+       ]
+      }
+     ],
+     "instrucoes": [
+      "Parecer não e peça de juízo: não tem endereçamento judicial, valor da causa nem pedido. Abre com o objeto, o contexto e a pergunta respondida."
+     ]
+    },
+    {
+     "id": "PLAN_CONSULTA",
+     "nome": "Consulta à Receita Federal sobre interpretação da legislação",
+     "checklist": "planejamento",
+     "instrucoes": [
+      "Consulta formulada em nome da empresa, com a pergunta objetiva, os fatos concretos e a norma em duvida (Lei 9.430/1996, art. 48) [CONFERIR prazo para formular e a resposta vinculante].",
+      "Uma consulta não suspende fiscalização nem prazo: a peça não deve dizer que sim. Quando houver risco de autuacao nos proximos meses, avaliar antes a via judicial."
+     ]
+    },
+    {
+     "id": "PLAN_REORGANIZACAO_RISCO",
+     "nome": "Análise de risco de planejamento (já realizado ou em curso)",
+     "checklist": "planejamento",
+     "instrucoes": [
+      "Mapear a operação, o propósito negocial, a substância econômica e a prova de cada passo, para avaliar se o planejamento e licito ou se corre risco de desconsideracao [CONFERIR jurisprudencia do CARF e do STF com inteiro teor].",
+      "Recomendar as medidas de ajuste (documentação, regularizacao, retificação) em vez de defender o planejamento sem prova."
+     ]
+    }
+   ]
+  }
+ },
+ "fase_processual_por_peca": "Para peças de processo em curso (embargos, exceções, recursos e contrarrazoes), o checklist e o do tipo indicado na variante ou na peça; a parte processual do caso e conferida na triagem da execução fiscal."
+}
