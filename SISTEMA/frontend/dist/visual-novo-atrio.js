@@ -56,7 +56,7 @@
       var t = comTitulo[n].title.trim().toLowerCase(), svg = comTitulo[n].querySelector("svg");
       if (ICO[t] || !svg || svg.innerHTML.length < 20) continue;
       var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (svg.getAttribute("viewBox") || "0 0 24 24") +
-        '" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + svg.innerHTML + "</svg>";
+        '" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + svg.innerHTML + "</svg>";
       ICO[t] = 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")';
     }
   }

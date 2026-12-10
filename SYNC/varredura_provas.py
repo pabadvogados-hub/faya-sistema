@@ -19,7 +19,7 @@ Nunca cobrar documento que o cliente ja mandou.
 
 Funcoes usadas por outras rotinas (manter a assinatura):
   _H, pastas_cliente_completo, upload_drive, _json, _salvar, _zapi, DB, TIMBRADO
-  (producao_watcher, checklist_documentos); mover_para_producao (contratacao_watcher,
+  (checklist_documentos); mover_para_producao (contratacao_watcher,
   vigia_assinatura, cobranca_documentos); conversa_por_tel, texto_aceite, RX_SO_RESPONSAVEL
   (cobranca_documentos).
 

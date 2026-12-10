@@ -14,115 +14,115 @@
 
 /* ------------------------------------------------------------------ TOKENS */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] {
-  --at-bordo: #7A1F35;
+  --at-bordo: #86263E;
   --at-bordo-2: #4A0E20;
-  --at-bordo-3: #1f070a;
-  --at-ouro: #8A6414;
-  --at-ouro-claro: #A67C1E;
+  --at-bordo-3: #171114;
+  --at-ouro: #C9A23A;
+  --at-ouro-claro: #C9A23A;
   --at-grafite: #4A0E20;
-  --at-marfim: #FAF8F8;
+  --at-marfim: #F2E8EA;
   --at-serif: "Newsreader", "Cormorant", Georgia, "Times New Roman", serif;
   --at-sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
 
   /* barra lateral: igual nos dois temas */
-  --at-side-ink: #F4E8E2;          /* 14:1 sobre o petróleo */
-  --at-side-txt: #E6D5CE;          /* 12:1 */
-  --at-side-rot: #8A6414;          /* rotulos das secoes, 7:1 */
-  --at-side-ico: #A67C1E;
-  --at-side-regua: rgba(227, 203, 168, .16);
+  --at-side-ink: #F2E8EA;          /* 14:1 sobre o petróleo */
+  --at-side-txt: #F2E8EA;          /* 12:1 */
+  --at-side-rot: #C9A23A;          /* rotulos das secoes, 7:1 */
+  --at-side-ico: #C9A23A;
+  --at-side-regua: rgba(246, 221, 155, .16);
 
   /* escuro (padrao): grafite quente */
-  --vv-fundo: #1C1718;
-  --vv-fundo-2: #191415;
-  --vv-fundo-3: #161112;
-  --vv-fundo-4: #120E0F;
-  --vv-sup-1: #221C1D;
-  --vv-sup-1b: #251F20;
-  --vv-sup-2: #2A1A1E;
-  --vv-sup-3: #30292A;
-  --vv-sup-5: #2B2425;
-  --vv-ativo: #F1E3E7;
-  --vv-cart-a: #2A2324;
-  --vv-cart-b: #241E1F;
-  --vv-cart-c: #2A2324;
-  --vv-cart-d: #2A2324;
-  --vv-borda: #46392F;
-  --vv-txt: #F5F2F2;               /* 13:1 sobre #2A1A1E */
-  --vv-txt-forte: #F5F2F2;
-  --vv-txt-2: #F5F2F2;
-  --vv-txt-3: #A67C1E;
-  --vv-txt-4: #BFA994;             /* 7:1 sobre #2A1A1E */
-  --vv-txt-5: #BFA994;
-  --vv-txt-6: #A8937F;             /* 5,3:1 */
-  --vv-side-mud: #E6D5CE;
-  --vv-azul: #A67C1E;              /* acento = cobre claro, 10:1 */
-  --vv-azul-2: #ece0cf;
-  --vv-azul-3: #8A6414;
-  --vv-azul-4: #9C7C5A;
-  --hair: rgba(227, 203, 168, .14);
-  --hair-on: rgba(138, 100, 20, .55);
-  --at-titulo: #F5F2F2;
-  --at-sobre: #8A6414;             /* sobrelinha dos blocos, 6:1 */
-  --at-num: #A67C1E;
-  --at-papel: #2A1A1E;
-  --at-papel-2: #2C2526;
+  --vv-fundo: #211A1D;
+  --vv-fundo-2: #171114;
+  --vv-fundo-3: #171114;
+  --vv-fundo-4: #171114;
+  --vv-sup-1: #211A1D;
+  --vv-sup-1b: #211A1D;
+  --vv-sup-2: #211A1D;
+  --vv-sup-3: #3A2D32;
+  --vv-sup-5: #211A1D;
+  --vv-ativo: #F2E8EA;
+  --vv-cart-a: #211A1D;
+  --vv-cart-b: #211A1D;
+  --vv-cart-c: #211A1D;
+  --vv-cart-d: #211A1D;
+  --vv-borda: #3A3120;
+  --vv-txt: #F2E8EA;               /* 13:1 sobre #211A1D */
+  --vv-txt-forte: #F2E8EA;
+  --vv-txt-2: #F2E8EA;
+  --vv-txt-3: #C9A23A;
+  --vv-txt-4: #B3A2A7;             /* 7:1 sobre #211A1D */
+  --vv-txt-5: #B3A2A7;
+  --vv-txt-6: #B3A2A7;             /* 5,3:1 */
+  --vv-side-mud: #F2E8EA;
+  --vv-azul: #C9A23A;              /* acento = cobre claro, 10:1 */
+  --vv-azul-2: #FBF1E4;
+  --vv-azul-3: #C9A23A;
+  --vv-azul-4: #B3A2A7;
+  --hair: rgba(246, 221, 155, .14);
+  --hair-on: rgba(201, 162, 58, .55);
+  --at-titulo: #F2E8EA;
+  --at-sobre: #C9A23A;             /* sobrelinha dos blocos, 6:1 */
+  --at-num: #C9A23A;
+  --at-papel: #211A1D;
+  --at-papel-2: #211A1D;
   --at-sombra: 0 1px 0 rgba(0, 0, 0, .35), 0 14px 30px -18px rgba(0, 0, 0, .7);
   --at-sombra-on: 0 1px 0 rgba(0, 0, 0, .35), 0 22px 40px -20px rgba(0, 0, 0, .85);
-  --id-btn: #A67C1E;
+  --id-btn: #C9A23A;
   --id-btn-ink: #4A0E20;
-  --gold: #A67C1E;
-  --gold-2: #ece0cf;
+  --gold: #C9A23A;
+  --gold-2: #FBF1E4;
   --text: var(--vv-txt);
   --muted: var(--vv-txt-4);
   --bg: var(--vv-fundo);
   --bg-soft: var(--vv-sup-1);
   --surface: var(--vv-sup-2);
   --surface-solid: var(--vv-sup-2);
-  --border: rgba(227, 203, 168, .16);
-  --border-soft: rgba(227, 203, 168, .09);
+  --border: rgba(246, 221, 155, .16);
+  --border-soft: rgba(246, 221, 155, .09);
   color-scheme: dark;
 }
 
 /* claro: marfim */
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] {
-  --vv-fundo: #FAF8F8;
+  --vv-fundo: #F5F2F2;
   --vv-fundo-2: #F5F2F2;
   --vv-fundo-3: #F5F2F2;
   --vv-fundo-4: #F5F2F2;
-  --vv-sup-1: #fbf9f5;
+  --vv-sup-1: #FFFFFF;
   --vv-sup-1b: #F5F2F2;
   --vv-sup-2: #FFFFFF;
   --vv-sup-3: #F5F2F2;
   --vv-sup-5: #F5F2F2;
   --vv-ativo: #F5F2F2;
   --vv-cart-a: #FFFFFF;
-  --vv-cart-b: #FAF8F8;
+  --vv-cart-b: #F5F2F2;
   --vv-cart-c: #FFFFFF;
-  --vv-cart-d: #FAF8F8;
+  --vv-cart-d: #F5F2F2;
   --vv-borda: #A67C1E;
   --vv-txt: #4A0E20;               /* 15:1 sobre o marfim */
-  --vv-txt-forte: #170F10;
-  --vv-txt-2: #2E2627;
-  --vv-txt-3: #3F3536;
-  --vv-txt-4: #6B5D58;             /* 5,9:1 sobre o marfim */
-  --vv-txt-5: #6B5D58;
-  --vv-txt-6: #76675F;             /* 5:1 */
-  --vv-side-mud: #E6D5CE;
+  --vv-txt-forte: #2A1A1E;
+  --vv-txt-2: #2A1A1E;
+  --vv-txt-3: #2A1A1E;
+  --vv-txt-4: #6F5E63;             /* 5,9:1 sobre o marfim */
+  --vv-txt-5: #6F5E63;
+  --vv-txt-6: #6F5E63;             /* 5:1 */
+  --vv-side-mud: #E3DADC;
   --vv-azul: #7A1F35;              /* acento = petróleo, 12:1 */
   --vv-azul-2: #F1E3E7;
-  --vv-azul-3: #8A6414;
-  --vv-azul-4: #A88660;
+  --vv-azul-3: #A67C1E;
+  --vv-azul-4: #A67C1E;
   --hair: rgba(122, 31, 53, .12);
-  --hair-on: rgba(138, 100, 20, .75);
+  --hair-on: rgba(166, 124, 30, .75);
   --at-titulo: #7A1F35;
-  --at-sobre: #6E4A12;             /* 5:1 sobre o branco, 4,7:1 sobre o marfim */
+  --at-sobre: #9A5B0C;             /* 5:1 sobre o branco, 4,7:1 sobre o marfim */
   --at-num: #7A1F35;
   --at-papel: #FFFFFF;
   --at-papel-2: #F5F2F2;
   --at-sombra: 0 1px 2px rgba(122, 31, 53, .05), 0 10px 26px -14px rgba(122, 31, 53, .18);
   --at-sombra-on: 0 1px 2px rgba(122, 31, 53, .06), 0 20px 38px -16px rgba(122, 31, 53, .26);
   --id-btn: #7A1F35;
-  --id-btn-ink: #FAF8F8;
+  --id-btn-ink: #F5F2F2;
   --gold: #7A1F35;
   --gold-2: #F1E3E7;
   --bg: var(--vv-fundo);
@@ -147,9 +147,9 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] [draggable="true"] span[style*="border-radius"], html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] [draggable="true"] div.muted[style*="font-size: 11px"] {
   font-family: var(--at-sans) !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] ::selection { background: rgba(138, 100, 20, .35); }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] ::selection { background: rgba(201, 162, 58, .35); }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] :focus-visible { outline: 2px solid var(--at-ouro) !important; outline-offset: 2px !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--at-ouro) 35%, transparent); border-radius: 6px; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar-thumb { background: rgba(201, 162, 58, 0.35); border-radius: 6px; }
 
 /* ----------------------------------------------------------- BARRA LATERAL */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar {
@@ -159,28 +159,28 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
   background-image: linear-gradient(180deg, var(--at-bordo) 0%, var(--at-bordo-2) 38%, var(--at-bordo-3) 100%) !important;
   color: var(--at-side-ink) !important;
   border-right: 1px solid rgba(0, 0, 0, .25) !important;
-  box-shadow: inset -1px 0 0 rgba(227, 203, 168, .10) !important;
-  scrollbar-color: rgba(227, 203, 168, .3) transparent;
+  box-shadow: inset -1px 0 0 rgba(246, 221, 155, .10) !important;
+  scrollbar-color: rgba(246, 221, 155, .3) transparent;
   isolation: isolate;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar.collapsed { width: 74px; padding: 18px 10px 64px !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar::-webkit-scrollbar-thumb { background: rgba(227, 203, 168, .28); }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar::-webkit-scrollbar-thumb { background: rgba(246, 221, 155, .28); }
 /* faixa diagonal do timbrado no canto superior */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar::before {
   content: ""; position: absolute; top: 0; right: 0; width: 150px; height: 150px; z-index: -1; pointer-events: none;
   background: linear-gradient(to bottom left,
-    transparent 0 18%, rgba(138, 100, 20, .85) 18% 20.5%, transparent 20.5% 25%,
-    rgba(245, 242, 242, .07) 25% 41%, transparent 41%);
+    transparent 0 18%, rgba(201, 162, 58, .85) 18% 20.5%, transparent 20.5% 25%,
+    rgba(242, 232, 234, .07) 25% 41%, transparent 41%);
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar.collapsed::before { width: 70px; height: 70px; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > * { order: 45; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle {
   order: -3; position: absolute; top: 12px; right: 12px; margin: 0 !important; z-index: 2;
-  border: 1px solid rgba(227, 203, 168, .28) !important; background: rgba(74, 14, 32, .28) !important;
+  border: 1px solid rgba(246, 221, 155, .28) !important; background: rgba(74, 14, 32, .28) !important;
   color: var(--at-side-ink) !important; border-radius: 8px !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar.collapsed > .sidebar-toggle { position: static; align-self: center; margin: 0 0 8px !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle:hover { background: rgba(227, 203, 168, .16) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle:hover { background: rgba(246, 221, 155, .16) !important; }
 
 /* logo FAYA_BARREIROS completa */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .ws {
@@ -244,12 +244,12 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
   color: var(--at-side-ico) !important; border-radius: 0 !important; opacity: .85;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item .ico svg { width: 18px; height: 18px; stroke-width: 1.6; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item:hover { color: var(--at-side-ink) !important; background: rgba(255, 240, 230, .07) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item:hover { color: var(--at-side-ink) !important; background: rgba(251, 241, 228, .07) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item:hover .ico { opacity: 1; box-shadow: none !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active:hover {
-  color: #F5F2F2 !important; font-weight: 600 !important;
-  background: linear-gradient(90deg, rgba(138, 100, 20, .26), rgba(138, 100, 20, .08)) !important;
-  border-color: rgba(227, 203, 168, .42);
+  color: #F2E8EA !important; font-weight: 600 !important;
+  background: linear-gradient(90deg, rgba(201, 162, 58, .26), rgba(201, 162, 58, .08)) !important;
+  border-color: rgba(246, 221, 155, .42);
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .6) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active::before, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .nav-item.active:before { display: none !important; }
@@ -277,16 +277,16 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar
   font-family: var(--at-serif) !important; font-weight: 700 !important; font-size: 17px !important; box-shadow: none !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-info b { color: var(--at-side-ink) !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-info span { color: #D7C1B7 !important; font-size: 11px !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-info span { color: #B3A2A7 !important; font-size: 11px !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-out {
-  background: rgba(255, 240, 230, .06) !important; border-color: rgba(227, 203, 168, .24) !important; color: var(--at-side-txt) !important;
+  background: rgba(251, 241, 228, .06) !important; border-color: rgba(246, 221, 155, .24) !important; color: var(--at-side-txt) !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-out:hover { color: var(--at-ouro-claro) !important; border-color: rgba(227, 203, 168, .5) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .side-user .su-out:hover { color: var(--at-ouro-claro) !important; border-color: rgba(246, 221, 155, .5) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar > .selo { display: none !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-btn, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-tema-btn {
-  border-color: rgba(227, 203, 168, .24) !important; color: var(--at-side-ink) !important; background: rgba(74, 14, 32, .18) !important;
+  border-color: rgba(246, 221, 155, .24) !important; color: var(--at-side-ink) !important; background: rgba(74, 14, 32, .18) !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-btn:hover, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-tema-btn:hover { background: rgba(227, 203, 168, .12) !important; color: var(--at-side-ink) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-btn:hover, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-tema-btn:hover { background: rgba(246, 221, 155, .12) !important; color: var(--at-side-ink) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar .esc-ap-txt small { opacity: 1; color: var(--at-side-rot); }
 
 /* ------------------------------------------------------------ BARRA DE TOPO */
@@ -313,8 +313,8 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-ask:
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-ask i { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-alertas { border-right-color: var(--border) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al { color: var(--vv-txt-3) !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al:hover { background: color-mix(in srgb, var(--at-ouro) 16%, transparent) !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al b { background: var(--at-bordo) !important; color: #FAF8F8 !important; box-shadow: 0 0 0 2px var(--vv-fundo); }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al:hover { background: rgba(201, 162, 58, 0.16) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al b { background: var(--at-bordo) !important; color: #F2E8EA !important; box-shadow: 0 0 0 2px var(--vv-fundo); }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-al b.zero { background: var(--vv-sup-3) !important; color: var(--vv-txt-4) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] .pt-al b { background: var(--at-ouro-claro) !important; color: var(--at-grafite) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pt-tema { background: var(--at-papel) !important; border-color: var(--border) !important; }
@@ -337,7 +337,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .panel, 
   border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: var(--at-sombra) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .panel::before, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .card::before, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"]::before { display: none !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .panel:hover, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .card:hover { border-color: color-mix(in srgb, var(--at-ouro) 40%, var(--border)) !important; box-shadow: var(--at-sombra) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .panel:hover, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .card:hover { border-color: rgba(217, 180, 90, 0.496) !important; box-shadow: var(--at-sombra) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .panel h2, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content > h2, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content > div > h2 {
   font-family: var(--at-serif) !important; font-weight: 600 !important; color: var(--at-titulo) !important;
   font-size: 1.55em; letter-spacing: .005em; text-shadow: none !important;
@@ -357,10 +357,10 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] input, h
   background-color: var(--vv-sup-1) !important; border-color: var(--border) !important; color: var(--vv-txt) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] input:focus, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] textarea:focus, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] select:focus, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .ctrl-inp:focus {
-  border-color: var(--at-ouro) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-ouro) 22%, transparent) !important;
+  border-color: var(--at-ouro) !important; box-shadow: 0 0 0 3px rgba(201, 162, 58, 0.22) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] th { color: var(--at-sobre) !important; font-size: 10.5px; letter-spacing: .14em; font-weight: 700; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] tr:hover td { background: color-mix(in srgb, var(--at-ouro) 7%, transparent); }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] tr:hover td { background: rgba(201, 162, 58, 0.07); }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .pill.admin { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 
 /* CRM: colunas do funil em papel, cabecalho com fio cobre */
@@ -368,7 +368,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] div[styl
   background: var(--vv-sup-5) !important; background-image: none !important;
   border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: none !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom: 1px solid color-mix(in srgb, var(--at-ouro) 45%, transparent) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom: 1px solid rgba(201, 162, 58, 0.45) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] [draggable="true"] {
   background: var(--at-papel) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; box-shadow: var(--at-sombra) !important;
 }
@@ -397,38 +397,38 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content [style*="color: rgb(59, 130, 246)"] { color: var(--at-sobre) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content [style*="background: rgba(59, 130, 246"],
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(145deg, rgba(59, 130, 246"] {
-  background: color-mix(in srgb, var(--at-ouro) 16%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--at-ouro) 45%, transparent) !important;
+  background: rgba(201, 162, 58, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(201, 162, 58, 0.45) !important;
 }
 /* Chat ao Vivo: cabecalho da lista vinha com o degrade azul-marinho cravado no bundle
-   (rgba(59,130,246,.12) -> rgba(10,15,28,.85)); no claro as abas "Todas/Nao lidas" ficavam ilegiveis */
+   (rgba(179, 162, 167, .12) -> rgba(23, 17, 20, .85)); no claro as abas "Todas/Nao lidas" ficavam ilegiveis */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .panel > div[style*="position: sticky"] {
   background: var(--at-papel) !important; background-image: none !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 1px solid var(--border) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(rgba(59, 130, 246"] {
-  background: color-mix(in srgb, var(--at-ouro) 18%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-ouro) 55%, transparent) !important;
+  background: rgba(201, 162, 58, 0.18) !important;
+  border-color: rgba(201, 162, 58, 0.55) !important;
 }
 /* escuro: --gold vira cobre claro, e o bundle poe tinta branca por cima (ex.: o dia de hoje na Agenda, 1,6:1) */
-html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] .content [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"] { color: #1C1718 !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] .content [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"] { color: #211A1D !important; }
 /* abas segmentadas (Financeiro e outros): tinta do botao sobre o realce */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .slfa-seg button.on { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 /* escuro: botoes cheios com cor de status (verde, vermelho...) pedem tinta escura */
 html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-verde);"], html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-vermelho);"],
 html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-ambar);"], html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-ciano);"],
 html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-azul);"], html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-roxo);"],
-html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--gold);"] { color: #1C1718 !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--gold);"] { color: #211A1D !important; }
 
 /* claro: cores cravadas no bundle que somem no marfim */
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(203, 213, 225)"], html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(170, 180, 197)"], html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(148, 163, 184)"] { color: var(--vv-txt-4) !important; }
-html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(252, 165, 165)"], html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(248, 113, 113)"] { color: #A8321F !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(252, 165, 165)"], html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(248, 113, 113)"] { color: #A3262F !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(124, 196, 255)"], html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(59, 130, 246)"] { color: var(--at-bordo) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] [style*="var(--navy-700)"] { color: var(--at-bordo) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] .panel[style*="flex: 0 0 320px"] > button div[style*="font-size: 12.5px"] { color: var(--vv-txt-4) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] div[style*="var(--bubble-us)"],
 html[data-visual-tema="atrio"][data-visual][data-tema="claro"][data-identidade] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: #efe6d8 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(138, 100, 20, .35) !important;
+  background: #FBF1E4 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(166, 124, 30, .35) !important;
 }
 
 /* ---------------------------------------------------- TELA INICIAL: MOSAICO */
@@ -539,21 +539,21 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mo
 /* destaque 1: Atendimento (Chat ao Vivo) em petróleo */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] {
   padding: 26px 28px 24px !important; border: 0 !important;
-  background: linear-gradient(150deg, #7A1F35 0%, var(--at-bordo) 45%, #4A0E20 100%) !important;
-  box-shadow: 0 24px 44px -26px rgba(122, 31, 53, .9) !important;
+  background: linear-gradient(150deg, #86263E 0%, var(--at-bordo) 45%, #4A0E20 100%) !important;
+  box-shadow: 0 24px 44px -26px rgba(134, 38, 62, .9) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]::before { color: var(--at-ouro-claro) !important; font-size: 10.5px !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]::after {
   top: 0 !important; right: 0 !important; width: 150px !important; height: 150px !important;
   -webkit-mask: none !important; mask: none !important;
-  background: linear-gradient(to bottom left, transparent 0 16%, rgba(138, 100, 20, .9) 16% 18.5%, transparent 18.5% 23%,
-    rgba(245, 242, 242, .08) 23% 40%, transparent 40%) !important;
+  background: linear-gradient(to bottom left, transparent 0 16%, rgba(201, 162, 58, .9) 16% 18.5%, transparent 18.5% 23%,
+    rgba(242, 232, 234, .08) 23% 40%, transparent 40%) !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] h3 { font-size: 40px !important; color: #F5F2F2 !important; max-width: 80%; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] p { color: #EBD9D1 !important; font-size: 14px !important; max-width: 420px; -webkit-line-clamp: 3; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] h3 { font-size: 40px !important; color: #F2E8EA !important; max-width: 80%; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] p { color: #F2E8EA !important; font-size: 14px !important; max-width: 420px; -webkit-line-clamp: 3; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] .atrio-num b { color: var(--at-ouro-claro); font-size: 84px; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] .atrio-num small { color: #E8D3C3; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]:hover { box-shadow: 0 30px 50px -24px rgba(122, 31, 53, .95) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"] .atrio-num small { color: #FBF1E4; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="chat"]:hover { box-shadow: 0 30px 50px -24px rgba(134, 38, 62, .95) !important; }
 
 /* destaque 2: Prazos (Agenda) */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mods .mod-card[data-atrio-mod="agenda"] { padding: 24px 24px 22px !important; background: var(--at-papel-2) !important; }
@@ -594,23 +594,23 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .grid-mo
 
 /* ------------------------------------------------------------------ LOGIN */
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero {
-  background: linear-gradient(155deg, #7A1F35 0%, var(--at-bordo) 40%, var(--at-bordo-3) 100%) !important;
+  background: linear-gradient(155deg, #86263E 0%, var(--at-bordo) 40%, var(--at-bordo-3) 100%) !important;
   position: relative; overflow: hidden;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero::after, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero:after {
   content: "" !important; position: absolute !important; top: 0 !important; right: 0 !important; left: auto !important; bottom: auto !important;
   width: 340px !important; height: 340px !important; border-radius: 0 !important; transform: none !important; opacity: 1 !important; filter: none !important;
   pointer-events: none; z-index: 1;
-  background: linear-gradient(to bottom left, transparent 0 16%, rgba(138, 100, 20, .9) 16% 17.6%, transparent 17.6% 21%,
-    rgba(245, 242, 242, .07) 21% 36%, transparent 36%) !important;
+  background: linear-gradient(to bottom left, transparent 0 16%, rgba(201, 162, 58, .9) 16% 17.6%, transparent 17.6% 21%,
+    rgba(242, 232, 234, .07) 21% 36%, transparent 36%) !important;
 }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .hero-overlay { background: radial-gradient(90% 70% at 30% 100%, rgba(0, 0, 0, .28), transparent 70%) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-caption h1, html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-caption h1.silver {
   font-family: var(--at-serif) !important; font-weight: 600 !important; font-size: 46px !important; line-height: 1.05 !important;
-  background: none !important; -webkit-text-fill-color: #efe2d2 !important; color: #efe2d2 !important; letter-spacing: 0 !important;
+  background: none !important; -webkit-text-fill-color: #FBF1E4 !important; color: #FBF1E4 !important; letter-spacing: 0 !important;
 }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-caption p { color: #EEDDD5 !important; font-size: 16px; }
-html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-dots button { background: rgba(239, 226, 210, .38) !important; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-caption p { color: #F2E8EA !important; font-size: 16px; }
+html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-dots button { background: rgba(251, 241, 228, .38) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-hero .c-dots button.on { background: var(--at-ouro-claro) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-form-side { background: var(--vv-fundo) !important; }
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-card .form-logo { border-radius: 50% !important; background: var(--at-bordo); padding: 8px; box-shadow: none !important; }
@@ -638,7 +638,7 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .login-c
 html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] #esc-visual-novo-selo {
   left: 14px; bottom: 12px; max-width: 236px; padding: 7px 12px; font: 600 9.5px/1.3 var(--at-sans) !important; letter-spacing: .12em;
   background: var(--at-bordo-3) !important; color: var(--at-ouro-claro) !important;
-  border: 1px solid rgba(227, 203, 168, .35) !important; box-shadow: none !important; opacity: .92;
+  border: 1px solid rgba(246, 221, 155, .35) !important; box-shadow: none !important; opacity: .92;
 }
 
 /* --------------------------------------------------- MENU NO CELULAR (JS) */
@@ -646,12 +646,12 @@ html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] #esc-vis
 @media (max-width: 860px) {
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] #atrio-menu {
     display: grid; place-items: center; position: fixed; top: 12px; left: 12px; z-index: 70;
-    width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(227, 203, 168, .35); cursor: pointer;
+    width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(246, 221, 155, .35); cursor: pointer;
     background: var(--at-bordo); color: var(--at-ouro-claro); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .6);
   }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] #atrio-menu svg { width: 20px; height: 20px; }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade][data-atrio-menu="1"] #atrio-veu {
-    display: block; position: fixed; inset: 0; z-index: 49; background: rgba(31, 7, 10, .55);
+    display: block; position: fixed; inset: 0; z-index: 49; background: rgba(23, 17, 20, .55);
   }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade] .sidebar { width: min(300px, 86vw) !important; z-index: 60 !important; box-shadow: none !important; }
   html[data-visual-tema="atrio"][data-visual][data-tema][data-identidade][data-atrio-menu="1"] .sidebar { transform: none !important; box-shadow: 20px 0 50px rgba(0, 0, 0, .4) !important; }

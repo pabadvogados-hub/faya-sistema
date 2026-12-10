@@ -20,34 +20,34 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] {
   --at-sans: var(--cl-sans);
 
   /* escuro (o claro abaixo e o padrao da variante) */
-  --cl-bg: #2A1A1E;
+  --cl-bg: #211A1D;
   --cl-side: #4A0E20;
-  --cl-side-hover: #F1E3E7;
-  --cl-side-ativo: #F1E3E7;
-  --cl-papel: #30302E;
-  --cl-papel-2: #F1E3E7;
-  --cl-borda: #3E3D38;
-  --cl-borda-forte: #57564F;
-  --cl-ink: #F5F2F2;               /* 14:1 sobre #2A1A1E */
-  --cl-ink-2: #C2C0B6;             /* 9:1 */
-  --cl-ink-3: #A6A39A;             /* 6:1 */
-  --cl-acento: #D97757;            /* botao cheio com tinta escura */
-  --cl-acento-hover: #E08A6C;
+  --cl-side-hover: #F2E8EA;
+  --cl-side-ativo: #F2E8EA;
+  --cl-papel: #3A2D32;
+  --cl-papel-2: #F2E8EA;
+  --cl-borda: #3A2D32;
+  --cl-borda-forte: #3A3120;
+  --cl-ink: #F2E8EA;               /* 14:1 sobre #211A1D */
+  --cl-ink-2: #B3A2A7;             /* 9:1 */
+  --cl-ink-3: #B3A2A7;             /* 6:1 */
+  --cl-acento: #F08A90;            /* botao cheio com tinta escura */
+  --cl-acento-hover: #F08A90;
   --cl-acento-tinta: #4A0E20;
-  --cl-acento-texto: #E8977A;      /* 6,3:1 sobre #2A1A1E */
-  --cl-acento-suave: rgba(217, 119, 87, .16);
+  --cl-acento-texto: #F08A90;      /* 6,3:1 sobre #211A1D */
+  --cl-acento-suave: rgba(240, 138, 144, .16);
   --cl-sombra: none;
   --cl-sombra-pop: 0 18px 40px -16px rgba(0, 0, 0, .6);
 
-  --vv-fundo: var(--cl-bg); --vv-fundo-2: var(--cl-bg); --vv-fundo-3: #22221F; --vv-fundo-4: #4A0E20;
-  --vv-sup-1: #F1E3E7; --vv-sup-1b: #F1E3E7; --vv-sup-2: var(--cl-papel); --vv-sup-3: #F1E3E7; --vv-sup-5: #F1E3E7;
+  --vv-fundo: var(--cl-bg); --vv-fundo-2: var(--cl-bg); --vv-fundo-3: #211A1D; --vv-fundo-4: #4A0E20;
+  --vv-sup-1: #F2E8EA; --vv-sup-1b: #F2E8EA; --vv-sup-2: var(--cl-papel); --vv-sup-3: #F2E8EA; --vv-sup-5: #F2E8EA;
   --vv-ativo: var(--cl-side-ativo);
   --vv-cart-a: var(--cl-papel); --vv-cart-b: var(--cl-papel); --vv-cart-c: var(--cl-papel); --vv-cart-d: var(--cl-papel);
   --vv-borda: var(--cl-borda);
-  --vv-txt: var(--cl-ink); --vv-txt-forte: #FFFFFF; --vv-txt-2: #EEECE4; --vv-txt-3: #D9D6CC;
+  --vv-txt: var(--cl-ink); --vv-txt-forte: #F2E8EA; --vv-txt-2: #FBF1E4; --vv-txt-3: #F2E8EA;
   --vv-txt-4: var(--cl-ink-2); --vv-txt-5: var(--cl-ink-2); --vv-txt-6: var(--cl-ink-3);
   --vv-side-mud: var(--cl-ink-2);
-  --vv-azul: var(--cl-acento-texto); --vv-azul-2: var(--cl-acento-hover); --vv-azul-3: var(--cl-acento); --vv-azul-4: #9A2E48;
+  --vv-azul: var(--cl-acento-texto); --vv-azul-2: var(--cl-acento-hover); --vv-azul-3: var(--cl-acento); --vv-azul-4: #86263E;
   --hair: var(--cl-borda);
   --hair-on: var(--cl-borda-forte);
 
@@ -74,35 +74,35 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] {
   --surface: var(--cl-papel);
   --surface-solid: var(--cl-papel);
   --border: var(--cl-borda);
-  --border-soft: rgba(245, 242, 242, .06);
+  --border-soft: rgba(242, 232, 234, .06);
   color-scheme: dark;
 }
 
 /* claro: creme quente do claude.ai */
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] {
   --cl-bg: #F5F2F2;
-  --cl-side: #F3F1EA;
-  --cl-side-hover: #EAE7DD;
-  --cl-side-ativo: #E6E2D6;
+  --cl-side: #F5F2F2;
+  --cl-side-hover: #FBF1E4;
+  --cl-side-ativo: #FBF1E4;
   --cl-papel: #FFFFFF;
   --cl-papel-2: #F5F2F2;
-  --cl-borda: #E8E6DC;
-  --cl-borda-forte: #D1CEC2;
-  --cl-ink: #141413;               /* 18:1 sobre #F5F2F2 */
-  --cl-ink-2: #5E5D59;             /* 6,4:1 */
-  --cl-ink-3: #6F6E69;             /* 5:1 */
-  --cl-acento: #C96442;            /* terracota do Claude */
+  --cl-borda: #FBF1E4;
+  --cl-borda-forte: #E3DADC;
+  --cl-ink: #2A1A1E;               /* 18:1 sobre #F5F2F2 */
+  --cl-ink-2: #6F5E63;             /* 6,4:1 */
+  --cl-ink-3: #6F5E63;             /* 5:1 */
+  --cl-acento: #9A5B0C;            /* terracota do Claude */
   --cl-acento-hover: #9A2E48;
   --cl-acento-tinta: #FFFFFF;
-  --cl-acento-texto: #A64D2F;      /* 5,6:1 sobre o creme */
-  --cl-acento-suave: rgba(201, 100, 66, .10);
-  --cl-sombra: 0 1px 2px rgba(20, 20, 19, .04);
-  --cl-sombra-pop: 0 18px 40px -18px rgba(20, 20, 19, .22);
+  --cl-acento-texto: #A3262F;      /* 5,6:1 sobre o creme */
+  --cl-acento-suave: rgba(154, 91, 12, .10);
+  --cl-sombra: 0 1px 2px rgba(42, 26, 30, .04);
+  --cl-sombra-pop: 0 18px 40px -18px rgba(42, 26, 30, .22);
 
-  --vv-fundo-3: #F5F2F2; --vv-fundo-4: #EFEDE4;
-  --vv-sup-1: #FFFFFF; --vv-sup-1b: #F5F2F2; --vv-sup-3: #F0EEE6; --vv-sup-5: #F5F2F2;
-  --vv-txt-forte: #0B0B0A; --vv-txt-2: #4A0E20; --vv-txt-3: #3D3C38;
-  --border-soft: rgba(20, 20, 19, .05);
+  --vv-fundo-3: #F5F2F2; --vv-fundo-4: #FBF1E4;
+  --vv-sup-1: #FFFFFF; --vv-sup-1b: #F5F2F2; --vv-sup-3: #FBF1E4; --vv-sup-5: #F5F2F2;
+  --vv-txt-forte: #2A1A1E; --vv-txt-2: #4A0E20; --vv-txt-3: #2A1A1E;
+  --border-soft: rgba(42, 26, 30, .05);
   color-scheme: light;
 }
 
@@ -121,7 +121,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [dragga
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [style*="JetBrains"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [style*="monospace"], html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] [style*="Space Grotesk"] {
   font-family: var(--cl-sans) !important; letter-spacing: 0 !important;
 }
-html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] ::selection { background: rgba(201, 100, 66, .22); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] ::selection { background: rgba(240, 138, 144, .22); }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] :focus-visible { outline: 2px solid var(--cl-acento) !important; outline-offset: 2px !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar { width: 10px; height: 10px; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] *::-webkit-scrollbar-track { background: transparent; }
@@ -137,7 +137,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel,
   border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: var(--at-sombra) !important;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"]::before { display: none !important; }
-html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card:hover { border-color: color-mix(in srgb, var(--at-ouro) 40%, var(--border)) !important; box-shadow: var(--at-sombra) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel:hover, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .card:hover { border-color: #86263E !important; box-shadow: var(--at-sombra) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content > h2, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content > div > h2 {
   font-family: var(--at-serif) !important; font-weight: 600 !important; color: var(--at-titulo) !important;
   font-size: 1.55em; letter-spacing: .005em; text-shadow: none !important;
@@ -157,10 +157,10 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] input, 
   background-color: var(--vv-sup-1) !important; border-color: var(--border) !important; color: var(--vv-txt) !important;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] input:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] textarea:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] select:focus, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .ctrl-inp:focus {
-  border-color: var(--at-ouro) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--at-ouro) 22%, transparent) !important;
+  border-color: var(--at-ouro) !important; box-shadow: 0 0 0 3px rgba(240, 138, 144, 0.22) !important;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] th { color: var(--at-sobre) !important; font-size: 10.5px; letter-spacing: .14em; font-weight: 700; }
-html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] tr:hover td { background: color-mix(in srgb, var(--at-ouro) 7%, transparent); }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] tr:hover td { background: rgba(240, 138, 144, 0.07); }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pill.admin { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 
 /* CRM: colunas do funil em papel, cabecalho com fio cobre */
@@ -168,7 +168,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[sty
   background: var(--vv-sup-5) !important; background-image: none !important;
   border: 1px solid var(--border) !important; border-radius: 14px !important; box-shadow: none !important;
 }
-html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom: 1px solid color-mix(in srgb, var(--at-ouro) 45%, transparent) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] > div:first-child { border-bottom: 1px solid rgba(240, 138, 144, 0.45) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] div[style*="flex: 0 0 250px"] [draggable="true"] {
   background: var(--at-papel) !important; border: 1px solid var(--border) !important; border-radius: 10px !important; box-shadow: var(--at-sombra) !important;
 }
@@ -197,38 +197,38 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .conten
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="color: rgb(59, 130, 246)"] { color: var(--at-sobre) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: rgba(59, 130, 246"],
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(145deg, rgba(59, 130, 246"] {
-  background: color-mix(in srgb, var(--at-ouro) 16%, transparent) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--at-ouro) 45%, transparent) !important;
+  background: rgba(240, 138, 144, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(240, 138, 144, 0.45) !important;
 }
 /* Chat ao Vivo: cabecalho da lista vinha com o degrade azul-marinho cravado no bundle
-   (rgba(59,130,246,.12) -> rgba(10,15,28,.85)); no claro as abas "Todas/Nao lidas" ficavam ilegiveis */
+   (rgba(179, 162, 167, .12) -> rgba(23, 17, 20, .85)); no claro as abas "Todas/Nao lidas" ficavam ilegiveis */
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .panel > div[style*="position: sticky"] {
   background: var(--at-papel) !important; background-image: none !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 1px solid var(--border) !important;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .content [style*="background: linear-gradient(rgba(59, 130, 246"] {
-  background: color-mix(in srgb, var(--at-ouro) 18%, transparent) !important;
-  border-color: color-mix(in srgb, var(--at-ouro) 55%, transparent) !important;
+  background: rgba(240, 138, 144, 0.18) !important;
+  border-color: rgba(240, 138, 144, 0.55) !important;
 }
 /* escuro: --gold vira cobre claro, e o bundle poe tinta branca por cima (ex.: o dia de hoje na Agenda, 1,6:1) */
-html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] .content [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"] { color: #1C1718 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] .content [style*="background: var(--gold)"][style*="color: rgb(255, 255, 255)"] { color: #211A1D !important; }
 /* abas segmentadas (Financeiro e outros): tinta do botao sobre o realce */
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .slfa-seg button.on { background: var(--id-btn) !important; color: var(--id-btn-ink) !important; }
 /* escuro: botoes cheios com cor de status (verde, vermelho...) pedem tinta escura */
 html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-verde);"], html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-vermelho);"],
 html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-ambar);"], html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-ciano);"],
 html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-azul);"], html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--esc-roxo);"],
-html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--gold);"] { color: #1C1718 !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="escuro"][data-identidade] button[style*="background: var(--gold);"] { color: #211A1D !important; }
 
 /* claro: cores cravadas no bundle que somem no marfim */
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(203, 213, 225)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(170, 180, 197)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(148, 163, 184)"] { color: var(--vv-txt-4) !important; }
-html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(252, 165, 165)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(248, 113, 113)"] { color: #A8321F !important; }
+html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(252, 165, 165)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(248, 113, 113)"] { color: #A3262F !important; }
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(124, 196, 255)"], html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="color: rgb(59, 130, 246)"] { color: var(--at-bordo) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] [style*="var(--navy-700)"] { color: var(--at-bordo) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] .panel[style*="flex: 0 0 320px"] > button div[style*="font-size: 12.5px"] { color: var(--vv-txt-4) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="var(--bubble-us)"],
 html[data-visual-tema="claude"][data-visual][data-tema="claro"][data-identidade] div[style*="align-self: flex-end"] > div[style*="var(--navy-700)"] {
-  background: #efe6d8 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(138, 100, 20, .35) !important;
+  background: #FBF1E4 !important; color: var(--at-grafite) !important; box-shadow: inset 0 0 0 1px rgba(166, 124, 30, .35) !important;
 }
 
 /* ajustes Claude por cima dos trechos herdados */
@@ -281,7 +281,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sideba
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-mark { display: none !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws::before {
   content: ""; display: block; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px;
-  background: #7A1F35 url("/logo-esc-simbolo.svg") center / 20px no-repeat;
+  background: #86263E url("/logo-esc-simbolo.svg") center / 20px no-repeat;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-info { display: flex; flex-direction: column; min-width: 0; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar .ws .ws-info b {
@@ -422,7 +422,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add
   border-radius: 10px !important; padding: 8px 12px 8px 14px !important; font-weight: 500 !important;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn:hover { filter: none !important; opacity: .88; }
-html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn * { color: inherit !important; border-color: color-mix(in srgb, var(--cl-bg) 30%, transparent) !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-add-btn * { color: inherit !important; border-color: rgba(33, 26, 29, 0.3) !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-av { background: var(--cl-ink) !important; color: var(--cl-bg) !important; box-shadow: none !important; font-family: var(--cl-sans); font-weight: 600 !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-ola { color: var(--cl-ink) !important; font-weight: 500 !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .pt-menu, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .esc-ap-pop { background: var(--cl-papel) !important; border: 1px solid var(--cl-borda) !important; box-shadow: var(--cl-sombra-pop) !important; border-radius: 14px !important; }
@@ -455,7 +455,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-
   padding: 36px 34px 30px !important;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card::before, html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card::after { display: none !important; }
-html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .form-logo { border-radius: 12px !important; background: #7A1F35 !important; padding: 8px; box-shadow: none !important; }
+html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card .form-logo { border-radius: 12px !important; background: #86263E !important; padding: 8px; box-shadow: none !important; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .login-card h2 {
   font-family: var(--cl-serif) !important; font-weight: 400 !important; font-size: 34px !important; line-height: 1.15 !important;
   letter-spacing: -.015em !important; color: var(--cl-ink) !important; -webkit-text-fill-color: currentColor !important; background: none !important;
@@ -477,7 +477,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .conten
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio { padding: 7vh 0 10px; text-align: center; }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio .cl-marca {
   display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 12px;
-  background: #7A1F35 url("/logo-esc-simbolo.svg") center / 28px no-repeat;
+  background: #86263E url("/logo-esc-simbolo.svg") center / 28px no-repeat;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-inicio h2 {
   margin: 0 0 26px !important; font-family: var(--cl-serif) !important; font-weight: 400 !important;
@@ -487,7 +487,7 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-ini
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-caixa {
   position: relative; max-width: 680px; margin: 0 auto; text-align: left;
   background: var(--cl-papel); border: 1px solid var(--cl-borda); border-radius: 20px;
-  box-shadow: 0 1px 2px rgba(20, 20, 19, .04), 0 6px 24px -12px rgba(20, 20, 19, .12);
+  box-shadow: 0 1px 2px rgba(23, 17, 20, .04), 0 6px 24px -12px rgba(23, 17, 20, .12);
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-tema="escuro"] #cl-caixa { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .7); }
@@ -591,9 +591,9 @@ html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .grid-m
     background: var(--cl-papel); color: var(--cl-ink); box-shadow: var(--cl-sombra);
   }
   html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] #cl-menu svg { width: 20px; height: 20px; }
-  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] #cl-veu { display: block; position: fixed; inset: 0; z-index: 49; background: rgba(20, 20, 19, .35); }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] #cl-veu { display: block; position: fixed; inset: 0; z-index: 49; background: rgba(23, 17, 20, .35); }
   html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar { width: min(300px, 86vw) !important; z-index: 60 !important; box-shadow: none !important; }
-  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] .sidebar { transform: none !important; box-shadow: 20px 0 50px rgba(20, 20, 19, .18) !important; }
+  html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] .sidebar { transform: none !important; box-shadow: 20px 0 50px rgba(23, 17, 20, .18) !important; }
   html[data-visual-tema="claude"][data-visual][data-tema][data-identidade][data-cl-menu="1"] #cl-menu { left: auto; right: 10px; }
   html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .sidebar > .sidebar-toggle { display: none !important; }
   html[data-visual-tema="claude"][data-visual][data-tema][data-identidade] .topbar { padding: 12px 14px 8px 62px !important; }

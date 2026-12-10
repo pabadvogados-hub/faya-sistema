@@ -92,7 +92,7 @@ DIAS_ATE_LIGACAO = 5
 # VIDEO DO 3o DIA e TAREFA PARA QUEM FECHOU (Advogada, 15/10/2026). Os lembretes seguem como estavam (uma vez
 # por dia, a partir das 7h, todo dia: "manter como esta"). O que muda:
 #   - no 3o DIA UTIL depois do pedido, se o cliente nao mandou NADA, o lembrete daquele dia vira o video
-#     do 3o dia (comercial em giz, aprovado por ela), so para card de motorista;
+#     do 3o dia (comercial em giz, aprovado por ela), so para card de quem tem video (hoje: ninguem);
 #   - a ida para a ligacao continua em 5 dias corridos, mas so em dia util (tarefa nunca cai em fim de
 #     semana nem feriado, regra de 15/10) e nunca no mesmo dia do video, e agora nasce TAREFA URGENTE para
 #     a vendedora que fechou ligar (antes ia so um aviso no WhatsApp da Advogada).
@@ -272,9 +272,9 @@ def _dias_uteis_desde(quando, hoje=None):
     return n
 
 
-def _e_motorista(cid):
-    """Previdenciario: o video do 3o dia (cabine, patio, holerite) era de outra operacao e nao se
-    aplica aqui. Sempre False: todo segurado segue com o lembrete de texto."""
+def _recebe_video_d3(cid):
+    """Video do 3o dia so para o caso que tem material gravado para ele. No previdenciario nao ha
+    video: sempre False, e todo segurado segue com o lembrete de texto."""
     return False
 
 
@@ -315,7 +315,7 @@ def _tarefa_para_vendedora(cid, nome, tel, dias, faltam, executar):
              "carteira de trabalho não trava mais o contrato. A automação parou de cobrar; se o documento "
              "chegar, a esteira retoma sozinha." % (
                  dias, " nem ".join(FALTA_CURTO[f] for f in faltam) or "os documentos",
-                 " e o vídeo do 3º dia" if _e_motorista(cid) else ""))}
+                 " e o vídeo de orientação" if _recebe_video_d3(cid) else ""))}
     print("    TAREFA URGENTE para %s: %s" % (vend, t["titulo"][:80]))
     if not executar:
         return None
@@ -1137,7 +1137,7 @@ def fase_recepcao(est, cfg, executar):
             continue
         # 3o dia util sem NADA recebido: o lembrete do dia vira o video do 3o dia (Advogada, 15/10/2026)
         if (not retrato["documentos"] and not c.get("video_d3_em")
-                and _dias_uteis_desde(c.get("pedido_em")) >= DIA_VIDEO and _e_motorista(cid)):
+                and _dias_uteis_desde(c.get("pedido_em")) >= DIA_VIDEO and _recebe_video_d3(cid)):
             texto = TEXTO_VIDEO_D3.replace("{nome}", primeiro or "parceiro")
             if executar:
                 if _video_nativo(tel, VIDEO_DIA3, texto):
@@ -1192,7 +1192,7 @@ def fase_ligacao(est, cfg, executar):
             continue                           # tarefa nunca nasce em fim de semana ou feriado
         if c.get("video_d3_em") == _hoje():
             continue                           # o video saiu hoje: da um dia para ele agir
-        if (not c.get("video_d3_em") and not c["docs"] and _e_motorista(cid)
+        if (not c.get("video_d3_em") and not c["docs"] and _recebe_video_d3(cid)
                 and dias < DIAS_ATE_LIGACAO + 3):
             continue                           # o video ainda nao saiu (3o dia util chega primeiro)
         faltam = sorted({"cnh", "comprovante_residencia"} - set(c["docs"]))

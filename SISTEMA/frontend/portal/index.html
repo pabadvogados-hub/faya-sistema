@@ -1407,6 +1407,7 @@ main#app > .cartao:has(> #lista) { --k: var(--azul); }
 html[data-tp="escuro"] .tp-bt .sol { display: block; }
 html[data-tp="escuro"] .tp-bt .lua { display: none; }
 header .tp-bt ~ .sair { margin-left: 0 !important; }
+@media (max-width: 480px) { header .sair { font-size: 10px !important; padding: 6px 8px !important; margin-left: 4px !important; } header { min-width: 0; } }
 @media (prefers-reduced-motion: no-preference) { html.tp-trocando, html.tp-trocando * { transition: background-color .25s, color .25s, border-color .25s; } }
 
 

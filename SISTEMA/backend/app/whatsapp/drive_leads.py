@@ -81,7 +81,7 @@ def resolver_pasta_lead(drive, nome_lead: str, telefone: str) -> dict:
 
 
 # ============================================================
-# PASTA DO CLIENTE JA CONTRATADO (RECLAMANTE > NOME > DOCUMENTOS DO CLIENTE)
+# PASTA DO CLIENTE JA CONTRATADO (PREVIDENCIARIO > NOME > DOCUMENTOS DO CLIENTE)
 # ------------------------------------------------------------
 # Regra: quando alguem da equipe clica em "Subir no Drive" numa
 # conversa de cliente CADASTRADO, o arquivo tem que cair na pasta DELE, nao numa
@@ -90,7 +90,7 @@ def resolver_pasta_lead(drive, nome_lead: str, telefone: str) -> dict:
 # Este modulo NUNCA cria pasta de cliente. Se nao achar, devolve None e o fluxo
 # antigo assume. Criar pasta no Drive continua sendo decisao humana.
 # ============================================================
-PASTA_RECLAMANTE = os.getenv('GOOGLE_PASTA_RECLAMANTE', '')   # ID da pasta-mae RECLAMANTE no Drive do escritorio
+PASTA_PREVIDENCIARIO = (os.getenv('GOOGLE_PASTA_PREVIDENCIARIO') or os.getenv('GOOGLE_PASTA_RECLAMANTE', '')).strip()   # ID da pasta-mae PREVIDENCIARIO no Drive do escritorio (nome antigo do .env: GOOGLE_PASTA_RECLAMANTE)
 SUBPASTA_DOCS = 'DOCUMENTOS DO CLIENTE'
 # Etiqueta que a equipe gruda no nome (na pasta ou no contato do WhatsApp) e que
 # nao faz parte do nome da pessoa. ADVOGADO fica DE FORA de proposito: "Antonio
@@ -174,13 +174,13 @@ def nome_do_cadastro(telefone: str) -> str:
 
 
 def resolver_pasta_cliente(drive, nome: str) -> dict | None:
-    """Acha a pasta do cliente em RECLAMANTE. None se nao achar ou se ficar ambiguo.
+    """Acha a pasta do cliente em PREVIDENCIARIO. None se nao achar ou se ficar ambiguo.
 
     Devolve {'id','url','pasta','subpasta'} apontando para DOCUMENTOS DO CLIENTE
     quando ela existe, senao para a raiz da pasta do cliente (sem criar nada).
     """
-    if not PASTA_RECLAMANTE:
-        return None                      # pasta-mae nao configurada no .env (GOOGLE_PASTA_RECLAMANTE)
+    if not PASTA_PREVIDENCIARIO:
+        return None                      # pasta-mae nao configurada no .env (GOOGLE_PASTA_PREVIDENCIARIO)
     partes = _normalizar(nome)
     if len(partes) < 2:
         return None                      # um nome sozinho nao da pra afirmar de quem e
@@ -188,7 +188,7 @@ def resolver_pasta_cliente(drive, nome: str) -> dict | None:
         pastas, token = [], None
         while True:
             r = drive.files().list(
-                q=f"'{PASTA_RECLAMANTE}' in parents and mimeType='{MIME_FOLDER}' and trashed=false",
+                q=f"'{PASTA_PREVIDENCIARIO}' in parents and mimeType='{MIME_FOLDER}' and trashed=false",
                 fields='nextPageToken, files(id,name,webViewLink)',
                 pageSize=1000, pageToken=token).execute()
             pastas += r.get('files', [])
@@ -244,7 +244,7 @@ def subir_arquivos(nome_lead: str, telefone: str, itens: list, pasta_id: str = '
     from googleapiclient.http import MediaIoBaseUpload
 
     # ONDE VAI CAIR (nesta ordem):
-    #   1. pasta do CLIENTE em RECLAMANTE, quando o nome casa com uma so pasta;
+    #   1. pasta do CLIENTE em PREVIDENCIARIO, quando o nome casa com uma so pasta;
     #   2. a pasta que ja foi usada antes nesta conversa (cache);
     #   3. a pasta de leads (quem ainda nao e cliente).
     # O cliente vem ANTES do cache de proposito: as conversas que subiram arquivo
@@ -262,7 +262,7 @@ def subir_arquivos(nome_lead: str, telefone: str, itens: list, pasta_id: str = '
         if cliente:
             pasta_id, pasta_url = cliente['id'], cliente['url']
             destino = 'cliente'
-            caminho = 'RECLAMANTE > ' + cliente['pasta'] + (
+            caminho = 'PREVIDENCIARIO > ' + cliente['pasta'] + (
                 ' > ' + cliente['subpasta'] if cliente['subpasta'] else '')
         elif pasta_id:
             meta = drive.files().get(fileId=pasta_id, fields='id, webViewLink',

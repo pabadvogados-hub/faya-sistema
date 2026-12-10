@@ -5,7 +5,6 @@ A transcricao da reuniao de fechamento (atendimento com a especialista) e o INSU
 esteira: sem ela nao ha ficha, nao ha peca. Dois motores precisam dela:
 
   - contratacao_watcher (intake)  -> acha pelo LINK na ficha do card;
-  - producao_watcher (peca)       -> olha dentro das pastas do cliente, por nome;
   - checklist_documentos          -> mesma receita.
 
 Este modulo existe para que a receita seja UMA SO e um conserto valha para todos. Aqui mora so a

@@ -224,7 +224,7 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 # fiscal_diario.py foi DESLIGADO e tirado do crontab. Ele sai sozinho sem FISCAL_DIARIO_ATIVO=1.
 
 # ---------- SEM CRON (bibliotecas e ferramentas de uso manual) ----------
-# transcricao_drive.py ......... biblioteca (contratacao_watcher, producao_watcher, checklist_documentos)
+# transcricao_drive.py ......... biblioteca (contratacao_watcher, checklist_documentos)
 # organizador_drive.py ......... biblioteca de arquivamento por subpasta/PDF (autoteste: --simular)
 # guarda_cobranca.py ........... biblioteca: pode_enviar(telefone, texto) antes de cada toque de cobranca
 # subir_para_drive.py .......... manual: --arquivo X --pasta <id|VARIAVEL> [--simular]
