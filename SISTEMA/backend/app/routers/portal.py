@@ -238,7 +238,10 @@ async def pedir_codigo(req: PedidoCodigo, request: Request):
     texto = (abertura +
              f'\n\nEle vale por {OTP_MINUTOS} minutos. Não compartilhe com ninguém.\n'
              'Se não foi você que pediu, é só ignorar esta mensagem.')
-    ok, info = await asyncio.to_thread(_enviar_whatsapp, alvo['celular'], texto)
+    try:
+        ok, info = await asyncio.to_thread(_enviar_whatsapp, alvo['celular'], texto)
+    except Exception as e:   # falha de envio nao muda a resposta (nao revela cadastro)
+        ok, info = False, str(e)[:80]
     await asyncio.to_thread(dados.log, doc, cliente['id'], 'codigo_enviado',
                             f"whatsapp para contato {alvo.get('id')} ok={ok} {str(info)[:50]}", ip)
     return dict(RESPOSTA_NEUTRA)
