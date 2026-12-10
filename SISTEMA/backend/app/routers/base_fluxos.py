@@ -35,7 +35,8 @@ _cache = {}
 
 # o que cada voto/resposta significa: o sinal que vira dinheiro vem primeiro
 SINAL = {
-    'saiu': ('saiu', 'já saiu da empresa'),
+    # [CONFERIR] o código 'saiu' é o do robô de reaquecimento (SYNC/fluxo_saiu_state.json); a pergunta enviada ao lead está no SYNC
+    'saiu': ('saiu', 'benefício cessado ou negado'),
 }
 
 
@@ -128,7 +129,7 @@ def _fechou_depois(contratos, cid, dia_do_toque):
 
 
 def _ja_saiu(desde, contratos):
-    """Pergunta ao lead antigo se ele já saiu da empresa."""
+    """Pergunta ao lead antigo se o benefício dele foi cessado ou negado."""
     est = _json('fluxo_saiu_state.json')
     env = est.get('enviados') or {}
     abordados = [(cid, v) for cid, v in env.items() if _no_periodo(_dia(v.get('enviado')), desde)]
@@ -138,12 +139,12 @@ def _ja_saiu(desde, contratos):
     pararam = [c for c, v in responderam if v.get('resultado') == 'parar']
     fechou = [cid for cid, v in abordados if _fechou_depois(contratos, cid, _dia(v.get('enviado')))]
     return {
-        'chave': 'ja_saiu', 'produto': 'trabalhista', 'nome': 'Já saiu da empresa?',
-        'oque_faz': 'Pergunta ao lead parado se ele continua na empresa. Quem saiu vira ligação na hora para o comercial.',
+        'chave': 'ja_saiu', 'produto': 'previdenciario', 'nome': 'Benefício cessado ou negado?',
+        'oque_faz': 'Pergunta ao lead parado se o benefício dele foi cessado ou negado. Quem respondeu sim vira ligação na hora para o comercial.',
         'quando': 'de 15 em 15 minutos, dias úteis das 9h às 17h',
         'abordados': len(abordados), 'responderam': len(responderam),
         'sinal_nome': SINAL['saiu'][1], 'sinal': len(saiu),
-        'extras': [{'rotulo': 'ainda na firma (revisita em 60 dias)', 'n': len(trabalhando)},
+        'extras': [{'rotulo': 'ainda não pediu (revisita em 60 dias)', 'n': len(trabalhando)},
                    {'rotulo': 'pediram para parar', 'n': len(pararam)}],
         'votos': [], 'contratos': len(fechou),
         'por_dia': {d: n for d, n in sorted((est.get('dias') or {}).items()) if d >= desde},
@@ -160,7 +161,7 @@ def _fila_vendedora(desde, contratos, produto=None):
     com_hist = [(cid, v) for cid, v in dentro if (v.get('historico') or [])]
     fechou = [cid for cid, v in dentro if _fechou_depois(contratos, cid, _dia(v.get('ultimo_envio')))]
     return {
-        'chave': 'fila', 'produto': produto or 'trabalhista', 'nome': 'Fila diária do comercial',
+        'chave': 'fila', 'produto': produto or 'previdenciario', 'nome': 'Fila diária do comercial',
         'oque_faz': 'Separa todo dia os leads parados que já conversaram, para o comercial ligar.',
         'quando': 'às 9h, de segunda a sexta',
         'abordados': len(dentro), 'responderam': len(com_hist),
@@ -171,7 +172,7 @@ def _fila_vendedora(desde, contratos, produto=None):
 
 
 def _montar(dias, produto=None):
-    """produto: 'trabalhista', 'empresarial' ou None para todos.
+    """produto: 'previdenciario' ou None para todos.
     O reaquecimento nao e um canal a parte: e uma parte de cada produto."""
     desde = (date.today() - timedelta(days=dias - 1)).isoformat()
     contratos = _contratos_por_conversa()
@@ -210,7 +211,7 @@ def _montar(dias, produto=None):
 async def base(dias: int = Query(30, ge=1, le=365), p: str = Query(None),
                user: Usuario = Depends(usuario_atual)):
     """Reaquecimento da base, dentro do produto: o que a base devolve sem pagar mídia."""
-    p = p if p in ('trabalhista', 'empresarial') else None
+    p = p if p in ('previdenciario',) else None
     chave = 'base:%d:%s' % (dias, p or 'todos')
     agora = time.time()
     hit = _cache.get(chave)

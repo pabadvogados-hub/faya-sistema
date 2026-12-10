@@ -1,34 +1,42 @@
 ---
 name: timbrado
-description: Coloca qualquer texto de peça no papel timbrado da FAYA BARREIROS ADVOCACIA (Salvador/BA), com logo no cabeçalho, rodapé da sede e títulos "I. DA ..." em negrito.
+description: Coloca o texto de uma peça ou relatório no papel timbrado da Faya Barreiros Advocacia (Salvador/BA), com logo e OABs no cabeçalho, telefone, e-mail e endereço no rodapé, títulos em bordô e corpo em Times New Roman 12.
 ---
 
-# timbrado (Faya Barreiros Advocacia)
+# Timbrado (Faya Barreiros Advocacia)
 
-Use SEMPRE no último passo de qualquer peça. Nunca recrie o cabeçalho nem o rodapé: o modelo oficial é
-`SISTEMA/backend/app/juridico/modelos/TIMBRADO.docx` (logo da Faya Barreiros no cabeçalho e rodapé com a
-sede em Salvador/BA). O motor lê esse arquivo; se ele não existir, a peça sai sem timbrado e com aviso
-destacado, e não deve ser protocolada assim.
+Use no último passo de qualquer peça ou relatório. Nunca recrie cabeçalho nem rodapé.
 
-Como usar (a partir da raiz do repositório):
+**Timbrado oficial:** `SISTEMA/backend/app/juridico/modelos/TIMBRADO.docx`, cópia idêntica de
+`SISTEMA/backend/app/modelos_prev/timbrado/timbrado_faya.docx` (e do original em
+`FAYA_BARREIROS_PREV/previdenciario/timbrado/timbrado_faya.docx`). Cabeçalho com o logo Faya Barreiros,
+"Advocacia e consultoria previdenciária" e OAB/SP 308.385 e OAB/BA 64.723. Rodapé com (71) 99981-1108,
+fayabarreiros@gmail.com e Avenida Tancredo Neves, 1283, Sala 1001, Caminho das Árvores, Salvador/BA.
+Margens do próprio arquivo (superior 3,8 cm, inferior 4,0 cm, esquerda 2,5 cm, direita 2,0 cm); o motor não as altera.
+
+Se o TIMBRADO.docx não existir, o motor gera a peça sem papel e com aviso destacado no topo. Essa peça não deve ser protocolada.
+
+## Como usar (a partir da raiz do repositório)
+
 ```
 python .claude/skills/timbrado/montar_peca.py --texto PECA.txt --saida "PECA.docx"
 ```
-O texto vai com um parágrafo por linha e sem markdown. O script reconhece sozinho:
-- endereçamento e "Processo nº": negrito, sem recuo; "Origem:", "Agravante:", "Agravado:": sem recuo;
-- título "I. DA ..." e subtítulo "IV.I - ...": negrito, com o recuo da 1ª linha;
-- linha toda em caixa alta (nome da peça): centralizada em negrito;
-- parágrafo entre aspas: citação recuada e em itálico;
-- "Termos em que," / "Pede deferimento.": com recuo; "Salvador, data do protocolo eletrônico.":
-  centralizado; nome do sócio responsável e "OAB/RS" (ver abaixo): centralizados em negrito;
-- o restante: justificado, entrelinha 1,5, recuo na primeira linha conforme o motor.
 
-Assinatura: a peça é assinada pelo sócio responsável, com o número de OAB/RS dele. Dados fixos:
-- Dra. Faya Milla M. M. Barreiros, OAB/BA 64.723;
-- Colaboradora (a definir), OAB/SP 308.385.
+Ou pelo gerador de modelos, para o Markdown de peça com pendências marcadas:
+`cd SISTEMA/backend && python -m app.modelos_prev.gerador docx minuta.md --saida minuta.docx`.
 
-Não use "Dra.", "OAB/SP", "São Paulo" nem nomes de outro escritório.
+O texto vai com um parágrafo por linha e sem markdown. O motor reconhece sozinho:
+- endereçamento e "Processo nº": negrito, sem recuo;
+- título "I. DOS ..." e subtítulo "IV.I - ...": negrito, na cor bordô 4E151C;
+- linha toda em caixa alta (nome da peça): centralizada, negrito, bordô;
+- parágrafo entre aspas: citação recuada 4 cm, 10 pt, itálico, entrelinha simples;
+- "Termos em que," e "Pede deferimento.": com recuo; "Salvador, data do protocolo eletrônico.": centralizado;
+- nome **FAYA MILLA M. M. BARREIROS** e "OAB/BA 64.723 e OAB/SP 308.385": centralizados, negrito;
+- pendências (`{{campo}}`, `[CONFERIR]`, `[PREENCHER]`, `[A CONFIRMAR]`, `[NARRAR]`, `[INSERIR IMAGEM]`): negrito vermelho;
+- o restante: justificado, Times New Roman 12, entrelinha 1,5, recuo de 1,25 cm na primeira linha.
 
-Padrão completo e origem de cada regra: `SISTEMA/backend/app/juridico/DNA_ESCRITORIO.md`.
-Fonte, corpo e recuo estão definidos em `SISTEMA/backend/app/juridico/peca_engine.py`; se o padrão for
-alterado pelos sócios, altere lá, não neste texto.
+Assinatura: a peça é assinada pela Dra. Faya Milla M. M. Barreiros, OAB/BA 64.723 e OAB/SP 308.385. Não use
+"Dra." no corpo da peça nem dados de outro escritório.
+
+Fonte e medidas: `SISTEMA/backend/app/juridico/peca_engine.py` (constantes no topo). Padrão de origem:
+`FAYA_BARREIROS_PREV/previdenciario/pecas/gerar_peca.py`. Se a titular mudar o padrão, altere lá, não neste texto.

@@ -34,7 +34,7 @@ _PALAVRAS = frozenset("""
 a o e é as os um uma uns umas de do da dos das no na nos nas em ao aos à às por pelo pela pelos pelas para com sem sob
 que se não mais como mas ou já foi ser são está estão era tem têm ter há sua seu suas seus este esta estes estas esse
 essa isso isto aquele aquela entre sobre até quando também pode bem nem nos lhe ele ela eles elas qual quais onde
-cujo cuja após ante contra desde perante conforme lei art artigo processo trabalho empresa reclamante reclamada
+cujo cuja após ante contra desde perante conforme lei art artigo processo trabalho empresa requerente requerido
 """.split())
 _TOKEN = re.compile(r"[a-zà-öø-ÿ]+", re.I)
 

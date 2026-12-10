@@ -91,9 +91,9 @@ def fila(c):
          "                           and h.para_etapa=v.etapa), v.criado_em) entrou "
          "  from wa_conversas v where v.pipeline_id in (%s) and v.etapa in (%s) "
          "   and coalesce(v.contato_telefone,'') <> ''"
-         % (','.join('?' * len(C.FUNIS.QUADROS_AREA)), ','.join('?' * len(COLUNAS))))
+         % (','.join('?' * (1 + len(C.FUNIS.QUADROS_AREA))), ','.join('?' * len(COLUNAS))))
     out, fora = [], []
-    for r in c.execute(q, tuple(C.FUNIS.QUADROS_AREA) + COLUNAS).fetchall():
+    for r in c.execute(q, (C.FUNIS.TRIAGEM,) + tuple(C.FUNIS.QUADROS_AREA) + COLUNAS).fetchall():
         if C.tel8(r['fone']) in clientes:
             fora.append((r, 'ja e cliente'))
             continue

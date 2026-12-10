@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""O Assistente busca processos pelo nome no SYNC, para o dossiê do GR (pedido da Advogada em 06/11/2026). Só leitura.
+"""O Assistente busca processos pelo nome no SYNC, para o dossiê do caso (pedido da Advogada em 06/11/2026). Só leitura.
 
 POST /v1/busca não grava nada na conta. A busca por nome traz homônimos: com o CPF, cada processo é aberto por número para
 separar. O limite evita gastar consulta sem fim. CPF nenhum volta para a conversa, só se confere ou não.

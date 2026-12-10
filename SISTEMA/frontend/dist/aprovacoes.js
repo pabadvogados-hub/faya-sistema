@@ -16,7 +16,7 @@
   var contagem = null, aberta = null;
 
   var TIPO = { resposta: "Resposta", andamento: "Andamento do processo", duvida: "Dúvida jurídica" };
-  var AREA = { previdenciario: "Previdenciário", trabalhista: "Trabalhista", civel: "Cível e Consumidor", empresa: "Empresas", familia_sucessoes: "Família e Sucessões", imobiliario: "Imobiliário e Regularização" };
+  var AREA = { previdenciario: "Previdenciário" };
   var STATUS = { aguardando: ["Aguardando", "k-ambar"], enviado: ["Enviada", "k-verde"], rejeitado: ["Rejeitada", "k-cinza"],
                  falhou: ["Falhou o envio", "k-vermelho"] };
 

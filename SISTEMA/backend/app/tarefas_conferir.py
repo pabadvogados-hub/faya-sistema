@@ -21,21 +21,28 @@ import re
 import time
 import unicodedata
 
+# Familias do escritorio previdenciario (Faya Barreiros). A ordem importa: a primeira que casar vence.
+# Os nomes que o motor grava (TT.*) e os que vem do ADVBOX entram na mesma familia.
 FAMILIAS = [
-    ("CONTRARRAZOES", ("CONTRARRAZ",)),
-    ("RECURSO ORDINARIO", ("RECURSO ORDINARIO", " RO ")),
-    ("RECURSO DE REVISTA", ("RECURSO DE REVISTA", " RR ")),
+    ("RECURSO INOMINADO", ("RECURSO INOMINADO", "INOMINADO", "TURMA RECURSAL")),
+    ("UNIFORMIZACAO TNU", ("UNIFORMIZACAO", "TNU")),
+    ("RECURSO ESPECIAL", ("RECURSO ESPECIAL", " RESP ", "STJ")),
+    ("APELACAO", ("APELACAO", "RECURSO AO TRF")),
+    ("RECURSO AO CRPS", ("RECURSO AO CRPS", "CRPS")),
+    ("CONTRARRAZOES", ("CONTRARRAZ", "CONTRAMINUTA")),
     ("AGRAVO", ("AGRAVO",)),
     ("EMBARGOS", ("EMBARGOS",)),
-    ("CONTESTACAO", ("CONTESTACAO",)),
-    ("REPLICA", ("REPLICA", "IMPUGNACAO")),
-    ("MANIFESTACAO", ("MANIFESTACAO",)),
-    ("CUSTAS", ("CUSTAS", "PREPARO", "GUIA")),
+    ("IMPUGNACAO", ("IMPUGNACAO", "REPLICA", "QUESITO")),
+    ("PERICIA", ("PERICIA",)),
+    ("CUMPRIMENTO", ("CUMPRIMENTO", "EXIGENCIA", "LIQUIDACAO")),
+    ("RPV", ("RPV", "PRECATORIO")),
+    ("CUSTAS", ("CUSTAS", "GUIA", "DEPOSITO RECURSAL", "PREPARO RECURSAL")),
     ("PAGAMENTO", ("PAGAMENTO", "DEPOSITO")),
     ("PROTOCOLO", ("PROTOCOLO",)),
 ]
-PECAS = {"CONTRARRAZOES", "RECURSO ORDINARIO", "RECURSO DE REVISTA", "AGRAVO", "EMBARGOS", "CONTESTACAO",
-         "REPLICA", "MANIFESTACAO"}
+# familias de peca (o protocolo delas e medio: PROTOCOLO concluido la depois que a tarefa nasceu)
+PECAS = {"RECURSO INOMINADO", "UNIFORMIZACAO TNU", "RECURSO ESPECIAL", "APELACAO", "RECURSO AO CRPS", "CONTRARRAZOES",
+         "AGRAVO", "EMBARGOS", "IMPUGNACAO", "CUMPRIMENTO"}
 # dia em que a equipe parou de cadastrar tarefa no ADVBOX (Advogada, 01/10/2026)
 CORTE_ADVBOX = dt.date(2026, 10, 6)
 
@@ -45,7 +52,7 @@ def _sem_acento(s):
 
 
 def familia(tipo):
-    t = " " + _sem_acento(tipo) + " "
+    t = " " + _sem_acento(tipo).replace(".", " ") + " "
     for nome, chaves in FAMILIAS:
         if any(k in t for k in chaves):
             return nome

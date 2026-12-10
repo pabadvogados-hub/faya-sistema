@@ -242,8 +242,8 @@ def _registrar_fonte_alternativa(doc):
             alt = etree.Element(qn('w:altName'))
             fonte.insert(0, alt)
         alt.set(qn('w:val'), FONTE_ALTERNATIVA)
-        # familia sem serifa (Arial): sem isso o LibreOffice cai numa serifada
-        for tag, val in (('w:family', 'swiss'), ('w:pitch', 'variable')):
+        # familia serifada (Times New Roman): sem isso o LibreOffice cai numa sem serifa
+        for tag, val in (('w:family', 'roman'), ('w:pitch', 'variable')):
             if fonte.find(qn(tag)) is None:
                 el_ = etree.SubElement(fonte, qn(tag))
                 el_.set(qn('w:val'), val)

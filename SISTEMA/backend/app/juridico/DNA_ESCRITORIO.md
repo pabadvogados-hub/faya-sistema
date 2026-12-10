@@ -17,7 +17,7 @@ O escritório atua em **Direito Previdenciário e cálculos previdenciários** (
   pontos, pessoa com deficiência), benefícios por incapacidade, BPC/LOAS, pensão por morte, auxílio-acidente
   e salário-maternidade.
 - **Revisões de benefício**: conversão em especial, regra pré-reforma, incapacidade, RMI (atividade
-  concomitante, período de reclamação trabalhista, retroação da DIB) e acréscimo de 25%.
+  concomitante, período reconhecido em ação de reconhecimento de vínculo, retroação da DIB) e acréscimo de 25%.
 - **Outras ações**: descontos indevidos e RMC no benefício, restituição de contribuições acima do teto,
   isenção de imposto de renda por moléstia grave, atualização do CNIS e cobranças.
 - **Recursos e processo**: recurso ao CRPS, réplica, perícia, liquidação e cumprimento de sentença.
@@ -28,6 +28,7 @@ O escritório atua em **Direito Previdenciário e cálculos previdenciários** (
 
 - **Dra. Faya Milla M. M. Barreiros**, OAB/BA 64.723 e OAB/SP 308.385, titular do escritório, previdenciarista
   e calculista. Revisa e assina todas as peças, relatórios e cálculos.
+- **João Vitor**, equipe operacional (responsável pelos prazos).
 - **Faya Barreiros Advocacia**, Salvador/BA: Av. Tancredo Neves, 1283, Edif. Empresarial Ômega, Sala 1001,
   Caminho das Árvores, CEP 41830-021. Atendimento também online.
 - Atuação: TRF1 (Bahia), TRF3, TJBA, TNU, STJ, STF e CRPS; Juizado Especial Federal e Vara Federal.
@@ -60,20 +61,21 @@ OAB/BA 64.723 | OAB/SP 308.385
 
 ## 3. Formatação
 
-- Papel: **timbrado da Faya Barreiros** (`juridico/modelos/TIMBRADO.docx`), com títulos em **bordô (#4E151C)**.
-  Nunca recriar nem redesenhar o timbrado.
+- Papel: **timbrado da Faya Barreiros** (`juridico/modelos/TIMBRADO.docx`), com margens e cabeçalho do próprio
+  arquivo, que não são alterados. Nunca recriar nem redesenhar o timbrado.
 - Fonte **Times New Roman 12**; entrelinha **1,5**; corpo **justificado**; recuo de **1,25 cm** na primeira
   linha dos parágrafos do corpo.
-- Endereçamento em **CAIXA ALTA**, sem recuo. Em peça dentro de processo, a linha seguinte é
+- Títulos principais e subtítulos em **negrito na cor bordô (#4E151C)**. Títulos principais em
+  **algarismo romano + travessão + CAIXA ALTA**: "I – DA JUSTIÇA GRATUITA". Subtítulos em negrito.
+- Endereçamento em **CAIXA ALTA**, sem recuo, em negrito. Em peça dentro de processo, a linha seguinte é
   **"Processo nº ..."**, em negrito, com o número CNJ.
-- Nome da peça em linha própria, **centralizado, negrito, caixa alta**.
-- Títulos principais em **algarismo romano + travessão + CAIXA ALTA**, em negrito: "I – DA JUSTIÇA GRATUITA".
+- Nome da peça em linha própria, **centralizado, negrito, caixa alta, cor bordô**.
 - Pedidos em alíneas **a), b), c)...**, cada uma terminando em ponto e vírgula e a última em ponto.
-- Citação longa: parágrafo próprio, recuado, entre aspas [CONFERIR com a Dra. Faya a medida do recuo e o
-  corpo da citação].
+- Citação longa (lei, ementa, decisão): parágrafo próprio, **recuo esquerdo de 4 cm**, **10 pt**, **itálico**,
+  entrelinha simples, entre aspas.
 - Convenções do sistema: documentos como **DOC01, DOC02...** (anexos nomeados `DOC01_Nome`, sem acentos);
-  `[PREENCHER: campo]`, `[CONFERIR: ...]` e `[ATENÇÃO SÓCIO: ...]` destacados. Peça com marcação aberta sai
-  como MINUTA e não vai para protocolo.
+  `[PREENCHER: campo]`, `[CONFERIR: ...]` e `[ATENÇÃO: ...]` destacados em **negrito vermelho**. Peça com
+  marcação aberta sai como MINUTA e não vai para protocolo.
 
 ## 4. Endereçamento
 
@@ -81,7 +83,7 @@ OAB/BA 64.723 | OAB/SP 308.385
 |---|---|---|
 | Juizado Especial Federal | AO DOUTO JUÍZO DE UMA DAS VARAS DO JUIZADO ESPECIAL FEDERAL DA SUBSEÇÃO JUDICIÁRIA DE [CIDADE] | causas até 60 salários mínimos (ou com termo de renúncia ao excedente) |
 | Vara Federal | AO DOUTO JUÍZO DE UMA DAS VARAS FEDERAIS DA SUBSEÇÃO JUDICIÁRIA DE [CIDADE] | acima de 60 salários mínimos ou matéria fora do JEF |
-| Justiça Estadual (acidentária ou competência delegada) | AO DOUTO JUÍZO DE UMA DAS VARAS CÍVEIS DA COMARCA DE [CIDADE] | acidente do trabalho [CONFERIR competência no caso] |
+| Justiça Estadual (benefício acidentário ou competência delegada) | AO DOUTO JUÍZO DE UMA DAS VARAS CÍVEIS DA COMARCA DE [CIDADE] | espécie acidentária [CONFERIR competência no caso] |
 | Juizado Especial Cível / Fazenda Pública | AO DOUTO JUÍZO DE UMA DAS VARAS DO JUIZADO ESPECIAL CÍVEL (ou DA FAZENDA PÚBLICA) DA COMARCA DE [CIDADE] | RMC contra banco, cobrança de honorários, licença-prêmio |
 | Recurso ao CRPS | ILUSTRÍSSIMO(A) SENHOR(A) PRESIDENTE DA [___]ª JUNTA DE RECURSOS DO CONSELHO DE RECURSOS DA PREVIDÊNCIA SOCIAL | [CONFERIR fórmula e canal de protocolo] |
 | Turma Recursal, TRF1, TRF3, TNU, STJ, STF | fórmula própria do órgão e da espécie de recurso | [CONFERIR] |
@@ -165,7 +167,6 @@ centro do relatório e aparece sempre em quadro. Todo número tem fonte; sem fon
 
 ## 10. O que continua em aberto [CONFERIR]
 
-- Medida do recuo e corpo da citação longa.
 - Fórmulas de endereçamento de recursos (Turma Recursal, TRF1, TRF3, TNU, STJ, STF) e do CRPS.
 - Prazos recursais e administrativos na data de ciência de cada caso.
 - Pendências herdadas dos modelos (índice dos modelos): resolver caso a caso ou manter visíveis.

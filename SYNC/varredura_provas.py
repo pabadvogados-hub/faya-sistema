@@ -96,8 +96,7 @@ try:
     _COL_PROD = list(_funis.COLUNAS.get(_funis.PRODUCAO) or [])
     # Esteira que a automacao pode AVANCAR mesmo com o quadro fixado por gente:
     # Triagem -> quadros de area -> Contratacao -> Producao.
-    ESTEIRA_IDS = [_funis.TRIAGEM, _funis.FAMILIA, _funis.IMOBILIARIO, _funis.CIVEL,
-                   _funis.TRABALHISTA, _funis.PREVIDENCIARIO, _funis.CONTRATACAO, _funis.PRODUCAO]
+    ESTEIRA_IDS = [_funis.TRIAGEM, _funis.CONTRATACAO, _funis.PRODUCAO]
 except Exception:
     PIPELINE_PRODUCAO = 18
     _COL_PROD = ["Aguardando Documentos", "Produção do Requerimento", "Revisão", "Protocolo", "Protocolado"]

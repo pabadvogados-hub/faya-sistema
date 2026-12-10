@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Marketing por PRODUTO: a Visao geral vira a pasta central e cada produto tem o painel inteiro
-dentro dela: Trabalhista (reclamante, linha fixa) e Empresarial (linha do Dr. Titular).
+"""Marketing do Faya Barreiros: a Visão geral vira a pasta central e a linha previdenciária tem o painel inteiro
+dentro dela. Um quadrado só (PREVIDENCIÁRIO), e cada uma das 7 áreas de whatsapp/areas.py pode ser vista sozinha
+(p=aposentadoria, p=incapacidade...).
 
-Os endpoints daqui devolvem EXATAMENTE o mesmo formato dos de `campanhas.py`, so que filtrados
-por produto. Assim a tela reaproveita o mesmo desenho:
+Os endpoints daqui devolvem EXATAMENTE o mesmo formato dos de `campanhas.py`, so que filtrados:
 
-  GET /api/campanhas/produtos                              resumo dos dois, para os quadrados
-  GET /api/campanhas/produto/visao?p=empresarial           = /visao
-  GET /api/campanhas/produto/dashboard?p=empresarial       = /dashboard
-  GET /api/campanhas/produto/anuncios?p=empresarial        = /anuncios
-  GET /api/campanhas/produto/serie?p=empresarial           = /serie
+  GET /api/campanhas/produtos                              resumo da linha, para o quadrado
+  GET /api/campanhas/produto/visao?p=previdenciario        = /visao (p=<área> filtra uma área)
+  GET /api/campanhas/produto/dashboard?p=previdenciario    = /dashboard
+  GET /api/campanhas/produto/anuncios?p=previdenciario     = /anuncios
+  GET /api/campanhas/produto/serie?p=previdenciario        = /serie
 
 Classificacao, sem ninguem precisar marcar nada na mao:
-- campanha do Meta, pelo NOME;
-- lead do CRM, pela FRASE com que chegou ou pela linha (Empresas).
+- campanha do Meta, pelo NOME (produto_card.produto_da_campanha);
+- lead do CRM, pela FRASE com que chegou (produto_card.produto_do_lead).
 """
 import asyncio
 import calendar
@@ -44,12 +44,13 @@ _preparado = False
 
 # A CLASSIFICAÇÃO MORA NO MÓDULO DO PRODUTO: uma lista só, em app/produto_card.py, para o painel
 # e o card nunca discordarem.
-from ..produto_card import FRASES, NOMES, produto_da_campanha, produto_da_frase  # noqa: E402
+from ..produto_card import FRASES, NOMES, PRODUTOS, produto_da_campanha, produto_da_frase  # noqa: E402
 from ..produto_card import produto_do_lead  # noqa: E402,F401  (campanhas.py importa daqui)
-from ..produto_card import EMPRESARIAL as EMP, OUTROS, ROTULO, _sa  # noqa: E402
+from ..produto_card import OUTROS, ROTULO as ROTULO_AREA, _sa  # noqa: E402
 
-RT = 'trabalhista'          # o nome curto que este arquivo usa; no módulo é TRABALHISTA
-TETO_PADRAO = {RT: float(os.getenv('TETO_TRABALHISTA', '1500') or 1500), EMP: float(os.getenv('TETO_EMPRESARIAL', '0') or 0)}
+RT = 'previdenciario'           # a linha do escritório: as 7 áreas de whatsapp/areas.py
+ROTULO = dict(ROTULO_AREA, **{RT: 'PREVIDENCIÁRIO'})
+TETO_PADRAO = {RT: float(os.getenv('TETO_PREVIDENCIARIO', '1500') or 1500)}
 
 
 def _prep():
@@ -85,12 +86,19 @@ def _brl(x):
 # ---------------------------------------------------------------- Meta filtrado
 
 
+def _casa(prod, p):
+    """O produto (área) de uma campanha ou de um lead pertence à linha p? A linha RT pega as 7 áreas."""
+    if prod is None:
+        return False
+    return prod in PRODUTOS if p == RT else prod == p
+
+
 def _campanhas(p=None):
     """Campanhas da conta, com o produto de cada uma."""
     fora = []
     for c in meta.listar_campanhas(ativas=False):
         c = dict(c, produto=produto_da_campanha(c.get('name') or ''))
-        if p is None or c['produto'] == p:
+        if p is None or _casa(c['produto'], p):
             fora.append(c)
     return fora
 
@@ -180,7 +188,7 @@ def _crm(p, desde):
     con.close()
     por_dia, origens = {}, {}
     for dia, origem, primeira in linhas:
-        if produto_do_lead(origem, primeira) != p:
+        if not _casa(produto_do_lead(origem, primeira), p):
             continue
         por_dia[dia] = por_dia.get(dia, 0) + 1
         origens[origem] = origens.get(origem, 0) + 1
@@ -196,7 +204,8 @@ def _crm(p, desde):
 # ---------------------------------------------------------- o que o robo qualificou
 
 # a coluna de cada produto que vira dinheiro: e dela que sai a fila da ligacao
-COLUNA_DE_OURO = {EMP: ('Reunião Marcada', 'Proposta Enviada', 'Negociação'), RT: ('Qualificado', 'Qualificado')}
+# [CONFERIR] qual coluna do funil conta como 'ouro' para a mesa (placeholder: a qualificação e a proposta)
+COLUNA_DE_OURO = {RT: ('Em qualificação', 'Proposta')}
 
 
 def _qualificacao(p, desde):
@@ -225,7 +234,7 @@ def _qualificacao(p, desde):
     con.close()
     contas, boards, total, atendidos, ligados = {}, {}, 0, 0, 0
     for board, etapa, origem, primeira, tem_ia, tem_lig in linhas:
-        if produto_do_lead(origem, primeira) != p:
+        if not _casa(produto_do_lead(origem, primeira), p):
             continue
         total += 1
         chave = etapa or '(sem coluna)'
@@ -373,7 +382,7 @@ def _montar_resumo():
     hoje = date.today()
     desde = hoje.replace(day=1).isoformat()
     fora = []
-    for p in (RT, EMP):
+    for p in (RT,):
         camps = _campanhas(p)
         ids = [c['id'] for c in camps]
         r = _soma(_insights(ids, date_preset='this_month'))
@@ -406,12 +415,12 @@ def _montar_resumo():
 
 
 def _valida(p):
-    return p if p in (RT, EMP, OUTROS) else RT
+    return p if (p == RT or p in PRODUTOS or p == OUTROS) else RT
 
 
 @router.get('/produtos')
 async def produtos(user: Usuario = Depends(usuario_atual)):
-    """Resumo dos dois produtos, para os quadrados da Visão geral."""
+    """Resumo da linha previdenciária, para o quadrado da Visão geral."""
     _prep()
     if not meta.get_token():
         return {'erro': 'META_ADS_TOKEN ausente no config/.env', 'produtos': []}
@@ -419,7 +428,7 @@ async def produtos(user: Usuario = Depends(usuario_atual)):
 
 
 @router.get('/produto/visao')
-async def produto_visao(p: str = Query('trabalhista'), user: Usuario = Depends(usuario_atual)):
+async def produto_visao(p: str = Query('previdenciario'), user: Usuario = Depends(usuario_atual)):
     _prep()
     p = _valida(p)
     if not meta.get_token():
@@ -428,7 +437,7 @@ async def produto_visao(p: str = Query('trabalhista'), user: Usuario = Depends(u
 
 
 @router.get('/produto/dashboard')
-async def produto_dashboard(p: str = Query('trabalhista'), periodo: str = Query('today'),
+async def produto_dashboard(p: str = Query('previdenciario'), periodo: str = Query('today'),
                             user: Usuario = Depends(usuario_atual)):
     _prep()
     p = _valida(p)
@@ -440,7 +449,7 @@ async def produto_dashboard(p: str = Query('trabalhista'), periodo: str = Query(
 
 
 @router.get('/produto/anuncios')
-async def produto_anuncios(p: str = Query('trabalhista'), periodo: str = Query('last_7d'),
+async def produto_anuncios(p: str = Query('previdenciario'), periodo: str = Query('last_7d'),
                            user: Usuario = Depends(usuario_atual)):
     _prep()
     p = _valida(p)
@@ -453,7 +462,7 @@ async def produto_anuncios(p: str = Query('trabalhista'), periodo: str = Query('
 
 
 @router.get('/produto/serie')
-async def produto_serie(p: str = Query('trabalhista'), dias: int = Query(14),
+async def produto_serie(p: str = Query('previdenciario'), dias: int = Query(14),
                         user: Usuario = Depends(usuario_atual)):
     _prep()
     p = _valida(p)

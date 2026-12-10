@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""As mãos do Assistente no Hermes: servidor MCP por stdio com as ferramentas do Sistema Faya Barreiros (fatia 1, item 32).
+"""As mãos do assistente no motor de IA: servidor MCP por stdio com as ferramentas do Sistema Faya Barreiros (fatia 1, item 32).
 
-O Hermes (perfil lua) lança este programa e conversa com ele pela entrada e saída padrão (MCP, JSON-RPC 2.0,
+O motor de IA (perfil lua) lança este programa e conversa com ele pela entrada e saída padrão (MCP, JSON-RPC 2.0,
 uma mensagem por linha). Cada ferramenta vira uma chamada à rota interna do backend,
 POST http://127.0.0.1:8000/api/agentes/hermes/ferramenta, com a chave LUA_HERMES_CHAVE no cabeçalho
 x-lua-chave. Quem decide o que pode é o backend: como quem a chave diz (camada S: a titular ou outra ficha de agentes_cerebro), com as travas de hoje.
 
 POR QUE ASSIM
 - Não é terminal: o modelo só escolhe ferramenta e argumentos; não roda comando.
-- A chave vem do .env do backend, lido aqui. Nunca do config.yaml do Hermes, que é versionado.
+- A chave vem do .env do backend, lido aqui. Nunca do config.yaml do motor de IA, que é versionado.
 - Só biblioteca padrão do Python: nada novo para instalar no venv.
 - Chama o backend direto em 127.0.0.1:8000, sem passar pelo nginx (que bloqueia a rota de fora, D12).
 
@@ -102,7 +102,7 @@ def _texto(conteudo, erro):
 
 
 def tratar(msg, listar, chamar):
-    """Uma mensagem do Hermes, uma resposta. Notificação (sem id) não tem resposta.
+    """Uma mensagem do motor de IA, uma resposta. Notificação (sem id) não tem resposta.
 
     listar() devolve as ferramentas no formato MCP; chamar(nome, entrada) devolve a saída da rota.
     """

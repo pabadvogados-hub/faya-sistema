@@ -107,7 +107,7 @@
     { t: "INSS administrativo", s: "Requerimentos, exigências e recursos", ico: "peca", faz: function () { ir("/inss-adm"); } },
     { t: "Produzir peça", s: "Peças no timbrado", ico: "peca", faz: function () { ir("/operacional"); } },
     { t: "Tarefas", s: "Da equipe, com prazo", ico: "check", faz: function () { ir("/tarefas"); } },
-    { t: "Financeiro Faya", s: "Entradas, saídas e caixa (com acesso)", ico: "dinheiro", fin: true, faz: function () { ir("/fin-faya"); } }
+    { t: "Financeiro Faya", s: "Entradas, saídas e caixa", ico: "dinheiro", fin: true, faz: function () { ir("/fin-faya"); } }
   ];
 
   /* ------------------------------------------------ (1) trilho lateral */

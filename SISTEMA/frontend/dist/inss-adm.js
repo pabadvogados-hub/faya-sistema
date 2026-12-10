@@ -410,10 +410,17 @@
     return Object.assign(p, extra || {});
   }
 
+  /* titulo e subtitulo da gaveta (g.topo e so o contêiner dos botoes: nao mexer nele) */
+  function tituloGaveta(g, titulo, sub) {
+    var h = g.raiz && g.raiz.querySelector(".ry-gaveta-tit h2");
+    if (h) h.textContent = titulo;
+    var p = g.raiz && g.raiz.querySelector(".ry-gaveta-tit p");
+    if (p) p.textContent = sub || "";
+  }
   function desenharDetalhe(g, d) {
     var corpo = g.corpo;
     corpo.innerHTML = "";
-    g.topo.textContent = d.cliente;
+    tituloGaveta(g, d.cliente, "Requerimento administrativo");
     var cat = est.cat || { status: {}, canais: {} };
     corpo.appendChild(el("div", { class: "inss-linha", style: "margin-bottom:6px" }, [
       chip(d.status_txt, STATUS_COR[d.status] || "k-cinza"),
@@ -442,7 +449,7 @@
     if (d.ciencia_indeferimento) {
       var pr = prazoInfo(d.recurso_prazo, "Faltam");
       var bloco = el("div", { class: "inss-bloco" }, [
-        el("h4", {}, [ico("alerta", 16), el("span", { text: "Indeferimento e recurso ao CRPS" })]),
+        el("h4", {}, [el("span", { html: ico("alerta", 16) }), el("span", { text: "Indeferimento e recurso ao CRPS" })]),
         el("dl", { class: "inss-dl" }, [
           el("dt", { text: "Ciência do indeferimento" }), el("dd", { text: dataBR(d.ciencia_indeferimento) }),
           el("dt", { text: "Prazo do recurso" }), el("dd", { text: dataBR(d.recurso_prazo) })
@@ -458,7 +465,7 @@
     }
 
     /* exigencias */
-    var bEx = el("div", { class: "inss-bloco" }, [el("h4", {}, [ico("doc", 16), el("span", { text: "Exigências" })])]);
+    var bEx = el("div", { class: "inss-bloco" }, [el("h4", {}, [el("span", { html: ico("doc", 16) }), el("span", { text: "Exigências" })])]);
     bEx.appendChild(el("p", { class: "inss-aviso-norma", text: "Prazo de " + ((est.cat && est.cat.prazo_exigencia_dias) || 30) + " dias contados da ciência, na contagem do processo administrativo (Lei 9.784/1999, art. 66), com prorrogação para dia útil. Se a carta de exigência indicar outro prazo, vale o da carta. [CONFERIR] Base: IN PRES/INSS 128/2022, art. 566; a IN PRES/INSS 212/2026 alterou esse artigo (prazos suspensos na exigência e regra de desistência)." }));
     (d.exigencias || []).forEach(function (e) { bEx.appendChild(cardExigencia(d, e, g)); });
     if (!(d.exigencias || []).length) bEx.appendChild(el("p", { class: "inss-nota", text: "Nenhuma exigência registrada." }));
@@ -466,7 +473,7 @@
     corpo.appendChild(bEx);
 
     /* pericias */
-    var bPe = el("div", { class: "inss-bloco" }, [el("h4", {}, [ico("calendario", 16), el("span", { text: "Perícias e avaliações sociais" })])]);
+    var bPe = el("div", { class: "inss-bloco" }, [el("h4", {}, [el("span", { html: ico("calendario", 16) }), el("span", { text: "Perícias e avaliações sociais" })])]);
     (d.pericias || []).forEach(function (p) { bPe.appendChild(cardPericia(d, p, g)); });
     if (!(d.pericias || []).length) bPe.appendChild(el("p", { class: "inss-nota", text: "Nenhuma perícia agendada." }));
     bPe.appendChild(formPericia(d, g));

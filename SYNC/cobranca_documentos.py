@@ -86,7 +86,7 @@ FILA = os.path.join(os.path.dirname(__file__), "cobranca_documentos_fila.json")
 FIG_TIPO = "sticker"
 FIGURINHAS = {1: "", 2: "", 3: "", 4: "", 5: ""}
 
-# Checklist padrao (caso trabalhista comum). Editavel por cliente no enroll (--checklist).
+# Checklist padrao (caso previdenciario comum). Editavel por cliente no enroll (--checklist).
 # REGRA DA PAM (11/09/2026): extrato bancario NAO entra na cobranca
 # automatica. Cliente tem MEDO DE GOLPE quando pedem extrato pelo WhatsApp; na fase
 # pre-processual confiamos no relato e a equipe pede o extrato PESSOALMENTE
@@ -97,17 +97,19 @@ FIGURINHAS = {1: "", 2: "", 3: "", 4: "", 5: ""}
 # cobrado ate 5 vezes de quem nunca foi assaltado (varios casos em 08/2026).
 # Agora e o contrario: so entra com sinal de assalto no
 # caso (ver `_teve_assalto`).
-ITEM_BO = "Boletim de Ocorrencia do roubo/sequestro"
+ITEM_BO = "Boletim de Ocorrencia"   # legado: nao e pedido no previdenciario (BO_ATIVO = False)
 CHECKLIST_PADRAO = [
-    # Padrao quando a area do caso nao e conhecida. Com a area, vale o checklist dela
+    # Padrao do previdenciario. Com a area, vale o checklist dela
     # (app/whatsapp/areas.py -> documentos_enxutos), ver checklist_do_caso().
     "Documento com foto (RG ou CNH) e CPF",
+    "CNIS atualizado (Previdencia Social ou Meu INSS)",
     "Comprovante de endereco atualizado",
-    "Documentos do seu caso que a equipe listou na conversa",
-    "Fotos, prints ou papeis que ajudem a contar o que aconteceu",
+    "Carta, comunicado ou decisao do INSS que tiver (concessao, indeferimento, cessacao)",
+    "Laudos e atestados medicos, se o caso envolver incapacidade ou doenca",
+    "CTPS e PPP ou LTCAT, se houver periodo de trabalho com exposicao a agentes nocivos",
 ]
 
-_AREA_DO_QUADRO = {40: "familia_sucessoes", 41: "imobiliario", 42: "civel", 43: "trabalhista", 44: "previdenciario"}
+_AREA_DO_QUADRO = {10: "previdenciario"}   # funil comercial unico (whatsapp/funis.py > TRIAGEM)
 
 
 def _db_path():
@@ -127,8 +129,8 @@ def _cid_por_tel(tel):
 
 
 def area_do_caso(cid):
-    """Area do caso pelo ultimo quadro de area (40-44) por onde o card passou (wa_board_hist)
-    ou pelo quadro atual. None se nao der para saber."""
+    """Area do caso. O escritorio e so previdenciario (um funil, quadro 10): o card do funil
+    e sempre 'previdenciario'. None se nao der para saber (ai vai o checklist padrao)."""
     if not cid:
         return None
     import sqlite3 as _sq
@@ -254,8 +256,12 @@ def salvar(f):
 
 
 # ------------------------------------------------------------------ enroll / recebido
+BO_ATIVO = False   # previdenciario: nao se pede B.O. (reativar so se um dia o escritorio precisar)
+
+
 def _teve_assalto(cid, nome="", tel=""):
-    """So pede B.O. quando o caso tem assalto/roubo/sequestro de verdade.
+    """Previdenciario: NUNCA pede B.O. (nao ha caso de roubo/sequestro no escritorio).
+    Mantido o gancho para nao quebrar quem chama; a regra antiga era so pedir com assalto de verdade.
 
     Olha, nesta ordem: o campo `assalto` da ficha de entrevista (que o
     pos_ligacao preenche a partir da ligacao) e, depois, as notas da conversa.
@@ -264,7 +270,7 @@ def _teve_assalto(cid, nome="", tel=""):
     """
     import re as _re
     import sqlite3 as _sq
-    if not cid:
+    if not BO_ATIVO or not cid:
         return False
     palavras = _re.compile(r"assalt|roubo|roubad|sequestr|latroc|rendera?m|arma em punho", _re.I)
     try:

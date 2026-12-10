@@ -3,8 +3,7 @@
 Cobranca de DOCUMENTOS PARA O CONTRATO (pre-contrato).
 
 Elo entre a reuniao com a especialista e a elaboracao do contrato: o card esta parado na coluna
-"Documentos" do quadro da AREA (Familia e Sucessoes, Imobiliario, Civel, Trabalhista,
-Previdenciario; nomes em SISTEMA/backend/app/whatsapp/funis.py). Este motor manda 1 lembrete
+"Documentos" do funil comercial (quadro 10, whatsapp/funis.py > DOCUMENTOS). Este motor manda 1 lembrete
 por dia ate:
   - o card SAIR da coluna (a equipe moveu para "Fechou! Contrato enviado" ou outra), ou
   - o contrato dele ja existir na fila da cobranca_assinatura (os documentos chegaram), ou
@@ -63,8 +62,8 @@ DB = (os.getenv("SISTEMA_DB") or os.getenv("ESC_DB")
       or os.path.join(_BACKEND, "sistema_esc.db"))
 ETAPA = os.getenv("COBRANCA_DOCS_ETAPA") or funis.DOCUMENTOS
 _q = [int(x) for x in (os.getenv("COBRANCA_DOCS_QUADROS") or "").replace(" ", "").split(",") if x.isdigit()]
-# so quadros que TEM a coluna (Empresas nao tem "Documentos") e nunca o da Contratacao
-QUADROS = tuple(q for q in (_q or funis.QUADROS_AREA)
+# so quadros que TEM a coluna (funil comercial, quadro 10) e nunca o da Contratacao
+QUADROS = tuple(q for q in (_q or (funis.TRIAGEM,))
                 if q != funis.CONTRATACAO and ETAPA in funis.COLUNAS.get(q, ()))
 MAX_TOQUES = int(os.getenv("COBRANCA_DOCS_MAX_TOQUES") or 5)
 JANELA = tuple(int(x) for x in (os.getenv("COBRANCA_DOCS_JANELA") or "9-19").split("-")[:2])
@@ -164,7 +163,7 @@ def _dia_de(valor):
 
 
 def cards_na_etapa(con):
-    """{cid: {nome, telefone, desde, ia}} dos cards na coluna de documentos dos quadros de area."""
+    """{cid: {nome, telefone, desde, ia}} dos cards na coluna de documentos do funil comercial."""
     if not QUADROS:
         return {}
     q = ("select id, coalesce(contato_nome,''), coalesce(contato_telefone,''), pipeline_id, "

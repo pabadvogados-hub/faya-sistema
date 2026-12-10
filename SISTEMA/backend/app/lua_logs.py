@@ -14,10 +14,10 @@ PERMITIDOS = {
     "andamentos": "esc-andamentos", "agenda": "esc-agenda", "agendados": "esc-agendados", "assinados": "esc-assinados",
     "assinatura": "esc-vigia-assinatura", "cadastro": "esc-cadastro", "checklist-documentos": "esc-checklist-documentos",
     "cobranca-documentos": "esc-cobranca-documentos", "contratacao": "esc-contratacao", "distribuicao": "esc-distribuicao",
-    "fluxos": "esc-fluxos", "fluxo-gr": "esc-fluxo-gr", "gr-contratacao": "esc-gr-contratacao", "gr-producao": "esc-gr-producao",
-    "vigia-gr": "esc-vigia-gr", "aviso-producao": "esc-aviso-producao", "pecas-agente": "esc-pecas-agente", "producao": "esc-producao",
+    "fluxos": "esc-fluxos",
+    "aviso-producao": "esc-aviso-producao", "pecas-agente": "esc-pecas-agente", "producao": "esc-producao",
     "revisao-inicial": "esc-revisao-inicial", "tarefas-espelho": "esc-tarefas-espelho", "tarefas-conferir": "esc-tarefas-conferir",
-    "varredura-provas": "esc-varredura-provas", "vigia-portal": "esc-vigia-portal", "vigia-claudia": "esc-vigia-claudia",
+    "varredura-provas": "esc-varredura-provas", "vigia-portal": "esc-vigia-portal",
     "portal": "esc-portal", "rotinas-lua": "lua-rotinas", "sentinela": "esc-sentinela",
 }
 LINHAS_PADRAO = 120

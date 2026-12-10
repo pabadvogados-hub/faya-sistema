@@ -56,7 +56,7 @@ def _arquivos(drive, link=None, cliente=None):
         from .whatsapp.drive_leads import resolver_pasta_cliente
         achou = resolver_pasta_cliente(drive, cliente)
         if not achou:
-            return None, "não achei a pasta de \"%s\" em RECLAMANTE (diga o nome completo ou mande o link)" % cliente
+            return None, "não achei a pasta de \"%s\" na pasta de clientes do Drive (diga o nome completo ou mande o link)" % cliente
         alvo = achou["id"]
     if not alvo:
         return None, "mande o link da pasta (ou do arquivo) no Drive, ou o nome completo do cliente"

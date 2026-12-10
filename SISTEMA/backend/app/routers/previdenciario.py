@@ -85,6 +85,14 @@ def _iso(dt: datetime | None) -> str | None:
     return dt.isoformat(timespec='seconds') if dt else None
 
 
+def _br(s) -> str:
+    """AAAA-MM-DD (ou datetime ISO) -> DD/MM/AAAA, como manda o padrao PAB."""
+    if not s or not isinstance(s, str):
+        return s or '-'
+    m = re.match(r'^(\d{4})-(\d{2})-(\d{2})', s)
+    return f'{m[3]}/{m[2]}/{m[1]}' if m else s
+
+
 def _dt_br(s: str) -> str:
     m = re.match(r'^(\d{2})/(\d{2})/(\d{4})$', s.strip())
     if m:
@@ -232,14 +240,14 @@ async def resumo(id: int, db: AsyncSession = Depends(get_db), user: Usuario = De
                 linhas_regra += f"<tr><td>{e(r['nome'])}</td><td colspan=3>Não se aplica: {e(r['motivo_inaplicavel'])}</td></tr>"
                 continue
             cum = 'Sim' if r['cumpre_na_data_base'] else 'Não'
-            data = r['data_cumprimento'] or '-'
+            data = _br(r['data_cumprimento'])
             coef = f"{r['coeficiente_pct']}%" + (' x FP' if r['com_fator'] else '') if r['coeficiente_pct'] is not None else '-'
             linhas_regra += f"<tr><td>{e(r['nome'])}<br><small>{e(r['fundamento'])}</small></td><td>{cum}</td><td>{e(data)}</td><td>{e(coef)}</td></tr>"
         m = calc.get('melhores') or {}
         nomes = {r['codigo']: r for r in calc['regras']}
         if m.get('por_data'):
             r = nomes[m['por_data']]
-            melhor += f"<li>Pela data mais próxima: {e(r['nome'])}, em {e(r['data_cumprimento'] or '-')}.</li>"
+            melhor += f"<li>Pela data mais próxima: {e(r['nome'])}, em {e(_br(r['data_cumprimento']))}.</li>"
         if m.get('por_coeficiente'):
             r = nomes[m['por_coeficiente']]
             melhor += f"<li>Pelo maior coeficiente (sem fator): {e(r['nome'])}, {e(str(r['coeficiente_pct']))}%.</li>"
@@ -262,7 +270,7 @@ th{{background:#F1E3E7}}
 <p><strong>Faya Barreiros Advocacia</strong> · Salvador/BA</p>
 <h1>Planejamento previdenciário</h1>
 <p><strong>Cliente:</strong> {e(a.cliente)} &nbsp; <strong>Benefício pretendido:</strong> {e(a.beneficio or '-')}<br>
-<strong>Data-base:</strong> {e((calc or {}).get('data_base', '-'))} &nbsp; <strong>Atualizado em:</strong> {e(_iso(a.atualizado_em) or '')}</p>
+<strong>Data-base:</strong> {e(_br((calc or {}).get('data_base', '-')))} &nbsp; <strong>Atualizado em:</strong> {e(_br(_iso(a.atualizado_em)) if a.atualizado_em else '')}</p>
 <h2>Melhor cenário</h2>
 <ul>{melhor or '<li>Cálculo não realizado ou sem regras apuradas.</li>'}</ul>
 <h2>Regras da EC 103/2019</h2>
