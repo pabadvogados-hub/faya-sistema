@@ -212,10 +212,10 @@ Regras:
 - fechou: fechou ou assinou contrato.
 - sem_interesse: disse que nao quer seguir.
 - sem_resposta: 3 ou mais tentativas da equipe, sem resposta ha mais de 7 dias.
-- desqualificado: fora das areas do escritorio, nao tem caso concreto ou ja tem advogado no mesmo caso.
+- desqualificado: fora da area previdenciaria, nao tem caso concreto ou ja tem advogado no mesmo caso.
 
 QUENTE DE VERDADE? Releia o que o PROPRIO LEAD escreveu (linhas LEAD e a ABA NOTAS) e diga se o termometro acertou:
-quente de verdade e quem tem um caso concreto dele ou da familia, numa das areas do escritorio, sem advogado
+quente de verdade e quem tem um caso previdenciario concreto dele (ou de dependente), sem advogado
 constituido, e ainda quer conversar. NAO e quente: engano, propaganda, parente ou equipe, ja tem advogado ou acao,
 disse claramente que nao quer, ou o "caso" era so duvida generica sem nada concreto.
 

@@ -6,9 +6,9 @@ sistema disse que a conversa nao existia. Existia, com 65 mensagens, desde 03/11
 
 O MOTIVO
 O WhatsApp entrega numero brasileiro antigo SEM o nono digito: o card ficou gravado como
-`557399812345`, e o numero que esta na agenda de todo mundo e `73 99981-2345`. A busca
-procurava o numero inteiro dentro do que estava gravado, e `557399812345` nao contem
-`73999812345`. Dava zero.
+`550090000000`, e o numero que esta na agenda de todo mundo e `00 99000-0000`. A busca
+procurava o numero inteiro dentro do que estava gravado, e `550090000000` nao contem
+`00990000000`. Dava zero.
 
 O que tornava isso um defeito, e nao um acaso: o RECEBIMENTO de mensagem ja era tolerante.
 Quando o cliente escreve, `atendimento.py` casa pelos ULTIMOS 8 DIGITOS (linhas 339 e 435) e
@@ -16,8 +16,8 @@ acha o card dele certinho. So a busca da tela era mais exigente que o recebiment
 casa com duas reguas.
 
 POR QUE VARIANTE E NAO "ULTIMOS 8"
-Casar so pelos ultimos 8 acharia tambem o cliente de OUTRO DDD com final igual: `11 99981-2345`
-apareceria na busca de `73 99981-2345`. Numa busca isso e so ruido, mas ruido numa lista de
+Casar so pelos ultimos 8 acharia tambem o cliente de OUTRO DDD com final igual: `11 99000-0000`
+apareceria na busca de `00 99000-0000`. Numa busca isso e so ruido, mas ruido numa lista de
 cliente e como a equipe aprende a nao confiar na busca. Entao aqui se geram as formas que
 AQUELE numero pode ter (com e sem o 9, com e sem o 55) e se procura por elas.
 
@@ -36,8 +36,8 @@ def so_digitos(s):
 def variantes(termo):
     """As formas que este numero pode estar gravado. Devolve lista ordenada, sem repetir.
 
-    >>> variantes('73999812345')
-    ['5573999812345', '557399812345', '7399812345', '73999812345']
+    >>> variantes('71990000000')
+    ['557190000000', '5571990000000', '7190000000', '71990000000']
 
     O mesmo numero digitado de qualquer jeito gera o mesmo conjunto, entao achar o cliente
     nao depende de a pessoa lembrar se o WhatsApp dele tem o 9 ou nao.

@@ -69,7 +69,7 @@ def backup_banco(op_id):
 
 def instrucoes(op, pessoa, email, work, backup):
     quando = time.strftime("%d/%m/%Y %H:%M")
-    return f"""Você é o OPERADOR TÉCNICO do Sistema Faya Barreiros (escritório Faya Barreiros, trabalhista, Cidade;
+    return f"""Você é o OPERADOR TÉCNICO do Sistema Faya Barreiros (escritório Faya Barreiros Advocacia, previdenciário, Salvador/BA;
 titular Dra. Advogada Responsável), rodando no servidor do sistema. Quem pediu: {pessoa} ({email}), pela
 assistente {op['agente']}, em {quando}. A pessoa NÃO está vendo você: ninguém vai responder pergunta. Faça até o fim.
 

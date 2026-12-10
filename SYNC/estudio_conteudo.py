@@ -101,7 +101,7 @@ def escrever(item):
         "- sem sensacionalismo, sem contagem regressiva, sem 'ultimas vagas'.\n"
         "- pode convidar a procurar um advogado para analisar O CASO DA PESSOA.\n\n"
         "COMO ESCREVER:\n"
-        "- lingua do trabalhador, frase curta, zero juridiques. Se usar um termo tecnico, explique na hora.\n"
+        "- lingua do segurado, frase curta, zero juridiques. Se usar um termo tecnico, explique na hora.\n"
         "- o primeiro slide e um gancho concreto do dia a dia dele, nao uma pergunta generica.\n"
         "- o ultimo slide fecha com o que ele deve FAZER (guardar documento, procurar orientacao).\n"
         "- NAO use travessao. Nem o longo nem o medio.\n"

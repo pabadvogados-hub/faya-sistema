@@ -2095,7 +2095,7 @@ def montar_geral(periodo='semana', forcar=False):
 
 def montar_unico(periodo='semana', forcar=False):
     """Painel do Comercial (um produto so). A tela pede produto=todos e so aceita a resposta com 'unico': True;
-    sem essa marca ela fica em 'Contando...' para sempre (foi o que aconteceu no Santos & Soares)."""
+    sem essa marca ela fica em 'Contando...' para sempre."""
     return dict(montar(periodo, forcar, 'previdenciario'), unico=True)
 
 

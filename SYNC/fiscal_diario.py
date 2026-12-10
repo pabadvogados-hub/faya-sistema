@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # ============================================================================
 # NAO SE APLICA AO SISTEMA FAYA BARREIROS (previdenciario). DESLIGADO.
-# Robo herdado da operacao tributaria/Santos & Soares: o relatorio do dia referencia
+# Robo herdado de outra operacao (tributaria): o relatorio do dia referencia
 # a esteira e as rotinas da base antiga. Fora do crontab. Nao roda sem a variavel
 # FISCAL_DIARIO_ATIVO=1 (guarda logo abaixo). Nao apagar: fica de referencia.
 # ============================================================================

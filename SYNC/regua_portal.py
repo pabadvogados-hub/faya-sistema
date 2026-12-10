@@ -147,7 +147,7 @@ def t_e3(nome, emp):
 def t_e4(nome, emp):
     return (f'{_voc(nome)}dentro de cada processo tem a Cláudia, nossa assistente de inteligência artificial. '
             'Ela responde na hora, a qualquer horário, perguntas como "quem da empresa precisa ir na '
-            'audiência?", "o que o reclamante está pedindo?" ou "o que a nossa defesa alegou?". O que ela não '
+            'audiência?", "o que o segurado está pedindo?" ou "o que o INSS decidiu?". O que ela não '
             'puder responder, ela encaminha para a nossa equipe.')
 
 

@@ -46,6 +46,7 @@ ESC_CONFIG_ENV=/opt/escritorio/config/.env
 #20 4 * * *  cd $R && $PY SYNC/fotos_contatos.py >> /var/log/escritorio/fotos-contatos.log 2>&1
 
 # ---------- MARKETING (ligar com o Meta configurado) ----------
+# NAO LIGAR (trabalhista: criterio "saiu da empresa"; reescrever para beneficio negado/cessado antes)
 #17 * * * *  cd $R && flock -n /tmp/esc-capi.lock $PY SYNC/capi_meta.py --enviar >> /var/log/escritorio/capi-meta.log 2>&1
 #* * * * *  cd $R && flock -n /tmp/esc-estudio.lock $PY SYNC/estudio_conteudo.py >> /var/log/escritorio/estudio.log 2>&1
 #*/5 * * * *  cd $R && flock -n /tmp/esc-carrossel.lock $PY SYNC/render_carrossel.py --todas >> /var/log/escritorio/carrossel.log 2>&1

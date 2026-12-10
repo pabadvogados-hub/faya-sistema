@@ -10,7 +10,7 @@ Ordem de trabalho (Advogada, 02/10/2026):
      qualquer quadro do CRM (o primeiro e mais importante);
   2. COBRAR ASSINATURA: quem esta no Contratação com o contrato no ZapSign sem assinar;
   3. RECUPERAR: quem disse que fechou e nao respondeu ou se perdeu (sem os documentos do contrato,
-     Perdido na contratacao, ou de volta ao Reclamantes). Quem marcou "sem interesse" ou foi
+     Perdido na contratacao, ou de volta ao funil comercial). Quem marcou "sem interesse" ou foi
      desqualificado fica de fora: quem ajusta os cards e a equipe comercial.
 
 Regras da Advogada (01/10/2026): so ACRESCENTA a tarefa do dia; nao altera nem cancela tarefa nenhuma, nao

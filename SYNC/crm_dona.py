@@ -21,7 +21,7 @@ Modos:
   (sem flag)            simula tudo, nao grava nada (relatorio em PRODUCAO_DIR/crm_dona/)
   --estoque --aplicar   uma vez: divide igualmente os que ja passaram sem dono
   --novos               cron a cada minuto: dono para lead novo + passa para quem escreveu primeiro
-Quadros: Reclamantes (10) e Empresas (30). Etapas encerradas ficam de fora.
+Quadro: funil comercial (10), unico. Etapas encerradas ficam de fora.
 """
 import argparse
 import csv

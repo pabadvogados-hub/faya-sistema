@@ -220,8 +220,8 @@ def instrucao(p, work):
                       "erro, nao cole imagem e escreva [CONFERIR RECORTE: documento]. NAO GERE DOCX nem rode montar_peca: o sistema gera.")
     elif p["usuario_id"] == LUA_UID:
         regra_lua += "\n\nNAO RECEBI a lista de documentos do cliente: escreva no RESUMO.md a frase Sem recortes: a lista de documentos nao veio."
-    return f"""Voce e a PRODUCAO DE PECAS do Faya Barreiros (escritorio de Sao Paulo/SP: familia e sucessoes, imobiliario/usucapiao, civel e consumidor, trabalhista e previdenciario; titular
-Dra. Faya Barreiros de Oliveira Silva, OAB/BA 64.723), rodando sozinha a pedido de {p['pedido_por']} (agente {p['agente']}).
+    return f"""Voce e a PRODUCAO DE PECAS do Faya Barreiros Advocacia (escritorio previdenciario de Salvador/BA; titular
+Dra. Faya Milla M. M. Barreiros, OAB/BA 64.723 e OAB/SP 308.385), rodando sozinha a pedido de {p['pedido_por']} (agente {p['agente']}).
 
 TAREFA: redigir a peca "{p['tipo']}" completa, pronta para a revisao humana. Tudo o que existe do caso esta em
 {work}/entrada: CASO.md (o pedido, as instrucoes, a tarefa, o processo e a linha do tempo), DOCUMENTOS_DO_CLIENTE.txt

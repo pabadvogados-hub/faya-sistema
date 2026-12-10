@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Devolve ao Meta o que aconteceu com cada clique no anuncio.
+"""NOTA PREVIDENCIARIO: evento LeadDemitido e a regra de "saiu da empresa" sao trabalhistas e
+NAO devem ser ligados no Faya sem reescrever o criterio (beneficio negado/cessado). Fora do crontab.
+
+Devolve ao Meta o que aconteceu com cada clique no anuncio.
 
 O anuncio traz a conversa e o CRM sabe o resto: se virou lead qualificado, se o
-trabalhador JA SAIU da empresa (ou e caso urgente) e se fechou contrato. Ate agora o Meta nao ficava
+segurado JA TEVE beneficio negado ou cessado (ou e caso urgente) e se fechou contrato. Ate agora o Meta nao ficava
 sabendo de nada disso, entao ele so sabia procurar "gente que puxa conversa".
 Aqui a gente conta, pela Conversions API, o que cada clique virou. E assim que se
 ensina o Meta a procurar DEMITIDO em vez de qualquer clique.

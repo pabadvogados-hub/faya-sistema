@@ -488,7 +488,7 @@ def dados_da_mensagem(con, processo_id, numero, cliente):
     empresa = (adversa['nome'] if adversa and adversa['nome'] else '').strip()
     # NOME CORTADO NO MEIO (achado da Advogada em 21/10/2026): o corte cego em 60 caracteres mandou ao
     # ex.: "contra a FULANO DE TAL, BELTRANA DE TAL,CEREALISTA EXEMPLO LTDA., C". Quando a
-    # equipe escreve varias reclamadas num campo so, a mensagem passa a dizer os nomes que cabem
+    # equipe escreve varias partes contrarias num campo so, a mensagem passa a dizer os nomes que cabem
     # INTEIROS e fecha com "e outras"; nome unico comprido fecha com reticencias, nunca no meio
     # de uma palavra.
     if empresa:

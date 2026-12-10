@@ -214,7 +214,7 @@ html[data-identidade^="advp"] .content div[style*="background: rgb(245, 242, 242
 /* ------------------------------------------------------------ TOPO e LOGIN (marca Faya)
    Gradiente bordo e filete dourado da paleta da Dra. Faya (PALETA_FAYA). */
 html[data-identidade^="advp"] .topbar {
-  background: var(--faya-topo) !important;
+  background: linear-gradient(135deg, #4A0E20, #6E1A30 55%, #86263E) !important;
   box-shadow: inset 0 -3px 0 #C9A23A !important;
   border-bottom: 0 !important;
   color: #FBF1E4 !important;
@@ -223,11 +223,11 @@ html[data-identidade^="advp"] .topbar h1,
 html[data-identidade^="advp"] .topbar .tb-title { color: #EBCB7A !important; }
 html[data-identidade^="advp"] .topbar .tb-sub { color: #F6DD9B !important; }
 html[data-identidade^="advp"] body:has(.login-wrap) {
-  background: var(--faya-topo) !important;
+  background: linear-gradient(135deg, #4A0E20, #6E1A30 55%, #86263E) !important;
 }
 /* mais especifico: vence as regras do layout Comando (topo) */
-html[data-identidade^="advp"][data-identidade][data-tema][data-visual][data-visual-tema] .topbar {
-  background: var(--faya-topo) !important;
+html[data-identidade^="advp"][data-identidade][data-tema][data-visual][data-visual-tema] body .topbar {
+  background: linear-gradient(135deg, #4A0E20, #6E1A30 55%, #86263E) !important;
   box-shadow: inset 0 -3px 0 #C9A23A !important;
   color: #FBF1E4 !important;
 }
@@ -239,14 +239,14 @@ body:has(.login-wrap) {
 /* ------------------------------------------------------------ CLARO: ouro so como filete/icone
    No claro o ouro da paleta (#A67C1E) fica abaixo de 4,5:1 sobre o branco. Por isso o ouro
    nao e usado como cor de TEXTO: texto em bordo (#7A1F35) ou no fg (#2A1A1E). */
-html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema] {
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] {
   --cm-ouro: #A67C1E;
   --cm-ouro-claro: #EBCB7A;
 }
-html[data-identidade="advp-claro"][data-tema="claro"] .cm-rot,
-html[data-identidade="advp-claro"][data-tema="claro"] .ss-prev-dt,
-html[data-identidade="advp-claro"][data-tema="claro"] .ss-fa,
-html[data-identidade="advp-claro"][data-tema="claro"] .sidebar-toggle {
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .cm-rot,
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .ss-prev-dt,
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .ss-fa,
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .sidebar-toggle {
   color: #7A1F35 !important;
 }
 
@@ -259,4 +259,17 @@ html[data-identidade="advp"][data-tema="escuro"][data-visual][data-visual-tema] 
   --cm-ink-2: #B3A2A7;
   --cm-ink-3: #B3A2A7;
   --cm-ink: #F2E8EA;
+}
+
+/* titulos e rotulos da agenda no escuro: texto claro da paleta (fg #F2E8EA) */
+html[data-identidade="advp"][data-tema="escuro"] h1,
+html[data-identidade="advp"][data-tema="escuro"] .agp-mes,
+html[data-identidade="advp"][data-tema="escuro"] .agp-rot-f {
+  color: #F2E8EA;
+}
+
+/* botoes de acao gold no claro: texto bordo, fundo papel (o ouro nao vai como texto) */
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .topbar button,
+html[data-identidade="advp-claro"][data-tema="claro"][data-visual][data-visual-tema][data-identidade] .ss-fa {
+  color: #7A1F35 !important;
 }

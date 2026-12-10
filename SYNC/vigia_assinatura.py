@@ -7,7 +7,7 @@ e dois dos tres de outro nasceram SEM TELEFONE no ZapSign, ou seja, nunca houve 
 pessoas, e elas ficaram meses paradas enquanto a regua mandava lembrete de uma assinatura que era
 impossivel fazer.
 
-O que este vigia olha, documento por documento, na esteira do reclamante:
+O que este vigia olha, documento por documento, na esteira do segurado (funil comercial):
 
   1. MUDO            signatario pendente sem telefone e sem e-mail: nunca houve aviso. Preenche o
                      telefone do cadastro e reenvia. Sem telefone nenhum, vira tarefa para a
@@ -78,7 +78,7 @@ HORAS_FALA = 72
 HORAS_FOLGA = int(os.getenv('ASSINATURA_HORAS_FOLGA') or '2')   # uma rodada de folga da esteira
 PLANO_B = 'tokenWhatsapp'
 COLUNAS_MORTAS = ('Perdidos', 'Desqualificado', 'Desistiu')
-PIPE_TRAB = 20                       # Contratação (reclamante)
+PIPE_TRAB = 20                       # Contratação (fila de assinatura do segurado)
 COL_ZAPSIGN = 'Contrato para Assinatura'   # nome do quadro Contratação em whatsapp/funis.py (01/12/2026)
 COL_ASSINADO = 'Assinado'
 
@@ -225,7 +225,7 @@ MSG_REENVIO = (
 
 
 def marcar_fila_assinou(caso, card, aplicar):
-    """Poe a marca 'assinou' na fila da assinatura do reclamante, que e o que o vigia da
+    """Poe a marca 'assinou' na fila da assinatura do segurado, que e o que o vigia da
     contratacao le para mover o card. So a marca: nada e enviado ao cliente.
 
     Por que isso existe (26/10/2026): a fila confere o ZapSign as 8h, as 13h e as 19h. Quem assina
@@ -261,7 +261,7 @@ def primeiro_nome(n):
 CAMPOS_CARD = ('select id, contato_nome, contato_telefone, etapa, pipeline_id, atendente_email, '
                'atualizado_em from wa_conversas ')
 PIPES_CONTRATACAO = (20, 26, 24)
-PIPES_DEPOIS = (18, 25, 11)      # producao do trabalhista, producao do GR e clientes
+PIPES_DEPOIS = (18, 25, 11)      # producao, producao (pipeline 25) e clientes
 
 
 def _card(r, tel='', nome=''):
@@ -431,7 +431,7 @@ def coletar():
     casos = []
     fila = _json(FILA_TRAB, {})
     for nome, c in (fila.get('clientes') or {}).items():
-        casos.append({'origem': 'reclamante', 'nome': nome, 'tel': c.get('telefone'),
+        casos.append({'origem': 'funil', 'nome': nome, 'tel': c.get('telefone'),
                       'docs': c.get('tokens') or c.get('docs') or [], 'cid': None,
                       'desistiu': False})
     est = _json(ESTADO_GR, {})
@@ -486,7 +486,7 @@ def main():
     con = _con()
     achados = 0
     for caso in coletar():
-        # no GR o card vem do proprio estado da esteira; no reclamante, pelo telefone
+        # no funil o card vem do proprio estado da esteira; na fila de assinatura, pelo telefone
         card = (card_por_id(con, caso['cid']) if caso.get('cid')
                 else card_do_telefone(con, caso['tel'], caso['nome']))
         if not card:
@@ -551,7 +551,7 @@ def main():
                 print('   ASSINOU TUDO%s'
                       % (' e estava em "%s", coluna que nao existe no quadro %s'
                          % (card['etapa'], card['pipe']) if fantasma else ''))
-                if caso['origem'] == 'reclamante':
+                if caso['origem'] == 'funil':
                     marcar_fila_assinou(caso, card, a.aplicar)
                 if not a.nao_mover and mover_card(card['cid'], COL_ASSINADO, a.aplicar):
                     levar_para_producao(card['cid'], a.aplicar)
@@ -578,7 +578,7 @@ def main():
                      if fantasma else ''))
             # a fila pode simplesmente ainda nao saber: marcar resolve sozinho em meia hora
             marcou = (marcar_fila_assinou(caso, card, a.aplicar)
-                      if caso['origem'] == 'reclamante' else False)
+                      if caso['origem'] == 'funil' else False)
             if marcou and not fantasma:
                 marcar(est, 'card:%s' % card['cid'], 'assinou_parado',
                        'marquei a fila; o vigia da contratacao move na proxima rodada', a.aplicar)
@@ -702,7 +702,7 @@ def main():
                     cabecalho_impresso = True
                 if card['pipe'] not in PIPES_CONTRATACAO:
                     # quem ja esta na producao ou em clientes tem documento de outro momento
-                    # parado (um cliente pagou o GR e tem um jogo do trabalhista de 16/10 sem
+                    # parado (um cliente pagou o GR e tem um jogo de documentos de 16/10 sem
                     # abrir). Reenviar sozinho confundiria o cliente: isso e conferencia humana.
                     print('   NUNCA ABRIU: %s, criado em %s, zero abertura. O card ja esta no '
                           'quadro %s, entao NAO reenvio sozinho.' % (nome_doc, nascido, card['pipe']))

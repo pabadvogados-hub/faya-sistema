@@ -3,8 +3,7 @@
 
 Publico: leads que o termometro marcou como quente ou morno e que estao parados na
 coluna de ENTRADA (Caixa de Entrada) da Triagem (quadro 10) ou de um quadro de area
-(40 Familia e Sucessoes, 41 Imobiliario, 42 Civel/Consumidor, 43 Trabalhista,
-44 Previdenciario). O objetivo de cada toque nao e vender por escrito, e marcar o
+(funil previdenciario, quadro 10, unico). O objetivo de cada toque nao e vender por escrito, e marcar o
 atendimento inicial gratuito com a Dra. (POP comercial da Faya Barreiros). Os textos
 nao falam de valor nem de pagamento e nao prometem resultado.
 
