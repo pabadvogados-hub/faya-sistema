@@ -55,7 +55,7 @@ a identidade e o único fato que importa ali. Abaixo, papel, coluna única, seç
 - Ritmo vertical: 4px de base. Passos 8 / 12 / 16 / 22 / 32.
 - Raio: 14px nas superfícies de ação, 0 no resto.
 - Trilho da jornada: 6px, `#c9c1ae` no que falta e `--cobre-tinta` no percorrido (contraste entre os dois conferido na tela).
-- Marca: logo horizontal "Faya Barreiros" (logo-esc-*.svg/png) e monograma "JS ADV" (logo-esc-simbolo, favicon, icone-*). Logos vêm dos SVGs oficiais: nunca redesenhar.
+- Marca: assinatura cursiva "Faya" com balança + "BARREIROS / CÁLCULOS PREVIDENCIÁRIOS" (logo-esc-*.svg/png) e emblema de louros com balança (logo-esc-simbolo, favicon, icone-*), extraídos do timbrado oficial da Dra. Faya, nas cores originais. Originais em marca/. Nunca redesenhar; se ela enviar o vetor (AI/EPS/SVG), trocar.
 - Alinhamento: tudo à esquerda. Centralizado só o código de 6 dígitos do login.
 - Alvo de toque: 48px na barra fixa, 44px no resto.
 - Tudo que se toca é `<button>` ou `<a>`, nunca `span` ou `div`. Foco visível: anel cobre de 2px.
